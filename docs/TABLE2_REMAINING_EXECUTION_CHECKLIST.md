@@ -277,6 +277,45 @@ external backup and a path-scoped Git stash, commit only the approved gate/test
 and documentation changes, and restore the unrelated work after execution.
 No push is part of this step. Record the measured rerun outcome below.
 
+#### Approved lab rerun outcome — 2026-09-09
+
+**FAIL at final selected-model state immutability, after real inference.**
+Execution source: `8879dbb5095da224ee972a024fe866333f6494d6`, committed locally
+and clean throughout the gate. No source or model check was bypassed.
+
+- [x] Exact corrected CUDA runtime identity, all artifact bindings, and
+  clean-source attestation pass.
+- [x] Resolve an initial processor-path rejection by moving only the prepared
+  snapshot into the required revision-bearing directory layout:
+  `/home/aiub/kiyas/table2-inputs/Qwen2-VL-2B-Instruct/snapshots/895c3a49bc3fa70a340399125c650a463535e71c/`.
+  This supersedes its earlier flat path. All payload bytes remain unchanged;
+  the gate revalidates the complete snapshot. Initial failure log:
+  `/home/aiub/kiyas/table2-evidence/pc01-compatibility-8879dbb.log`.
+- [x] Construct the exact selected model on CUDA, restore all seven checkpoint
+  roles, and pass frozen/evaluation/CUDA assertions. No OOM occurs.
+- [x] Load the separate unadapted E0 base and pass adaptation-absence checks.
+- [x] Complete the gate's direct/runtime/repeat pre-action, diagnosis,
+  executed-recovery assessment, and P4 embedding checks on its deterministic
+  synthetic observations. These are compatibility checks, not live episodes.
+- [ ] Pass final whole-model state immutability. The second full attempt exits
+  1 at `pc01_checkpoint_compatibility.py:2261` with
+  `selected model state changed during inference-only compatibility checks`.
+  The before/after full state identities differ. The current failure log does
+  not identify the specific changed tensors or establish why they changed;
+  do not label this optimizer training or harmless caching without evidence.
+  Full log:
+  `/home/aiub/kiyas/table2-evidence/pc01-compatibility-8879dbb-attempt2.log`.
+- [x] Restore notebook and VS Code settings byte-for-byte against the external
+  backup manifest after execution. Backup:
+  `/home/aiub/kiyas/table2-evidence/local-work-backup-20260909T125252/`.
+  Safety stash `67b617ab83d73fb3a14a716fd9f267731ca211f2` is retained.
+  Existing kernels were not stopped; the gate process exited and released GPU
+  allocations. No changes were pushed.
+
+No PASS receipt exists. Next investigate exactly which selected-model state
+entries change during first inference, preserving the immutability check and
+model settings. Pilot execution remains blocked and paper Table 2 stays `N/R`.
+
 Lab live-runtime inspection: the generic broker factory bridge and monotonic
 collector/CLI are implemented. The concrete live BrowserGym/sealed-evaluator
 factory and calibration harness remain missing; the only production
@@ -360,8 +399,10 @@ Status: `NOT_STARTED`
 ## Immediate next action
 
 At the lab, the transferred inputs and complete pinned snapshot are now verified.
-Resolve the exact host-identity rejection and clean-source prerequisite recorded
-above. The full checkpoint-backed gate was attempted and failed before inference.
+The approved runtime identity correction and temporary clean-source procedure
+allowed real checkpoint-backed inference at commit `8879dbb`. The gate now fails
+the final state-immutability check after inference. Diagnose the changed state
+entries before any promotion or pilot work; no compatibility PASS is available.
 The earlier Docker daemon access and container inventory were laptop results;
 lab daemon access is denied in this session. Service hosting, including Map,
 needs a concrete compatible deployment and verified URLs before task binding.
