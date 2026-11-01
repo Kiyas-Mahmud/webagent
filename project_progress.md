@@ -1,5 +1,41 @@
 # Project Progress Tracker
 
+## 2026-11-01 — WebFARM Browser: UI design and backend/UI plan (no code yet)
+- UI design on a claude.ai design canvas "WebFARM Browser" (New tab, Agent run, Mobile; dark/light glass
+  theme, Plus Jakarta Sans + JetBrains Mono, favicons, chat sidebar with history/new chat, motion while
+  the agent works). Interactive demo is scripted, not wired to the agent.
+- `docs/WEBFARM_BROWSER_PLAN.md`: architecture (FastAPI server in the Browser Use env + existing model
+  worker + new headful browser worker + CDP screencast), event schema mapped 1:1 to the records live.py
+  already writes, WS/REST API, done-claim instead of the hidden URL rule, approval gate inside the guard
+  hook, hand-over, persistent P4 memory, replay mode from recorded web-v3/v5 episodes, React UI component
+  map, phases A–E with dates. Rule: new code in `src/webfarm_browser/` + `ui/`; frozen Task 2 files untouched.
+- Next: Phase A (events + replay + server) on the user's go.
+- **Phase A done (same day):** `src/webfarm_browser/` — `events.py` (19 event types, validated, EventBus with
+  backlog-then-live subscribe), `replay.py` (recorded Browser Use episode → events, built only from live.py
+  records: guard blocks, option choices, assessments incl. gate, memory hits, notes, P4 writes at incident
+  close, invalid actor output as `step.noop`; pause/resume/stop), `store.py` (sessions dir + SQLite history),
+  `server.py` (FastAPI REST + `/ws`, token auth, replay roots restricted to `.task2-assets/comparison`),
+  `python -m webfarm_browser`. New env `.task2-assets/webfarm-env` (FastAPI) — research envs untouched.
+  Tests `tests/webfarm_browser/` 12 pass (golden: web-v3 Marie Curie r0 C, 50 events); skipped in `.venv`;
+  `tests/task2` 112 pass; no edits under `src/web_agent`. Real-socket smoke: Marie Curie replay end to end,
+  history row, 172 KB frame served; 248 replayable episodes found (124 system C).
+- Next: Phase B — React UI on replay (design canvas → components).
+- **UI stack changed to Nuxt (author, same day)** and **Phase B done:** `ui/` Nuxt 4.6 SPA (Vue 3, Pinia,
+  @nuxt/fonts self-hosted fonts), components from the design canvas (chrome bar, rail, new tab with recorded
+  runs, web view with live overlays, chat sidebar with history/new chat/thread/composer, token gate), pure
+  event reducer `app/utils/reduce.ts`. Server now serves `ui/.output/public` (SPA fallback), CORS for the dev
+  origin, episodes list carries `site`/`start_url`. Checks: vue-tsc clean, Vitest 6 pass, backend 13 pass,
+  task2 112 pass; headless walkthrough desktop/tablet/phone, dark/light, no page errors. Fixed during the
+  walkthrough: sidebar overflow from `flex-wrap` on desktop, 16:9 web view, mobile spacing/pill, toast storm
+  without a token (now one connect screen). `ui/node_modules` (241 MB) is git-ignored.
+- **Browser view + agent cursor (same day, author request):** page edge to edge like a normal browser,
+  sidebar docked full height (drawer under 900 px); replay events now carry Browser Use's recorded click/typing
+  coordinates (`click_x/y`, `input_x/y` metadata), the control box under the pointer, scroll direction and key;
+  new `AgentCursor` shows the hand moving, click ripple, element outline (orange on P1 failure), typing bubble,
+  Enter keycap, scroll wheel + page slide. Backend 16 pass, Vitest 7 pass, task2 112 pass; walkthrough
+  desktop + phone (drawer layering bug found and fixed).
+- Next: Phase C — live sessions (headful browser worker, screencast, adapted loop with controls, done-claim).
+
 ## 2026-10-27 — Locked Web-Gold-40K test opened once: selected Qwen2.5-VL-7B assessor
 - `scripts/evaluate_locked_test.py` (from origin/Code 190be97) run on the DGX for checkpoint `71f867cc…`
   (`best_e0_outcome-mcc0.678.ckpt`, report `test_rows_read` = 0). The 26 Oct attempts never scored a chunk

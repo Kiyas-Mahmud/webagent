@@ -1,0 +1,30 @@
+/* App frame: browser chrome on top; page area | docked sidebar below. Nothing scrolls the window:
+   the page area and the sidebar scroll on their own, like a real browser with a side panel. */
+.wf-root {
+  position: relative; overflow: hidden; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  background: var(--bg);
+}
+.wf-body { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; }
+.wf-main { flex: 1; min-width: 0; min-height: 0; display: flex; gap: 16px; padding: 16px; }
+.on-session .wf-main { padding: 0; gap: 0; }        /* the web page goes edge to edge */
+.wf-page { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+/* Docked sidebar: fixed width, full height, never moves with the page. */
+.wf-side { flex: none; width: 400px; height: 100%; min-height: 0; }
+.wf-scrim { display: none; }
+
+@media (max-width: 1200px) {
+  .wf-side { width: 360px; }
+}
+/* Narrow screens: the sidebar slides over the page as a drawer. */
+@media (max-width: 900px) {
+  /* The body must not form its own stacking layer, or the drawer would sit under the browser bar. */
+  .wf-body { z-index: auto; }
+  .wf-side { position: fixed; top: 0; right: 0; bottom: 0; height: auto; width: min(420px, 92vw); z-index: 30; background: var(--solid) !important; box-shadow: -20px 0 60px rgba(0, 0, 0, 0.45); }
+  .wf-scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgba(7, 7, 13, 0.45); backdrop-filter: blur(2px); }
+}
+@media (max-width: 760px) {
+  .wf-rail, .hide-sm { display: none !important; }
+  .wf-main { padding: 10px; }
+  .on-session .wf-main { padding: 0; }
+}

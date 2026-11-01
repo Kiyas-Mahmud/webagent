@@ -1,0 +1,703 @@
+[
+{
+"type": "session.started",
+"session_id": "mc",
+"seq": 0,
+"ts": 0.0,
+"goal": "Search Wikipedia for \"Marie Curie\" and open her article.",
+"start_url": "https://en.wikipedia.org/wiki/Main_Page",
+"mode": "replay",
+"source": "wikipedia-wiki-marie-curie-r0-C",
+"system": "C",
+"site": "en.wikipedia.org"
+},
+{
+"type": "status",
+"session_id": "mc",
+"seq": 1,
+"ts": 0.0,
+"state": "running",
+"label": "Monitoring"
+},
+{
+"type": "frame",
+"session_id": "mc",
+"seq": 2,
+"ts": 0.0,
+"sequence": 0,
+"url": "https://en.wikipedia.org/wiki/Main_Page",
+"image": 0,
+"width": 1280,
+"height": 720
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 3,
+"ts": 0.0,
+"stage": "reading",
+"label": "Reading the page"
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 4,
+"ts": 0.0,
+"stage": "choosing",
+"label": "Choosing the next action"
+},
+{
+"type": "agent.message",
+"session_id": "mc",
+"seq": 5,
+"ts": 0.0,
+"text": "Type 'Marie Curie' into the search bar."
+},
+{
+"type": "step.executed",
+"session_id": "mc",
+"seq": 6,
+"ts": 0.0,
+"step": 0,
+"action_type": "TYPE",
+"label": "type 'Marie Curie' into <input> 'Search Wikipedia'",
+"value": "Marie Curie",
+"element": {
+"attributes": {
+"aria-label": "Search Wikipedia",
+"id": "searchInput",
+"name": "search",
+"placeholder": "Search Wikipedia",
+"title": "Search Wikipedia [alt-f]",
+"type": "search"
+},
+"tag": "input",
+"text": "Search Wikipedia"
+},
+"status": "executed",
+"recovery": false,
+"pointer": {
+"x": 0.36574,
+"y": 0.04583,
+"kind": "input"
+},
+"box": [
+0.207813,
+0.023611,
+0.315857,
+0.044444
+],
+"scroll": null,
+"key": null
+},
+{
+"type": "frame",
+"session_id": "mc",
+"seq": 7,
+"ts": 0.0,
+"sequence": 1,
+"url": "https://en.wikipedia.org/wiki/Main_Page",
+"image": 1,
+"width": 1280,
+"height": 720
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 8,
+"ts": 0.0,
+"stage": "assessing",
+"label": "Assessing the step"
+},
+{
+"type": "assessment",
+"session_id": "mc",
+"seq": 9,
+"ts": 0.0,
+"step": 0,
+"phase": "interaction_assessment",
+"outcome": "SUCCESS",
+"p_failure": 0.16888223588466644,
+"gate": "none"
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 10,
+"ts": 0.0,
+"stage": "reading",
+"label": "Reading the page"
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 11,
+"ts": 0.0,
+"stage": "choosing",
+"label": "Choosing the next action"
+},
+{
+"type": "agent.message",
+"session_id": "mc",
+"seq": 12,
+"ts": 0.0,
+"text": "Click the search button to initiate the search for Marie Curie."
+},
+{
+"type": "step.executed",
+"session_id": "mc",
+"seq": 13,
+"ts": 0.0,
+"step": 1,
+"action_type": "CLICK",
+"label": "click <span>",
+"value": null,
+"element": {
+"attributes": {},
+"tag": "span",
+"text": ""
+},
+"status": "executed",
+"recovery": false,
+"pointer": {
+"x": 0.2125,
+"y": 0.04583,
+"kind": "click"
+},
+"box": [
+0.207813,
+0.023611,
+0.315857,
+0.044444
+],
+"scroll": null,
+"key": null
+},
+{
+"type": "frame",
+"session_id": "mc",
+"seq": 14,
+"ts": 0.0,
+"sequence": 2,
+"url": "https://en.wikipedia.org/wiki/Main_Page",
+"image": 2,
+"width": 1280,
+"height": 720
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 15,
+"ts": 0.0,
+"stage": "assessing",
+"label": "Assessing the step"
+},
+{
+"type": "assessment",
+"session_id": "mc",
+"seq": 16,
+"ts": 0.0,
+"step": 1,
+"phase": "interaction_assessment",
+"outcome": "FAILURE",
+"p_failure": 0.9997569918632507,
+"gate": "triggered"
+},
+{
+"type": "status",
+"session_id": "mc",
+"seq": 17,
+"ts": 0.0,
+"state": "recovering",
+"label": "Recovering"
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 18,
+"ts": 0.0,
+"stage": "recovering",
+"label": "Building recovery options"
+},
+{
+"type": "memory.hits",
+"session_id": "mc",
+"seq": 19,
+"ts": 0.0,
+"step": 1,
+"examples": [
+{
+"diagnosed_failure": "PERCEPTION_ERROR",
+"failed_action": {
+"action_type": "CLICK",
+"element": {
+"attributes": {},
+"tag": "span",
+"text": ""
+},
+"value": null
+},
+"incident_outcome": "resolved",
+"past_task": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+"recovery_attempts": [
+{
+"action_type": "TYPE",
+"assessed_outcome": "SUCCESS",
+"element": {
+"attributes": {
+"aria-label": "Search Wikipedia",
+"name": "search",
+"placeholder": "Search Wikipedia",
+"role": "combobox",
+"title": "Search Wikipedia [alt-f]",
+"type": "search"
+},
+"tag": "input",
+"text": "Search Wikipedia"
+},
+"value": "box article Eiffel Tower"
+}
+],
+"similarity": 0.996,
+"suggested_strategy": "REPLAN"
+}
+]
+},
+{
+"type": "recovery.note",
+"session_id": "mc",
+"seq": 20,
+"ts": 0.0,
+"step": 1,
+"text": "FAILURE MONITOR: your last action (click <span>) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search for pages containing Marie Curie' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Marie+Curie (hidden)\n  * 'Marie Curie (charity)United Kingdom charitable organisation' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28charity%29&wprov=acrw1_1 (hidden)\n  * 'Marie Curie (musical)2018 South Korean musical' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28musical%29&wprov=acrw1_2 (hidden)\n- This page has a search box ('Search Wikipedia').\n- Earlier on this page: click <span> failed; then tried: type 'box article Eiffel Tower' into <input> 'Search Wikipedia' -> SUCCESS (resolved).\n- Already done successfully, do not redo: type 'Marie Curie' into <input> 'Search Wikipedia'.\nChoose your next action yourself from the current page.",
+"facts": {
+"field": null,
+"goal_links": [
+{
+"href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Marie+Curie",
+"score": 13.451,
+"text": "Search for pages containing Marie Curie",
+"visible": false
+},
+{
+"href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28charity%29&wprov=acrw1_1",
+"score": 8.104,
+"text": "Marie Curie (charity)United Kingdom charitable organisation",
+"visible": false
+},
+{
+"href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28musical%29&wprov=acrw1_2",
+"score": 8.104,
+"text": "Marie Curie (musical)2018 South Korean musical",
+"visible": false
+}
+],
+"scroll": {
+"at_bottom": false,
+"at_top": true,
+"page_h": 3599,
+"scroll_y": 0,
+"viewport_h": 720
+},
+"search_boxes": [
+{
+"label": "Search Wikipedia",
+"visible": true
+}
+],
+"url": "https://en.wikipedia.org/wiki/Main_Page"
+}
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 21,
+"ts": 0.0,
+"stage": "reading",
+"label": "Reading the page"
+},
+{
+"type": "recovery.options",
+"session_id": "mc",
+"seq": 22,
+"ts": 0.0,
+"step": 2,
+"options": [
+{
+"n": 1,
+"label": "Open the link 'Search for pages containing Marie Curie'",
+"url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Marie+Curie"
+},
+{
+"n": 2,
+"label": "Open the link 'Marie Curie (charity)United Kingdom charitable organisation'",
+"url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28charity%29&wprov=acrw1_1"
+},
+{
+"n": 3,
+"label": "Open the link 'Marie Curie (musical)2018 South Korean musical'",
+"url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28musical%29&wprov=acrw1_2"
+},
+{
+"n": 4,
+"label": "Search this site for 'Marie Curie' (type it into the search box, then press Enter)",
+"url": null
+},
+{
+"n": 5,
+"label": "Go back to the previous page",
+"url": null
+}
+]
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 23,
+"ts": 0.0,
+"stage": "choosing_option",
+"label": "Picking a recovery option"
+},
+{
+"type": "recovery.choice",
+"session_id": "mc",
+"seq": 24,
+"ts": 0.0,
+"step": 2,
+"n": 4
+},
+{
+"type": "step.executed",
+"session_id": "mc",
+"seq": 25,
+"ts": 0.0,
+"step": 2,
+"action_type": "TYPE",
+"label": "type 'Marie Curie' into <input> 'Search Wikipedia'",
+"value": "Marie Curie",
+"element": {
+"attributes": {
+"aria-label": "Search Wikipedia",
+"name": "search",
+"placeholder": "Search Wikipedia",
+"role": "combobox",
+"title": "Search Wikipedia [alt-f]",
+"type": "search"
+},
+"tag": "input",
+"text": "Search Wikipedia"
+},
+"status": "executed",
+"recovery": true,
+"pointer": {
+"x": 0.36574,
+"y": 0.04583,
+"kind": "input"
+},
+"box": [
+0.207813,
+0.023611,
+0.315857,
+0.044444
+],
+"scroll": null,
+"key": null
+},
+{
+"type": "frame",
+"session_id": "mc",
+"seq": 26,
+"ts": 0.0,
+"sequence": 3,
+"url": "https://en.wikipedia.org/wiki/Main_Page",
+"image": 3,
+"width": 1280,
+"height": 720
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 27,
+"ts": 0.0,
+"stage": "assessing",
+"label": "Assessing the step"
+},
+{
+"type": "assessment",
+"session_id": "mc",
+"seq": 28,
+"ts": 0.0,
+"step": 2,
+"phase": "recovery_assessment",
+"outcome": "FAILURE",
+"p_failure": null,
+"gate": "triggered"
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 29,
+"ts": 0.0,
+"stage": "recovering",
+"label": "Building recovery options"
+},
+{
+"type": "recovery.note",
+"session_id": "mc",
+"seq": 30,
+"ts": 0.0,
+"step": 2,
+"text": "FAILURE MONITOR: your last action (type 'Marie Curie' into <input> 'Search Wikipedia') did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search for pages containing Marie Curie' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Marie+Curie\n  * 'Marie Curie Polish-French physicist and chemist (1867\u20131934)' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie&wprov=acrw1_0\n  * 'Marie Curie (charity) United Kingdom charitable organisation' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28charity%29&wprov=acrw1_1\n- This page has a search box ('Search Wikipedia').\n- Already done successfully, do not redo: type 'Marie Curie' into <input> 'Search Wikipedia'.\nChoose your next action yourself from the current page.",
+"facts": {
+"field": {
+"in_form": true,
+"label": "Search Wikipedia",
+"submit": "Search",
+"value": "Marie Curie"
+},
+"goal_links": [
+{
+"href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Marie+Curie",
+"score": 13.269,
+"text": "Search for pages containing Marie Curie",
+"visible": true
+},
+{
+"href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie&wprov=acrw1_0",
+"score": 7.922,
+"text": "Marie Curie Polish-French physicist and chemist (1867\u20131934)",
+"visible": true
+},
+{
+"href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28charity%29&wprov=acrw1_1",
+"score": 7.922,
+"text": "Marie Curie (charity) United Kingdom charitable organisation",
+"visible": true
+}
+],
+"scroll": {
+"at_bottom": false,
+"at_top": true,
+"page_h": 3599,
+"scroll_y": 0,
+"viewport_h": 720
+},
+"search_boxes": [
+{
+"label": "Search Wikipedia",
+"visible": true
+}
+],
+"url": "https://en.wikipedia.org/wiki/Main_Page"
+}
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 31,
+"ts": 0.0,
+"stage": "reading",
+"label": "Reading the page"
+},
+{
+"type": "recovery.options",
+"session_id": "mc",
+"seq": 32,
+"ts": 0.0,
+"step": 3,
+"options": [
+{
+"n": 1,
+"label": "Press Enter to submit the search",
+"url": null
+}
+]
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 33,
+"ts": 0.0,
+"stage": "choosing_option",
+"label": "Picking a recovery option"
+},
+{
+"type": "recovery.choice",
+"session_id": "mc",
+"seq": 34,
+"ts": 0.0,
+"step": 3,
+"n": 1
+},
+{
+"type": "step.executed",
+"session_id": "mc",
+"seq": 35,
+"ts": 0.0,
+"step": 3,
+"action_type": "PRESS_KEY",
+"label": "press Enter",
+"value": "Enter",
+"element": null,
+"status": "executed",
+"recovery": true,
+"pointer": null,
+"box": null,
+"scroll": null,
+"key": "Enter"
+},
+{
+"type": "frame",
+"session_id": "mc",
+"seq": 36,
+"ts": 0.0,
+"sequence": 4,
+"url": "https://en.wikipedia.org/wiki/Marie_Curie",
+"image": 4,
+"width": 1280,
+"height": 720
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 37,
+"ts": 0.0,
+"stage": "assessing",
+"label": "Assessing the step"
+},
+{
+"type": "assessment",
+"session_id": "mc",
+"seq": 38,
+"ts": 0.0,
+"step": 3,
+"phase": "recovery_assessment",
+"outcome": "SUCCESS",
+"p_failure": null,
+"gate": "none"
+},
+{
+"type": "status",
+"session_id": "mc",
+"seq": 39,
+"ts": 0.0,
+"state": "running",
+"label": "Monitoring"
+},
+{
+"type": "memory.written",
+"session_id": "mc",
+"seq": 40,
+"ts": 0.0,
+"memory_id": "38facefc4e9f",
+"page": "https://en.wikipedia.org/wiki/Main_Page",
+"resolved": true,
+"store_probability": 0.8132182955741882
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 41,
+"ts": 0.0,
+"stage": "reading",
+"label": "Reading the page"
+},
+{
+"type": "recovery.options",
+"session_id": "mc",
+"seq": 42,
+"ts": 0.0,
+"step": 4,
+"options": [
+{
+"n": 1,
+"label": "Open the link 'Works by or about Marie Curie'",
+"url": "https://archive.org/search.php?query=%28%28subject%3A%22Curie%2C%20Marie%22%20OR%20subject%3A%22Marie%20Curie%22%20OR%20creator%3A%22Curie%2C%20Marie%22%20OR%20creator%3A%22Marie%20Curie%22%20OR%20title%3A%22Marie%20Curie%22%20OR%20description%3A%22Curie%2C%20Marie%22%20OR%20description%3A%22Marie%20Curie%22%29%20OR%20%28%221867-1934%22%20AND%20Curie%29%29%20AND%20%28-mediatype:software%29"
+},
+{
+"n": 2,
+"label": "Open the link '\"The Film Radioactive Shows How Marie Curie Was a 'Woman of the Future'\"'",
+"url": "https://www.scientificamerican.com/article/the-film-radioactive-shows-how-marie-curie-was-a-woman-of-the-future/"
+},
+{
+"n": 3,
+"label": "Open the link 'Archived'",
+"url": "https://web.archive.org/web/20210211003554/https://www.scientificamerican.com/article/the-film-radioactive-shows-how-marie-curie-was-a-woman-of-the-future/"
+}
+]
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 43,
+"ts": 0.0,
+"stage": "choosing_option",
+"label": "Picking a recovery option"
+},
+{
+"type": "recovery.choice",
+"session_id": "mc",
+"seq": 44,
+"ts": 0.0,
+"step": 4,
+"n": 0
+},
+{
+"type": "thinking",
+"session_id": "mc",
+"seq": 45,
+"ts": 0.0,
+"stage": "choosing",
+"label": "Choosing the next action"
+},
+{
+"type": "step.noop",
+"session_id": "mc",
+"seq": 46,
+"ts": 0.0,
+"step": 4,
+"reason": "Invalid model output format. Please follow the correct schema."
+},
+{
+"type": "frame",
+"session_id": "mc",
+"seq": 47,
+"ts": 0.0,
+"sequence": 5,
+"url": "https://en.wikipedia.org/wiki/Marie_Curie",
+"image": 5,
+"width": 1280,
+"height": 720
+},
+{
+"type": "status",
+"session_id": "mc",
+"seq": 48,
+"ts": 0.0,
+"state": "done",
+"label": "Task done"
+},
+{
+"type": "session.finished",
+"session_id": "mc",
+"seq": 49,
+"ts": 0.0,
+"completion": true,
+"stop_reason": "environment_terminal",
+"steps": 5,
+"counters": {
+"assessments": 4,
+"blocked_actions": 2,
+"executed": 4,
+"executed_recoveries": 2,
+"guard_blocks": 0,
+"guard_overrides": 0,
+"memory_exposures": 1,
+"memory_queries": 2,
+"memory_writes": 1,
+"option_choices": 2,
+"rejected": 0
+},
+"elapsed_seconds": 171.3998912499992
+}
+]
