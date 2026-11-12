@@ -4,13 +4,11 @@ withDefaults(defineProps<{ size?: number; radius?: number }>(), { size: 18, radi
 
 <template>
   <span class="logo" :style="{ width: `${size}px`, height: `${size}px`, borderRadius: `${radius}px` }">
-    <WfIcon name="shieldCheck" :size="Math.round(size * 0.6)" :stroke="2.4" />
+    <WfIcon name="shieldCheck" :size="Math.round(size * 0.6)" :stroke="2.2" />
   </span>
 </template>
 
 <style scoped>
-.logo {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; color: #fff;
-  background: linear-gradient(135deg, #8F7BFF, #D63A97);
-}
+/* Monochrome mark: inverts with the theme (white tile on dark, black tile on light). */
+.logo { flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--text); color: var(--bg); }
 </style>

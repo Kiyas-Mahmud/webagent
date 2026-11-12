@@ -19,6 +19,9 @@ export const useSessions = defineStore('sessions', () => {
   const episodes = ref<Episode[]>([])
   const health = ref<{ live: boolean; replay: boolean; version: string } | null>(null)
   const connected = ref(false)
+  const connectionLost = ref(false)
+  const episodesLoaded = ref(false)
+  const missing = ref<string | null>(null)
 
   const current = computed(() => (currentId.value ? sessions[currentId.value] ?? null : null))
   /** Recorded WebFARM rescues worth watching: system C, completed, with at least one recovery; final run first. */
@@ -47,6 +50,7 @@ export const useSessions = defineStore('sessions', () => {
     socket = new WebSocket(api.wsUrl())
     socket.onopen = () => {
       connected.value = true
+      connectionLost.value = false
       retry = 0
       for (const id of subscribed) socket!.send(JSON.stringify({ cmd: 'subscribe', session_id: id }))
       while (outbox.length) socket!.send(JSON.stringify(outbox.shift()))
@@ -58,6 +62,7 @@ export const useSessions = defineStore('sessions', () => {
         ui.needToken = true
         return
       }
+      connectionLost.value = true
       setTimeout(connect, Math.min(8000, 500 * 2 ** retry++))
     }
     socket.onmessage = (message) => handle(JSON.parse(message.data))
@@ -94,6 +99,7 @@ export const useSessions = defineStore('sessions', () => {
   /** Show a session: rebuild it from the stored log, then follow it if it is still running. */
   async function open(id: string) {
     currentId.value = id
+    missing.value = null
     if (sessions[id]?.finished) return
     try {
       const events = await api.get<WfEvent[]>(`/api/sessions/${id}/events`)
@@ -104,7 +110,8 @@ export const useSessions = defineStore('sessions', () => {
         send({ cmd: 'subscribe', session_id: id })
       }
     } catch (error: any) {
-      ui.toast(`Could not open the session: ${error.message}`)
+      if (/unknown session/i.test(error.message)) missing.value = id
+      else ui.toast(`Could not open the session: ${error.message}`)
     }
   }
 
@@ -120,6 +127,7 @@ export const useSessions = defineStore('sessions', () => {
 
   async function loadEpisodes() {
     try { episodes.value = await api.get<Episode[]>('/api/replay/episodes') } catch (error: any) { ui.toast(error.message) }
+    finally { episodesLoaded.value = true }
   }
 
   async function loadHealth() {
@@ -143,6 +151,6 @@ export const useSessions = defineStore('sessions', () => {
     navigateTo('/')
   }
 
-  return { sessions, currentId, current, featured, active, history, episodes, health, connected,
+  return { sessions, currentId, current, featured, active, history, episodes, episodesLoaded, health, connected, connectionLost, missing,
            connect, boot, startReplay, open, control, refreshHistory, loadEpisodes, loadHealth, newChat }
 })

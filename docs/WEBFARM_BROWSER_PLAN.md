@@ -236,6 +236,20 @@ State: `app/utils/reduce.ts` (pure reducer: events → `SessionState`, dedupes b
   for scrolls; a new page after a scroll slides in from the scroll direction; NAVIGATE (no on-page position)
   lights up the address bar. Phase C live sessions fill the same fields from Browser Use directly.
 
+### Monochrome theme, icons, favicons and polish (2026-11-12, author request)
+
+- Theme: black / white / greys in both dark and light (`tokens.css`); no gradients, glows or purple/pink.
+  The only colours are status signals: red = a step P1 judged failed, green = passed.
+- Icons: Lucide (`@lucide/vue`) behind `WfIcon`; logo and favicon are a monochrome shield mark.
+- Favicons: `GET /api/favicon?host=` (`src/webfarm_browser/favicons.py`) fetches the site's real icon
+  (`<link rel="icon">` first, then `/favicon.ico`), caches it under `<home>/favicons/` (misses retried after a
+  day), and accepts only DNS hostnames whose addresses (and redirect targets) are all globally routable.
+  The UI falls back to a neutral globe tile, as a browser does for sites without one (e.g. ietf.org).
+- Polish: fixed the collapsed New-tab prompt (scrolling flex column shrank overflow-hidden children),
+  "Session not found" screen, cursor tags clear when a run ends, centred New-chat welcome, skeleton cards
+  while runs load, "Reconnecting…" bar, keyboard shortcuts (⌘/Ctrl+K ask bar, ⌘/Ctrl+J assistant, `/` message
+  box, Esc close/back), `role="log"`/`aria-live` thread, `aria-busy` web view.
+
 ## 9. Build order and timeline
 
 Today is 2026-11-01; graduation is December 2026. Phases A–C are the thesis demo; D–E come after submission.

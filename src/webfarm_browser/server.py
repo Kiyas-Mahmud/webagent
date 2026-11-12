@@ -7,10 +7,11 @@ from urllib.parse import urlparse
 
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
 from webfarm_browser.events import EventBus
+from webfarm_browser.favicons import FaviconCache, fetch_favicon
 from webfarm_browser.replay import ReplayError, ReplaySession, build_timeline
 from webfarm_browser.store import Store
 
@@ -74,10 +75,11 @@ DEFAULT_DEV_ORIGINS = ('http://localhost:3000', 'http://127.0.0.1:3000')
 
 
 def create_app(*, home='~/.webfarm', token=None, replay_roots=DEFAULT_REPLAY_ROOTS, ui_dir=DEFAULT_UI_DIR,
-               dev_origins=DEFAULT_DEV_ORIGINS):
+               dev_origins=DEFAULT_DEV_ORIGINS, favicon_fetch=fetch_favicon):
     token = token or secrets.token_urlsafe(24)
     store = Store(home)
     manager = SessionManager(store, replay_roots)
+    favicons = FaviconCache(store.home/'favicons', fetch=favicon_fetch)
     app = FastAPI(title='WebFARM Browser', version='0.1.0')
     app.state.token, app.state.store, app.state.manager = token, store, manager
     if dev_origins:
@@ -117,6 +119,18 @@ def create_app(*, home='~/.webfarm', token=None, replay_roots=DEFAULT_REPLAY_ROO
         except KeyError:
             raise HTTPException(404, 'Unknown frame')
         return FileResponse(path, media_type='image/png')
+
+    @app.get('/api/favicon')
+    async def favicon(request: Request, host: str = Query(max_length=253)):
+        auth(request)
+        try:
+            found = await favicons.get(host)
+        except ValueError:
+            raise HTTPException(400, 'Not a hostname')
+        if found is None:
+            raise HTTPException(404, 'No favicon')
+        body, content_type = found
+        return Response(body, media_type=content_type, headers={'Cache-Control': 'private, max-age=86400'})
 
     @app.get('/api/replay/episodes')
     def replay_episodes(request: Request):

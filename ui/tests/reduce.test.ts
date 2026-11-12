@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { apply, emptySession, reduce, type WfEvent } from '../app/utils/reduce'
+import { chatBlocks } from '../app/utils/chat'
 import events from './fixtures/marie_curie_events.json'
 
 // Fixture: the server's replay of web-v3 0-wikipedia-wiki-marie-curie-C (src/webfarm_browser/replay.py).
@@ -78,5 +79,25 @@ describe('reduce (Marie Curie rescue)', () => {
     expect(state.action?.key).toBe('Enter')
     expect(state.cursor?.kind).toBe('input')            // Enter has no position: the hand stays put
     expect(s.frame).toMatchObject({ width: 1280, height: 720 })
+  })
+})
+
+describe('chat view (Marie Curie rescue)', () => {
+  const blocks = chatBlocks(reduce('mc', stream).messages)
+
+  it('reads as a short conversation', () => {
+    expect(blocks.map((b) => (b.kind === 'agent' ? `${b.text} [${b.status}]` : b.kind === 'user' ? `user: ${b.text}` : `done: ${b.completion}`))).toEqual([
+      'user: Search Wikipedia for "Marie Curie" and open her article.',
+      "Type 'Marie Curie' into the search bar. [ok]",
+      'Click the search button to initiate the search for Marie Curie. [fail]',
+      "That didn't work — I've seen this page before. Trying: Search this site for 'Marie Curie' [fail]",
+      "That didn't work. Trying: Press Enter to submit the search [ok]",
+      'done: true',
+    ])
+  })
+
+  it('keeps errors and machinery out of the chat', () => {
+    const text = JSON.stringify(blocks)
+    expect(text).not.toMatch(/Invalid model output|P\(store\)|similarity|FAILURE MONITOR/)
   })
 })

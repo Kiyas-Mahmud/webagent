@@ -48,5 +48,9 @@ export function useApi() {
     return `${base}/api/sessions/${sessionId}/frames/${sequence}?token=${encodeURIComponent(token.value)}`
   }
 
-  return { token, init, setToken, get, post, wsUrl, frameUrl }
+  function faviconUrl(host: string) {
+    return `${base}/api/favicon?host=${encodeURIComponent(host)}&token=${encodeURIComponent(token.value)}`
+  }
+
+  return { token, init, setToken, get, post, wsUrl, frameUrl, faviconUrl }
 }

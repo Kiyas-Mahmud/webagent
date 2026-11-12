@@ -35,10 +35,10 @@ const last = computed(() => store.history[0])
       <div class="prompt-inner">
         <label class="field">
           <span class="sr">Ask anything or give the agent a task</span>
-          <textarea v-model="text" placeholder="Ask anything, or give me a task to do on the web…" @keydown.enter.exact.prevent="submit" />
+          <textarea v-model="text" :placeholder="`Ask ${MODEL.name} anything, or give it a task on the web…`" @keydown.enter.exact.prevent="submit" />
         </label>
         <div class="prompt-bar">
-          <span class="chip tag"><span class="dot" />Qwen2.5-VL-7B</span>
+          <span class="chip tag model-tag" :title="MODEL.detail"><WfIcon name="shieldCheck" :size="13" />{{ MODEL.name }}</span>
           <span class="chip tag hide-sm"><WfIcon name="shield" :size="13" />WebFARM on</span>
           <span style="flex: 1" />
           <button type="submit" class="send-btn lift" aria-label="Run task" style="width: 40px; height: 40px"><WfIcon name="send" :size="18" :stroke="2.4" /></button>
@@ -57,7 +57,10 @@ const last = computed(() => store.history[0])
           </select>
         </label>
       </div>
-      <div class="cards">
+      <div class="cards" :aria-busy="!store.episodesLoaded">
+        <template v-if="!store.episodesLoaded">
+          <div v-for="n in 6" :key="n" class="skeleton" style="min-height: 120px" />
+        </template>
         <button v-for="(episode, i) in store.featured.slice(0, 6)" :key="episode.episode_dir" class="card glass hov a-up"
                 :style="{ animationDelay: `${0.4 + i * 0.06}s` }" @click="store.startReplay(episode.episode_dir, speed)">
           <span class="card-top">
@@ -110,8 +113,10 @@ const last = computed(() => store.history[0])
 
 <style scoped>
 .home { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 26px; padding: 28px 20px 40px; }
+/* In a scrolling flex column, overflow:hidden children (the prompt's ring) would shrink to nothing. */
+.home > * { flex-shrink: 0; }
 .hero { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-.logo { box-shadow: 0 12px 40px rgba(143, 123, 255, 0.45); }
+.logo { box-shadow: var(--shadow); }
 h1 { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
 .accent { color: var(--accent); }
 .hero p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 540px; }
@@ -121,7 +126,7 @@ h1 { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight
 .field textarea { flex: 1; min-height: 64px; resize: none; padding: 6px; background: transparent; border: none; outline: none; color: var(--text); font-size: 16px; line-height: 1.5; }
 .prompt-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tag { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 500; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.model-tag { font-weight: 700; letter-spacing: 0.04em; }
 .runs { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 12px; }
 .runs-head { display: flex; align-items: center; gap: 10px; }
 .runs-head h2 { margin: 0; }

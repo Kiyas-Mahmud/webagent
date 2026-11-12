@@ -23,6 +23,7 @@ const pill = computed(() => {
 })
 
 const address = ref('')
+const modKey = import.meta.client && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+'
 function submitAddress() {
   if (!address.value.trim()) return
   ui.toast(store.health?.live ? 'Starting live tasks from the address bar comes with Phase C.'
@@ -57,14 +58,15 @@ function submitAddress() {
         <SiteIcon v-if="session" :host="host" :size="16" />
         <WfIcon v-else name="shield" :size="15" style="color: var(--accent)" />
         <input v-if="session" :value="url" readonly>
-        <input v-else v-model="address" placeholder="Ask WebFARM or type a URL" @keydown.enter="submitAddress">
+        <input v-else id="wf-omnibox" v-model="address" placeholder="Ask WebFARM or type a URL" @keydown.enter="submitAddress">
+        <kbd v-if="!session" class="hide-sm" aria-hidden="true">{{ modKey }}K</kbd>
       </label>
       <div class="pill" :style="{ color: pill.color, background: pill.bg }">
         <span class="dot" :class="{ 'a-blink': pill.blink, 'a-pulse': running && !pill.blink }" :style="{ background: pill.color }" />
         <span class="hide-sm">{{ pill.label }}</span>
       </div>
       <button class="btn" :style="{ background: ui.sideOpen ? 'var(--accentSoft)' : 'var(--chip)' }"
-              aria-label="Toggle assistant sidebar" @click="ui.sideOpen = !ui.sideOpen">
+              aria-label="Toggle assistant sidebar" :title="`Assistant (${modKey}J)`" aria-keyshortcuts="Control+J Meta+J" @click="ui.sideOpen = !ui.sideOpen">
         <WfIcon name="chat" />
         <span class="hide-sm">Assistant</span>
       </button>
@@ -86,7 +88,7 @@ function submitAddress() {
 .toolbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px 10px; }
 .omnibox { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; border-radius: 12px; }
 .omnibox { transition: box-shadow 0.4s ease, border-color 0.4s ease; }
-.omnibox.nav { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accentSoft), 0 0 28px var(--accentSoft); }
+.omnibox.nav { border-color: var(--text); box-shadow: 0 0 0 3px var(--accentSoft); }
 .omnibox input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--text); font-size: 14px; }
 .pill { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 12px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background 0.3s ease, color 0.3s ease; }
 .dot { width: 7px; height: 7px; border-radius: 50%; }

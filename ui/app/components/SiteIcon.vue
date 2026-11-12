@@ -1,33 +1,23 @@
 <script setup lang="ts">
-// The site's own favicon, like any browser tab; a coloured letter tile if it cannot be loaded.
+// The site's real favicon (fetched and cached by the server, /api/favicon); a neutral globe
+// tile when the site has none, as a normal browser would show.
 const props = withDefaults(defineProps<{ host?: string | null; size?: number; round?: boolean }>(), { size: 18, round: false })
+const api = useApi()
 const failed = ref(false)
 watch(() => props.host, () => { failed.value = false })
-
-const name = computed(() => siteName(props.host))
-const letter = computed(() => (name.value[0] || '?').toUpperCase())
-const PALETTE = [['#F5E6CF', '#8A3A12'], ['#2563EB', '#FFFFFF'], ['#F59E0B', '#1F1300'], ['#DB2777', '#FFFFFF'],
-                 ['#0F766E', '#FFFFFF'], ['#7C3AED', '#FFFFFF'], ['#DCFCE7', '#14532D'], ['#E0E7FF', '#312E81']]
-const colors = computed(() => {
-  let hash = 0
-  for (const c of name.value) hash = (hash * 31 + c.charCodeAt(0)) >>> 0
-  return PALETTE[hash % PALETTE.length]!
-})
-const src = computed(() => (props.host ? `https://${props.host}/favicon.ico` : ''))
+const src = computed(() => (props.host ? api.faviconUrl(props.host) : ''))
 </script>
 
 <template>
-  <span class="site" :class="{ round }"
-        :style="{ width: `${size}px`, height: `${size}px`, background: failed || !host ? colors[0] : '#fff', color: colors[1],
-                  fontSize: `${Math.round(size * 0.5)}px` }">
-    <img v-if="host && !failed" :src="src" alt="" :width="Math.round(size * 0.7)" :height="Math.round(size * 0.7)"
-         referrerpolicy="no-referrer" @error="failed = true">
-    <span v-else aria-hidden="true">{{ letter }}</span>
+  <span class="site" :class="{ round, empty: failed || !host }" :style="{ width: `${size}px`, height: `${size}px` }">
+    <img v-if="host && !failed" :src="src" alt="" :width="Math.round(size * 0.72)" :height="Math.round(size * 0.72)" @error="failed = true">
+    <WfIcon v-else name="globe" :size="Math.round(size * 0.6)" :stroke="1.8" />
   </span>
 </template>
 
 <style scoped>
-.site { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 800; overflow: hidden; }
+.site { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; background: #FFFFFF; border: 1px solid var(--line); box-sizing: border-box; }
 .site.round { border-radius: 50%; }
+.site.empty { background: var(--chip); color: var(--muted); }
 img { display: block; object-fit: contain; }
 </style>

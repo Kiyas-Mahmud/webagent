@@ -4,7 +4,6 @@ const store = useSessions()
 
 const session = computed(() => store.current)
 const working = computed(() => !!session.value && ['running', 'recovering'].includes(session.value.status.state))
-const paused = computed(() => session.value?.status.state === 'paused')
 const subtitle = computed(() => {
   if (!session.value) return 'Assistant · current tab'
   if (working.value && session.value.thinking) return `${session.value.thinking.label}…`
@@ -34,6 +33,7 @@ function openItem(id: string) {
   navigateTo(`/session/${id}`)
 }
 const starters = computed(() => store.featured.slice(0, 3))
+const blocks = computed(() => (session.value ? chatBlocks(session.value.messages) : []))
 </script>
 
 <template>
@@ -51,6 +51,9 @@ const starters = computed(() => store.featured.slice(0, 3))
         <button class="icon-btn bare" aria-label="Back to chat" @click="ui.sideView = 'chat'"><WfIcon name="back" :size="17" /></button>
         <span class="title grow">History</span>
       </template>
+      <button v-if="ui.sideView === 'chat' && session" class="icon-btn hov" :aria-pressed="ui.details"
+              :aria-label="ui.details ? 'Show the chat' : 'Show technical details'" :title="ui.details ? 'Show the chat' : 'Technical details'"
+              :style="{ background: ui.details ? 'var(--accentSoft)' : 'var(--chip)' }" @click="ui.toggleDetails()"><WfIcon name="details" /></button>
       <button class="icon-btn hov" aria-label="Chat history" :style="{ background: ui.sideView === 'history' ? 'var(--accentSoft)' : 'var(--chip)' }"
               @click="ui.openHistory()"><WfIcon name="history" /></button>
       <button class="btn hov" style="height: 34px; padding: 0 10px" @click="store.newChat()"><WfIcon name="plus" :size="15" />New</button>
@@ -62,7 +65,7 @@ const starters = computed(() => store.featured.slice(0, 3))
       <label class="search chip">
         <span class="sr">Search chats</span>
         <WfIcon name="search" :size="14" style="color: var(--muted)" />
-        <input v-model="query" placeholder="Search chats">
+        <input id="wf-history-search" v-model="query" placeholder="Search chats">
       </label>
       <p v-if="!store.history.length" class="empty">No sessions yet. Replay a recorded run from the new tab.</p>
       <template v-for="group in groups" :key="group.label">
@@ -80,7 +83,7 @@ const starters = computed(() => store.featured.slice(0, 3))
 
     <!-- chat -->
     <template v-else>
-      <div class="thread-scroll">
+      <div class="thread-scroll" :class="{ welcoming: !session }">
         <div class="thread">
           <div v-if="!session" class="welcome a-up">
             <span class="welcome-title">New chat</span>
@@ -90,8 +93,11 @@ const starters = computed(() => store.featured.slice(0, 3))
               <span>{{ episode.goal }}</span>
             </button>
           </div>
-          <TransitionGroup v-else name="msg" tag="div" class="messages">
+          <TransitionGroup v-else-if="ui.details" name="msg" tag="div" class="messages" role="log" aria-live="polite" aria-label="Agent activity, technical details">
             <ThreadItem v-for="msg in session.messages" :key="msg.id" :msg="msg" />
+          </TransitionGroup>
+          <TransitionGroup v-else name="msg" tag="div" class="messages chat" role="log" aria-live="polite" aria-label="Conversation">
+            <ChatMessage v-for="block in blocks" :key="block.id" :block="block" />
           </TransitionGroup>
           <div v-if="working && session?.thinking" class="thinking">
             <span class="dots"><span class="a-dot" /><span class="a-dot" style="animation-delay: .15s" /><span class="a-dot" style="animation-delay: .3s" /></span>
@@ -100,12 +106,6 @@ const starters = computed(() => store.featured.slice(0, 3))
         </div>
       </div>
 
-      <div v-if="session && !session.finished && (working || paused)" class="controls a-up">
-        <button class="btn hov" @click="store.control(paused ? 'resume' : 'pause')">
-          <WfIcon :name="paused ? 'play' : 'pause'" :size="14" />{{ paused ? 'Resume' : 'Pause' }}
-        </button>
-        <button class="btn warn hov" @click="store.control('stop')"><WfIcon name="stop" :size="14" />Stop</button>
-      </div>
       <ChatComposer :working="working" />
     </template>
   </aside>
@@ -130,6 +130,7 @@ const starters = computed(() => store.featured.slice(0, 3))
 .history-meta { font-size: 12px; color: var(--muted); }
 .empty { color: var(--muted); font-size: 13px; padding: 8px; }
 .thread-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column-reverse; }
+.thread-scroll.welcoming { flex-direction: column; justify-content: center; }
 .thread { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px; }
 .messages { display: flex; flex-direction: column; gap: 12px; }
 .welcome { display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.55; }
@@ -139,6 +140,5 @@ const starters = computed(() => store.featured.slice(0, 3))
 .thinking { display: flex; align-items: center; gap: 10px; padding: 4px 2px; font-size: 13px; font-weight: 600; }
 .dots { display: flex; gap: 4px; }
 .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.controls { display: flex; gap: 8px; padding: 10px 14px 0; }
-.controls .btn { flex: 1; justify-content: center; }
+.messages.chat { gap: 14px; }
 </style>

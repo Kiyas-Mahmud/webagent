@@ -25,7 +25,7 @@ function connect() {
 </template>
 
 <style scoped>
-.gate { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(7, 7, 13, 0.55); backdrop-filter: blur(6px); }
+.gate { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(6px); }
 .card { width: min(420px, 100%); display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px; border-radius: 22px; text-align: center; box-shadow: var(--shadow); }
 h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
 p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }

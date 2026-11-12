@@ -1,5 +1,22 @@
 # Project Progress Tracker
 
+## 2026-11-12 — WebFARM Browser UI: monochrome theme, Lucide icons, real favicons, polish
+- Author: remove pink/purple, black-and-white theme, professional icons and real favicons; then polish.
+- Done: monochrome tokens (red/green kept only for P1 fail/pass), Lucide icons via `@lucide/vue`
+  (`lucide-vue-next` is deprecated), monochrome logo/favicon, server favicon endpoint with disk cache and
+  public-address check (`src/webfarm_browser/favicons.py`, real icons for wikipedia/epa/arxiv/gov.uk/cpanel;
+  ietf.org has none → globe). Audit fixes: collapsed prompt, not-found screen, cursor tags after finish,
+  welcome position, loading skeletons, reconnect bar, shortcuts, aria-live. Checks: backend 21 pass, Vitest 7,
+  task2 112, vue-tsc clean, headless walkthrough dark/light/phone/offline with no page errors. Not committed yet.
+- `docs/DATASET_STRUCTURE.md` added and pushed (bcd9ec0): dataset folder layout, counts, row format.
+- Author follow-up (same day): (1) one composer button like Claude — send when idle, stop while the agent
+  works (typing a hint turns it back to send); the separate Pause/Stop row is gone, pause stays on the page pill;
+  (2) clean chat by default — `ui/app/utils/chat.ts` folds each step into the message that announced it (✓/✗),
+  a recovery becomes one sentence ("That didn't work. Trying: …"), errors/scores/guard/memory writes are hidden;
+  the full technical log stays behind a "Technical details" toggle (also gates the P(failure)/option overlays);
+  (3) model shown as **WARD** (`ui/app/utils/brand.ts`; base model named in its tooltip). Name check: DISHA is
+  taken (IRCTC AskDisha), FARO too close to Microsoft Fara-7B, no AI model named WARD found. Vitest 9 pass.
+
 ## 2026-11-01 — WebFARM Browser: UI design and backend/UI plan (no code yet)
 - UI design on a claude.ai design canvas "WebFARM Browser" (New tab, Agent run, Mobile; dark/light glass
   theme, Plus Jakarta Sans + JetBrains Mono, favicons, chat sidebar with history/new chat, motion while
