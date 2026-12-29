@@ -1,16 +1,17 @@
 # ল্যাবের কাজের plan: 30 December 2026
 
-তিনটা PC-তে একসাথে কাজ চলবে।
+চারটা PC-তে একসাথে কাজ চলবে। ল্যাব খোলা: সকাল 10টা – বিকাল 4:30টা।
 
 | PC | কাজ | অবস্থা |
 |---|---|---|
-| **PC 1** (DGX) | InternVL3.5-8B: unseen test evaluation | চালানোর জন্য তৈরি |
-| **PC 2** (DGX) | Qwen2-VL-2B: unseen test evaluation | চালানোর জন্য তৈরি |
-| **PC 3** (অন্য ল্যাব) | Qwen2.5-VL-7B দিয়ে ৪টা ablation configuration, তারপর 108টা নতুন task | **Code আর নতুন task এখনও তৈরি হয়নি**, আগে শুধু PC পরীক্ষা |
+| **PC 1** (DGX, data আছে) | InternVL3.5-8B: unseen test evaluation | চালানোর জন্য তৈরি |
+| **PC 2** (DGX, সব মোছা) | Qwen2-VL-2B: unseen test evaluation | আগে data, model আর environment বসাতে হবে |
+| **PC 3** (অন্য ল্যাব, সেট আপ করা) | Browser Use: ৬টা configuration, 92 task | Code আর নতুন 50 task এখনও তৈরি হয়নি |
+| **PC 4** (অন্য ল্যাব, নতুন) | SeeAct: ৬টা configuration, 92 task | আগে setup, তারপর PC 3-এর মতোই |
 
-**Live evaluation-এর লক্ষ্য: মোট 150 task** (পুরনো 42 + নতুন 108)। বিস্তারিত ২.৬-এ।
+**Live evaluation-এর সিদ্ধান্ত: 92 task × 2 বার, ৬টা configuration-ই নতুন করে।** বিস্তারিত ২ নম্বরে।
 
-Branch, তিন PC-তেই: `table2/lab-handoff-20260913`
+Branch, চার PC-তেই: `table2/lab-handoff-20260913`
 
 ---
 
@@ -41,7 +42,11 @@ git pull --ff-only
 
 **এটা training না।** Save করা checkpoint দিয়ে 7,855টা unseen test record-এ শুধু evaluation।
 
-যে PC-তে যে মডেল train হয়েছিল, সেই PC-তেই সেটা চালানো সবচেয়ে সহজ। Checkpoint আর base model সেখানে আগে থেকেই থাকার কথা।
+InternVL-এর run বেশি লম্বা (আনুমানিক 5–6 ঘণ্টা), তাই সেটা data থাকা PC 1-এ। ল্যাবে ঢুকেই আগে এটা শুরু করো।
+
+- **PC 1-এ যা নতুন লাগতে পারে:** InternVL3.5-8B base model (17 GB, `OpenGVLab/InternVL3_5-8B-HF`) আর trained checkpoint (১.৫ দেখো)।
+- **PC 2-এ যা লাগবে:** repo, Python environment (`.venv`), dataset (25 GB, unzip করা), recovery supplement (0.4 GB), Qwen2-VL-2B base model (4.4 GB) আর trained checkpoint (১.৫ দেখো)। Dataset PC 1 থেকে SSD বা network দিয়ে কপি করো, internet-এর চেয়ে দ্রুত।
+- PC 2-এর run ছোট, আনুমানিক 1.5–3 ঘণ্টা।
 
 Notebook: `notebooks/dgx_locked_test_evaluation.ipynb`
 
@@ -148,28 +153,55 @@ git push -u origin results/locked-test-qwen2vl-2b
 
 ---
 
-## ২. PC 3: ablation আর 150 task (Qwen2.5-VL-7B)
+## ২. PC 3 আর PC 4: live evaluation (Qwen2.5-VL-7B)
 
-### ২.১ কোনগুলো বাকি
+### ২.১ কী চলবে
 
-Ablation চলবে পুরনো 42 task-এ। দুই agent-এই (Browser Use আর SeeAct), 42 task × 2 বার = প্রতিটায় 84 episode।
+৬টা configuration-ই, একই 92 task-এ, 2 বার করে, সব **নতুন করে**।
 
-| # | Configuration | Browser Use | SeeAct |
+| # | Configuration | Browser Use (PC 3) | SeeAct (PC 4) |
 |---|---|---|---|
-| ১ | Agent alone | ✅ 61/84 | ✅ 52/84 |
+| ১ | Agent alone | ⬜ | ⬜ |
 | ২ | Agent + simple rules (trained model ছাড়া) | ⬜ | ⬜ |
 | ৩ | Assessor + guidance (guard আর memory বন্ধ) | ⬜ | ⬜ |
 | ৪ | Full WebFARM, guard ছাড়া | ⬜ | ⬜ |
 | ৫ | Full WebFARM, memory ছাড়া | ⬜ | ⬜ |
-| ৬ | Full WebFARM | ✅ 72/84 | ✅ 69/84 |
+| ৬ | Full WebFARM | ⬜ | ⬜ |
 
-বাকি ৪টার আনুমানিক সময়: **28–38 ঘণ্টা**, model load আর rerun বাদে। একদিনে শেষ হবে না। Run থামিয়ে পরে আবার চালানো যায়।
+| | Episode | আনুমানিক সময় | শুধু 10টা–4:30টা | রাতেও চললে |
+|---|---|---|---|---|
+| PC 3, Browser Use | 1,104 | 56–65 ঘণ্টা | 10–11 দিন | প্রায় 3 দিন |
+| PC 4, SeeAct | 1,104 | 41–53 ঘণ্টা | 7–9 দিন | প্রায় 2 দিন |
+| **মোট** | **2,208** | **97–118 ঘণ্টা** | | |
 
-> **⚠️ ২ থেকে ৫ নম্বরের code এখনও লেখা হয়নি।** `scripts/compare_agents.py` এখন শুধু A, C, S, T চালাতে পারে। Code push হলে চালানোর command এখানে যোগ হবে।
+- সময়টা অক্টোবরের run থেকে আন্দাজ। Setup, model load, rerun আর লম্বা task-এর বাড়তি সময় এর বাইরে।
+- অক্টোবরের 42-task result (Browser Use 61/84 → 72/84, SeeAct 52/84 → 69/84) আগের run হিসেবে থাকবে। **মূল result হবে নতুন run, যা-ই আসুক।**
 
-### ২.২ এই PC-তে সব আছে কিনা দেখো
+> **⚠️ ২ থেকে ৫ নম্বরের code এখনও লেখা হয়নি।** `scripts/compare_agents.py` এখন শুধু A, C, S, T চালাতে পারে (Agent alone আর Full WebFARM, দুই agent-এ)। Code push হলে চালানোর command এখানে যোগ হবে।
 
-আগের live run যে PC-তে হয়েছিল, সেটাই ব্যবহার করা সবচেয়ে ভালো। নিচের command প্রতিটা জিনিসের পাশে OK বা MISSING দেখাবে।
+### ২.২ Task
+
+| Split | এখন | নতুন | মোট |
+|---|---|---|---|
+| Development | 20 | 0 | 20 |
+| Held-out | 22 | 50 | 72 |
+| **মোট** | **42** | **50** | **92** |
+
+**নতুন 50টা task বানানোর নিয়ম:**
+
+- [ ] সবগুলো **held-out**। এগুলো দেখে system-এর কিছু বদলানো যাবে না।
+- [ ] আলাদা ধরনের website, আর form, filter, search ও multi-page কাজ মেশানো। শুধু সহজ navigation না।
+- [ ] কিছু task একই শুরুর page থেকে (প্রতি page-এ 2–3টা), যাতে experience memory ব্যবহারের সুযোগ পায়।
+- [ ] Login, payment, CAPTCHA বা ব্যক্তিগত তথ্য লাগে এমন site বাদ।
+- [ ] প্রতিটা task-এর স্পষ্ট লক্ষ্য আর completion rule থাকবে।
+- [ ] প্রতিটা rule হাতে যাচাই: সঠিক page-এ মেলে, শুরুর page-এ মেলে না।
+- [ ] পুরনো 42টা task-এর কোনোটার নকল না।
+
+### ২.৩ PC-তে সব আছে কিনা দেখো
+
+**PC 4 setup:** PC 3 থেকে দরকারি folder গুলো SSD বা network দিয়ে কপি করা সবচেয়ে সহজ। এটা কাজ করবে যদি দুই PC একই ধরনের হয়, আর username ও folder-এর path একই থাকে। না হলে environment নতুন করে বানাতে হবে।
+
+দুই PC-তেই এটা চালাও। প্রতিটা জিনিসের পাশে OK বা MISSING দেখাবে।
 
 ```bash
 cd /home/aiub/kiyas/webagent
@@ -177,19 +209,21 @@ for p in \
   .venv/bin/python \
   .task2-assets/browser-use-env/bin/python \
   .task2-assets/seeact-env/bin/python \
-  .task2-assets/comparison/web-v3/plan.json \
-  .task2-assets/comparison/web-v5-seeact-ours/plan.json \
+  .task2-assets/external/SeeAct \
   .task1-assets/Qwen2.5-VL-7B-Instruct \
   /home/aiub/kiyas/table2-envs/miniwob-feasibility/bin/python \
   /home/aiub/kiyas/table2-inputs/miniwob-browsers/chromium-1117/chrome-linux/chrome \
   /home/aiub/kiyas/table2-evidence/p4-qwen25-embeddings-v1/manifest.json \
+  /home/aiub/kiyas/webagent_full/data/original/final_data_set_40k/images \
   /home/aiub/kiyas/webagent_comparison/outputs/model_comparison/qwen25vl_7b_gold_v2_8_dgx/seed_42/full/checkpoints/Y_QWEN25VL_7B_GOLD_V2_8_DGX_FULL_SEED42/best_e0_outcome-mcc0.678.ckpt
 do [ -e "$p" ] && echo "OK       $p" || echo "MISSING  $p"; done
 ```
 
-কিছু MISSING থাকলে list-টা কপি করে রাখো। নতুন PC হলে আগে setup লাগবে।
+- PC 3-তে শুধু Browser Use চলবে, তাই `seeact-env` আর `external/SeeAct` সেখানে MISSING হলে Browser Use আটকাবে না। তখন নিচের পরীক্ষায় শুধু `--systems A C` দাও।
+- `final_data_set_40k/images` folder-টা থাকতে হবে। Live run নিজের screenshot ব্যবহার করে, তাই পুরো 25 GB dataset সম্ভবত লাগবে না। এটা code পড়ে বলা, চালিয়ে দেখা হয়নি।
+- অন্য কিছু MISSING থাকলে list-টা কপি করে রাখো।
 
-### ২.৩ ছোট পরীক্ষা (সব OK হলে)
+### ২.৪ ছোট পরীক্ষা (সব OK হলে)
 
 পুরনো চারটা system দিয়ে 1টা task, মোট 4 episode। এটা শুধু PC ঠিক আছে কিনা দেখার জন্য, **paper-এর result না।**
 
@@ -202,56 +236,20 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src:scripts systemd-
 
 শেষে 4টা episode-এর প্রতিটায় `completed=True` বা `completed=False` দেখালে PC ঠিক আছে। `INFRASTRUCTURE ERROR` এলে message-টা কপি করে রাখো।
 
-### ২.৪ Ablation চালানোর সময় যা এক থাকবে
-
-- একই 42 task (`configs/eval/task2/web_tasks_v2.json`), 2 repeat, 15 step limit
-- একই actor (Qwen2.5-VL-7B-Instruct) আর একই trained checkpoint
-- Memory-ওয়ালা প্রতিটা configuration নিজের আলাদা, খালি memory দিয়ে শুরু
-- Run শুরুর পরে code বা setting বদলানো যাবে না
-- ওই PC-তে একই সময়ে অন্য GPU কাজ চলবে না
-
-### ২.৫ ঐচ্ছিক: Full WebFARM আবার চালানো
-
-৬ নম্বরের result অক্টোবরের। এখন আবার চালালে বোঝা যাবে website বদলেছে কিনা। দুই agent মিলে আনুমানিক 7 ঘণ্টা। সিদ্ধান্ত এখনও হয়নি।
-
----
-
-### ২.৬ 150 task-এর পরিকল্পনা
-
-| অংশ | Task | কী চলবে (দুই agent, 2 বার করে) | Episode | আনুমানিক সময় |
-|---|---|---|---|---|
-| ক. Ablation | পুরনো 42 | বাকি ৪টা configuration | 672 | 28–38 ঘণ্টা |
-| খ. নতুন held-out | নতুন 108 | শুধু Agent alone আর Full WebFARM | 864 | প্রায় 42 ঘণ্টা |
-| **মোট** | **150** | | **1,536** | **70–80 ঘণ্টা** |
-
-- সময়টা অক্টোবরের run থেকে আন্দাজ। Model load, rerun আর লম্বা task-এর বাড়তি সময় এর বাইরে।
-- PC দিন-রাত চললে প্রায় 3–4 দিন। দিনে 6–7 ঘণ্টা চললে প্রায় 11–13 দিন।
-
-**Task-এর ভাগ:**
-
-| Split | এখন | নতুন | মোট |
-|---|---|---|---|
-| Development | 20 | 0 | 20 |
-| Held-out | 22 | 108 | 130 |
-| **মোট** | **42** | **108** | **150** |
-
-**নতুন 108টা task বানানোর নিয়ম:**
-
-- [ ] সবগুলো **held-out**। এগুলো দেখে system-এর কিছু বদলানো যাবে না।
-- [ ] আলাদা ধরনের website, আর form, filter, search ও multi-page কাজ মেশানো। শুধু সহজ navigation না।
-- [ ] কিছু task একই শুরুর page থেকে (প্রতি page-এ 2–3টা), যাতে experience memory ব্যবহারের সুযোগ পায়।
-- [ ] Login, payment, CAPTCHA বা ব্যক্তিগত তথ্য লাগে এমন site বাদ।
-- [ ] প্রতিটা task-এর স্পষ্ট লক্ষ্য আর completion rule থাকবে।
-- [ ] প্রতিটা rule হাতে যাচাই: সঠিক page-এ মেলে, শুরুর page-এ মেলে না।
-- [ ] পুরনো 42টা task-এর কোনোটা আবার ব্যবহার হবে না।
-
-**Run-এর নিয়ম:**
+### ২.৫ Run-এর নিয়ম
 
 - [ ] Task list, repeat আর analysis-এর নিয়ম **run শুরুর আগেই** freeze। Result দেখে task যোগ বা বাদ দেওয়া যাবে না।
-- [ ] নতুন 108 task-এ Agent alone আর Full WebFARM পাশাপাশি একই সময়ে চলবে।
-- [ ] Browser Use আর SeeAct-এর run আলাদা folder-এ, প্রতিটার memory আলাদা আর শুরুতে খালি।
-- [ ] পুরনো 42 আর নতুন 108-এর result আলাদা করেও report হবে, run-এর তারিখসহ।
+- [ ] দুই PC-তে একই commit, একই actor (Qwen2.5-VL-7B-Instruct), একই trained checkpoint, 15 step limit।
+- [ ] একটা agent-এর ৬টা configuration একই PC-তে, একই সময়ে পাশাপাশি চলবে।
+- [ ] Memory-ওয়ালা প্রতিটা configuration নিজের আলাদা, খালি memory দিয়ে শুরু।
+- [ ] Run শুরুর পরে code বা setting বদলানো যাবে না।
+- [ ] ওই PC-তে একই সময়ে অন্য GPU কাজ চলবে না।
+- [ ] Development 20 আর held-out 72 আলাদা করেও report হবে। মূল প্রমাণ held-out।
 - [ ] p-value task level-এ হিসাব হবে, episode level-এ না।
+
+### ২.৬ সময় কমাতে চাইলে
+
+Unseen test শেষ হলে PC 1 আর PC 2-তেও live run ভাগ করা যায়, তবে আগে সেখানে agent-এর environment বসাতে হবে। ভাগ হবে **task ধরে, configuration ধরে না**: প্রতিটা PC নিজের ভাগের task-এ ৬টা configuration-ই চালাবে। একই শুরুর page-এর task গুলো একই PC-তে থাকবে। এই ভাগও run শুরুর আগেই ঠিক করতে হবে।
 
 ---
 
@@ -259,16 +257,15 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src:scripts systemd-
 
 - [ ] PC 1: InternVL JSON তৈরি, আলাদা branch-এ push
 - [ ] PC 2: Qwen2-VL-2B JSON তৈরি, আলাদা branch-এ push
-- [ ] PC 3: ২.২-এর OK/MISSING list
-- [ ] PC 3: ছোট পরীক্ষার result
+- [ ] PC 3 আর PC 4: ২.৩-এর OK/MISSING list
+- [ ] PC 3 আর PC 4: ছোট পরীক্ষার result
 - [ ] যেকোনো error message কপি করা
 
 ## ৪. এরপর
 
 - [ ] দুইটা test JSON যাচাই, তিন মডেলের validation আর test score এক টেবিলে
-- [ ] ৪টা ablation-এর code লেখা, test করা, push করা
-- [ ] পুরনো 42 task-এ ablation run
-- [ ] 108টা নতুন held-out task বানানো, যাচাই আর freeze করা
-- [ ] নতুন 108 task-এ Agent alone আর Full WebFARM run
-- [ ] Task level-এ analysis (150 task)
+- [ ] ৪টা ablation configuration-এর code লেখা, test করা, push করা
+- [ ] 50টা নতুন held-out task বানানো, যাচাই আর freeze করা
+- [ ] 92 task × 2 বার, ৬টা configuration, দুই agent-এ run
+- [ ] Task level-এ analysis
 - [ ] সব result paper-এ যোগ করা
