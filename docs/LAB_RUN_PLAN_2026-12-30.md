@@ -6,7 +6,9 @@
 |---|---|---|
 | **PC 1** (DGX) | InternVL3.5-8B: unseen test evaluation | চালানোর জন্য তৈরি |
 | **PC 2** (DGX) | Qwen2-VL-2B: unseen test evaluation | চালানোর জন্য তৈরি |
-| **PC 3** (অন্য ল্যাব) | Qwen2.5-VL-7B দিয়ে ৪টা ablation configuration | **Code এখনও লেখা হয়নি**, আগে শুধু PC পরীক্ষা |
+| **PC 3** (অন্য ল্যাব) | Qwen2.5-VL-7B দিয়ে ৪টা ablation configuration, তারপর 108টা নতুন task | **Code আর নতুন task এখনও তৈরি হয়নি**, আগে শুধু PC পরীক্ষা |
+
+**Live evaluation-এর লক্ষ্য: মোট 150 task** (পুরনো 42 + নতুন 108)। বিস্তারিত ২.৬-এ।
 
 Branch, তিন PC-তেই: `table2/lab-handoff-20260913`
 
@@ -146,11 +148,11 @@ git push -u origin results/locked-test-qwen2vl-2b
 
 ---
 
-## ২. PC 3: ablation (Qwen2.5-VL-7B)
+## ২. PC 3: ablation আর 150 task (Qwen2.5-VL-7B)
 
 ### ২.১ কোনগুলো বাকি
 
-দুই agent-এই (Browser Use আর SeeAct), 42 task × 2 বার = প্রতিটায় 84 episode।
+Ablation চলবে পুরনো 42 task-এ। দুই agent-এই (Browser Use আর SeeAct), 42 task × 2 বার = প্রতিটায় 84 episode।
 
 | # | Configuration | Browser Use | SeeAct |
 |---|---|---|---|
@@ -214,6 +216,45 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src:scripts systemd-
 
 ---
 
+### ২.৬ 150 task-এর পরিকল্পনা
+
+| অংশ | Task | কী চলবে (দুই agent, 2 বার করে) | Episode | আনুমানিক সময় |
+|---|---|---|---|---|
+| ক. Ablation | পুরনো 42 | বাকি ৪টা configuration | 672 | 28–38 ঘণ্টা |
+| খ. নতুন held-out | নতুন 108 | শুধু Agent alone আর Full WebFARM | 864 | প্রায় 42 ঘণ্টা |
+| **মোট** | **150** | | **1,536** | **70–80 ঘণ্টা** |
+
+- সময়টা অক্টোবরের run থেকে আন্দাজ। Model load, rerun আর লম্বা task-এর বাড়তি সময় এর বাইরে।
+- PC দিন-রাত চললে প্রায় 3–4 দিন। দিনে 6–7 ঘণ্টা চললে প্রায় 11–13 দিন।
+
+**Task-এর ভাগ:**
+
+| Split | এখন | নতুন | মোট |
+|---|---|---|---|
+| Development | 20 | 0 | 20 |
+| Held-out | 22 | 108 | 130 |
+| **মোট** | **42** | **108** | **150** |
+
+**নতুন 108টা task বানানোর নিয়ম:**
+
+- [ ] সবগুলো **held-out**। এগুলো দেখে system-এর কিছু বদলানো যাবে না।
+- [ ] আলাদা ধরনের website, আর form, filter, search ও multi-page কাজ মেশানো। শুধু সহজ navigation না।
+- [ ] কিছু task একই শুরুর page থেকে (প্রতি page-এ 2–3টা), যাতে experience memory ব্যবহারের সুযোগ পায়।
+- [ ] Login, payment, CAPTCHA বা ব্যক্তিগত তথ্য লাগে এমন site বাদ।
+- [ ] প্রতিটা task-এর স্পষ্ট লক্ষ্য আর completion rule থাকবে।
+- [ ] প্রতিটা rule হাতে যাচাই: সঠিক page-এ মেলে, শুরুর page-এ মেলে না।
+- [ ] পুরনো 42টা task-এর কোনোটা আবার ব্যবহার হবে না।
+
+**Run-এর নিয়ম:**
+
+- [ ] Task list, repeat আর analysis-এর নিয়ম **run শুরুর আগেই** freeze। Result দেখে task যোগ বা বাদ দেওয়া যাবে না।
+- [ ] নতুন 108 task-এ Agent alone আর Full WebFARM পাশাপাশি একই সময়ে চলবে।
+- [ ] Browser Use আর SeeAct-এর run আলাদা folder-এ, প্রতিটার memory আলাদা আর শুরুতে খালি।
+- [ ] পুরনো 42 আর নতুন 108-এর result আলাদা করেও report হবে, run-এর তারিখসহ।
+- [ ] p-value task level-এ হিসাব হবে, episode level-এ না।
+
+---
+
 ## ৩. দিন শেষে checklist
 
 - [ ] PC 1: InternVL JSON তৈরি, আলাদা branch-এ push
@@ -226,5 +267,8 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src:scripts systemd-
 
 - [ ] দুইটা test JSON যাচাই, তিন মডেলের validation আর test score এক টেবিলে
 - [ ] ৪টা ablation-এর code লেখা, test করা, push করা
-- [ ] Ablation run, তারপর task level-এ analysis
+- [ ] পুরনো 42 task-এ ablation run
+- [ ] 108টা নতুন held-out task বানানো, যাচাই আর freeze করা
+- [ ] নতুন 108 task-এ Agent alone আর Full WebFARM run
+- [ ] Task level-এ analysis (150 task)
 - [ ] সব result paper-এ যোগ করা
