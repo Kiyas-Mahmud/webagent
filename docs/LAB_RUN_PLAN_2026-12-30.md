@@ -5,7 +5,7 @@
 | PC | কাজ | অবস্থা |
 |---|---|---|
 | **PC 1** (DGX, data আছে) | InternVL3.5-8B: unseen test evaluation | চালানোর জন্য তৈরি |
-| **PC 2** (DGX, সব মোছা) | Qwen2-VL-2B: unseen test evaluation | আগে data, model আর environment বসাতে হবে |
+| **PC 2** (DGX, সব মোছা) | ~~Qwen2-VL-2B: unseen test evaluation~~ | ✅ **শেষ (1 November 2026)।** আবার চালাতে হবে না |
 | **PC 3** (অন্য ল্যাব, সেট আপ করা) | Browser Use: ৬টা configuration, 92 task | Code আর নতুন 50 task এখনও তৈরি হয়নি |
 | **PC 4** (অন্য ল্যাব, নতুন) | SeeAct: ৬টা configuration, 92 task | আগে setup, তারপর PC 3-এর মতোই |
 
@@ -39,6 +39,10 @@ git pull --ff-only
 ---
 
 ## ১. PC 1 আর PC 2: unseen test
+
+> **✅ Qwen2-VL-2B-র test আগেই হয়ে গেছে (1 November 2026)। PC 2-তে এটা আবার চালাবে না।**
+> Test outcome MCC 0.611 (validation 0.624, হুবহু মিলেছে)। Result: `results/locked_test/qwen2vl_2b_gold_v2_8_dgx*`।
+> এখন বাকি শুধু PC 1-এর InternVL3.5-8B। নিচের PC 2-র ধাপগুলো শুধু record হিসেবে রাখা।
 
 **এটা training না।** Save করা checkpoint দিয়ে 7,855টা unseen test record-এ শুধু evaluation।
 
@@ -256,7 +260,7 @@ Unseen test শেষ হলে PC 1 আর PC 2-তেও live run ভাগ �
 ## ৩. দিন শেষে checklist
 
 - [ ] PC 1: InternVL JSON তৈরি, আলাদা branch-এ push
-- [ ] PC 2: Qwen2-VL-2B JSON তৈরি, আলাদা branch-এ push
+- [x] PC 2: Qwen2-VL-2B JSON তৈরি, আলাদা branch-এ push (run 1 November, push 30 December)
 - [ ] PC 3 আর PC 4: ২.৩-এর OK/MISSING list
 - [ ] PC 3 আর PC 4: ছোট পরীক্ষার result
 - [ ] যেকোনো error message কপি করা
