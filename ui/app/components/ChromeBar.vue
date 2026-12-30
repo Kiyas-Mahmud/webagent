@@ -5,7 +5,9 @@ const route = useRoute()
 
 const onSession = computed(() => route.path.startsWith('/session/'))
 const session = computed(() => (onSession.value ? store.current : null))
-const url = computed(() => session.value?.frame?.url ?? session.value?.startUrl ?? '')
+// The live browser is on screen: /browse, or a live session's page.
+const liveView = computed(() => route.path === '/browse' || (onSession.value && session.value?.mode === 'live'))
+const url = computed(() => (liveView.value ? store.browser.url : session.value?.frame?.url ?? session.value?.startUrl ?? ''))
 const host = computed(() => hostOf(url.value))
 const running = computed(() => !!session.value && ['running', 'recovering'].includes(session.value.status.state))
 // The agent opened a link by URL: show it in the address bar (no on-page cursor for this action).
@@ -17,29 +19,69 @@ const STATUS_STYLE: Record<string, [string, string]> = {
 }
 const pill = computed(() => {
   if (!store.connected) return { label: 'Offline', color: 'var(--muted)', bg: 'var(--chip)', blink: false }
-  if (!session.value) return { label: store.health?.live ? 'Agent ready' : 'Replay mode', color: 'var(--ok)', bg: 'var(--okSoft)', blink: false }
+  if (!session.value) {
+    if (store.health?.live) return { label: `${MODEL.name} ready`, color: 'var(--ok)', bg: 'var(--okSoft)', blink: false }
+    if (store.liveState === 'loading') return { label: `${MODEL.name} loading…`, color: 'var(--muted)', bg: 'var(--chip)', blink: true }
+    return { label: 'Replay mode', color: 'var(--muted)', bg: 'var(--chip)', blink: false }
+  }
   const [color, bg] = STATUS_STYLE[session.value.status.state] ?? ['var(--muted)', 'var(--chip)']
   return { label: session.value.status.label, color, bg, blink: session.value.status.state === 'recovering' }
 })
 
 const address = ref('')
 const modKey = import.meta.client && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+'
+const WEB_ADDRESS = /^(https?:\/\/\S+|[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(:\d+)?([/?#]\S*)?)$/i
+const browserReady = computed(() => store.browser.state === 'ready')
+// New tab: a web address opens in the live browser; anything else is a task for the agent.
 function submitAddress() {
-  if (!address.value.trim()) return
-  ui.toast(store.health?.live ? 'Starting live tasks from the address bar comes with Phase C.'
-                              : 'Live browsing needs the agent backend (Phase C). Try a recorded run from the new tab.')
+  const text = address.value.trim()
+  if (!text) return
+  if (WEB_ADDRESS.test(text) && browserReady.value) {
+    store.browserCommand('navigate', text)
+    address.value = ''
+    navigateTo('/browse')
+  } else if (store.startTask(text)) {
+    address.value = ''
+  }
 }
+
+// Live browser: an editable address bar that follows the real page unless the user is typing in it.
+const liveAddress = ref('')
+const editing = ref(false)
+watch(() => store.browser.url, (value) => { if (!editing.value) liveAddress.value = value }, { immediate: true })
+const canDrive = computed(() => liveView.value && browserReady.value && !store.agentDriving)
+function submitLive(event: KeyboardEvent) {
+  if (!canDrive.value || !liveAddress.value.trim()) return
+  store.browserCommand('navigate', liveAddress.value)
+  editing.value = false;
+  (event.target as HTMLInputElement).blur()
+}
+function history(cmd: 'back' | 'forward' | 'reload') {
+  if (liveView.value) {
+    if (canDrive.value) store.browserCommand(cmd)
+    else ui.toast(`${MODEL.name} is driving the browser. Stop it to take control.`)
+  } else if (cmd === 'back') $router.back()
+  else if (cmd === 'forward') $router.forward()
+}
+const $router = useRouter()
+const browserTabTitle = computed(() => store.browser.title || hostOf(store.browser.url) || 'Browser')
 </script>
 
 <template>
   <header class="chrome">
     <div class="tabs">
-      <NuxtLink to="/" class="tab hov" :class="{ active: !onSession }">
+      <NuxtLink to="/" class="tab hov" :class="{ active: route.path === '/' }">
         <AppLogo :size="18" />
         <span class="tab-title">New tab</span>
       </NuxtLink>
+      <NuxtLink v-if="browserReady && store.current?.mode !== 'live'" to="/browse" class="tab hov hide-sm"
+                :class="{ active: route.path === '/browse' }">
+        <SiteIcon v-if="store.browser.url.startsWith('http')" :host="hostOf(store.browser.url)" :size="18" />
+        <WfIcon v-else name="globe" :size="16" />
+        <span class="tab-title">{{ browserTabTitle }}</span>
+      </NuxtLink>
       <NuxtLink v-if="store.current" :to="`/session/${store.current.id}`" class="tab hov hide-sm" :class="{ active: onSession }">
-        <SiteIcon :host="hostOf(store.current.frame?.url ?? store.current.startUrl)" :size="18" />
+        <SiteIcon :host="hostOf(store.current.mode === 'live' ? store.browser.url : store.current.frame?.url ?? store.current.startUrl)" :size="18" />
         <span class="tab-title">{{ store.current.goal || 'Session' }}</span>
         <span v-if="['running', 'recovering'].includes(store.current.status.state)" class="spinner" />
       </NuxtLink>
@@ -51,13 +93,18 @@ function submitAddress() {
     </div>
 
     <div class="toolbar">
-      <button class="icon-btn bare" aria-label="Back" @click="$router.back()"><WfIcon name="back" :size="17" /></button>
-      <button class="icon-btn bare" aria-label="Forward" @click="$router.forward()"><WfIcon name="forward" :size="17" /></button>
+      <button class="icon-btn bare" aria-label="Back" @click="history('back')"><WfIcon name="back" :size="17" /></button>
+      <button class="icon-btn bare" aria-label="Forward" @click="history('forward')"><WfIcon name="forward" :size="17" /></button>
+      <button v-if="liveView" class="icon-btn bare" aria-label="Reload" @click="history('reload')"><WfIcon name="reload" :size="16" /></button>
       <label class="omnibox chip" :class="{ nav: navigating }">
-        <span class="sr">{{ session ? 'Address' : 'Ask WebFARM or type a URL' }}</span>
-        <SiteIcon v-if="session" :host="host" :size="16" />
+        <span class="sr">{{ liveView || session ? 'Address' : 'Ask WebFARM or type a URL' }}</span>
+        <SiteIcon v-if="(liveView || session) && url.startsWith('http')" :host="host" :size="16" />
+        <WfIcon v-else-if="liveView || session" name="globe" :size="15" />
         <WfIcon v-else name="shield" :size="15" style="color: var(--accent)" />
-        <input v-if="session" :value="url" readonly>
+        <input v-if="liveView" id="wf-address" v-model="liveAddress" :readonly="!canDrive" spellcheck="false"
+               placeholder="Search or type a web address" @focus="editing = true; ($event.target as HTMLInputElement).select()"
+               @blur="editing = false; liveAddress = store.browser.url" @keydown.enter="submitLive">
+        <input v-else-if="session" :value="url" readonly>
         <input v-else id="wf-omnibox" v-model="address" placeholder="Ask WebFARM or type a URL" @keydown.enter="submitAddress">
         <kbd v-if="!session" class="hide-sm" aria-hidden="true">{{ modKey }}K</kbd>
       </label>

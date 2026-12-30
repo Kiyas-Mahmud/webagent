@@ -101,3 +101,24 @@ describe('chat view (Marie Curie rescue)', () => {
     expect(text).not.toMatch(/Invalid model output|P\(store\)|similarity|FAILURE MONITOR/)
   })
 })
+
+describe('chat view details', () => {
+  it('says a repeated sentence once', () => {
+    const msgs: any[] = [
+      { id: '1', kind: 'agent', text: 'No further actions are needed.' },
+      { id: '2', kind: 'step', step: 0, label: 'click', actionType: 'CLICK', status: 'executed', recovery: false, outcome: 'SUCCESS', pFailure: 0.1, gate: 'none' },
+      { id: '3', kind: 'agent', text: 'No further actions are needed.' },
+      { id: '4', kind: 'agent', text: 'Visited the page.' },
+    ]
+    expect(chatBlocks(msgs).map((b: any) => b.text)).toEqual(['No further actions are needed.', 'Visited the page.'])
+  })
+
+  it('does not echo the task back', () => {
+    const msgs: any[] = [
+      { id: '1', kind: 'user', text: 'Search for Marie Curie and open her article.' },
+      { id: '2', kind: 'agent', text: 'Search for Marie Curie and open her article.' },
+      { id: '3', kind: 'agent', text: 'Click the search button.' },
+    ]
+    expect(chatBlocks(msgs).map((b: any) => b.kind)).toEqual(['user', 'agent'])
+  })
+})

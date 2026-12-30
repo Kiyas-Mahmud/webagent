@@ -66,6 +66,40 @@ def test_marie_curie_matches_golden():
     assert signature(events) == json.loads(GOLDEN.read_text())
 
 
+@pytest.mark.skipif(not MARIE_CURIE.exists(), reason='recorded web-v3 episode not available')
+def test_growing_directory_translates_to_the_same_events(tmp_path):
+    """Live mode: files appear one by one in the order the run wrote them; polling after each file
+    must add up to exactly the replay of the finished directory."""
+    import shutil
+    from webfarm_browser.replay import find_screenshots
+    from webfarm_browser.translate import EpisodeTranslator
+    _, _, expected = build_timeline(MARIE_CURIE)
+    files = sorted((p for p in MARIE_CURIE.glob('*.json')), key=lambda p: p.stat().st_mtime)
+    growing = tmp_path/'episode'
+    growing.mkdir()
+    screenshots = find_screenshots(MARIE_CURIE, 'wikipedia-wiki-marie-curie-r0-C')
+    translator = EpisodeTranslator(growing, image_root=screenshots.parent, mode='replay',
+                                   source='wikipedia-wiki-marie-curie-r0-C', completion=lambda r: r['completion'])
+    events = []
+    for path in files:
+        shutil.copy(path, growing/path.name)
+        events += translator.poll()
+    assert translator.finished
+    assert events == expected
+
+
+def test_half_written_file_is_read_again_later(tmp_path):
+    from webfarm_browser.translate import EpisodeTranslator
+    directory = make_episode(tmp_path)
+    started = (directory/'started.json').read_text()
+    (directory/'started.json').write_text(started[:10])          # still being written
+    translator = EpisodeTranslator(directory, image_root=None, mode='live', completion=lambda r: True)
+    assert translator.poll() == []
+    (directory/'started.json').write_text(started)
+    events = translator.poll()
+    assert events[0][0] == 'session.started' and translator.finished
+
+
 def test_scroll_and_frame_size_in_synthetic_episode(tmp_path):
     _, _, events = build_timeline(make_episode(tmp_path))
     scroll = next(p for t, p in events if t == 'step.executed' and p['step'] == 0)

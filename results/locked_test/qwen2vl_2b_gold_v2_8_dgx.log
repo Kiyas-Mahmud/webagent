@@ -1,0 +1,67 @@
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:32<00:32, 32.89s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:37<00:00, 15.97s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:37<00:00, 18.50s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+train rows: 24107
+action weights: [1.02, 1.01, 1.01, 1.01, 0.88, 1.1]
+failure weights: [0.57, 0.98, 0.9, 8.56]
+outcome weights: [1.28, 1.0]
+recovery weights: [0.0, 1.44, 0.57, 1.04, 0.47, 1.48]
+recovery pos_weight: 1.75 (attempted success=2228, failure=3898)
+needs-recovery pos_weight: 3.26 (needed=5518, not-needed=17981)
+bbox log-size prior: {'source': 'valid training bbox rows only', 'valid_rows': 6719, 'excluded_invalid_rows': 2042, 'log_wh': [-2.0102704703153313, -3.032421267570985], 'geometric_mean_wh': [0.13395243961019124, 0.04819879455016559]}
+11:29:29 val chunk 1/20 scored
+11:34:28 val chunk 2/20 scored
+11:39:33 val chunk 3/20 scored
+11:44:55 val chunk 4/20 scored
+11:50:07 val chunk 5/20 scored
+11:55:15 val chunk 6/20 scored
+12:00:20 val chunk 7/20 scored
+12:06:29 val chunk 8/20 scored
+12:14:14 val chunk 9/20 scored
+12:21:47 val chunk 10/20 scored
+12:29:19 val chunk 11/20 scored
+12:35:34 val chunk 12/20 scored
+12:41:48 val chunk 13/20 scored
+12:48:00 val chunk 14/20 scored
+12:52:04 val chunk 15/20 scored
+12:55:48 val chunk 16/20 scored
+12:59:32 val chunk 17/20 scored
+13:03:17 val chunk 18/20 scored
+13:07:01 val chunk 19/20 scored
+13:09:28 val chunk 20/20 scored
+validation reproduced: outcome MCC 0.6242
+13:14:26 test chunk 1/20 scored
+13:19:24 test chunk 2/20 scored
+13:24:19 test chunk 3/20 scored
+13:29:16 test chunk 4/20 scored
+13:34:11 test chunk 5/20 scored
+13:39:08 test chunk 6/20 scored
+13:44:06 test chunk 7/20 scored
+13:48:59 test chunk 8/20 scored
+13:53:38 test chunk 9/20 scored
+13:58:10 test chunk 10/20 scored
+14:02:41 test chunk 11/20 scored
+14:06:26 test chunk 12/20 scored
+14:10:10 test chunk 13/20 scored
+14:13:54 test chunk 14/20 scored
+14:17:40 test chunk 15/20 scored
+14:21:25 test chunk 16/20 scored
+14:25:09 test chunk 17/20 scored
+14:28:54 test chunk 18/20 scored
+14:32:38 test chunk 19/20 scored
+14:35:02 test chunk 20/20 scored
+{
+  "model_id": "qwen2vl_2b_gold_v2_8_dgx",
+  "test_rows": 7855,
+  "outcome_mcc": 0.6107,
+  "failure_macro_f1": 0.7977,
+  "failtype_macro_f1": 0.5131,
+  "action_macro_f1": 0.2569,
+  "recovery_macro_f1": 0.4105,
+  "recovery_outcome_mcc": 0.8384,
+  "recovery_outcome_macro_f1": 0.9184,
+  "memory_mcc": 0.6636,
+  "memory_macro_f1": 0.8314,
+  "outcome_ece": 0.1735
+}
+written results/locked_test/qwen2vl_2b_gold_v2_8_dgx.json

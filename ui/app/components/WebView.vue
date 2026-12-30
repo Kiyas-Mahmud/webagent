@@ -40,7 +40,11 @@ watch(() => session.value?.cursor, (cursor) => {
   <section class="view" :class="{ working, recovering: state === 'recovering' }" aria-label="Agent tab" :aria-busy="working">
     <div v-if="working" class="bar" aria-hidden="true"><div class="a-bar" /></div>
 
-    <div ref="scroller" class="scroller">
+    <!-- live sessions: the real browser, usable again once WARD is done -->
+    <LiveScreen v-if="session?.mode === 'live'" :interactive="!!session.finished"
+                :action="session.finished ? null : session.action" :cursor="session.finished ? null : session.cursor"
+                :finished="!!session.finished" />
+    <div v-else ref="scroller" class="scroller">
       <div v-if="src" class="screen" :style="{ aspectRatio: ratio }">
         <Transition :name="frameTransition">
           <img :key="src" :src="src" class="shot" :alt="`Screenshot of ${session?.frame?.url ?? 'the page'}`">
@@ -65,7 +69,7 @@ watch(() => session.value?.cursor, (cursor) => {
     <div v-if="working || state === 'paused'" class="agent-pill a-up">
       <span class="dot" :class="{ 'a-pulse': working }" />
       <span class="grow">{{ state === 'paused' ? 'Paused' : session?.mode === 'replay' ? 'Replaying a recorded run' : 'Agent is browsing' }}</span>
-      <button @click="store.control(state === 'paused' ? 'resume' : 'pause')">{{ state === 'paused' ? 'Resume' : 'Pause' }}</button>
+      <button v-if="session?.mode === 'replay'" @click="store.control(state === 'paused' ? 'resume' : 'pause')">{{ state === 'paused' ? 'Resume' : 'Pause' }}</button>
     </div>
 
     <!-- scores and option lists only in the technical view; the chat already says what happened -->

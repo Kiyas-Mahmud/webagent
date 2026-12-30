@@ -63,9 +63,20 @@ class Store:
             raise KeyError(session_id)
         return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
+    def set_frames_dir(self, session_id, directory):
+        """Live sessions: screenshots appear over time as ``<directory>/NNNN.png``."""
+        path = self.session_dir(session_id)/'meta.json'
+        meta = json.loads(path.read_text())
+        meta['frames_dir'] = str(directory)
+        path.write_text(json.dumps(meta, indent=1))
+
     def frame_path(self, session_id, sequence):
-        """Only paths registered for the session are served."""
-        path = self.meta(session_id)['frames'].get(str(sequence))
+        """Only paths registered for the session (or inside its live frames directory) are served."""
+        meta = self.meta(session_id)
+        path = meta['frames'].get(str(sequence))
+        if path is None and meta.get('frames_dir') and int(sequence) >= 0:
+            candidate = Path(meta['frames_dir'])/f'{int(sequence):04d}.png'
+            path = str(candidate) if candidate.exists() else None
         if path is None:
             raise KeyError(sequence)
         return Path(path)

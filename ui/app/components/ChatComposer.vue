@@ -13,9 +13,11 @@ function press() {
     return
   }
   if (!text.value.trim()) return
-  ui.toast(store.health?.live ? 'Sending tasks and hints to the live agent comes with Phase C.'
-                              : 'Live tasks need the agent backend (Phase C). For now, replay a recorded run.')
-  text.value = ''
+  if (props.working) {
+    ui.toast('Hints to a running agent come next. Stop it and send a new task instead.')
+    return
+  }
+  if (store.startTask(text.value)) text.value = ''
 }
 </script>
 

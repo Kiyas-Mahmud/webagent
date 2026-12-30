@@ -30,10 +30,15 @@ export function chatBlocks(messages: Msg[]): ChatBlock[] {
       case 'user':
         blocks.push({ id: m.id, kind: 'user', text: m.text })
         break
-      case 'agent':
-        open = { id: m.id, kind: 'agent', text: sentence(m.text), status: null, recovery: false }
+      case 'agent': {
+        // The model sometimes repeats the previous line word for word (its own, or the user's task).
+        const text = sentence(m.text)
+        const last = blocks[blocks.length - 1]
+        if ((last?.kind === 'agent' || last?.kind === 'user') && last.text.trim() === text.trim()) break
+        open = { id: m.id, kind: 'agent', text, status: null, recovery: false }
         blocks.push(open)
         break
+      }
       case 'memory':
         remembered = true
         break

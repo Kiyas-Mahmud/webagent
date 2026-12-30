@@ -7,9 +7,7 @@ const showAll = ref(false)
 const filter = ref('')
 
 function submit() {
-  if (!text.value.trim()) return
-  ui.toast(store.health?.live ? 'Starting live tasks comes with Phase C.'
-                              : 'Live tasks need the agent backend (Phase C). Replay a recorded run below.')
+  if (store.startTask(text.value)) text.value = ''
 }
 
 const allRuns = computed(() => {
@@ -104,8 +102,8 @@ const last = computed(() => store.history[0])
       </div>
       <div class="widget glass a-up" style="animation-delay: .62s">
         <span class="eyebrow">Agent</span>
-        <span class="w-title">{{ store.connected ? (store.health?.live ? 'Live agent ready' : 'Replay mode') : 'Server offline' }}</span>
-        <span class="w-meta">{{ store.health?.live ? 'Tasks run in a real Chromium tab.' : 'Live browsing arrives with Phase C.' }}</span>
+        <span class="w-title">{{ !store.connected ? 'Server offline' : store.health?.live ? `${MODEL.name} is ready` : store.liveState === 'loading' ? `${MODEL.name} is loading…` : 'Replay mode' }}</span>
+        <span class="w-meta">{{ store.health?.live ? 'Type a task: it runs on the real website.' : store.liveState === 'loading' ? 'Models are loading; recorded runs work meanwhile.' : 'Recorded runs only on this server.' }}</span>
       </div>
     </section>
   </div>

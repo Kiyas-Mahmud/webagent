@@ -2,7 +2,8 @@
 const ui = useUi()
 const store = useSessions()
 const route = useRoute()
-const onSession = computed(() => route.path.startsWith('/session/'))
+// Pages that show a web page edge to edge, like a normal browser.
+const onSession = computed(() => route.path.startsWith('/session/') || route.path === '/browse')
 
 // Shortcuts: ⌘/Ctrl+K ask bar · ⌘/Ctrl+J assistant · "/" message box · Esc close / back.
 function typing(target: EventTarget | null) {

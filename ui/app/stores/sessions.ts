@@ -17,7 +17,8 @@ export const useSessions = defineStore('sessions', () => {
   const currentId = ref<string | null>(null)
   const history = ref<HistoryItem[]>([])
   const episodes = ref<Episode[]>([])
-  const health = ref<{ live: boolean; replay: boolean; version: string } | null>(null)
+  const health = ref<{ live: boolean; live_state: string; live_error: string | null; max_steps: number | null;
+                       replay: boolean; version: string } | null>(null)
   const connected = ref(false)
   const connectionLost = ref(false)
   const episodesLoaded = ref(false)
@@ -34,9 +35,17 @@ export const useSessions = defineStore('sessions', () => {
   })
   const active = computed(() => !!current.value && !current.value.finished && current.value.status.state !== 'idle')
 
+  // The live browser (one Chromium on the server): its tab state and the newest screen frame.
+  const browser = ref({ state: 'off', url: '', title: '', width: 1280, height: 720 })
+  const screen = ref<string | null>(null)          // object URL of the newest JPEG frame
+  let screenViewers = 0
+  /** WARD is running a live task: the browser is the agent's until it stops. */
+  const agentDriving = computed(() => Object.values(sessions).some(
+    (s) => s.mode === 'live' && !s.finished && s.status.state !== 'idle'))
+
   let socket: WebSocket | null = null
   let retry = 0
-  let pendingReplay = false
+  let pendingReplay = false   // a replay or live task was requested; open it when it starts
   const outbox: object[] = []
   const subscribed = new Set<string>()
 
@@ -48,11 +57,13 @@ export const useSessions = defineStore('sessions', () => {
   function connect() {
     if (socket && socket.readyState <= WebSocket.OPEN) return
     socket = new WebSocket(api.wsUrl())
+    socket.binaryType = 'blob'
     socket.onopen = () => {
       connected.value = true
       connectionLost.value = false
       retry = 0
       for (const id of subscribed) socket!.send(JSON.stringify({ cmd: 'subscribe', session_id: id }))
+      if (screenViewers > 0) socket!.send(JSON.stringify({ cmd: 'screen', on: true }))
       while (outbox.length) socket!.send(JSON.stringify(outbox.shift()))
     }
     socket.onclose = (event) => {
@@ -65,7 +76,15 @@ export const useSessions = defineStore('sessions', () => {
       connectionLost.value = true
       setTimeout(connect, Math.min(8000, 500 * 2 ** retry++))
     }
-    socket.onmessage = (message) => handle(JSON.parse(message.data))
+    socket.onmessage = (message) => {
+      if (typeof message.data !== 'string') {         // a live screen frame (JPEG)
+        const previous = screen.value
+        screen.value = URL.createObjectURL(message.data as Blob)
+        if (previous) setTimeout(() => URL.revokeObjectURL(previous), 1000)
+        return
+      }
+      handle(JSON.parse(message.data))
+    }
   }
 
   function send(command: object) {
@@ -75,6 +94,10 @@ export const useSessions = defineStore('sessions', () => {
 
   function handle(event: WfEvent) {
     if (event.type === 'hello') return
+    if (event.type === 'browser') {
+      browser.value = { state: event.state, url: event.url, title: event.title, width: event.width, height: event.height }
+      return
+    }
     if (event.type === 'error' && (!event.session_id || !sessions[event.session_id])) {
       pendingReplay = false
       ui.toast(event.message)
@@ -89,6 +112,45 @@ export const useSessions = defineStore('sessions', () => {
       navigateTo(`/session/${event.session_id}`)
     }
     if (event.type === 'session.finished') refreshHistory()
+  }
+
+  /** A live-browser view is on screen (ref-counted): stream frames only while someone watches. */
+  function watchScreen(on: boolean) {
+    screenViewers = Math.max(0, screenViewers + (on ? 1 : -1))
+    if ((on && screenViewers === 1) || (!on && screenViewers === 0)) {
+      if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ cmd: 'screen', on }))
+      else connect()
+    }
+  }
+
+  /** The user's mouse/keyboard on the live screen. Dropped (not queued) when disconnected. */
+  function browserInput(event: Record<string, unknown>) {
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ cmd: 'input', ...event }))
+  }
+
+  /** The live area's size in CSS pixels: the page fills it like a normal browser. */
+  function browserResize(width: number, height: number) {
+    send({ cmd: 'resize', width: Math.round(width), height: Math.round(height) })
+  }
+
+  /** Address bar and history buttons of the live browser. */
+  function browserCommand(cmd: 'navigate' | 'back' | 'forward' | 'reload', address?: string) {
+    send(address ? { cmd, address } : { cmd })
+  }
+
+  /** Start a live task (WARD on the real web). Says why not when WARD is not ready. */
+  function startTask(goal: string): boolean {
+    const text = goal.trim()
+    if (!text) return false
+    if (!health.value?.live) {
+      ui.toast(liveState.value === 'loading'
+        ? `${MODEL.name} is still loading (a few minutes after the server starts). Recorded runs work meanwhile.`
+        : `The live agent is off on this server. Recorded runs still work.`)
+      return false
+    }
+    pendingReplay = true
+    send({ cmd: 'start', goal: text })
+    return true
   }
 
   function startReplay(episodeDir: string, speed = 1) {
@@ -130,8 +192,13 @@ export const useSessions = defineStore('sessions', () => {
     finally { episodesLoaded.value = true }
   }
 
+  const liveState = computed(() => health.value?.live_state ?? 'off')
+  let healthTimer: ReturnType<typeof setTimeout> | undefined
   async function loadHealth() {
+    clearTimeout(healthTimer)
     try { health.value = await api.get('/api/health') } catch (error: any) { ui.toast(`WebFARM server: ${error.message}`) }
+    // While WARD loads, check again until it is ready.
+    if (health.value?.live_state === 'loading') healthTimer = setTimeout(loadHealth, 5000)
   }
 
   /** Connect and load the lists; called at start-up and again after a token is entered. */
@@ -151,6 +218,7 @@ export const useSessions = defineStore('sessions', () => {
     navigateTo('/')
   }
 
-  return { sessions, currentId, current, featured, active, history, episodes, episodesLoaded, health, connected, connectionLost, missing,
+  return { browser, screen, agentDriving, watchScreen, browserInput, browserCommand, browserResize,
+           sessions, currentId, current, featured, active, history, episodes, episodesLoaded, health, liveState, connected, connectionLost, missing, startTask,
            connect, boot, startReplay, open, control, refreshHistory, loadEpisodes, loadHealth, newChat }
 })

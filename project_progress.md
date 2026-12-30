@@ -1,5 +1,51 @@
 # Project Progress Tracker
 
+## 2026-11-12 — WebFARM Browser: real live browser (screencast + user control)
+- Author: show the page live, not screenshots; when the agent is off, the browser must be usable.
+- `cdp.py` BrowserHost (one Chromium per server, CDP screencast to the UI, user input/navigation, viewport =
+  panel size while browsing / 1280×720 while WARD drives), `LiveScreen.vue`, `/browse` page, live address bar
+  + Back/Forward/Reload; agent worker attaches over CDP and starts on the user's page unless a site is named.
+- Found and fixed: headless viewport 1280×633 (pinned explicitly), title updates missed by Chrome's target
+  events (re-read on load/repaint + 1 s check), New-tab tab highlighted on /browse, orphaned model worker on a
+  restart during model loading (runner now in its own process group, shutdown ends the group).
+- Tests: backend 35 (incl. a real-Chromium test: frames, 1280×720 / panel size / pin, click + type + paste,
+  link + Back), Vitest 10. UI walkthrough: Wikipedia by hand (search suggestions live, wheel scroll, Back).
+- End-to-end on the lab GPU through the UI: browse Wikipedia by hand (page fills the panel, 1039×796) -> task
+  with no site named starts on that page -> live view during the run (238 frames; a stream on/off race on the UI
+  page switch had frozen it in the first run, fixed + 2 s capture fallback) -> stop -> user's clicks/wheel work.
+- Agent-quality issues seen (not UI): (1) after opening the Alan Turing article the actor wrote "no further
+  actions needed" but kept scrolling until stopped (no hidden scorer on the open web: knowing when it is done
+  matters); (2) a recovery search 'Marie Curie article' looped on the disambiguation page for 20 steps.
+  Candidate next work: a cheap done-check question after successful steps; recovery queries without task filler.
+
+## 2026-11-12 — WebFARM Browser: first working live agent (author: workable first, then speed)
+- Built C-W: `live_runner.py` (research loop `live.episode()` unchanged, models loaded once),
+  `live_web_worker.py` (any start URL, persistent profile, no hidden scorer), `translate.py` (incremental
+  records -> events; replay refactored onto it, golden identical), `live.py` + server `start` command,
+  `repair.py` (schema-derived `DoneAction` -> `done` rename, logged), UI task start + WARD loading/ready.
+  Tests: backend 32 pass (incl. growing-directory equivalence on real Marie Curie write order, fake-runner
+  live sessions, repair on the recorded slip), Vitest 9, task2 112.
+- Live run 1 on the lab GPU through the UI: Wikipedia Alan Turing reached in 2 steps; then 5 invalid
+  `DoneAction` answers -> native_max_failures ("couldn't finish"). Fixed by the repair.
+- Live run 2 (same task, after the repair): **Task complete** — agent_done in 3 steps, 165 s, one answer
+  repaired (logged). Actor calls 50/52/58 s (107–125 tokens) = the same ~35 s+/step bottleneck as web-v3 →
+  C0/C3 speed work next. Chat now says a word-for-word repeated sentence once. Vitest 10, backend 32.
+
+## 2026-11-12 — WebFARM Browser backend: speed-first implementation plan + deploy plan
+- Measured from web-v3 (790 actor calls, 84 C episodes): actor call p50 34.4 s / p90 53.0 s, 122 tokens at
+  3.55 tok/s (Qwen2.5-VL-7B bnb 4-bit, HF generate) = ~98 % of the step; P1 assessment 1.24 s (overlapped),
+  P4 memory 0.82 s, option choice 0.46 s; step p50 34.9 s. Prompts ~9–12k tokens (22k-char system prompt).
+- `docs/WEBFARM_BROWSER_BACKEND_PLAN.md`: C0 benchmark on recorded prompts (bf16 exact revision / FP8 /
+  NVIDIA NVFP4 in NVIDIA's DGX vLLM container) with a quality gate vs recorded frozen-actor outputs and
+  assessor parity; C1 warm services (vLLM actor, assessor on a Unix socket); C2 live loop; C3 speed pass
+  S1–S9 one change at a time; C4 interaction/safety; C5 hardening. Targets: ≥ 25 tok/s, actor p50 ≤ 6 s,
+  step p50 ≤ 8 s. Product timings are engineering numbers, not paper results.
+- `docs/WEBFARM_BROWSER_DEPLOY_PLAN.md`: lab GB10 (aarch64, 121 GB unified, CUDA 13, Docker + CDI ready,
+  Qwen2.5-VL-7B weights cached): vLLM container + two systemd user units, loopback-only, SSH tunnel,
+  health/warm-up, GPU sharing with research runs, releases/rollback, backups (profile excluded), demo checklist.
+- Author decision: no search API. The agent searches by interacting with websites (site search boxes, a
+  search engine's home page when no site is given); CAPTCHAs go to the C4 hand-over. Added as C2 item 6.
+
 ## 2026-11-12 — WebFARM Browser UI: monochrome theme, Lucide icons, real favicons, polish
 - Author: remove pink/purple, black-and-white theme, professional icons and real favicons; then polish.
 - Done: monochrome tokens (red/green kept only for P1 fail/pass), Lucide icons via `@lucide/vue`
