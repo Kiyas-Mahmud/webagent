@@ -1,5 +1,17 @@
 # Project Progress Tracker
 
+## 2026-11-01 — Locked Web-Gold-40K test: Qwen2-VL-2B assessor (entry written 2026-12-30)
+- `scripts/evaluate_locked_test.py` run on the DGX for checkpoint `9eaab6d2…`
+  (`best_e6_outcome-mcc0.624.ckpt`), seed 42, code commit `d4e4bac`. Finished 14:35, 40 chunks.
+  The result stayed only on the lab machine until this entry; it was not on GitHub.
+- Validation re-scored first: outcome MCC **0.6242 = recorded 0.6242** (guard ±0.005), then the test opened.
+- **Test (7,855 interactions, 1,861 recovery cases) vs validation:** step-failure MCC **0.611** (0.624),
+  macro-F1 0.798 (0.809); recovery-outcome MCC **0.838** (0.796), macro-F1 0.918 (0.898), acc 92.7 %;
+  memory MCC 0.664 (0.663), macro-F1 0.831 (0.830); failure type 0.513 (0.502); strategy 0.411 (0.389);
+  action 0.257 (0.327); ECE 0.174 (0.163); bbox IoU 0.105. Files: `results/locked_test/qwen2vl_2b_gold_v2_8_dgx*`
+  (JSON, log, per-chunk predictions, validation_vs_test.csv).
+- The locked test is therefore done for Qwen2.5-VL-7B and Qwen2-VL-2B. Remaining: InternVL3.5-8B.
+
 ## 2026-10-27 — Locked Web-Gold-40K test opened once: selected Qwen2.5-VL-7B assessor
 - `scripts/evaluate_locked_test.py` (from origin/Code 190be97) run on the DGX for checkpoint `71f867cc…`
   (`best_e0_outcome-mcc0.678.ckpt`, report `test_rows_read` = 0). The 26 Oct attempts never scored a chunk
