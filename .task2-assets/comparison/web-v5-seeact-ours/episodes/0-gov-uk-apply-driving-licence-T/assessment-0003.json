@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "actor_context": {
+      "action_id": "a3",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o4",
+      "before_observation_id": "o3",
+      "episode_id": "gov-uk-apply-driving-licence-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Use GOV.UK to open the page for applying for your first provisional driving licence.",
+      "value": "https://www.gov.uk/apply-first-provisional-driving-licence"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "gov-uk-apply-driving-licence-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.2741369605064392,
+      "SUCCESS": 0.7258630990982056
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.8386564254760742,
+          -1.868606448173523,
+          0.7689694166183472,
+          0.3180503845214844
+        ]
+      ],
+      "outcome": [
+        [
+          0.3983411192893982,
+          -0.575392484664917
+        ]
+      ],
+      "recovery": [
+        [
+          -3.8970038890838623,
+          -1.2547569274902344,
+          -1.0781898498535156,
+          0.9831901788711548,
+          1.4697647094726562,
+          -1.5038741827011108
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "gov-uk-apply-driving-licence-r0-T",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "c7f69a3a3865a791a34859a54ab0bb2be1446c6ee77eb5c475ea9ceda4ae1195"
+    },
+    "before": {
+      "episode_id": "gov-uk-apply-driving-licence-r0-T",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "e5a40915fa064710cf879c86e7d5cab2a14de0a5120d4c1e75057712d0cd8d03"
+    },
+    "episode_id": "gov-uk-apply-driving-licence-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Use GOV.UK to open the page for applying for your first provisional driving licence.",
+    "task_id": "web.gov-uk-apply-driving-licence",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://www.gov.uk/apply-first-provisional-driving-licence",
+    "website_domain": "www.gov.uk"
+  }
+}

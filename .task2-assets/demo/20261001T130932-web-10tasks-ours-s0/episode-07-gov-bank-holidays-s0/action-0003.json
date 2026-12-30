@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "/bank-holidays"
+    },
+    "tag": "a",
+    "text": "UK bank holidays"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 3439
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The search term 'bank holidays' was entered into the search bar.",
+    "memory": "The search term 'bank holidays' was entered into the search bar, and the search results page was accessed.",
+    "next_goal": "Click on the link titled 'UK bank holidays' to view the page.",
+    "plan_update": [
+      "Click on the 'UK bank holidays' link"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"UK bank holidays\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 232.5,
+        "click_y": 666.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 3,
+  "target": "3439",
+  "value": null
+}

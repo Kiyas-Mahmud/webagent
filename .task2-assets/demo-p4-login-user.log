@@ -1,0 +1,37 @@
+=== episode 1/3  seed 1  mode ours
+task: Enter the username "juan" and the password "Jc" into the text fields and press login.
+step  0  TYPE      target=43 value=juan
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.94
+          P4 memory: 0 admitted of 0 (empty store) store=0 P(store)=0.99
+step  1  TYPE      target=48 value=Jc  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+          P4 memory: 0 admitted of 0 (empty store) store=0 P(store)=0.99
+step  2  CLICK     target=50 value=None  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+P4 write incident-0: resolved=False P(store)=0.99 stored=True -> b7c05a50a464 (store size 1)
+COMPLETED: True  steps=3  stop=environment_terminal  recoveries=2  memory shown=0  memory written=1  96s
+=== episode 2/3  seed 2  mode ours
+task: Enter the username "cierra" and the password "CA9" into the text fields and press login.
+step  0  TYPE      target=43 value=cierra
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.92
+          P4 memory: 1 admitted of 1 (ADMITTED) store=1 P(store)=0.99
+step  1  TYPE      target=48 value=CA9  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+          P4 memory: 1 admitted of 1 (ADMITTED) store=1 P(store)=0.98
+step  2  CLICK     target=50 value=None  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+P4 write incident-0: resolved=False P(store)=0.99 stored=True -> 6f7c688d6b25 (store size 2)
+COMPLETED: True  steps=3  stop=environment_terminal  recoveries=2  memory shown=2  memory written=1  152s
+=== episode 3/3  seed 3  mode ours
+task: Enter the username "kenda" and the password "Ttlh" into the text fields and press login.
+step  0  TYPE      target=42 value=kenda
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.93
+          P4 memory: 2 admitted of 2 (ADMITTED, ADMITTED) store=2 P(store)=1.00
+step  1  TYPE      target=47 value=Ttlh  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+          P4 memory: 2 admitted of 2 (ADMITTED, ADMITTED) store=2 P(store)=0.99
+step  2  CLICK     target=49 value=None  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+P4 write incident-0: resolved=False P(store)=1.00 stored=True -> 5f27bd683d52 (store size 3)
+COMPLETED: True  steps=3  stop=environment_terminal  recoveries=2  memory shown=2  memory written=1  156s
+3/3 completed  files: /home/aiub/kiyas/webagent/.task2-assets/demo/20260927T162430-login-user-ours-s1-2-3

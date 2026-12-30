@@ -1,0 +1,24 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [],
+    "scroll": {
+      "at_bottom": true,
+      "at_top": true,
+      "page_h": 720,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "url": "https://mailarchive.ietf.org/arch/search/?q=RFCs"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9997592568397522,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Already done successfully, do not redo: type 'RFCs' into <input> 'Search the email archive'; type 'RFCs' into <input> 'Search the email archive'.\nChoose your next action yourself from the current page."
+}

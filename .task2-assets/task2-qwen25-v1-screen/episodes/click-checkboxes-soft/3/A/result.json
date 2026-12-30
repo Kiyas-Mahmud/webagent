@@ -1,0 +1,44 @@
+{
+  "agent_steps": 2,
+  "block": {
+    "browser_reset_seed": 4072659724,
+    "eligible": true,
+    "goal": "Select words similar to archaic, slice and click Submit.",
+    "overlap": {
+      "goal_sha256": "8657ce30bf2c5789561e05ae31470e5e081cc4650f253608e9e4d366de01bdcc",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-checkboxes-soft",
+      "training_item_count": 1974
+    },
+    "repeat_id": 3,
+    "stage_reset_seed": 13131513820377766668,
+    "task": "click-checkboxes-soft"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 0,
+    "executed": 2,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 63.20407956999952,
+  "episode_id": "click-checkboxes-soft-r3-A",
+  "executor_requests": 2,
+  "model_calls": {
+    "actor": 2
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 0.6666666666666666,
+    "terminated": true
+  }
+}

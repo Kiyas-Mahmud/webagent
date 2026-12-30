@@ -1,0 +1,38 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "8daf32b56b89",
+  "record": {
+    "episode_id": "epa-recycle-r0-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "input",
+        "text": "parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\""
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://www.epa.gov/",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {},
+          "tag": "input",
+          "text": "parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\""
+        },
+        "value": "how recycle recycling basics"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the EPA page about how to recycle (recycling basics)."
+  },
+  "resolved": true,
+  "store_probability": 0.737759530544281,
+  "store_size": 20,
+  "stored": true
+}

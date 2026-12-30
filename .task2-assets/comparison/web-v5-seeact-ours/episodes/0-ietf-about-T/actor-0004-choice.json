@@ -1,0 +1,47 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the page that explains what the IETF is (About the IETF).\nFAILURE MONITOR: your last action (click <a> 'Search') did not make progress.\n- Repeating exactly that action will be blocked.\n- This page has a search box ('Search').\n- This page has a search box ('Search the email archive').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Search this site for 'explains what' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "T",
+        "value": "explains what"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'explains what' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "T",
+      "value": "explains what"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "1"
+}

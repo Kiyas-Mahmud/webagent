@@ -1,0 +1,76 @@
+{
+  "chosen": 4,
+  "context": "Task: Use the search box to open the Wikipedia article about black holes.\nFAILURE MONITOR: your last action (click <input> 'Search Wikipedia') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search' -> https://en.wikipedia.org/wiki/Special:Search (hidden)\n  * 'Random article' -> https://en.wikipedia.org/wiki/Special:Random (hidden)\n  * 'Bangla Wikivoyage Article Contest 2026 is now live Participate and win exciting ' -> https://bn.wikivoyage.org/wiki/%E0%A6%89%E0%A6%87%E0%A6%95%E0%A6%BF%E0%A6%AD%E0%A7%8D%E0%A6%B0%E0%A6%AE%E0%A6%A3:%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BF%E0%A6%A4%E0%A6%BE_%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC\n- This page has a search box ('Search Wikipedia').\n- Earlier on this page: click <span> failed; then tried: type 'box article Eiffel Tower' into <input> 'Search Wikipedia' -> SUCCESS (resolved).\n- Earlier on this page: click <span> failed; then tried: type 'box article Eiffel Tower' into <input> 'Search Wikipedia' -> SUCCESS (resolved).\n- Earlier on this page: click <span> failed; then tried: type 'Marie Curie' into <input> 'Search Wikipedia' -> FAILURE; press Enter -> SUCCESS (resolved).\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/wiki/Special:Search"
+        }
+      },
+      "label": "Open the link 'Search' (https://en.wikipedia.org/wiki/Special:Search)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/wiki/Special:Random"
+        }
+      },
+      "label": "Open the link 'Random article' (https://en.wikipedia.org/wiki/Special:Random)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://bn.wikivoyage.org/wiki/%E0%A6%89%E0%A6%87%E0%A6%95%E0%A6%BF%E0%A6%AD%E0%A7%8D%E0%A6%B0%E0%A6%AE%E0%A6%A3:%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BF%E0%A6%A4%E0%A6%BE_%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC"
+        }
+      },
+      "label": "Open the link 'Bangla Wikivoyage Article Contest 2026 is now live Participate and win exciting ' (https://bn.wikivoyage.org/wiki/%E0%A6%89%E0%A6%87%E0%A6%95%E0%A6%BF%E0%A6%AD%E0%A7%8D%E0%A6%B0%E0%A6%AE%E0%A6%A3:%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BF%E0%A6%A4%E0%A6%BE_%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 4411,
+          "text": "box article black holes"
+        }
+      },
+      "label": "Search this site for 'box article black holes' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 4411,
+        "text": "box article black holes"
+      }
+    },
+    "label": "Search this site for 'box article black holes' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

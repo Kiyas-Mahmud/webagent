@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": "SAME_EPISODE",
+      "memory_id": "c3088bd360db",
+      "similarity": 0.9811694025993347
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "f38971a7c292",
+      "similarity": 0.9685540795326233
+    },
+    {
+      "exclusion_reason": "SAME_EPISODE",
+      "memory_id": "406813c44119",
+      "similarity": 0.9685540795326233
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "li",
+          "text": "ABOUT"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Open the page that explains what the IETF is (About the IETF).",
+      "recovery_attempts": [
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {},
+            "tag": "a",
+            "text": "Search"
+          },
+          "value": null
+        },
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {},
+            "tag": "input",
+            "text": "parent_node: Go aria-label=\"Search\" name=\"query\" placeholder=\"Search\""
+          },
+          "value": "explains what"
+        }
+      ],
+      "similarity": 0.969,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.7217842936515808,
+  "store_size": 72,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

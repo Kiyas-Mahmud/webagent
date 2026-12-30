@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "SCROLL",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "arxiv-list-cs-ai-r6-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "arxiv-list-cs-ai-r6-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.00946233794093132,
+      "SUCCESS": 0.990537703037262
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.4683843851089478,
+          -1.2998602390289307,
+          -1.273664116859436,
+          0.6832696199417114
+        ]
+      ],
+      "outcome": [
+        [
+          2.284773826599121,
+          -2.366154432296753
+        ]
+      ],
+      "recovery": [
+        [
+          -6.77421760559082,
+          -0.19647762179374695,
+          -1.9414894580841064,
+          -0.6202970743179321,
+          0.42812424898147583,
+          -0.6000803112983704
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "arxiv-list-cs-ai-r6-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "bc7e193f5cd7865a7994a4d497fa0c61791a47efaa329fe14c20994a9b05a12a"
+    },
+    "before": {
+      "episode_id": "arxiv-list-cs-ai-r6-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "38013714c470b36a2f8b0addbaf5538011c425623161b6362841ba3fb827845e"
+    },
+    "episode_id": "arxiv-list-cs-ai-r6-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+    "task_id": "web.arxiv-list-cs-ai",
+    "terminated": true,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "arxiv.org"
+  }
+}

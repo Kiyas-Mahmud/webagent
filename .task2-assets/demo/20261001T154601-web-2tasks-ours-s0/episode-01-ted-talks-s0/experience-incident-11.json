@@ -1,0 +1,30 @@
+{
+  "incident_id": "incident-11",
+  "memory_id": "d298f4540d4a",
+  "record": {
+    "episode_id": "ted-talks-r1-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 720.0}"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-11",
+    "page_url": "https://www.ted.com/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://www.ted.com/talks"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the TED page that lists talks."
+  },
+  "resolved": true,
+  "store_probability": 0.7396432757377625,
+  "store_size": 1,
+  "stored": true
+}

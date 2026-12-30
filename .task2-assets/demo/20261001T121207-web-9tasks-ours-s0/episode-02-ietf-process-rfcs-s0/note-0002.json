@@ -1,0 +1,52 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.rfc-editor.org/about/rfc-editor/",
+        "score": 2.294,
+        "text": "RFC Editor",
+        "visible": false
+      },
+      {
+        "href": "https://www.rfc-editor.org/authors/rfc-independent-submissions/",
+        "score": 2.294,
+        "text": "Independent Submissions Editor",
+        "visible": false
+      },
+      {
+        "href": "https://www.ietf.org/process/rfcs/",
+        "score": 2.294,
+        "text": "About RFCs",
+        "visible": false
+      }
+    ],
+    "scroll": {
+      "at_bottom": true,
+      "at_top": false,
+      "page_h": 2084,
+      "scroll_y": 1364,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search the email archive",
+        "visible": true
+      },
+      {
+        "label": "Search datatracker",
+        "visible": true
+      }
+    ],
+    "url": "https://www.ietf.org/"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "ALTERNATIVE_TARGET"
+  },
+  "memory": [],
+  "p_failure": 0.9845261573791504,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 0.98).\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'RFC Editor' -> https://www.rfc-editor.org/about/rfc-editor/ (hidden)\n  * 'Independent Submissions Editor' -> https://www.rfc-editor.org/authors/rfc-independent-submissions/ (hidden)\n  * 'About RFCs' -> https://www.ietf.org/process/rfcs/ (hidden)\n- This page has a search box ('Search the email archive').\n- This page has a search box ('Search datatracker').\n- Already done successfully, do not redo: scroll down; scroll down.\nChoose your next action yourself from the current page."
+}

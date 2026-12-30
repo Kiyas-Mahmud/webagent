@@ -1,0 +1,22 @@
+{
+  "actor_calls": 1,
+  "incident_id": null,
+  "native_output": null,
+  "native_results": [
+    {
+      "attachments": null,
+      "error": "Invalid model output format. Please follow the correct schema.\nDetails: 16 validation errors for AgentOutput\naction.1.DoneActionModel.done\n  Field required [type=missing, input_value={'wait': {}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.DoneActionModel.wait\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.NavigateActionModel.navigate\n  Field required [type=missing, input_value={'wait': {}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.NavigateActionModel.wait\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.GoBackActionModel.go_back\n  Field required [type=missing, input_value={'wait': {}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.GoBackActionModel.wait\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.ClickActionModel.click\n  Field required [type=missing, input_value={'wait': {}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.ClickActionModel.wait\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.InputActionModel.input\n  Field required [type=missing, input_value={'wait': {}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.InputActionModel.wait\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.ScrollActionModel.scroll\n  Field required [type=missing, input_value={'wait': {}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.ScrollActionModel.wait\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.SendKeysActionModel.send_keys\n  Field required [type=missing, input_value={'wait': {}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.SendKeysActionModel.wait\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.SelectDropdownActionModel.select_dropdown\n  Field required [type=missing, input_value={'wait': {}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.SelectDropdownActionModel.wait\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+      "extracted_content": null,
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "recovery_proposal": false,
+  "step": 5
+}

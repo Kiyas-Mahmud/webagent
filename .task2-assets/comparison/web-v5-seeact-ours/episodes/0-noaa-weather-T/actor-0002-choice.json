@@ -1,0 +1,48 @@
+{
+  "chosen": 2,
+  "context": "Task: Open the NOAA page about weather.\nFAILURE MONITOR: your last action (click <form> 'Find your local weather') did not make progress (learned confidence 0.99).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Weather' -> https://www.noaa.gov/weather\n- This page has a search box ('Search NOAA sites').\n- This page has a search box ('Search').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Weather' (https://www.noaa.gov/weather)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.noaa.gov/weather"
+      }
+    },
+    {
+      "label": "Search this site for 'weather' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "T",
+        "value": "weather"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'weather' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "T",
+      "value": "weather"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "2"
+}

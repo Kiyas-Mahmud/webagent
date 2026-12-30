@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a5",
+    "actor_context": {
+      "action_id": "a5",
+      "action_type": "TYPE",
+      "after_observation_id": "o6",
+      "before_observation_id": "o5",
+      "episode_id": "wikipedia-wiki-black-hole-r0-T",
+      "execution_status": "executed",
+      "incident_id": "incident-4",
+      "target": "input role=\"combobox\" type=\"search\"|aria-label=\"search wikipedia\" name=\"search\" placeholder=\"search wikipedia\" title=\"search wikipedia [alt-f]\"",
+      "task_description": "Use the search box to open the Wikipedia article about black holes.",
+      "value": "box article black holes"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-wiki-black-hole-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-4",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          3.3272359371185303
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a5",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "wikipedia-wiki-black-hole-r0-T",
+      "image": "images/0006.png",
+      "observation_id": "o6",
+      "sequence": 6,
+      "sha256": "a81f3687f33d77c0fbf86c46a0a46efbf61256dd31b3e8c1c0fdbf6126d6318c"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-black-hole-r0-T",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "9b1410788905d045bd4f6fa996a0bf02017b6e31269c77927ff105d98691fa60"
+    },
+    "episode_id": "wikipedia-wiki-black-hole-r0-T",
+    "execution_status": "executed",
+    "incident_id": "incident-4",
+    "phase": "recovery_assessment",
+    "target": "input role=\"combobox\" type=\"search\"|aria-label=\"search wikipedia\" name=\"search\" placeholder=\"search wikipedia\" title=\"search wikipedia [alt-f]\"",
+    "task_description": "Use the search box to open the Wikipedia article about black holes.",
+    "task_id": "web.wikipedia-wiki-black-hole",
+    "terminated": false,
+    "truncated": false,
+    "value": "box article black holes",
+    "website_domain": "wikipedia.org"
+  }
+}

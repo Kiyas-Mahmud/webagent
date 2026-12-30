@@ -1,0 +1,52 @@
+{
+  "chosen": 4,
+  "context": "Task: Open the Creative Commons page that explains the CC licenses.\nFAILURE MONITOR: your last action (click <a> 'What We Do') did not make progress (learned confidence 0.90).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Creative Commons Attribution 4.0 International license' -> https://creativecommons.org/licenses/by/4.0/\n  * 'Creative Commons' -> https://creativecommons.org/\n  * 'LinkedIn' -> https://www.linkedin.com/company/creative-commons/\n- This page has a search box ('Search').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Creative Commons Attribution 4.0 International license' (https://creativecommons.org/licenses/by/4.0/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "label": "Open the link 'Creative Commons' (https://creativecommons.org/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://creativecommons.org/"
+      }
+    },
+    {
+      "label": "Open the link 'LinkedIn' (https://www.linkedin.com/company/creative-commons/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.linkedin.com/company/creative-commons/"
+      }
+    },
+    {
+      "label": "Scroll to the top and search this site for 'Creative Commons explains licenses'",
+      "seeact": {
+        "action": "PRESS HOME"
+      },
+      "then": {
+        "resolve": "search"
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Scroll to the top and search this site for 'Creative Commons explains licenses'",
+    "seeact": {
+      "action": "PRESS HOME"
+    },
+    "then": {
+      "resolve": "search"
+    }
+  },
+  "raw_response": "4"
+}

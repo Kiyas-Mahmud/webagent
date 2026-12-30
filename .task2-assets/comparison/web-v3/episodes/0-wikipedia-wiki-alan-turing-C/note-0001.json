@@ -1,0 +1,48 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://en.wikipedia.org/wiki/Special:Search",
+        "score": 5.733,
+        "text": "Search",
+        "visible": false
+      },
+      {
+        "href": "https://en.wikipedia.org/wiki/Special:Random",
+        "score": 4.229,
+        "text": "Random article",
+        "visible": false
+      },
+      {
+        "href": "https://en.wikipedia.org/wiki/Wikipedia:Today's_featured_article/October_2026",
+        "score": 4.229,
+        "text": "Archive",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3469,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wikipedia",
+        "visible": true
+      }
+    ],
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "ALTERNATIVE_TARGET"
+  },
+  "memory": [],
+  "p_failure": 0.9997242093086243,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'Wikipedia The Free Encyclopedia') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search' -> https://en.wikipedia.org/wiki/Special:Search (hidden)\n  * 'Random article' -> https://en.wikipedia.org/wiki/Special:Random (hidden)\n  * 'Archive' -> https://en.wikipedia.org/wiki/Wikipedia:Today's_featured_article/October_2026\n- This page has a search box ('Search Wikipedia').\n- Already done successfully, do not redo: type 'Alan Turing' into <input> 'Search Wikipedia'.\nChoose your next action yourself from the current page."
+}

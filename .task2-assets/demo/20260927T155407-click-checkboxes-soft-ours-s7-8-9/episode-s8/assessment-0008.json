@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a8",
+    "actor_context": {
+      "action_id": "a8",
+      "action_type": "TYPE",
+      "after_observation_id": "o9",
+      "before_observation_id": "o8",
+      "episode_id": "click-checkboxes-soft-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "58",
+      "task_description": "Select words similar to quiet, launch, unusual, dumb and click Submit.",
+      "value": "quiet"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "click-checkboxes-soft-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9942660927772522,
+      "SUCCESS": 0.005733970552682877
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.8236052989959717,
+          2.2514092922210693,
+          -1.9543969631195068,
+          0.8518679738044739
+        ]
+      ],
+      "outcome": [
+        [
+          -2.2923219203948975,
+          2.8632750511169434
+        ]
+      ],
+      "recovery": [
+        [
+          -6.688581466674805,
+          -2.0557949542999268,
+          2.309627056121826,
+          -1.3039418458938599,
+          0.6829618215560913,
+          -1.9427406787872314
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a8",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "click-checkboxes-soft-r1-C",
+      "image": "images/0009.png",
+      "observation_id": "o9",
+      "sequence": 9,
+      "sha256": "d4d457958979283a9aaf5a7e311bb87d26a219b5159a897bea3dc71667016664"
+    },
+    "before": {
+      "episode_id": "click-checkboxes-soft-r1-C",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "d4d457958979283a9aaf5a7e311bb87d26a219b5159a897bea3dc71667016664"
+    },
+    "episode_id": "click-checkboxes-soft-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "58",
+    "task_description": "Select words similar to quiet, launch, unusual, dumb and click Submit.",
+    "task_id": "miniwob.click-checkboxes-soft",
+    "terminated": false,
+    "truncated": false,
+    "value": "quiet",
+    "website_domain": "miniwob.local"
+  }
+}

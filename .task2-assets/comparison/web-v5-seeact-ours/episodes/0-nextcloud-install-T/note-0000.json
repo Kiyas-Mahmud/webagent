@@ -1,0 +1,36 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://nextcloud.com/install/",
+        "score": 3.951,
+        "text": "Download",
+        "visible": false
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 10445,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search here..",
+        "visible": true
+      }
+    ],
+    "url": "https://nextcloud.com/hub/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9996036887168884,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> '.st0 { fill: #0082c9; } Discover Nextcloud') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Download' -> https://nextcloud.com/install/ (hidden)\n- This page has a search box ('Search here..').\nChoose your next action yourself from the current page."
+}

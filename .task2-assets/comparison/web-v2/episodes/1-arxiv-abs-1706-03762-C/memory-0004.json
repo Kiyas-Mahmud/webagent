@@ -1,0 +1,79 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "bd059cbdf6ae",
+      "similarity": 0.8662095069885254
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "f80f49f552e1",
+      "similarity": 0.6704050302505493
+    },
+    {
+      "exclusion_reason": "SAME_EPISODE",
+      "memory_id": "bb20a26db23d",
+      "similarity": 0.6704050302505493
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {
+            "id": "arxiv-search-input",
+            "name": "query",
+            "placeholder": "Search papers by title, author, abstract, or ID...",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": "Search arXiv"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+      "recovery_attempts": [
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "arxiv-search-input",
+              "name": "query",
+              "placeholder": "Search papers by title, author, abstract, or ID...",
+              "type": "text"
+            },
+            "tag": "input",
+            "text": "Search arXiv"
+          },
+          "value": null
+        },
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "arxiv-search-input",
+              "name": "query",
+              "placeholder": "Search papers by title, author, abstract, or ID...",
+              "type": "text"
+            },
+            "tag": "input",
+            "text": "Search arXiv"
+          },
+          "value": null
+        }
+      ],
+      "similarity": 0.866,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.9880205988883972,
+  "store_size": 16,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

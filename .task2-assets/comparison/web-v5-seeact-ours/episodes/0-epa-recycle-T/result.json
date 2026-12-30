@@ -1,0 +1,49 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the EPA page about how to recycle (recycling basics).",
+    "repeat_id": 0,
+    "task": "epa-recycle"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 15,
+    "blocked_actions": 4,
+    "blocked_navigations": 0,
+    "executed": 15,
+    "executed_recoveries": 4,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 4,
+    "memory_writes": 4,
+    "no_action": 0,
+    "option_choices": 11,
+    "rejected": 0,
+    "uncertain_failures": 1
+  },
+  "elapsed_seconds": 200.961809722,
+  "episode_id": "epa-recycle-r0-T",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor_choice": 11,
+    "assessment": 15,
+    "memory_query": 4,
+    "seeact_turn0": 4,
+    "seeact_turn1": 4
+  },
+  "recovery_attempts": 4,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.epa.gov/recycle/recycling-basics-and-benefits"
+  }
+}

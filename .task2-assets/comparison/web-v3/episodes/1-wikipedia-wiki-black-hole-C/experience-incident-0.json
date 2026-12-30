@@ -1,0 +1,52 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "72161ba5fa61",
+  "record": {
+    "episode_id": "wikipedia-wiki-black-hole-r1-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "aria-label": "Search Wikipedia",
+          "id": "searchInput",
+          "name": "search",
+          "placeholder": "Search Wikipedia",
+          "title": "Search Wikipedia [alt-f]",
+          "type": "search"
+        },
+        "tag": "input",
+        "text": "Search Wikipedia"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://en.wikipedia.org/wiki/Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {
+            "aria-label": "Search Wikipedia",
+            "name": "search",
+            "placeholder": "Search Wikipedia",
+            "role": "combobox",
+            "title": "Search Wikipedia [alt-f]",
+            "type": "search"
+          },
+          "tag": "input",
+          "text": "Search Wikipedia"
+        },
+        "value": "box article black holes"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Use the search box to open the Wikipedia article about black holes."
+  },
+  "resolved": true,
+  "store_probability": 0.7889873385429382,
+  "store_size": 34,
+  "stored": true
+}

@@ -1,0 +1,38 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+    "repeat_id": 1,
+    "task": "arxiv-list-math-recent"
+  },
+  "completion": false,
+  "counters": {
+    "blocked_navigations": 0,
+    "executed": 12,
+    "executed_recoveries": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "no_action": 0,
+    "rejected": 3
+  },
+  "elapsed_seconds": 567.3170436319997,
+  "episode_id": "arxiv-list-math-recent-r1-S",
+  "executor_requests": 15,
+  "model_calls": {
+    "seeact_turn0": 15,
+    "seeact_turn1": 15
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "S",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://arxiv.org/search/?query=recent+papers+in+Mathematics&searchtype=all&source=header&start=500"
+  }
+}

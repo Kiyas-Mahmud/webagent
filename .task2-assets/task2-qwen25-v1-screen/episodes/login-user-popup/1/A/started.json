@@ -1,0 +1,38 @@
+{
+  "block": {
+    "browser_reset_seed": 3085387016,
+    "eligible": true,
+    "goal": "Enter the username \"macie\" and the password \"5n5\" into the text fields and press login.",
+    "overlap": {
+      "goal_sha256": "9d99d2756e59d0a9af5a8ad1e5718abd55ccfc31ed17f0ce7dfd4b7ad98f8b54",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.login-user-popup",
+      "training_item_count": 1974
+    },
+    "repeat_id": 1,
+    "stage_reset_seed": 833668960718636296,
+    "task": "login-user-popup"
+  },
+  "episode_id": "login-user-popup-r1-A",
+  "settings": {
+    "actor_do_sample": false,
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "actor_max_new_tokens": 512,
+    "budget": {
+      "max_executor_requests": 30,
+      "max_model_calls": 102,
+      "seconds": 1800
+    },
+    "excluded_memory_tasks": [],
+    "max_agent_steps": 30,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "recovery_attempts_per_episode": 4,
+    "recovery_attempts_per_incident": 2,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "seed": 42
+  },
+  "system": "A"
+}

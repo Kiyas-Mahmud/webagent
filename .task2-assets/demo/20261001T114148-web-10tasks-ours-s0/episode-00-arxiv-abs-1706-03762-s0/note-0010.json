@@ -1,0 +1,46 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://arxiv.org/search",
+        "score": 1.609,
+        "text": "Search",
+        "visible": true
+      },
+      {
+        "href": "https://arxiv.org/search/advanced",
+        "score": 1.609,
+        "text": "Advanced search",
+        "visible": false
+      },
+      {
+        "href": "https://github.com/arXiv/arxiv-search/releases",
+        "score": 1.609,
+        "text": "Search v0.5.6 released 2020-02-24",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 1601,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search term...",
+        "visible": true
+      }
+    ],
+    "url": "https://arxiv.org/search/?query=&searchtype=all&abstracts=show&order=-announced_date_first&size=50"
+  },
+  "logged_signals": {
+    "outcome_label": "FAILURE"
+  },
+  "memory": [],
+  "p_failure": null,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <button> 'Search') did not make progress.\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search' -> https://arxiv.org/search\n  * 'Advanced search' -> https://arxiv.org/search/advanced (hidden)\n  * 'Search v0.5.6 released 2020-02-24' -> https://github.com/arXiv/arxiv-search/releases\n- This page has a search box ('Search term...').\n- Already done successfully, do not redo: click <a> 'Astrophysics'; click <a> 'Submit'; navigate https://arxiv.org/search.\nChoose your next action yourself from the current page."
+}

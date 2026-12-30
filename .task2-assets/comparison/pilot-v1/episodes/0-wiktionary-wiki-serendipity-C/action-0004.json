@@ -1,0 +1,64 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "ooui-php-1",
+      "name": "search",
+      "role": "combobox",
+      "title": "Search Wiktionary",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-3",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 5800,
+          "text": "serendipity"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to locate the word 'serendipity' on Wiktionary.",
+    "memory": "Search for 'serendipity' on Wiktionary resulted in no matches.",
+    "next_goal": "Re-plan the search strategy to ensure the word 'serendipity' is correctly entered and searched.",
+    "plan_update": [
+      "Re-enter the word 'serendipity' into the search bar",
+      "Click the search button to initiate the search"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'serendipity'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'serendipity'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "metadata": {
+        "input_x": 358.1484375,
+        "input_y": 194.640625
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0005",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 4,
+  "target": "5800",
+  "value": "serendipity"
+}

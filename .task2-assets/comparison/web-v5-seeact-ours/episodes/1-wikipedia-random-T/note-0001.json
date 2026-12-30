@@ -1,0 +1,48 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://en.wikipedia.org/wiki/Wikipedia:Community_portal",
+        "score": 10.598,
+        "text": "Community portal",
+        "visible": false
+      },
+      {
+        "href": "https://en.wikipedia.org/wiki/Portal:Current_events",
+        "score": 4.841,
+        "text": "Current events",
+        "visible": false
+      },
+      {
+        "href": "https://en.wikipedia.org/wiki/Wikipedia:Contents/Portals",
+        "score": 4.841,
+        "text": "Content portals",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3948,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wikipedia",
+        "visible": true
+      }
+    ],
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9509674906730652,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'parent_node: Main menu') did not make progress (learned confidence 0.95).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Community portal' -> https://en.wikipedia.org/wiki/Wikipedia:Community_portal (hidden)\n  * 'Current events' -> https://en.wikipedia.org/wiki/Portal:Current_events (hidden)\n  * 'Content portals' -> https://en.wikipedia.org/wiki/Wikipedia:Contents/Portals\n- This page has a search box ('Search Wikipedia').\n- Already done successfully, do not redo: type ''community portal'' into <input> 'aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Sea'.\nChoose your next action yourself from the current page."
+}

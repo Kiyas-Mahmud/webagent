@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "actor_context": {
+      "action_id": "a2",
+      "action_type": "CLICK",
+      "after_observation_id": "o3",
+      "before_observation_id": "o2",
+      "episode_id": "jquery-download-r1-C",
+      "execution_status": "executed",
+      "incident_id": "incident-0",
+      "target": "252",
+      "task_description": "Open the jQuery download page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "jquery-download-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-0",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          -4.393083095550537
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    }
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "jquery-download-r1-C",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "9a0bb60ea9574ed40db586554cdee54797ad02c73493d6c63ee27fac32ff43aa"
+    },
+    "before": {
+      "episode_id": "jquery-download-r1-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "9a0bb60ea9574ed40db586554cdee54797ad02c73493d6c63ee27fac32ff43aa"
+    },
+    "episode_id": "jquery-download-r1-C",
+    "execution_status": "executed",
+    "incident_id": "incident-0",
+    "phase": "recovery_assessment",
+    "target": "252",
+    "task_description": "Open the jQuery download page.",
+    "task_id": "web.jquery-download",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "jquery.com"
+  }
+}

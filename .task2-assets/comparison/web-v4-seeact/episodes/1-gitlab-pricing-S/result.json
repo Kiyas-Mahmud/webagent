@@ -1,0 +1,38 @@
+{
+  "agent_steps": 5,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the GitLab pricing page.",
+    "repeat_id": 1,
+    "task": "gitlab-pricing"
+  },
+  "completion": true,
+  "counters": {
+    "blocked_navigations": 0,
+    "executed": 2,
+    "executed_recoveries": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "no_action": 0,
+    "rejected": 3
+  },
+  "elapsed_seconds": 150.4676187499972,
+  "episode_id": "gitlab-pricing-r1-S",
+  "executor_requests": 5,
+  "model_calls": {
+    "seeact_turn0": 5,
+    "seeact_turn1": 5
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "S",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://about.gitlab.com/pricing/"
+  }
+}

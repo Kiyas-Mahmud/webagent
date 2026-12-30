@@ -1,0 +1,52 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Box_article_Eiffel_Tower&action=edit&redlink=1",
+        "score": 10.992,
+        "text": "Box article Eiffel Tower",
+        "visible": true
+      },
+      {
+        "href": "https://en.wikipedia.org/wiki/The_man_who_sold_the_Eiffel_Tower",
+        "score": 4.855,
+        "text": "The man who sold the Eiffel Tower",
+        "visible": true
+      },
+      {
+        "href": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "score": 4.855,
+        "text": "Eiffel Tower",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3515,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wikipedia",
+        "visible": true
+      },
+      {
+        "label": "Search Wikipedia",
+        "visible": true
+      }
+    ],
+    "url": "https://en.wikipedia.org/w/index.php?search=box+article+Eiffel+Tower&title=Special:Search&ns0=1"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9999284744262695,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (press Enter) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Box article Eiffel Tower' -> https://en.wikipedia.org/w/index.php?title=Box_article_Eiffel_Tower&action=edit&redlink=1\n  * 'The man who sold the Eiffel Tower' -> https://en.wikipedia.org/wiki/The_man_who_sold_the_Eiffel_Tower\n  * 'Eiffel Tower' -> https://en.wikipedia.org/wiki/Eiffel_Tower\n- This page has a search box ('Search Wikipedia').\n- This page has a search box ('Search Wikipedia').\n- Already done successfully, do not redo: type 'box article Eiffel Tower' into <input> 'aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Sea'.\nChoose your next action yourself from the current page."
+}

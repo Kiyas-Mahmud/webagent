@@ -1,0 +1,55 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {},
+    "tag": "div",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4267
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The search term 'black holes' has been entered into the search box.",
+    "memory": "The search term 'black holes' has been entered into the search box, and the search results are displayed.",
+    "next_goal": "Click on the link labeled 'Black hole' to open the corresponding Wikipedia article.",
+    "plan_update": [
+      "Click on the link labeled 'Black hole' to open the corresponding Wikipedia article."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked div \"Black hole\nCompact astronomica...\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 455.1484375,
+        "click_y": 373.953125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "4267",
+  "value": null
+}

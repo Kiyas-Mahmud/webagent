@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "/state-pension-age"
+    },
+    "tag": "a",
+    "text": "Check your State Pension age"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 3754
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked on the search button to initiate the search for 'state pension age'.",
+    "memory": "Visited the GOV.UK homepage and clicked the search button to initiate the search for 'state pension age'.",
+    "next_goal": "Click on the link titled 'Check your State Pension age' to proceed.",
+    "plan_update": [
+      "Click on the 'Check your State Pension age' link"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Check your State Pension age\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 286.0,
+        "click_y": 666.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "3754",
+  "value": null
+}

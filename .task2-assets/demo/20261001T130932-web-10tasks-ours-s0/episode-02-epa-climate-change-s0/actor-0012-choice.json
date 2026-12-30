@@ -1,0 +1,58 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the EPA page about climate change.\nFAILURE MONITOR: your last action (navigate https://www.epa.gov/climate-change) did not make progress (learned confidence 0.92).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'resources for educators' -> https://www.epa.gov/climate-change/climate-change-resources-educators-and-students\n  * 'Learn what you can do' -> https://www.epa.gov/climate-change/what-you-can-do-about-climate-change (hidden)\n  * 'Learn what EPA is doing' -> https://www.epa.gov/climate-change/what-epa-doing-about-climate-change\n- This page has a search box ('Search EPA.gov').\n- Already done successfully, do not redo: click <a> 'EPA Proposes Plan to Address Lauritzen Channel Contamination'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.epa.gov/climate-change/climate-change-resources-educators-and-students"
+        }
+      },
+      "label": "Open the link 'resources for educators' (https://www.epa.gov/climate-change/climate-change-resources-educators-and-students)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.epa.gov/climate-change/what-you-can-do-about-climate-change"
+        }
+      },
+      "label": "Open the link 'Learn what you can do' (https://www.epa.gov/climate-change/what-you-can-do-about-climate-change)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 3920,
+          "text": "climate change"
+        }
+      },
+      "label": "Search this site for 'climate change' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search"
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.epa.gov/climate-change/climate-change-resources-educators-and-students"
+      }
+    },
+    "label": "Open the link 'resources for educators' (https://www.epa.gov/climate-change/climate-change-resources-educators-and-students)"
+  },
+  "raw_response": "1"
+}

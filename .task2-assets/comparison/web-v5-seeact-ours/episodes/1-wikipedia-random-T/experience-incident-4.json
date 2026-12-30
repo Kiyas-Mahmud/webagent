@@ -1,0 +1,34 @@
+{
+  "incident_id": "incident-4",
+  "memory_id": "885379a3f9cc",
+  "record": {
+    "episode_id": "wikipedia-random-r1-T",
+    "failed_action": {
+      "action_type": "NAVIGATE",
+      "element": null,
+      "value": "https://en.wikipedia.org/wiki/Wikipedia:Community_portal"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-4",
+    "page_url": "https://en.wikipedia.org/wiki/Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {},
+          "tag": "input",
+          "text": "aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Search Wikipedia\" title=\"Search Wikipedia [alt-f]\""
+        },
+        "value": "community portal"
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the Wikipedia community portal page."
+  },
+  "resolved": true,
+  "store_probability": 0.6893982291221619,
+  "store_size": 77,
+  "stored": true
+}

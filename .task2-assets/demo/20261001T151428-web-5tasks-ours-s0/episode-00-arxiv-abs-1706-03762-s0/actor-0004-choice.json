@@ -1,0 +1,43 @@
+{
+  "chosen": 3,
+  "context": "Task: Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.\nThe search was submitted. These links on the results page match the task words.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/search/?"
+        }
+      },
+      "label": "Open the link 'Search in all archives.' (https://arxiv.org/search/?)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/search"
+        }
+      },
+      "label": "Open the link 'Search' (https://arxiv.org/search)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/search/advanced"
+        }
+      },
+      "label": "Open the link 'Advanced search' (https://arxiv.org/search/advanced)"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://arxiv.org/search/advanced"
+      }
+    },
+    "label": "Open the link 'Advanced search' (https://arxiv.org/search/advanced)"
+  },
+  "raw_response": "3"
+}

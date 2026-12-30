@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a13",
+    "actor_context": {
+      "action_id": "a13",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o14",
+      "before_observation_id": "o13",
+      "episode_id": "wikipedia-wiki-black-hole-r1-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Use the search box to open the Wikipedia article about black holes.",
+      "value": "https://en.wikipedia.org/w/index.php?title=Box_article_black_holes&action=edit&redlink=1"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-wiki-black-hole-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.33434903621673584,
+      "SUCCESS": 0.6656509637832642
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.590671181678772,
+          -1.5067161321640015,
+          0.643135666847229,
+          0.2883540391921997
+        ]
+      ],
+      "outcome": [
+        [
+          0.26269295811653137,
+          -0.4258870780467987
+        ]
+      ],
+      "recovery": [
+        [
+          -3.2399187088012695,
+          -1.0430618524551392,
+          -0.7059028148651123,
+          0.5958129167556763,
+          1.1620070934295654,
+          -1.2007527351379395
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a13",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "wikipedia-wiki-black-hole-r1-T",
+      "image": "images/0014.png",
+      "observation_id": "o14",
+      "sequence": 14,
+      "sha256": "f7f614f271f3abfe7ab79f5fca88763bd1271c20df7230c333647a460df51fb7"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-black-hole-r1-T",
+      "image": "images/0013.png",
+      "observation_id": "o13",
+      "sequence": 13,
+      "sha256": "cc355c7e8a3aff276094bbe830b14af7cd3a7dd1922c66534953d8e4d2015ca7"
+    },
+    "episode_id": "wikipedia-wiki-black-hole-r1-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Use the search box to open the Wikipedia article about black holes.",
+    "task_id": "web.wikipedia-wiki-black-hole",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://en.wikipedia.org/w/index.php?title=Box_article_black_holes&action=edit&redlink=1",
+    "website_domain": "wikipedia.org"
+  }
+}

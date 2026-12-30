@@ -1,0 +1,15 @@
+{
+  "task": [
+    "Open the TED page that lists talks."
+  ],
+  "website": "https://www.ted.com/",
+  "num_step": 5,
+  "action_history": [
+    "[button type=\"button\"] parent_node: Type to search aria-label=\"Type to search\" -> CLICK",
+    "[input type=\"search\"] parent_node: Type to search aria-label=\"Type to search\" placeholder=\"Type to search\" -> TYPE: talks",
+    "PRESS ENTER",
+    "GOTO: https://www.ted.com/talks",
+    "[input type=\"search\"] parent_node: Search for a talk placeholder=\"Search for a talk\" -> TYPE: talks"
+  ],
+  "blocked_navigations": 0
+}

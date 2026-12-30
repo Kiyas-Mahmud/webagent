@@ -1,0 +1,97 @@
+[
+  {
+    "action_generation": "The goal is to find the page for checking UK bank holidays on GOV.UK. The first step is to interact with the search bar to enter a query related to bank holidays. The search bar is clearly visible and accessible.\n\nAction: TYPE \"UK bank holidays\" into the search bar and then PRESS ENTER.",
+    "action_grounding": "ELEMENT: K\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.371,
+        0.896
+      ],
+      "description": "Search",
+      "tag_with_role": "label",
+      "box_raw": [
+        160,
+        632.53125,
+        630,
+        25
+      ],
+      "box": [
+        160,
+        632.53125,
+        790,
+        657.53125
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=194'>",
+      "tag": "label",
+      "idx": 10,
+      "option": "K"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Scroll to the top and search this site for 'bank holidays'",
+    "element": null,
+    "action": "PRESS HOME",
+    "value": "None"
+  },
+  {
+    "action_generation": "ACTION: TYPE\nVALUE: bank holidays\nLOCATION: The search box located at the bottom left of the screen.\nOPERATION: Type 'bank holidays' into the search box.",
+    "action_grounding": "ELEMENT: K\nACTION: TYPE\nVALUE: bank holidays",
+    "element": {
+      "center_point": [
+        0.371,
+        0.893
+      ],
+      "description": "Search",
+      "tag_with_role": "label",
+      "box_raw": [
+        160,
+        630.53125,
+        630,
+        25
+      ],
+      "box": [
+        160,
+        630.53125,
+        790,
+        655.53125
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=196'>",
+      "tag": "label",
+      "idx": 10,
+      "option": "K"
+    },
+    "action": "TYPE",
+    "value": "bank holidays"
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET: The search bar located at the bottom left of the screen.",
+    "action_grounding": "ACTION: CLICK\nTARGET: The search bar located at the bottom left of the screen.",
+    "element": null,
+    "action": "CLICK",
+    "value": ""
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET: The search bar located at the bottom left of the screen.",
+    "action_grounding": "ACTION: CLICK\nTARGET: The search bar located at the bottom left of the screen.",
+    "element": null,
+    "action": "CLICK",
+    "value": ""
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET: Search input field\nOPERATION: Click on the search input field to prepare for typing the query \"UK bank holidays\".",
+    "action_grounding": "ACTION: CLICK\nTARGET: Search input field\nVALUE: None",
+    "element": null,
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET: Search bar located at the bottom left of the screen\nOPERATION: Click on the search bar to prepare for entering the query \"UK bank holidays\".",
+    "action_grounding": "ACTION: CLICK\nTARGET: Search bar located at the bottom left of the screen\nVALUE: None",
+    "element": null,
+    "action": "CLICK",
+    "value": "None"
+  }
+]

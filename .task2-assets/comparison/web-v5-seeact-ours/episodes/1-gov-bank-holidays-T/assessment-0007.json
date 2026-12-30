@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a7",
+    "actor_context": {
+      "action_id": "a7",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o8",
+      "before_observation_id": "o7",
+      "episode_id": "gov-bank-holidays-r1-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "value": "https://www.gov.uk/bank-holidays"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "gov-bank-holidays-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9486280679702759,
+      "SUCCESS": 0.051371969282627106
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.1322133541107178,
+          -1.2304582595825195,
+          1.9097329378128052,
+          0.6017932295799255
+        ]
+      ],
+      "outcome": [
+        [
+          -1.7834020853042603,
+          1.1325219869613647
+        ]
+      ],
+      "recovery": [
+        [
+          -5.123063087463379,
+          -0.5985714197158813,
+          -0.5130606889724731,
+          -0.7418060302734375,
+          1.8185116052627563,
+          -1.0657939910888672
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a7",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "gov-bank-holidays-r1-T",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "97bb6d33b7f86041794545931d833afcf9adbab335ce131e3ece001fc59d38a5"
+    },
+    "before": {
+      "episode_id": "gov-bank-holidays-r1-T",
+      "image": "images/0007.png",
+      "observation_id": "o7",
+      "sequence": 7,
+      "sha256": "c08904790935b822525b2c9723f9b7ac39798355808d268d990a51a0b5e88903"
+    },
+    "episode_id": "gov-bank-holidays-r1-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Use GOV.UK to find the page for checking the UK bank holidays.",
+    "task_id": "web.gov-bank-holidays",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://www.gov.uk/bank-holidays",
+    "website_domain": "www.gov.uk"
+  }
+}

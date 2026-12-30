@@ -1,0 +1,40 @@
+{
+  "chosen": 4,
+  "context": "Task: Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.\nFAILURE MONITOR: your last action (click <button> 'Accept additional cookies') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Getting your first adult passport' -> https://www.gov.uk/apply-first-adult-passport\n  * 'News' -> https://www.gov.uk/search/news-and-communications (hidden)\n  * 'Guidance and regulation' -> https://www.gov.uk/search/guidance-and-regulation (hidden)\n- Already done successfully, do not redo: navigate https://www.gov.uk/apply-renew-passport.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Getting your first adult passport' (https://www.gov.uk/apply-first-adult-passport)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/apply-first-adult-passport"
+      }
+    },
+    {
+      "label": "Open the link 'News' (https://www.gov.uk/search/news-and-communications)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/search/news-and-communications"
+      }
+    },
+    {
+      "label": "Open the link 'Guidance and regulation' (https://www.gov.uk/search/guidance-and-regulation)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/search/guidance-and-regulation"
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Go back to the previous page",
+    "seeact": {
+      "action": "GO BACK"
+    }
+  },
+  "raw_response": "4"
+}

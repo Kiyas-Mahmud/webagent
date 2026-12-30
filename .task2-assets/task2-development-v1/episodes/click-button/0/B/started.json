@@ -1,0 +1,37 @@
+{
+  "block": {
+    "browser_reset_seed": 3271357024,
+    "eligible": true,
+    "goal": "Click on the \"cancel\" button.",
+    "overlap": {
+      "goal_sha256": "1f54bda2cf68fc893cdaafcf59ffbd8dec5b25b96585795d4fcd12bc618e7592",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-button",
+      "training_item_count": 1974
+    },
+    "repeat_id": 0,
+    "stage_reset_seed": 10688854962156139104,
+    "task": "click-button"
+  },
+  "episode_id": "click-button-r0-B",
+  "settings": {
+    "actor_do_sample": false,
+    "actor_max_new_tokens": 512,
+    "budget": {
+      "max_executor_requests": 30,
+      "max_model_calls": 102,
+      "seconds": 600
+    },
+    "excluded_memory_tasks": [],
+    "max_agent_steps": 30,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "recovery_attempts_per_episode": 4,
+    "recovery_attempts_per_incident": 2,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "seed": 42
+  },
+  "system": "B"
+}

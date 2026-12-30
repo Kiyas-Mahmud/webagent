@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a7",
+    "actor_context": {
+      "action_id": "a7",
+      "action_type": "TYPE",
+      "after_observation_id": "o8",
+      "before_observation_id": "o7",
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+      "execution_status": "executed",
+      "incident_id": "incident-6",
+      "target": "input type=\"search\"|parent_node: search name=\"keys\"",
+      "task_description": "Open the page listing the EU countries.",
+      "value": "listing countries"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-6",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          5.9741692543029785
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a7",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "4dfbaf6e248b73b13b395be38fb8b8d44148c8e942cdee125928c094c25cf526"
+    },
+    "before": {
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+      "image": "images/0007.png",
+      "observation_id": "o7",
+      "sequence": 7,
+      "sha256": "bfa4cfa90014389b1f19b39acc53aad29563786154a1cf6317ab9c44cf6c8b6c"
+    },
+    "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+    "execution_status": "executed",
+    "incident_id": "incident-6",
+    "phase": "recovery_assessment",
+    "target": "input type=\"search\"|parent_node: search name=\"keys\"",
+    "task_description": "Open the page listing the EU countries.",
+    "task_id": "web.europa-principles-countries-history-eu-countrie",
+    "terminated": false,
+    "truncated": false,
+    "value": "listing countries",
+    "website_domain": "europa.eu"
+  }
+}

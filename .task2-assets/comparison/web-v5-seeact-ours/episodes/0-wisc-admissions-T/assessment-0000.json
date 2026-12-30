@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "wisc-admissions-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "a|admissions & aid",
+      "task_description": "Open the University of Wisconsin-Madison admissions page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wisc-admissions-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.31744876503944397,
+      "SUCCESS": 0.6825512647628784
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.2859679162502289,
+          -1.10248601436615,
+          0.18628282845020294,
+          0.005341466516256332
+        ]
+      ],
+      "outcome": [
+        [
+          0.407539427280426,
+          -0.35798174142837524
+        ]
+      ],
+      "recovery": [
+        [
+          -2.6879642009735107,
+          -0.8355305194854736,
+          -0.8288096189498901,
+          0.8453603982925415,
+          0.8293365240097046,
+          -1.1899020671844482
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "BACKTRACK"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wisc-admissions-r0-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "f52a9bbe04414e5d676a0f4d88ac18d026d812dc83c8987fc7867a8ed8712819"
+    },
+    "before": {
+      "episode_id": "wisc-admissions-r0-T",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "7c3f60a1e662697363fceea2c771678bfc381dd65f8bdbca5251740338fe9ccb"
+    },
+    "episode_id": "wisc-admissions-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "a|admissions & aid",
+    "task_description": "Open the University of Wisconsin-Madison admissions page.",
+    "task_id": "web.wisc-admissions",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wisc.edu"
+  }
+}

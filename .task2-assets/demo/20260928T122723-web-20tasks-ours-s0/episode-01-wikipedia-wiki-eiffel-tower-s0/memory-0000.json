@@ -1,0 +1,66 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "2a8d4487ca57",
+      "similarity": 0.843827486038208
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "aec780f5af61",
+      "similarity": 0.4436534643173218
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "TYPE",
+        "element": {
+          "attributes": {
+            "aria-label": "Search Wikipedia",
+            "id": "searchInput",
+            "name": "search",
+            "placeholder": "Search Wikipedia",
+            "title": "Search Wikipedia [alt-f]",
+            "type": "search"
+          },
+          "tag": "input",
+          "text": "Search Wikipedia"
+        },
+        "value": "Alan Turing"
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {},
+            "tag": "div",
+            "text": ""
+          },
+          "value": "Alan Turing"
+        },
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {},
+            "tag": "div",
+            "text": ""
+          },
+          "value": "Alan Turing"
+        }
+      ],
+      "similarity": 0.844,
+      "suggested_strategy": "ALTERNATIVE_TARGET"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.999803364276886,
+  "store_size": 2,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

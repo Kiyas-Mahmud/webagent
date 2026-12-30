@@ -1,0 +1,39 @@
+{
+  "incident_id": "incident-10",
+  "memory_id": "22c16647741e",
+  "record": {
+    "episode_id": "epa-climate-change-r1-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "id": "search-box",
+          "name": "querytext",
+          "placeholder": "Search EPA.gov",
+          "type": "search"
+        },
+        "tag": "input",
+        "text": "Search"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-10",
+    "page_url": "https://www.epa.gov/",
+    "recovery_attempts": [
+      {
+        "action_type": "SCROLL",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "{\"down\": true, \"pages\": 1.0}"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the EPA page about climate change."
+  },
+  "resolved": true,
+  "store_probability": 0.8214942216873169,
+  "store_size": 10,
+  "stored": true
+}

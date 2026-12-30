@@ -1,0 +1,44 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "e926d9f9a4e1",
+  "record": {
+    "episode_id": "wiktionary-wiki-serendipity-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "div",
+        "text": ""
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-1",
+    "page_url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {},
+          "tag": "div",
+          "text": ""
+        },
+        "value": null
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Look up the word \"serendipity\" on Wiktionary."
+  },
+  "resolved": false,
+  "store_probability": 0.7287777662277222,
+  "store_size": 1,
+  "stored": true
+}

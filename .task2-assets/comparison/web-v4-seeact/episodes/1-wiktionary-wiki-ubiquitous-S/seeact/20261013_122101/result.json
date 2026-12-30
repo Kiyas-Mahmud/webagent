@@ -1,0 +1,14 @@
+{
+  "task": [
+    "Look up the word \"ubiquitous\" on Wiktionary."
+  ],
+  "website": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page",
+  "num_step": 4,
+  "action_history": [
+    "[input type=\"search\"] aria-label=\"Search Wiktionary\" name=\"search\" placeholder=\"Search Wiktionary\" title=\"Search Wiktionary [alt-f]\" -> CLICK",
+    "[input role=\"combobox\" type=\"search\"] aria-label=\"Search Wiktionary\" name=\"search\" placeholder=\"Search Wiktionary\" title=\"Search Wiktionary [alt-f]\" -> TYPE: ubiquitous",
+    "Failed to perform CLICK on ubiquitous with value 'None': Locator.click: Timeout 2000ms exceeded.\nCall log:\nwaiting for locator(\"a\").nth(13)\n  -   locator resolved to <a class=\"cdx-menu-item__content\" href=\"https://en.\u2026>\u2026</a>\n  - attempting click action\n  -   waiting for element to be visible, enabled and stable\n  -   element is visible, enabled and stable\n  -   scrolling into view if needed\n  -   done scrolling\n  -   performing click action\n",
+    "[form] Search -> CLICK"
+  ],
+  "blocked_navigations": 0
+}

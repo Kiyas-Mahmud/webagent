@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a4",
+    "actor_context": {
+      "action_id": "a4",
+      "action_type": "SCROLL",
+      "after_observation_id": "o5",
+      "before_observation_id": "o4",
+      "episode_id": "cpanel-pricing-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the cPanel pricing page.",
+      "value": "{\"down\": true, \"pages\": 0.72}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "cpanel-pricing-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.26802578568458557,
+      "SUCCESS": 0.7319742441177368
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.7106238603591919,
+          -2.0211617946624756,
+          0.8943817615509033,
+          0.5277670621871948
+        ]
+      ],
+      "outcome": [
+        [
+          0.45496049523353577,
+          -0.5497016310691833
+        ]
+      ],
+      "recovery": [
+        [
+          -5.127102851867676,
+          -0.6257163882255554,
+          -1.0824947357177734,
+          -0.027465976774692535,
+          1.6262935400009155,
+          -1.0761656761169434
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a4",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "cpanel-pricing-r0-C",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "6a4b32c85166c42f22ff09fd2282eb99f8c035373a2b5097cb765e8b658a773b"
+    },
+    "before": {
+      "episode_id": "cpanel-pricing-r0-C",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "60ca0f25cc2e55941126c517397d80b6e366d260bb685b28c1b39d0fcd8e3902"
+    },
+    "episode_id": "cpanel-pricing-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the cPanel pricing page.",
+    "task_id": "web.cpanel-pricing",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 0.72}",
+    "website_domain": "cpanel.net"
+  }
+}

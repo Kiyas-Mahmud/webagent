@@ -1,0 +1,58 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "/search",
+      "role": "button"
+    },
+    "tag": "a",
+    "text": "\uf002 SEARCH"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 2280
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked on the 'Admissions' link in the main navigation menu.",
+    "memory": "Visited the Yale homepage and clicked on the 'Admissions' link.",
+    "next_goal": "Locate the specific section of the Yale admissions page.",
+    "plan_update": [
+      "Click on the 'Admissions' link in the main navigation menu."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a role=button \"Search\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 959.25,
+        "click_y": 115.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "2280",
+  "value": null
+}

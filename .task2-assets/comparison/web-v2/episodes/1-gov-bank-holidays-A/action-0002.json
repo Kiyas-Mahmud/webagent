@@ -1,0 +1,55 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "search-main-cd90dfe0__option--3",
+      "role": "option"
+    },
+    "tag": "li",
+    "text": "bank holidays 2026"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 1991
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Typed 'bank holidays' into the search bar.",
+    "memory": "Typed 'bank holidays' into the search bar on the GOV.UK homepage.",
+    "next_goal": "Click on the search suggestion for 'bank holidays' to proceed.",
+    "plan_update": [
+      "Type 'bank holidays' into the search bar"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked li role=option \"bank holidays\n 2026\" id=search-main-cd90dfe0",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "1991",
+  "value": null
+}

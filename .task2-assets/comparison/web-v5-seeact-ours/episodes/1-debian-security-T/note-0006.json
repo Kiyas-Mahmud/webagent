@@ -1,0 +1,43 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://lists.debian.org/debian-security-announce/",
+        "score": 0.7,
+        "text": "debian-security-announce",
+        "visible": true
+      },
+      {
+        "href": "https://www.debian.org/security/cve-compatibility",
+        "score": 0.7,
+        "text": "CVE-Compatible",
+        "visible": true
+      },
+      {
+        "href": "https://www.debian.org/security/oval/",
+        "score": 0.7,
+        "text": "publishes",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": false,
+      "page_h": 9423,
+      "scroll_y": 544,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "url": "https://www.debian.org/security/index.en.html#keeping-secure"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.999538779258728,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'Recent Advisories') did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'debian-security-announce' -> https://lists.debian.org/debian-security-announce/\n  * 'CVE-Compatible' -> https://www.debian.org/security/cve-compatibility\n  * 'publishes' -> https://www.debian.org/security/oval/\n- Already done successfully, do not redo: type 'security' into <input> 'parent_node: Search for: name=\"q\"'; navigate https://www.debian.org/security/index.en.html; click <a> 'Keeping your Debian System secure'.\nChoose your next action yourself from the current page."
+}

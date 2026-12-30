@@ -1,0 +1,34 @@
+{
+  "incident_id": "incident-6",
+  "memory_id": "5e4dd7ea219c",
+  "record": {
+    "episode_id": "debian-security-r1-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "a",
+        "text": "Recent Advisories"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-6",
+    "page_url": "https://www.debian.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://lists.debian.org/debian-security-announce/"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the Debian security information page."
+  },
+  "resolved": true,
+  "store_probability": 0.7890447974205017,
+  "store_size": 45,
+  "stored": true
+}

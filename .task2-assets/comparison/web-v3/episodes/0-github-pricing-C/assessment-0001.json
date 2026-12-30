@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "github-pricing-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the GitHub pricing page.",
+      "value": "https://github.com/pricing"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "github-pricing-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9937273263931274,
+      "SUCCESS": 0.006272666156291962
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -3.0587375164031982,
+          1.5912611484527588,
+          -1.8998396396636963,
+          1.0861245393753052
+        ]
+      ],
+      "outcome": [
+        [
+          -2.4961917400360107,
+          2.5690696239471436
+        ]
+      ],
+      "recovery": [
+        [
+          -6.42763614654541,
+          -1.6006425619125366,
+          2.745086193084717,
+          -1.0896369218826294,
+          -0.06242918595671654,
+          -1.6092313528060913
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "github-pricing-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "48053f9d1affa5a59983b70f5f06f8c54d92822e515aeeb89c87c748e7acc71a"
+    },
+    "before": {
+      "episode_id": "github-pricing-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "53dda7f61d14042f68fb2db94b3278d6b871d9b94c4f2b4757a7eaee46ab976b"
+    },
+    "episode_id": "github-pricing-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the GitHub pricing page.",
+    "task_id": "web.github-pricing",
+    "terminated": true,
+    "truncated": false,
+    "value": "https://github.com/pricing",
+    "website_domain": "github.com"
+  }
+}

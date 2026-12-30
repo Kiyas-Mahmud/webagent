@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/campaign.py", line 164, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/campaign.py", line 160, in main
+    if args.command=='freeze':freeze(args.out,args.phase,args.development)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/campaign.py", line 43, in freeze
+    from web_agent.memory.miniwob_overlap import MiniWoBOverlapAudit
+  File "/home/aiub/kiyas/webagent/src/web_agent/memory/__init__.py", line 3, in <module>
+    from web_agent.memory.builder import MemoryBuildError, build_frozen_store
+  File "/home/aiub/kiyas/webagent/src/web_agent/memory/builder.py", line 13, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

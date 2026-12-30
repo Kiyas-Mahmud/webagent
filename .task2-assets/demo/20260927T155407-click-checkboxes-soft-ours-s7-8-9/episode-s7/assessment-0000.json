@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "click-checkboxes-soft-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "58",
+      "task_description": "Select words similar to plump, pig, favor, end and click Submit.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "click-checkboxes-soft-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9743771553039551,
+      "SUCCESS": 0.025622811168432236
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.812029480934143,
+          1.0364885330200195,
+          0.07464760541915894,
+          0.04144233837723732
+        ]
+      ],
+      "outcome": [
+        [
+          -1.5811891555786133,
+          2.05712628364563
+        ]
+      ],
+      "recovery": [
+        [
+          -4.562702178955078,
+          -1.1850416660308838,
+          0.5416419506072998,
+          -0.7214697599411011,
+          0.5714389085769653,
+          -1.426119327545166
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "click-checkboxes-soft-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "3ca10e84ca14d80ebbe48e4a603ea40d83549469349d4c52c322541db94b395c"
+    },
+    "before": {
+      "episode_id": "click-checkboxes-soft-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "e10fde7f17cda9359569c9e1513b04c3bb595a35bf6c85e59b2b3a89745d2dfa"
+    },
+    "episode_id": "click-checkboxes-soft-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "58",
+    "task_description": "Select words similar to plump, pig, favor, end and click Submit.",
+    "task_id": "miniwob.click-checkboxes-soft",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

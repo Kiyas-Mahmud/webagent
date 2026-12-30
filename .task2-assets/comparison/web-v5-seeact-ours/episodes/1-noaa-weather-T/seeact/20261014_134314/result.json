@@ -1,0 +1,13 @@
+{
+  "task": [
+    "Open the NOAA page about weather."
+  ],
+  "website": "https://www.noaa.gov/",
+  "num_step": 3,
+  "action_history": [
+    "[input type=\"text\"] parent_node: Enter Search Terms aria-label=\"Enter Search Terms\" name=\"query\" placeholder=\"Search NOAA sites\" -> CLICK",
+    "GOTO: https://www.noaa.gov/weather",
+    "[a] National Oceanic and Atmospheric Administration -> CLICK"
+  ],
+  "blocked_navigations": 0
+}

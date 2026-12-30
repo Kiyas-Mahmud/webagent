@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a5",
+    "actor_context": {
+      "action_id": "a5",
+      "action_type": "CLICK",
+      "after_observation_id": "o6",
+      "before_observation_id": "o5",
+      "episode_id": "click-checkboxes-soft-r1-C",
+      "execution_status": "executed",
+      "incident_id": "incident-3",
+      "target": "6",
+      "task_description": "Select words similar to quiet, launch, unusual, dumb and click Submit.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "click-checkboxes-soft-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-3",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          -3.592836856842041
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    }
+  },
+  "transition": {
+    "action_id": "a5",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "click-checkboxes-soft-r1-C",
+      "image": "images/0006.png",
+      "observation_id": "o6",
+      "sequence": 6,
+      "sha256": "84fd6e0c9b7f0086a257b0e451d6757cd0422983949c3f84d60ce9b97ca0adc8"
+    },
+    "before": {
+      "episode_id": "click-checkboxes-soft-r1-C",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "84fd6e0c9b7f0086a257b0e451d6757cd0422983949c3f84d60ce9b97ca0adc8"
+    },
+    "episode_id": "click-checkboxes-soft-r1-C",
+    "execution_status": "executed",
+    "incident_id": "incident-3",
+    "phase": "recovery_assessment",
+    "target": "6",
+    "task_description": "Select words similar to quiet, launch, unusual, dumb and click Submit.",
+    "task_id": "miniwob.click-checkboxes-soft",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

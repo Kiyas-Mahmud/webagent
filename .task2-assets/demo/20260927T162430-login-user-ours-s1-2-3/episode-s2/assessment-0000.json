@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "TYPE",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "login-user-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "43",
+      "task_description": "Enter the username \"cierra\" and the password \"CA9\" into the text fields and press login.",
+      "value": "cierra"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "login-user-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9167941808700562,
+      "SUCCESS": 0.08320585638284683
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.3076545000076294,
+          1.1197150945663452,
+          -0.09300941228866577,
+          0.18113894760608673
+        ]
+      ],
+      "outcome": [
+        [
+          -1.0324259996414185,
+          1.3671391010284424
+        ]
+      ],
+      "recovery": [
+        [
+          -3.913053274154663,
+          -1.1536422967910767,
+          0.788881242275238,
+          -1.316382646560669,
+          1.1531866788864136,
+          -1.4691345691680908
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "login-user-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "7cb0430d5aee66b9094d577b4618a0608410496f505787ec7b6a14838fd6f662"
+    },
+    "before": {
+      "episode_id": "login-user-r1-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "0e31b635338b6a77849a1bfa3a6e9ea99408ca8ea2678080757f3cabd42f3e6a"
+    },
+    "episode_id": "login-user-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "43",
+    "task_description": "Enter the username \"cierra\" and the password \"CA9\" into the text fields and press login.",
+    "task_id": "miniwob.login-user",
+    "terminated": false,
+    "truncated": false,
+    "value": "cierra",
+    "website_domain": "miniwob.local"
+  }
+}

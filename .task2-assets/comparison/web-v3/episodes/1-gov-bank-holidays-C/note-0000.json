@@ -1,0 +1,68 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "keywords",
+      "submit": "Search GOV.UK",
+      "value": ""
+    },
+    "goal_links": [],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4874,
+      "scroll_y": 2,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "keywords",
+        "visible": true
+      }
+    ],
+    "url": "https://www.gov.uk/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "TYPE",
+        "element": {
+          "attributes": {},
+          "tag": "div",
+          "text": ""
+        },
+        "value": ""
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {
+              "id": "search-main-ee277986",
+              "name": "keywords",
+              "role": "combobox",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search"
+          },
+          "value": "bank holidays"
+        }
+      ],
+      "similarity": 0.999,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "p_failure": 0.9503803253173828,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (type '' into <div>) did not make progress (learned confidence 0.95).\n- Repeating exactly that action will be blocked.\n- The text you typed was empty.\n- This page has a search box ('keywords').\n- Earlier on this page: type '' into <div> failed; then tried: type 'bank holidays' into <input> 'Search' -> SUCCESS (resolved).\nChoose your next action yourself from the current page."
+}

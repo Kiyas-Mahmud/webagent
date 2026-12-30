@@ -1,0 +1,92 @@
+[
+  {
+    "action_generation": "The goal is to open the page listing the EU countries. Given the current screen, the most logical next step would be to interact with the 'Principles, countries, history' dropdown menu to explore further options related to EU countries.\n\nAction: CLICK on the 'Principles, countries, history' dropdown menu.",
+    "action_grounding": "ELEMENT: M\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.155,
+        0.222
+      ],
+      "description": "Principles, countries, history",
+      "tag_with_role": "a",
+      "box_raw": [
+        92.6875,
+        132,
+        211.1875,
+        56
+      ],
+      "box": [
+        92.6875,
+        132,
+        303.875,
+        188
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://european-union.europa.eu/principles-countries-history/eu-countries_en#header_countries_list'> selector='a >> nth=35'>",
+      "tag": "a",
+      "idx": 12,
+      "option": "M"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The goal is to open the page listing the EU countries. The relevant section is labeled \"EU countries\" under the \"Principles, countries, history\" heading. The next logical step is to click on this link to proceed towards the desired page.\n\nAction: CLICK on the \"EU countries\" link.",
+    "action_grounding": "ELEMENT: AO\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.729,
+        0.727
+      ],
+      "description": "EU countries",
+      "tag_with_role": "a",
+      "box_raw": [
+        864,
+        510,
+        137.390625,
+        27
+      ],
+      "box": [
+        864,
+        510,
+        1001.390625,
+        537
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://european-union.europa.eu/principles-countries-history/eu-countries_en#header_countries_list'> selector='a >> nth=91'>",
+      "tag": "a",
+      "idx": 40,
+      "option": "AO"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The goal is to view the list of EU countries. The webpage currently displays a map and a filter section. To proceed, I need to interact with the filter section to view the list of countries.\n\nAction: CLICK on the 'The 27 countries of the European Union' dropdown filter.",
+    "action_grounding": "ELEMENT: AR\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.818,
+        0.745
+      ],
+      "description": "The 27 countries of the European Union",
+      "tag_with_role": "a",
+      "box_raw": [
+        880,
+        501,
+        335,
+        71.1875
+      ],
+      "box": [
+        880,
+        501,
+        1215,
+        572.1875
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://european-union.europa.eu/principles-countries-history/eu-countries_en#header_countries_list'> selector='a >> nth=92'>",
+      "tag": "a",
+      "idx": 43,
+      "option": "AR"
+    },
+    "action": "CLICK",
+    "value": "None"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the EPA page about how to recycle (recycling basics).\nFAILURE MONITOR: your last action (click <input> 'parent_node: Search name=\"querytext\" placeholder=\"Search EPA') did not make progress (learned confidence 0.98).\n- Repeating exactly that action will be blocked.\n- This page has a search box ('Search EPA.gov').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Search this site for 'how recycle recycling basics' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "F",
+        "value": "how recycle recycling basics"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'how recycle recycling basics' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "F",
+      "value": "how recycle recycling basics"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "1"
+}

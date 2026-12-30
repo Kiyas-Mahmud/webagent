@@ -1,0 +1,84 @@
+{
+  "chosen": 4,
+  "context": "Task: Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.\nFAILURE MONITOR: your last action (click <span>) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Check your State Pension age' -> https://www.gov.uk/state-pension-age\n  * 'Check your State Pension forecast' -> https://www.gov.uk/check-state-pension\n  * 'Working, jobs and pensions' -> https://www.gov.uk/browse/working (hidden)\n- This page has a search box ('keywords').\n- Earlier on this page: click <span> failed; then tried: type 'renew passport' into <input> 'Search' -> FAILURE; press Enter -> FAILURE (not resolved).\n- Already done successfully, do not redo: type 'state pension age' into <div>.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.gov.uk/state-pension-age"
+        }
+      },
+      "label": "Open the link 'Check your State Pension age' (https://www.gov.uk/state-pension-age)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.gov.uk/check-state-pension"
+        }
+      },
+      "label": "Open the link 'Check your State Pension forecast' (https://www.gov.uk/check-state-pension)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.gov.uk/browse/working"
+        }
+      },
+      "label": "Open the link 'Working, jobs and pensions' (https://www.gov.uk/browse/working)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 23,
+          "text": "state pension age"
+        }
+      },
+      "label": "Search this site for 'state pension age' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit 'state pension age'"
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 23,
+        "text": "state pension age"
+      }
+    },
+    "label": "Search this site for 'state pension age' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

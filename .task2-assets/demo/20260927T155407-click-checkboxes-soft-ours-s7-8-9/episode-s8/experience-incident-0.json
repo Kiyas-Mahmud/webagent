@@ -1,0 +1,57 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "72d25714e151",
+  "record": {
+    "episode_id": "click-checkboxes-soft-r1-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "id": "ch4",
+          "type": "checkbox"
+        },
+        "tag": "input",
+        "text": "launch"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "http://127.0.0.1:44771/miniwob/click-checkboxes-soft.html",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "ch0",
+            "type": "checkbox"
+          },
+          "tag": "input",
+          "text": "unusual"
+        },
+        "value": null
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "ch0",
+            "type": "checkbox"
+          },
+          "tag": "input",
+          "text": "unusual"
+        },
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Select words similar to quiet, launch, unusual, dumb and click Submit."
+  },
+  "resolved": false,
+  "store_probability": 0.9509415030479431,
+  "store_size": 3,
+  "stored": true
+}

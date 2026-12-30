@@ -1,0 +1,64 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the TED page that lists talks.\nFAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'TED TalksBrowse the library of TED talks and speakers' -> https://www.ted.com/talks (hidden)\n  * 'TED Playlists100+ collections of TED Talks, for curious minds' -> https://www.ted.com/playlists (hidden)\n  * 'TEDx TalksTalks from independently organized local events' -> https://www.ted.com/watch/tedx-talks (hidden)\n- This page has a search box ('Type to search').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ted.com/talks"
+        }
+      },
+      "label": "Open the link 'TED TalksBrowse the library of TED talks and speakers' (https://www.ted.com/talks)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ted.com/playlists"
+        }
+      },
+      "label": "Open the link 'TED Playlists100+ collections of TED Talks, for curious minds' (https://www.ted.com/playlists)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ted.com/watch/tedx-talks"
+        }
+      },
+      "label": "Open the link 'TEDx TalksTalks from independently organized local events' (https://www.ted.com/watch/tedx-talks)"
+    },
+    {
+      "action": {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      },
+      "label": "Scroll to the top and search this site for 'talks'",
+      "then": {
+        "resolve": "search"
+      }
+    },
+    {
+      "action": {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      },
+      "label": "Scroll back to the top of the page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.ted.com/talks"
+      }
+    },
+    "label": "Open the link 'TED TalksBrowse the library of TED talks and speakers' (https://www.ted.com/talks)"
+  },
+  "raw_response": "1"
+}

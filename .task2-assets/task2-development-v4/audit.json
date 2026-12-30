@@ -1,0 +1,78 @@
+{
+  "claim_scope": "Native Browser Use configured with local InternVL; package effects on fixed MiniWoB families; no claim of four isolated pillar gains",
+  "contrasts": [
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "contrast": "B-A",
+      "difference": 0.0,
+      "exact_p": 1.0,
+      "holm_p": 1.0,
+      "improved": 0,
+      "pairs": 4,
+      "worsened": 0
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "contrast": "C-B",
+      "difference": 0.0,
+      "exact_p": 1.0,
+      "holm_p": 1.0,
+      "improved": 0,
+      "pairs": 4,
+      "worsened": 0
+    }
+  ],
+  "episodes": 12,
+  "excluded_blocks": [],
+  "infrastructure_errors": [],
+  "phase": "development",
+  "raw_generations_audited": 18,
+  "status": "PASS",
+  "summary": [
+    {
+      "completed": 4,
+      "elapsed_seconds": 294.0481800750058,
+      "episodes": 4,
+      "executed_actions": 6,
+      "executed_recoveries": 0,
+      "executor_requests": 6,
+      "invalid_actor_outputs": 0,
+      "memory_exposures": 0,
+      "memory_queries": 0,
+      "model_calls": 6,
+      "system": "A"
+    },
+    {
+      "completed": 4,
+      "elapsed_seconds": 318.2215761249972,
+      "episodes": 4,
+      "executed_actions": 6,
+      "executed_recoveries": 1,
+      "executor_requests": 6,
+      "invalid_actor_outputs": 0,
+      "memory_exposures": 0,
+      "memory_queries": 0,
+      "model_calls": 12,
+      "system": "B"
+    },
+    {
+      "completed": 4,
+      "elapsed_seconds": 309.8023506299978,
+      "episodes": 4,
+      "executed_actions": 6,
+      "executed_recoveries": 1,
+      "executor_requests": 6,
+      "invalid_actor_outputs": 0,
+      "memory_exposures": 0,
+      "memory_queries": 1,
+      "model_calls": 13,
+      "system": "C"
+    }
+  ]
+}

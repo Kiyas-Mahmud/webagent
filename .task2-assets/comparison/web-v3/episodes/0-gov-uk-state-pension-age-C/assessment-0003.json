@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "actor_context": {
+      "action_id": "a3",
+      "action_type": "CLICK",
+      "after_observation_id": "o4",
+      "before_observation_id": "o3",
+      "episode_id": "gov-uk-state-pension-age-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4590",
+      "task_description": "Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "gov-uk-state-pension-age-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.2868161201477051,
+      "SUCCESS": 0.7131838202476501
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.5406817197799683,
+          -1.335339903831482,
+          0.34761133790016174,
+          0.13855856657028198
+        ]
+      ],
+      "outcome": [
+        [
+          0.5036624073982239,
+          -0.40723541378974915
+        ]
+      ],
+      "recovery": [
+        [
+          -3.200561285018921,
+          -1.154319167137146,
+          -0.9371718168258667,
+          1.0600224733352661,
+          1.1759213209152222,
+          -1.4453999996185303
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "gov-uk-state-pension-age-r0-C",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "9788aeb0353d7cc94b4333c5d93a698fcf3b44b23668c0d7f127625025c55b6d"
+    },
+    "before": {
+      "episode_id": "gov-uk-state-pension-age-r0-C",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "9acfeb2bf4f7d1c58a67168b2ee3cf967b073691dcb8f32ad68a2f6fbcde9cf2"
+    },
+    "episode_id": "gov-uk-state-pension-age-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4590",
+    "task_description": "Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.",
+    "task_id": "web.gov-uk-state-pension-age",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "www.gov.uk"
+  }
+}

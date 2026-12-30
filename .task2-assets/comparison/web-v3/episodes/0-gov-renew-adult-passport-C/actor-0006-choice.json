@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.\nFAILURE MONITOR: your last action (navigate https://www.gov.uk/renew-adult-passport) did not make progress (learned confidence 0.96).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Renew' -> https://www.gov.uk/renew-adult-passport/renew\n  * 'Replace a lost, stolen or damaged passport' -> https://www.gov.uk/renew-adult-passport/replace\n  * 'View a printable version of the whole guide' -> https://www.gov.uk/renew-adult-passport/print\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.gov.uk/renew-adult-passport/renew"
+        }
+      },
+      "label": "Open the link 'Renew' (https://www.gov.uk/renew-adult-passport/renew)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.gov.uk/renew-adult-passport/replace"
+        }
+      },
+      "label": "Open the link 'Replace a lost, stolen or damaged passport' (https://www.gov.uk/renew-adult-passport/replace)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.gov.uk/renew-adult-passport/print"
+        }
+      },
+      "label": "Open the link 'View a printable version of the whole guide' (https://www.gov.uk/renew-adult-passport/print)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.gov.uk/renew-adult-passport/renew"
+      }
+    },
+    "label": "Open the link 'Renew' (https://www.gov.uk/renew-adult-passport/renew)"
+  },
+  "raw_response": "1"
+}

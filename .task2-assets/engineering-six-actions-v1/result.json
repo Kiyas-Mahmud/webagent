@@ -1,0 +1,109 @@
+{
+  "actions": [
+    {
+      "action_type": "CLICK",
+      "native_action": {
+        "click": {
+          "index": 59
+        }
+      },
+      "observed": {
+        "clicked": "yes",
+        "key": null,
+        "scrollY": 0,
+        "selected": "one",
+        "url": "http://127.0.0.1:40983/miniwob/click-button.html",
+        "value": null
+      }
+    },
+    {
+      "action_type": "TYPE",
+      "native_action": {
+        "input": {
+          "clear": true,
+          "index": 63,
+          "text": "Exact Value 42!"
+        }
+      },
+      "observed": {
+        "clicked": "yes",
+        "key": "1",
+        "scrollY": 0,
+        "selected": "one",
+        "url": "http://127.0.0.1:40983/miniwob/click-button.html",
+        "value": "Exact Value 42!"
+      }
+    },
+    {
+      "action_type": "SELECT",
+      "native_action": {
+        "select_dropdown": {
+          "index": 76,
+          "text": "Two"
+        }
+      },
+      "observed": {
+        "clicked": "yes",
+        "key": "1",
+        "scrollY": 0,
+        "selected": "two",
+        "url": "http://127.0.0.1:40983/miniwob/click-button.html",
+        "value": "Exact Value 42!"
+      }
+    },
+    {
+      "action_type": "PRESS_KEY",
+      "native_action": {
+        "send_keys": {
+          "keys": "Tab"
+        }
+      },
+      "observed": {
+        "clicked": "yes",
+        "key": "Tab",
+        "scrollY": 0,
+        "selected": "two",
+        "url": "http://127.0.0.1:40983/miniwob/click-button.html",
+        "value": "Exact Value 42!"
+      }
+    },
+    {
+      "action_type": "SCROLL",
+      "native_action": {
+        "scroll": {
+          "down": true,
+          "pages": 1.0
+        }
+      },
+      "observed": {
+        "clicked": "yes",
+        "key": "Tab",
+        "scrollY": 214,
+        "selected": "two",
+        "url": "http://127.0.0.1:40983/miniwob/click-button.html",
+        "value": "Exact Value 42!"
+      }
+    },
+    {
+      "action_type": "NAVIGATE",
+      "native_action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "http://127.0.0.1:40983/miniwob/click-button.html"
+        }
+      },
+      "observed": {
+        "clicked": null,
+        "key": null,
+        "scrollY": 0,
+        "selected": null,
+        "url": "http://127.0.0.1:40983/miniwob/click-button.html",
+        "value": null
+      }
+    }
+  ],
+  "live_model_episodes": 0,
+  "model_calls": 0,
+  "scope": "scripted native six-action engineering fixture",
+  "status": "PASS"
+}

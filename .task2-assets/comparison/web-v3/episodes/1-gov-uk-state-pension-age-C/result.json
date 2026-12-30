@@ -1,0 +1,44 @@
+{
+  "agent_steps": 6,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.",
+    "repeat_id": 1,
+    "task": "gov-uk-state-pension-age"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 6,
+    "blocked_actions": 3,
+    "executed": 6,
+    "executed_recoveries": 2,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "memory_exposures": 2,
+    "memory_queries": 2,
+    "memory_writes": 1,
+    "option_choices": 3,
+    "rejected": 0,
+    "uncertain_failures": 1
+  },
+  "elapsed_seconds": 126.05169805100013,
+  "episode_id": "gov-uk-state-pension-age-r1-C",
+  "executor_requests": 6,
+  "model_calls": {
+    "actor": 6,
+    "actor_choice": 3,
+    "assessment": 6,
+    "memory_query": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://www.gov.uk/state-pension-age"
+  }
+}

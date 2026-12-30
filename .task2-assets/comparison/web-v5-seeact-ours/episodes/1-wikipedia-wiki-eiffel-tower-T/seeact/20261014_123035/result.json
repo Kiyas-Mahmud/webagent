@@ -1,0 +1,15 @@
+{
+  "task": [
+    "Use the search box to open the Wikipedia article about the Eiffel Tower."
+  ],
+  "website": "https://en.wikipedia.org/wiki/Main_Page",
+  "num_step": 5,
+  "action_history": [
+    "[input type=\"search\"] aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Search Wikipedia\" title=\"Search Wikipedia [alt-f]\" -> CLICK",
+    "[input role=\"combobox\" type=\"search\"] aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Search Wikipedia\" title=\"Search Wikipedia [alt-f]\" -> TYPE: box article Eiffel Tower",
+    "PRESS ENTER",
+    "GOTO: https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "[input type=\"search\"] aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Search Wikipedia\" title=\"Search Wikipedia [alt-f]\" -> PRESS ENTER"
+  ],
+  "blocked_navigations": 0
+}

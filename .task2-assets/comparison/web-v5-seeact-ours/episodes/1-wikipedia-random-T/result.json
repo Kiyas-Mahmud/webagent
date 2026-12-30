@@ -1,0 +1,49 @@
+{
+  "agent_steps": 6,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Wikipedia community portal page.",
+    "repeat_id": 1,
+    "task": "wikipedia-random"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 6,
+    "blocked_actions": 2,
+    "blocked_navigations": 0,
+    "executed": 6,
+    "executed_recoveries": 2,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 2,
+    "memory_writes": 2,
+    "no_action": 0,
+    "option_choices": 4,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 198.06765451200044,
+  "episode_id": "wikipedia-random-r1-T",
+  "executor_requests": 6,
+  "model_calls": {
+    "actor_choice": 4,
+    "assessment": 6,
+    "memory_query": 2,
+    "seeact_turn0": 2,
+    "seeact_turn1": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://en.wikipedia.org/wiki/Wikipedia:Community_portal"
+  }
+}

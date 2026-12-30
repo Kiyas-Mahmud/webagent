@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a8",
+    "actor_context": {
+      "action_id": "a8",
+      "action_type": "CLICK",
+      "after_observation_id": "o9",
+      "before_observation_id": "o8",
+      "episode_id": "click-checkboxes-soft-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "46",
+      "task_description": "Select words similar to unhappy, actual and click Submit.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "click-checkboxes-soft-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9910647869110107,
+      "SUCCESS": 0.008935227058827877
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.279754877090454,
+          1.3996795415878296,
+          0.008866999298334122,
+          0.21212485432624817
+        ]
+      ],
+      "outcome": [
+        [
+          -2.182027578353882,
+          2.5267510414123535
+        ]
+      ],
+      "recovery": [
+        [
+          -5.5827250480651855,
+          -1.473538875579834,
+          1.0380008220672607,
+          -0.9069000482559204,
+          0.6780959367752075,
+          -1.7356773614883423
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a8",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "click-checkboxes-soft-r0-C",
+      "image": "images/0009.png",
+      "observation_id": "o9",
+      "sequence": 9,
+      "sha256": "db987536d9ad79f161106fd6c39be68537127a0c160d1263a37998c42018841d"
+    },
+    "before": {
+      "episode_id": "click-checkboxes-soft-r0-C",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "cd6d9c97e3e8ab00c6dae09b1e6a594a848f3f256ea6b5d523806e382bdd523d"
+    },
+    "episode_id": "click-checkboxes-soft-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "46",
+    "task_description": "Select words similar to unhappy, actual and click Submit.",
+    "task_id": "miniwob.click-checkboxes-soft",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "chosen": 4,
+  "context": "Task: Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.\nFAILURE MONITOR: your last action (click <label> 'Search') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Apply for a passport' -> https://www.gov.uk/apply-renew-passport\n  * 'Passports, travel and living abroad' -> https://www.gov.uk/browse/abroad (hidden)\n  * 'News' -> https://www.gov.uk/search/news-and-communications (hidden)\n- This page has a search box ('keywords').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Apply for a passport' (https://www.gov.uk/apply-renew-passport)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/apply-renew-passport"
+      }
+    },
+    {
+      "label": "Open the link 'Passports, travel and living abroad' (https://www.gov.uk/browse/abroad)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/browse/abroad"
+      }
+    },
+    {
+      "label": "Open the link 'News' (https://www.gov.uk/search/news-and-communications)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/search/news-and-communications"
+      }
+    },
+    {
+      "label": "Scroll to the top and search this site for 'renew passport'",
+      "seeact": {
+        "action": "PRESS HOME"
+      },
+      "then": {
+        "resolve": "search"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Scroll to the top and search this site for 'renew passport'",
+    "seeact": {
+      "action": "PRESS HOME"
+    },
+    "then": {
+      "resolve": "search"
+    }
+  },
+  "raw_response": "4"
+}

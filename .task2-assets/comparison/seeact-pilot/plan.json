@@ -1,0 +1,99 @@
+{
+  "schema": "web-comparison-v2",
+  "frozen_at": "2026-10-11T11:37:16+0600",
+  "repeats": 1,
+  "systems": {
+    "S": "seeact"
+  },
+  "settings": {
+    "budget": {
+      "max_model_calls": 102,
+      "max_executor_requests": 15,
+      "seconds": 2700
+    },
+    "max_agent_steps": 15,
+    "excluded_memory_tasks": [],
+    "recovery_attempts_per_incident": 2,
+    "recovery_attempts_per_episode": 15,
+    "recovery_mode": "v3",
+    "guard_regenerations": 2,
+    "recovery_options": true,
+    "recovery_trigger_probability": 0.9,
+    "seed": 42,
+    "actor_max_new_tokens": 512,
+    "actor_do_sample": false,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "memory_mode": "experience",
+    "experience_memory": {
+      "directory": "/home/aiub/kiyas/webagent/.task2-assets/comparison/seeact-pilot/memory",
+      "threshold": 0.8390758037567139,
+      "write": true
+    }
+  },
+  "suite": "web-tasks-v2",
+  "episodes": [
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "S",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "S",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "S",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "S",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "cpanel-pricing",
+      "goal": "Open the cPanel pricing page.",
+      "system": "S",
+      "split": "held_out"
+    }
+  ],
+  "sources": {
+    "src/web_agent/eval/task2/live.py": "509cfcac5fa42350d1d72d76c89ccb47ce01550285249d760056aefe175943b2",
+    "src/web_agent/eval/task2/web_worker.py": "1c81ca01feeb9018a8782f791253def995f263b1d8922e892cf23b1f1aa7478b",
+    "src/web_agent/eval/task2/native_model.py": "00fef39202b827eae8be4360431dbf3276ee569a5b8e5a8677b1eff30cc3c358",
+    "src/web_agent/eval/task2/model_worker.py": "2ffd81931422ee726a2d300a3cc5be19850271412ae8ac66e7ff7d0af927396b",
+    "src/web_agent/eval/task2/assessment.py": "1b2f9f966f63b6b1ba3cc5dba2bee9fad60de165993735f8a7a6b3f0d3a03b18",
+    "src/web_agent/eval/task2/elements.py": "90ade5d4dd363c37fbbeef911125a1ca5207250e107056d76b251dc1b37b0e1e",
+    "src/web_agent/memory/experience.py": "d2653860305cb8cb22ef0f45b19d199e85fb97de43ea7bd593f3d0988ed8202a",
+    "scripts/compare_agents.py": "7efac5dc94590dddee1d98d49d483a1980d48fd8c8769cd4e5ed533cb87a3cb5",
+    "src/web_agent/eval/task2/seeact_live.py": "53b101ca6aa86959950f41efbceecc3f04379f6936abef768b94c5d5951edc91",
+    "src/web_agent/eval/task2/seeact_worker.py": "c09acbedae67e604663ac1633251cc3352a646c90daa1fedd31e53fa8d99b67c",
+    "src/web_agent/eval/task2/seeact_common.py": "3e25d0d6529041e17e140c4d47b2b139e1b5ce8d42ae815462b3d4046ae363d3",
+    "configs/eval/task2/web_tasks_v2.json": "e723ba89040d944cc7f16eacbc9c95a8f896b7e1139b54d74e8eb9240172752c",
+    "configs/eval/task2/qwen25_v1.json": "7979f80c288f3e02ff03d4e299cf76891d30175aa4104b43c60b4a3590b60312"
+  },
+  "analysis": "paired per (task, repeat): exact two-sided sign test on discordant pairs; completion = URL rule",
+  "amendments": [
+    {
+      "at": "2026-10-11T11:54:00+0600",
+      "file": "src/web_agent/eval/task2/seeact_worker.py",
+      "old_sha256": "63ede159c64ce23ed880ea1dfb6cb7d2a2f08621a095d37fea0231731d17056f",
+      "new_sha256": "c09acbedae67e604663ac1633251cc3352a646c90daa1fedd31e53fa8d99b67c",
+      "reason": "TED /talks never finishes loading web fonts, so Playwright page.screenshot timed out after 30 s (infrastructure error in 0-ted-talks-S, moved to interrupted/). Added the same Chrome Page.captureScreenshot fallback that web_worker.screenshot already uses for every A/C episode. Decision logic unchanged; the 4 finished episodes never reached the timeout path."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the IETF page about RFCs.",
+    "repeat_id": 1,
+    "task": "ietf-process-rfcs"
+  },
+  "completion": false,
+  "counters": {
+    "blocked_navigations": 0,
+    "executed": 15,
+    "executed_recoveries": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "no_action": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 242.33653502299967,
+  "episode_id": "ietf-process-rfcs-r1-S",
+  "executor_requests": 15,
+  "model_calls": {
+    "seeact_turn0": 15,
+    "seeact_turn1": 15
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "S",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.ietf.org/"
+  }
+}

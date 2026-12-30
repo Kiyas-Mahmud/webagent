@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a12",
+    "actor_context": {
+      "action_id": "a12",
+      "action_type": "CLICK",
+      "after_observation_id": "o13",
+      "before_observation_id": "o12",
+      "episode_id": "arxiv-abs-1706-03762-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "6089",
+      "task_description": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "arxiv-abs-1706-03762-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.49749091267585754,
+      "SUCCESS": 0.5025090575218201
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.008556880056858063,
+          -0.6312355399131775,
+          0.3115541636943817,
+          0.01866660639643669
+        ]
+      ],
+      "outcome": [
+        [
+          0.13668830692768097,
+          0.12665194272994995
+        ]
+      ],
+      "recovery": [
+        [
+          -2.5927207469940186,
+          -0.8888295888900757,
+          -0.45780572295188904,
+          0.37268927693367004,
+          0.7569239139556885,
+          -1.2063542604446411
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a12",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "arxiv-abs-1706-03762-r0-C",
+      "image": "images/0013.png",
+      "observation_id": "o13",
+      "sequence": 13,
+      "sha256": "8c76c542ad3edddd082f1c8737c5a3d73c8689243a0b48c9de1718b905d5adc5"
+    },
+    "before": {
+      "episode_id": "arxiv-abs-1706-03762-r0-C",
+      "image": "images/0012.png",
+      "observation_id": "o12",
+      "sequence": 12,
+      "sha256": "93ab1a137742a90defa5a6ba693b260af58a588ed17c258ea4506b5cbd27f30b"
+    },
+    "episode_id": "arxiv-abs-1706-03762-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "6089",
+    "task_description": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+    "task_id": "web.arxiv-abs-1706-03762",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "arxiv.org"
+  }
+}

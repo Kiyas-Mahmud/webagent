@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a13",
+    "actor_context": {
+      "action_id": "a13",
+      "action_type": "SCROLL",
+      "after_observation_id": "o14",
+      "before_observation_id": "o13",
+      "episode_id": "ietf-process-rfcs-r16-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the IETF page about RFCs.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "ietf-process-rfcs-r16-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9998408555984497,
+      "SUCCESS": 0.00015909367357380688
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.481452465057373,
+          2.498509168624878,
+          -2.180877447128296,
+          1.622037410736084
+        ]
+      ],
+      "outcome": [
+        [
+          -4.336579322814941,
+          4.409278869628906
+        ]
+      ],
+      "recovery": [
+        [
+          -9.432043075561523,
+          -2.2708511352539062,
+          2.9501261711120605,
+          -1.8082154989242554,
+          0.6470803022384644,
+          -2.1119866371154785
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a13",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "ietf-process-rfcs-r16-C",
+      "image": "images/0014.png",
+      "observation_id": "o14",
+      "sequence": 14,
+      "sha256": "f5e4f0c53402cf51c5119ea4684b90adb2d459a9029515cddd7edcfbdb3de7a9"
+    },
+    "before": {
+      "episode_id": "ietf-process-rfcs-r16-C",
+      "image": "images/0013.png",
+      "observation_id": "o13",
+      "sequence": 13,
+      "sha256": "f5e4f0c53402cf51c5119ea4684b90adb2d459a9029515cddd7edcfbdb3de7a9"
+    },
+    "episode_id": "ietf-process-rfcs-r16-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the IETF page about RFCs.",
+    "task_id": "web.ietf-process-rfcs",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "ietf.org"
+  }
+}

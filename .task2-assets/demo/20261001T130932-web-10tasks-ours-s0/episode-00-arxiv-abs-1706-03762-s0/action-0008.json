@@ -1,0 +1,49 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": "incident-7",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": false,
+          "index": 1,
+          "text": "Attention Is All You Need"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to navigate to the correct page due to lack of progress.",
+    "memory": "Visited the arXiv homepage and attempted to search for 'Attention Is All You Need'. The search results page is visible, but the abstract page has not been opened.",
+    "next_goal": "Try a different search term or refine the search query.",
+    "plan_update": [
+      "Search for 'Attention Is All You Need' with a different term"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Element index 1 not available - page may have changed. Try refreshing browser state.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0009",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 8,
+  "target": "1",
+  "value": "Attention Is All You Need"
+}

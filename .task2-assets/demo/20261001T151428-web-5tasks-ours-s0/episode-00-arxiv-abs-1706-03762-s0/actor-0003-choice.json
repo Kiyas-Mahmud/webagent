@@ -1,0 +1,29 @@
+{
+  "chosen": 1,
+  "context": "Task: Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.\nYour recovery step typed the search text; it has not been submitted yet.",
+  "options": [
+    {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  ],
+  "picked": {
+    "action": {
+      "send_keys": {
+        "keys": "Enter"
+      }
+    },
+    "label": "Press Enter to submit the search",
+    "then": {
+      "resolve": "results"
+    }
+  },
+  "raw_response": "1"
+}

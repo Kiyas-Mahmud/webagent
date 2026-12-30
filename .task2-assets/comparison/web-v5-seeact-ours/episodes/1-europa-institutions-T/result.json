@@ -1,0 +1,49 @@
+{
+  "agent_steps": 4,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the page listing the institutions and bodies of the European Union.",
+    "repeat_id": 1,
+    "task": "europa-institutions"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 4,
+    "blocked_actions": 1,
+    "blocked_navigations": 0,
+    "executed": 4,
+    "executed_recoveries": 1,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 1,
+    "memory_queries": 1,
+    "memory_writes": 1,
+    "no_action": 0,
+    "option_choices": 1,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 64.09997856100017,
+  "episode_id": "europa-institutions-r1-T",
+  "executor_requests": 4,
+  "model_calls": {
+    "actor_choice": 1,
+    "assessment": 4,
+    "memory_query": 1,
+    "seeact_turn0": 3,
+    "seeact_turn1": 3
+  },
+  "recovery_attempts": 1,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en"
+  }
+}

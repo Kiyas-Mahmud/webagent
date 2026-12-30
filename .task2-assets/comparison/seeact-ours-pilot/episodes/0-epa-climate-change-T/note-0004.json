@@ -1,0 +1,36 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.epa.gov/climate-change",
+        "score": 8.051,
+        "text": "Climate Change",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4399,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search EPA.gov",
+        "visible": true
+      }
+    ],
+    "url": "https://www.epa.gov/environmental-topics"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9127167463302612,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'Environmental Topics') did not make progress (learned confidence 0.91).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Climate Change' -> https://www.epa.gov/climate-change\n- This page has a search box ('Search EPA.gov').\n- Already done successfully, do not redo: type 'climate change' into <input> 'parent_node: Search name=\"querytext\" placeholder=\"Search EPA'; press Enter.\nChoose your next action yourself from the current page."
+}

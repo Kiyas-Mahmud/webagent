@@ -1,0 +1,22 @@
+{
+  "actor_calls": 1,
+  "incident_id": "incident-13",
+  "native_output": null,
+  "native_results": [
+    {
+      "attachments": null,
+      "error": "Invalid model output format. Please follow the correct schema.\nDetails: 7 validation errors for AgentOutput\naction.0.done\n  Field required [type=missing, input_value={'type': 'input', 'value'...e', 'element_index': 35}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.0.type\n  Extra inputs are not permitted [type=extra_forbidden, input_value='input', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.0.value\n  Extra inputs are not permitted [type=extra_forbidden, input_value='climate', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.0.element_index\n  Extra inputs are not permitted [type=extra_forbidden, input_value=35, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.done\n  Field required [type=missing, input_value={'type': 'key_press', 'key': 'enter'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.1.type\n  Extra inputs are not permitted [type=extra_forbidden, input_value='key_press', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\naction.1.key\n  Extra inputs are not permitted [type=extra_forbidden, input_value='enter', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+      "extracted_content": null,
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "recovery_proposal": true,
+  "step": 14
+}

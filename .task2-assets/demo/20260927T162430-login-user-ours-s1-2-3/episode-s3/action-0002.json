@@ -1,0 +1,58 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "subbtn"
+    },
+    "tag": "button",
+    "text": "Login"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-0",
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 49
+        }
+      }
+    ],
+    "current_plan_item": 1,
+    "evaluation_previous_goal": "Successfully entered the password 'Ttlh'.",
+    "memory": "Password 'Ttlh' has been entered into the password field.",
+    "next_goal": "Click the 'Login' button to proceed with the login process.",
+    "plan_update": [
+      "Enter the password 'Ttlh'",
+      "Click the 'Login' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked button \"Login\" id=subbtn",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 45.3125,
+        "click_y": 181.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 2,
+  "target": "49",
+  "value": null
+}

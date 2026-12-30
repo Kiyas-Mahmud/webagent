@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "yale-about-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "11",
+      "task_description": "Open the 'About Yale' page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "yale-about-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.47436848282814026,
+      "SUCCESS": 0.5256314873695374
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.1347576528787613,
+          -0.5449892282485962,
+          0.19474653899669647,
+          -0.1053331047296524
+        ]
+      ],
+      "outcome": [
+        [
+          0.002110881730914116,
+          -0.100505031645298
+        ]
+      ],
+      "recovery": [
+        [
+          -2.3269383907318115,
+          -0.4028377830982208,
+          -0.6005693674087524,
+          0.3413560092449188,
+          0.27193886041641235,
+          -0.7630677819252014
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "BACKTRACK"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "yale-about-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "3a6b9931063755738c37be3cc20a80538196f828280979c4335af69aca03af61"
+    },
+    "before": {
+      "episode_id": "yale-about-r1-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "0eed5eace726855c0e11cc03ccd35a48915521d3e85c2f15076ba8b26bf9a18c"
+    },
+    "episode_id": "yale-about-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "11",
+    "task_description": "Open the 'About Yale' page.",
+    "task_id": "web.yale-about",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "yale.edu"
+  }
+}

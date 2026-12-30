@@ -1,0 +1,44 @@
+{
+  "agent_steps": 3,
+  "block": {
+    "browser_reset_seed": 2958660945,
+    "eligible": true,
+    "goal": "Enter the username \"marcella\" and the password \"yVt\" into the text fields and press login.",
+    "overlap": {
+      "goal_sha256": "8a50b2830174a21501140f782731a49d6f0f25891fcfadfa8f060a3951fe4406",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.login-user-popup",
+      "training_item_count": 1974
+    },
+    "repeat_id": 0,
+    "stage_reset_seed": 10047627404091430225,
+    "task": "login-user-popup"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 0,
+    "executed": 3,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 100.26528548300121,
+  "episode_id": "login-user-popup-r0-A",
+  "executor_requests": 3,
+  "model_calls": {
+    "actor": 3
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": -1.0,
+    "terminated": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "click-test-r0-B",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4",
+      "task_description": "Click the button.",
+      "value": null
+    },
+    "checkpoint_sha256": "35eec6c940836e581abe597006cbf4d9aedbcba06c574ba3d8c2829f667d28cb",
+    "episode_id": "click-test-r0-B",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.3846282958984375,
+          0.686561644077301,
+          -0.013567890971899033,
+          -0.17981141805648804
+        ]
+      ],
+      "outcome": [
+        [
+          -2.10654616355896,
+          1.7509090900421143
+        ]
+      ],
+      "recovery": [
+        [
+          -4.410248279571533,
+          -1.1794439554214478,
+          1.4821981191635132,
+          -0.3401930034160614,
+          1.1578130722045898,
+          -1.520776629447937
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "click-test-r0-B",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "54e046e6614f7317e8249841cebe920a336b1fb70c145f985650a5c415606e9f"
+    },
+    "before": {
+      "episode_id": "click-test-r0-B",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "1e09c0263950b2539669f29c97cc1c447dd576850835156043f1ab606c67ad4f"
+    },
+    "episode_id": "click-test-r0-B",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4",
+    "task_description": "Click the button.",
+    "task_id": "miniwob.click-test",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

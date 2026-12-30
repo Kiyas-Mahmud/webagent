@@ -1,0 +1,47 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 3
+        }
+      }
+    ],
+    "current_plan_item": 1,
+    "evaluation_previous_goal": "Successfully clicked on the 'Read' link for Marie Curie's Wikipedia article.",
+    "memory": "Visited the Wikipedia page for Marie Curie and clicked the 'Read' link.",
+    "next_goal": "The task is complete as the user has accessed Marie Curie's Wikipedia article.",
+    "plan_update": [
+      "Click on the 'Read' link for Marie Curie's Wikipedia article"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Element index 3 not available - page may have changed. Try refreshing browser state.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "3",
+  "value": null
+}

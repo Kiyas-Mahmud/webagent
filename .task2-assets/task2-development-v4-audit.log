@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "phase": "development",
+  "episodes": 12,
+  "summary": [
+    {
+      "system": "A",
+      "completed": 4,
+      "episodes": 4,
+      "model_calls": 6,
+      "executor_requests": 6,
+      "executed_actions": 6,
+      "executed_recoveries": 0,
+      "memory_queries": 0,
+      "memory_exposures": 0,
+      "invalid_actor_outputs": 0,
+      "elapsed_seconds": 294.0481800750058
+    },
+    {
+      "system": "B",
+      "completed": 4,
+      "episodes": 4,
+      "model_calls": 12,
+      "executor_requests": 6,
+      "executed_actions": 6,
+      "executed_recoveries": 1,
+      "memory_queries": 0,
+      "memory_exposures": 0,
+      "invalid_actor_outputs": 0,
+      "elapsed_seconds": 318.2215761249972
+    },
+    {
+      "system": "C",
+      "completed": 4,
+      "episodes": 4,
+      "model_calls": 13,
+      "executor_requests": 6,
+      "executed_actions": 6,
+      "executed_recoveries": 1,
+      "memory_queries": 1,
+      "memory_exposures": 0,
+      "invalid_actor_outputs": 0,
+      "elapsed_seconds": 309.8023506299978
+    }
+  ],
+  "contrasts": [
+    {
+      "contrast": "B-A",
+      "pairs": 4,
+      "improved": 0,
+      "worsened": 0,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "contrast": "C-B",
+      "pairs": 4,
+      "improved": 0,
+      "worsened": 0,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_p": 1.0,
+      "holm_p": 1.0
+    }
+  ],
+  "excluded_blocks": [],
+  "infrastructure_errors": [],
+  "raw_generations_audited": 18,
+  "claim_scope": "Native Browser Use configured with local InternVL; package effects on fixed MiniWoB families; no claim of four isolated pillar gains"
+}

@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a7",
+    "actor_context": {
+      "action_id": "a7",
+      "action_type": "SCROLL",
+      "after_observation_id": "o8",
+      "before_observation_id": "o7",
+      "episode_id": "epa-climate-change-r2-C",
+      "execution_status": "executed",
+      "incident_id": "incident-5",
+      "target": null,
+      "task_description": "Open the EPA page about climate change.",
+      "value": "{\"down\": true, \"pages\": 1.5}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "epa-climate-change-r2-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-5",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          -5.002549171447754
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    }
+  },
+  "transition": {
+    "action_id": "a7",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "epa-climate-change-r2-C",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "6d99297bcadd4210806856a9fab4930727bf27d2ba6fa01d14e6afb5c8826a73"
+    },
+    "before": {
+      "episode_id": "epa-climate-change-r2-C",
+      "image": "images/0007.png",
+      "observation_id": "o7",
+      "sequence": 7,
+      "sha256": "6d99297bcadd4210806856a9fab4930727bf27d2ba6fa01d14e6afb5c8826a73"
+    },
+    "episode_id": "epa-climate-change-r2-C",
+    "execution_status": "executed",
+    "incident_id": "incident-5",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the EPA page about climate change.",
+    "task_id": "web.epa-climate-change",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.5}",
+    "website_domain": "epa.gov"
+  }
+}

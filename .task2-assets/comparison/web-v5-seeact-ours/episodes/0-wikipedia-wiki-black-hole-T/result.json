@@ -1,0 +1,49 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Use the search box to open the Wikipedia article about black holes.",
+    "repeat_id": 0,
+    "task": "wikipedia-wiki-black-hole"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 15,
+    "blocked_actions": 3,
+    "blocked_navigations": 0,
+    "executed": 15,
+    "executed_recoveries": 3,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 3,
+    "memory_writes": 3,
+    "no_action": 0,
+    "option_choices": 8,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 370.34328973000083,
+  "episode_id": "wikipedia-wiki-black-hole-r0-T",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor_choice": 8,
+    "assessment": 15,
+    "memory_query": 3,
+    "seeact_turn0": 7,
+    "seeact_turn1": 7
+  },
+  "recovery_attempts": 3,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://en.wikipedia.org/wiki/Pink_Floyd_bootleg_recordings"
+  }
+}

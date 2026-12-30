@@ -1,0 +1,64 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the Wikipedia community portal page.\nFAILURE MONITOR: your last action (click) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Community portal' -> https://en.wikipedia.org/wiki/Wikipedia:Community_portal (hidden)\n  * 'Current events' -> https://en.wikipedia.org/wiki/Portal:Current_events (hidden)\n  * 'Content portals' -> https://en.wikipedia.org/wiki/Wikipedia:Contents/Portals\n- This page has a search box ('Search Wikipedia').\n- Earlier on this page: click <span> failed; then tried: type 'box article Eiffel Tower' into <input> 'Search Wikipedia' -> SUCCESS (resolved).\n- Earlier on this page: click <span> failed; then tried: type 'Marie Curie' into <input> 'Search Wikipedia' -> FAILURE; press Enter -> SUCCESS (resolved).\n- Earlier on this page: click <span> failed; then tried: type 'box article Eiffel Tower' into <input> 'Search Wikipedia' -> SUCCESS (resolved).\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/wiki/Wikipedia:Community_portal"
+        }
+      },
+      "label": "Open the link 'Community portal' (https://en.wikipedia.org/wiki/Wikipedia:Community_portal)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/wiki/Portal:Current_events"
+        }
+      },
+      "label": "Open the link 'Current events' (https://en.wikipedia.org/wiki/Portal:Current_events)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/wiki/Wikipedia:Contents/Portals"
+        }
+      },
+      "label": "Open the link 'Content portals' (https://en.wikipedia.org/wiki/Wikipedia:Contents/Portals)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 347,
+          "text": "community portal"
+        }
+      },
+      "label": "Search this site for 'community portal' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://en.wikipedia.org/wiki/Wikipedia:Community_portal"
+      }
+    },
+    "label": "Open the link 'Community portal' (https://en.wikipedia.org/wiki/Wikipedia:Community_portal)"
+  },
+  "raw_response": "1"
+}

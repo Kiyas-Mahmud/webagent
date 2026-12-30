@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "TYPE",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "enter-text-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "41",
+      "task_description": "Enter \"Kenda\" into the text field and press Submit.",
+      "value": "Kenda"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "enter-text-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9611431956291199,
+      "SUCCESS": 0.03885675594210625
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.7108505964279175,
+          1.3879133462905884,
+          -0.18774516880512238,
+          0.21364131569862366
+        ]
+      ],
+      "outcome": [
+        [
+          -1.3710293769836426,
+          1.8372122049331665
+        ]
+      ],
+      "recovery": [
+        [
+          -4.600798606872559,
+          -1.303484320640564,
+          0.769819974899292,
+          -1.4662901163101196,
+          1.245165467262268,
+          -1.6040655374526978
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "enter-text-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "005a200ea2f11994b34f82b61628ca4f23703bde2bd6e4be8661ddd096c64d3b"
+    },
+    "before": {
+      "episode_id": "enter-text-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "97d4df39e79b68fc52add3c6e5eedd1734db2a02c406b1e9a222da0b43c017f0"
+    },
+    "episode_id": "enter-text-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "41",
+    "task_description": "Enter \"Kenda\" into the text field and press Submit.",
+    "task_id": "miniwob.enter-text",
+    "terminated": false,
+    "truncated": false,
+    "value": "Kenda",
+    "website_domain": "miniwob.local"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "f80f49f552e1",
+      "similarity": 1.0
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "bd059cbdf6ae",
+      "similarity": 0.748237133026123
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "ACTION_MISMATCH",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {
+            "href": "https://arxiv.org/search",
+            "id": "arxiv-search-toggle"
+          },
+          "tag": "a",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+      "recovery_attempts": [
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "arxiv-search-input",
+              "name": "query",
+              "placeholder": "Search papers by title, author, abstract, or ID...",
+              "type": "text"
+            },
+            "tag": "input",
+            "text": "Search arXiv"
+          },
+          "value": null
+        },
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "arxiv-search-input",
+              "name": "query",
+              "placeholder": "Search papers by title, author, abstract, or ID...",
+              "type": "text"
+            },
+            "tag": "input",
+            "text": "Search arXiv"
+          },
+          "value": "Attention Is All You Need"
+        }
+      ],
+      "similarity": 1.0,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8744155764579773,
+  "store_size": 15,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

@@ -1,0 +1,38 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Debian news page.",
+    "repeat_id": 1,
+    "task": "debian-news"
+  },
+  "completion": false,
+  "counters": {
+    "blocked_navigations": 0,
+    "executed": 14,
+    "executed_recoveries": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "no_action": 1,
+    "rejected": 0
+  },
+  "elapsed_seconds": 136.44066214399936,
+  "episode_id": "debian-news-r1-S",
+  "executor_requests": 15,
+  "model_calls": {
+    "seeact_turn0": 15,
+    "seeact_turn1": 15
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "S",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://micronews.debian.org/index3.html"
+  }
+}

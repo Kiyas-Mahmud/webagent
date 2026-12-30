@@ -1,0 +1,57 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "4c971d463889",
+  "record": {
+    "episode_id": "click-checkboxes-soft-r2-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "id": "ch3",
+          "type": "checkbox"
+        },
+        "tag": "input",
+        "text": "house"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "http://127.0.0.1:44771/miniwob/click-checkboxes-soft.html",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "ch3",
+            "type": "checkbox"
+          },
+          "tag": "input",
+          "text": "house"
+        },
+        "value": null
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "ch3",
+            "type": "checkbox"
+          },
+          "tag": "input",
+          "text": "house"
+        },
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Select words similar to homes and click Submit."
+  },
+  "resolved": false,
+  "store_probability": 0.9723169207572937,
+  "store_size": 5,
+  "stored": true
+}

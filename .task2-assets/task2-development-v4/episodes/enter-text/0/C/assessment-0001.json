@@ -1,0 +1,90 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "enter-text-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "5",
+      "task_description": "Enter \"Teodoro\" into the text field and press Submit.",
+      "value": null
+    },
+    "checkpoint_sha256": "35eec6c940836e581abe597006cbf4d9aedbcba06c574ba3d8c2829f667d28cb",
+    "episode_id": "enter-text-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.6289069652557373,
+          0.3187420070171356,
+          0.008507665246725082,
+          -0.10955596715211868
+        ]
+      ],
+      "outcome": [
+        [
+          -1.482223629951477,
+          1.2324581146240234
+        ]
+      ],
+      "recovery": [
+        [
+          -3.5375492572784424,
+          -1.0093215703964233,
+          0.9063946604728699,
+          -0.18985077738761902,
+          1.156315803527832,
+          -1.247494101524353
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "enter-text-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "1213bed03ee298830a70a3607b05c9a3f8eae349d3feb066988474fd7d306953"
+    },
+    "before": {
+      "episode_id": "enter-text-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "adab583a085a06e4f9b6fcea47eb830af902c598ace174b127878bc1aba2fc52"
+    },
+    "episode_id": "enter-text-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "5",
+    "task_description": "Enter \"Teodoro\" into the text field and press Submit.",
+    "task_id": "miniwob.enter-text",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

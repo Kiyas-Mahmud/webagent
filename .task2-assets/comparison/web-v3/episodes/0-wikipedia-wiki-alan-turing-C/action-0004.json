@@ -1,0 +1,44 @@
+{
+  "action_type": "NAVIGATE",
+  "actor_calls": 1,
+  "execution_status": "rejected",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://web.archive.org/web/20100811233458/http://www.time.com/time/magazine/article/0,9171,990624-2,00.html"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Open the link '\"Alan Turing\"' (https://web.archive.org/web/20100811233458/http://www.time.com/time/magazine/article/0,9171,990624-2,00.html)",
+    "next_goal": "Open the link '\"Alan Turing\"' (https://web.archive.org/web/20100811233458/http://www.time.com/time/magazine/article/0,9171,990624-2,00.html)"
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": "Navigation failed: Navigation to https://web.archive.org/web/20100811233458/http://www.time.com/time/magazine/article/0,9171,990624-2,00.html blocked by security policy",
+      "extracted_content": null,
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0005",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 4,
+  "target": null,
+  "value": "https://web.archive.org/web/20100811233458/http://www.time.com/time/magazine/article/0,9171,990624-2,00.html"
+}

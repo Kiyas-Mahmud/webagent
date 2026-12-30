@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "admitted": true,
+      "evidence_basis": "training_dataset_labels",
+      "exclusion_reason": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION",
+      "failure_type": "PERCEPTION_ERROR",
+      "memory_id": "p4-review-ee54490c7103ccb747b5664b",
+      "similarity": 0.8085163235664368,
+      "source_task": "gold_v16_40k_011553",
+      "strategy": "BACKTRACK"
+    },
+    {
+      "admitted": true,
+      "evidence_basis": "training_dataset_labels",
+      "exclusion_reason": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION",
+      "failure_type": "PERCEPTION_ERROR",
+      "memory_id": "p4-review-aca550b53b88bf16eb45bc29",
+      "similarity": 0.7779316902160645,
+      "source_task": "gold_v16_40k_007203",
+      "strategy": "BACKTRACK"
+    },
+    {
+      "admitted": true,
+      "evidence_basis": "training_dataset_labels",
+      "exclusion_reason": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION",
+      "failure_type": "PERCEPTION_ERROR",
+      "memory_id": "p4-review-53e55393d4609b058e4bc038",
+      "similarity": 0.7655575275421143,
+      "source_task": "gold_v16_40k_011859",
+      "strategy": "BACKTRACK"
+    }
+  ],
+  "examples": [],
+  "model_calls": 1,
+  "query_checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+  "query_tensor_hashes": {
+    "post_attention_mask": {
+      "dtype": "torch.int64",
+      "sha256": "adfb438bf795ebdf39986ad825a7264cad16c9b6edff4ab76d4d35b25097d032",
+      "shape": [
+        1,
+        259
+      ]
+    },
+    "post_image_counts": {
+      "dtype": "torch.int64",
+      "sha256": "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4",
+      "shape": [
+        1
+      ]
+    },
+    "post_image_grid_thw": {
+      "dtype": "torch.int64",
+      "sha256": "87e23659a6a9eb9e219c0f6adda85a67071a9e6219e841b67d3f0a9e0eac6511",
+      "shape": [
+        2,
+        3
+      ]
+    },
+    "post_input_ids": {
+      "dtype": "torch.int64",
+      "sha256": "87f32e62f276c2b666426d6735a4cf01d03737e80eb386ef373ede0f029d54ab",
+      "shape": [
+        1,
+        259
+      ]
+    },
+    "post_pixel_values": {
+      "dtype": "torch.float32",
+      "sha256": "8069b6b7a553cdd137ee11e7568ce07d82988c173c5c8f416f062812ad56829b",
+      "shape": [
+        768,
+        1176
+      ]
+    }
+  },
+  "threshold": 0.7371385097503662,
+  "write_enabled": false
+}

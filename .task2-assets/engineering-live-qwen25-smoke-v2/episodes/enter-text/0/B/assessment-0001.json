@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "enter-text-r0-B",
+      "execution_status": "executed",
+      "incident_id": "incident-0",
+      "target": "5",
+      "task_description": "Enter \"Juan\" into the text field and press Submit.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "enter-text-r0-B",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-0",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          -4.388020992279053
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "enter-text-r0-B",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "50958e9ce43ea7460a337c104a63a8c7f80132fd16faf8171e7d87ad5d037ab1"
+    },
+    "before": {
+      "episode_id": "enter-text-r0-B",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "3de23d5da5420e743a9f480a41303e10d0dcbfc9d1bddbac6164183694db39a9"
+    },
+    "episode_id": "enter-text-r0-B",
+    "execution_status": "executed",
+    "incident_id": "incident-0",
+    "phase": "recovery_assessment",
+    "target": "5",
+    "task_description": "Enter \"Juan\" into the text field and press Submit.",
+    "task_id": "miniwob.enter-text",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

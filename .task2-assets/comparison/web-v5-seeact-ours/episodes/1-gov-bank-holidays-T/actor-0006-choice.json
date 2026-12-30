@@ -1,0 +1,47 @@
+{
+  "chosen": 1,
+  "context": "Task: Use GOV.UK to find the page for checking the UK bank holidays.\nFAILURE MONITOR: your last action (click <button> 'Accept additional cookies') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- This page has a search box ('keywords').\n- Already done successfully, do not redo: click <button> 'Menu'; click <button> 'Menu'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Search this site for 'bank holidays' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "M",
+        "value": "bank holidays"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'bank holidays' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "M",
+      "value": "bank holidays"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "1"
+}

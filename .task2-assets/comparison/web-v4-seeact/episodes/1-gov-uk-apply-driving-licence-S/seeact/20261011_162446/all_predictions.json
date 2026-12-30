@@ -1,0 +1,452 @@
+[
+  {
+    "action_generation": "The goal is to navigate to the page for applying for a provisional driving license on GOV.UK. The first step is to clear any potential distractions such as the cookie consent banner. The 'Accept additional cookies' button is highlighted, indicating it needs to be clicked to proceed.\n\nAction: CLICK on the 'Accept additional cookies' button.",
+    "action_grounding": "ELEMENT: A\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.217,
+        0.381
+      ],
+      "description": "Accept additional cookies",
+      "tag_with_role": "button type=\"submit\"",
+      "box_raw": [
+        160,
+        255,
+        236,
+        38
+      ],
+      "box": [
+        160,
+        255,
+        396,
+        293
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='button >> nth=0'>",
+      "tag": "button",
+      "idx": 0,
+      "option": "A"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The goal is to navigate to the page for applying for a provisional driving license on GOV.UK. The first step is to click on the 'Menu' icon to explore available options that might lead us to the desired service.\n\nAction: CLICK on the 'Menu' icon located near the top-right corner of the screen.",
+    "action_grounding": "ELEMENT: H\nACTION: CLICK\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.787,
+        0.265
+      ],
+      "description": "Menu",
+      "tag_with_role": "button type=\"button\"",
+      "box_raw": [
+        955,
+        160,
+        104,
+        61
+      ],
+      "box": [
+        955,
+        160,
+        1059,
+        221
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='button >> nth=3'>",
+      "tag": "button",
+      "idx": 7,
+      "option": "H"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The goal is to navigate to the page for applying for a provisional driving license on GOV.UK. Given the current screen, the logical next step is to use the search functionality to find the relevant service quickly. The search icon is clearly visible and accessible.\n\nAction: CLICK on the search icon located at the top-right corner of the page.",
+    "action_grounding": "ELEMENT: D\nACTION: CLICK\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.851,
+        0.264
+      ],
+      "description": "parent_node: Search GOV.UK",
+      "tag_with_role": "svg",
+      "box_raw": [
+        1079,
+        180,
+        21,
+        20
+      ],
+      "box": [
+        1079,
+        180,
+        1100,
+        200
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=155'>",
+      "tag": "svg",
+      "idx": 3,
+      "option": "D"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The goal is to navigate to the page for applying for a provisional driving license on GOV.UK. The current screen shows a search bar where we can enter our query. The next logical step is to use the search functionality to find the relevant service.\n\nAction: TYPE \"apply for provisional driving licence\" into the search bar and then PRESS ENTER.",
+    "action_grounding": "ELEMENT: K\nACTION: TYPE\nVALUE: apply for provisional driving licence",
+    "element": {
+      "center_point": [
+        0.48,
+        0.474
+      ],
+      "description": "aria-describedby=\"search-main-7d1c67b5__assistiveHint\" name=\"keywords\"",
+      "tag_with_role": "input role=\"combobox\" type=\"search\"",
+      "box_raw": [
+        160,
+        316,
+        910,
+        50
+      ],
+      "box": [
+        160,
+        316,
+        1070,
+        366
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='input >> nth=0'>",
+      "tag": "input",
+      "idx": 10,
+      "option": "K"
+    },
+    "action": "TYPE",
+    "value": "apply for provisional driving licence"
+  },
+  {
+    "action_generation": "The search suggestion \"apply for provisional driving licence\" is highlighted, indicating it is ready to be selected. This aligns with the goal of navigating to the page for applying for a provisional driving license. The next logical step is to select this suggestion to proceed towards the desired page.\n\nAction: SELECT: apply for provisional driving licence",
+    "action_grounding": "ELEMENT: M\nACTION: SELECT\nVALUE: apply for provisional driving licence",
+    "element": {
+      "center_point": [
+        0.5,
+        0.544
+      ],
+      "description": "apply for provisional driving licence",
+      "tag_with_role": "li role=\"option\"",
+      "box_raw": [
+        161,
+        366,
+        958,
+        51
+      ],
+      "box": [
+        161,
+        366,
+        1119,
+        417
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=183'>",
+      "tag": "li",
+      "idx": 12,
+      "option": "M"
+    },
+    "action": "SELECT",
+    "value": "apply for provisional driving licence"
+  },
+  {
+    "action_generation": "The search suggestion \"apply for provisional driving licence\" is highlighted, indicating it is ready to be selected. The next logical step is to click on this suggestion to proceed with the search query.\n\nAction: CLICK on the search suggestion \"apply for provisional driving licence\".",
+    "action_grounding": "ELEMENT: J\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.48,
+        0.474
+      ],
+      "description": "input value=\"apply for provisional driving licence\" parent_node: 2 search suggestions are available. name=\"keywords\"",
+      "tag_with_role": "input role=\"combobox\" type=\"search\"",
+      "box_raw": [
+        160,
+        316,
+        910,
+        50
+      ],
+      "box": [
+        160,
+        316,
+        1070,
+        366
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='input >> nth=0'>",
+      "tag": "input",
+      "idx": 9,
+      "option": "J"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The search suggestion \"apply for provisional driving licence\" is highlighted, indicating it is ready to be clicked. This aligns with the goal of navigating to the page for applying for a provisional driving license.\n\nAction: CLICK on the search suggestion \"apply for provisional driving licence\".",
+    "action_grounding": "ELEMENT: J\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.48,
+        0.474
+      ],
+      "description": "input value=\"apply for provisional driving licence\" parent_node: 2 search suggestions are available. name=\"keywords\"",
+      "tag_with_role": "input role=\"combobox\" type=\"search\"",
+      "box_raw": [
+        160,
+        316,
+        910,
+        50
+      ],
+      "box": [
+        160,
+        316,
+        1070,
+        366
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='input >> nth=0'>",
+      "tag": "input",
+      "idx": 9,
+      "option": "J"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The search suggestion \"apply for your first provisional driving licence\" appears to be the correct choice based on the goal. The next logical step is to select this suggestion to proceed towards finding the relevant page.\n\nAction: SELECT the search suggestion \"apply for your first provisional driving licence\".",
+    "action_grounding": "ELEMENT: O\n\nACTION: SELECT\n\nVALUE: apply for your first provisional driving licence",
+    "element": {
+      "center_point": [
+        0.5,
+        0.614
+      ],
+      "description": "apply for your first provisional driving licence",
+      "tag_with_role": "li role=\"option\"",
+      "box_raw": [
+        161,
+        417,
+        958,
+        50
+      ],
+      "box": [
+        161,
+        417,
+        1119,
+        467
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=191'>",
+      "tag": "li",
+      "idx": 14,
+      "option": "O"
+    },
+    "action": "SELECT",
+    "value": "apply for your first provisional driving licence"
+  },
+  {
+    "action_generation": "The search suggestion \"apply for your first provisional driving licence\" appears to be the correct choice based on the goal. The next logical step is to select this suggestion to proceed towards finding the relevant page.\n\nAction: SELECT the search suggestion \"apply for your first provisional driving licence\".",
+    "action_grounding": "ELEMENT: O\nACTION: SELECT\nVALUE: apply for your first provisional driving licence",
+    "element": {
+      "center_point": [
+        0.5,
+        0.614
+      ],
+      "description": "apply for your first provisional driving licence",
+      "tag_with_role": "li role=\"option\"",
+      "box_raw": [
+        161,
+        417,
+        958,
+        50
+      ],
+      "box": [
+        161,
+        417,
+        1119,
+        467
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=192'>",
+      "tag": "li",
+      "idx": 14,
+      "option": "O"
+    },
+    "action": "SELECT",
+    "value": "apply for your first provisional driving licence"
+  },
+  {
+    "action_generation": "The search suggestion \"apply for provisional driving licence\" is highlighted, indicating it is ready to be clicked. This aligns with the goal of navigating to the page for applying for a provisional driving license.\n\nAction: CLICK on the search suggestion \"apply for provisional driving licence\".",
+    "action_grounding": "ELEMENT: J\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.48,
+        0.474
+      ],
+      "description": "input value=\"apply for provisional driving licence\" parent_node: 2 search suggestions are available. name=\"keywords\"",
+      "tag_with_role": "input role=\"combobox\" type=\"search\"",
+      "box_raw": [
+        160,
+        316,
+        910,
+        50
+      ],
+      "box": [
+        160,
+        316,
+        1070,
+        366
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='input >> nth=0'>",
+      "tag": "input",
+      "idx": 9,
+      "option": "J"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "Given the current situation, the search suggestion \"apply for your first provisional driving licence\" appears to be the correct choice based on the goal. The next logical step is to select this suggestion to proceed towards finding the relevant page.\n\nAction: SELECT the search suggestion \"apply for your first provisional driving licence\".",
+    "action_grounding": "ELEMENT: O\n\nACTION: SELECT\n\nVALUE: apply for your first provisional driving licence",
+    "element": {
+      "center_point": [
+        0.5,
+        0.614
+      ],
+      "description": "apply for your first provisional driving licence",
+      "tag_with_role": "li role=\"option\"",
+      "box_raw": [
+        161,
+        417,
+        958,
+        50
+      ],
+      "box": [
+        161,
+        417,
+        1119,
+        467
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=194'>",
+      "tag": "li",
+      "idx": 14,
+      "option": "O"
+    },
+    "action": "SELECT",
+    "value": "apply for your first provisional driving licence"
+  },
+  {
+    "action_generation": "Given the current situation, the search suggestion \"apply for your first provisional driving licence\" appears to be the correct choice based on the goal. The next logical step is to select this suggestion to proceed towards finding the relevant page.\n\nAction: SELECT the search suggestion \"apply for your first provisional driving licence\".",
+    "action_grounding": "ELEMENT: O\n\nACTION: SELECT\n\nVALUE: apply for your first provisional driving licence",
+    "element": {
+      "center_point": [
+        0.5,
+        0.614
+      ],
+      "description": "apply for your first provisional driving licence",
+      "tag_with_role": "li role=\"option\"",
+      "box_raw": [
+        161,
+        417,
+        958,
+        50
+      ],
+      "box": [
+        161,
+        417,
+        1119,
+        467
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=195'>",
+      "tag": "li",
+      "idx": 14,
+      "option": "O"
+    },
+    "action": "SELECT",
+    "value": "apply for your first provisional driving licence"
+  },
+  {
+    "action_generation": "The search suggestion \"apply for provisional driving licence\" appears to be highlighted, indicating it is ready to be clicked. This aligns with the goal of navigating to the page for applying for a provisional driving license.\n\nAction: CLICK on the search suggestion \"apply for provisional driving licence\".",
+    "action_grounding": "ELEMENT: J\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.48,
+        0.474
+      ],
+      "description": "input value=\"apply for provisional driving licence\" parent_node: 2 search suggestions are available. name=\"keywords\"",
+      "tag_with_role": "input role=\"combobox\" type=\"search\"",
+      "box_raw": [
+        160,
+        316,
+        910,
+        50
+      ],
+      "box": [
+        160,
+        316,
+        1070,
+        366
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='input >> nth=0'>",
+      "tag": "input",
+      "idx": 9,
+      "option": "J"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "Given the current situation, the search suggestion \"apply for provisional driving licence\" appears to be the correct choice to proceed towards finding the relevant page for applying for a provisional driving license. The next logical step would be to click on this suggestion to navigate to the appropriate page.\n\nAction: CLICK on the search suggestion \"apply for provisional driving licence\".",
+    "action_grounding": "ELEMENT: J\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.48,
+        0.474
+      ],
+      "description": "input value=\"apply for provisional driving licence\" parent_node: 2 search suggestions are available. name=\"keywords\"",
+      "tag_with_role": "input role=\"combobox\" type=\"search\"",
+      "box_raw": [
+        160,
+        316,
+        910,
+        50
+      ],
+      "box": [
+        160,
+        316,
+        1070,
+        366
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='input >> nth=0'>",
+      "tag": "input",
+      "idx": 9,
+      "option": "J"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The search suggestion \"apply for your first provisional driving licence\" is clearly visible and ready to be clicked. This aligns with the goal of navigating to the page for applying for a provisional driving license.\n\nAction: CLICK on the search suggestion \"apply for your first provisional driving licence\".",
+    "action_grounding": "ELEMENT: O\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.5,
+        0.614
+      ],
+      "description": "apply for your first provisional driving licence",
+      "tag_with_role": "li role=\"option\"",
+      "box_raw": [
+        161,
+        417,
+        958,
+        50
+      ],
+      "box": [
+        161,
+        417,
+        1119,
+        467
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=198'>",
+      "tag": "li",
+      "idx": 14,
+      "option": "O"
+    },
+    "action": "CLICK",
+    "value": "None"
+  }
+]

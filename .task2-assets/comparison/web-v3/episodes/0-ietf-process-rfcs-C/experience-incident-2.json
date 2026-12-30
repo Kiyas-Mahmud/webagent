@@ -1,0 +1,28 @@
+{
+  "incident_id": "incident-2",
+  "record": {
+    "episode_id": "ietf-process-rfcs-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 0.75}"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-2",
+    "page_url": "https://www.ietf.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://www.ietf.org/process/rfcs/"
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the IETF page about RFCs."
+  },
+  "resolved": true,
+  "store_probability": 0.45770618319511414,
+  "stored": false
+}

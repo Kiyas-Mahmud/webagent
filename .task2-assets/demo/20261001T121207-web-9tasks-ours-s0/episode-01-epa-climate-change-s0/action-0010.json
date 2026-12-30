@@ -1,0 +1,60 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "search-box",
+      "name": "querytext",
+      "placeholder": "Search EPA.gov",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4439
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to navigate to the search box as the page does not exist.",
+    "memory": "Visited the EPA homepage but could not find the search box for climate change information.",
+    "next_goal": "Click on the search box to look for specific information related to climate change.",
+    "plan_update": [
+      "Click on the search box to look for specific information related to climate change."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked input type=search id=search-box name=querytext",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 1092.0,
+        "click_y": 75.328125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0011",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 10,
+  "target": "4439",
+  "value": null
+}

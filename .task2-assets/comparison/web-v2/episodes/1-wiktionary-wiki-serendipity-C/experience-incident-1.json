@@ -1,0 +1,52 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "04ab85d3bbea",
+  "record": {
+    "episode_id": "wiktionary-wiki-serendipity-r1-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "aria-label": "Search Wiktionary",
+          "name": "search",
+          "placeholder": "Search Wiktionary",
+          "role": "combobox",
+          "title": "Search Wiktionary [alt-f]",
+          "type": "search"
+        },
+        "tag": "input",
+        "text": "Search Wiktionary"
+      },
+      "value": null
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-1",
+    "page_url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {
+            "aria-label": "Search Wiktionary",
+            "name": "search",
+            "placeholder": "Search Wiktionary",
+            "role": "combobox",
+            "title": "Search Wiktionary [alt-f]",
+            "type": "search"
+          },
+          "tag": "input",
+          "text": "Search Wiktionary"
+        },
+        "value": "serendipity"
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Look up the word \"serendipity\" on Wiktionary."
+  },
+  "resolved": true,
+  "store_probability": 0.8226318955421448,
+  "store_size": 13,
+  "stored": true
+}

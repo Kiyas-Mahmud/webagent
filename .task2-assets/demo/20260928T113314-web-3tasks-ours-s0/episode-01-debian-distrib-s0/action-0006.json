@@ -1,0 +1,54 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.7.0-amd64-netinst.iso"
+    },
+    "tag": "a",
+    "text": "Download"
+  },
+  "execution_status": "rejected",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 388
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to click element 388 due to timeout.",
+    "memory": "Failed to click element 388 three times due to timeout. Scrolled down 1.5 pages each time.",
+    "next_goal": "Click on the 'Download' link to proceed towards finding the download section.",
+    "plan_update": [
+      "Click on the 'Download' link to proceed towards finding the download section."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": "Failed to click element 388: Event handler browser_use.browser.watchdog_base.DefaultActionWatchdog.on_ClickElementEvent#7120(?\u25b6 ClickElementEvent#6751 \ud83c\udfc3) timed out after 15.0s",
+      "extracted_content": null,
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0007",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 6,
+  "target": "388",
+  "value": null
+}

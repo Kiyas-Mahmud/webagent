@@ -1,0 +1,6 @@
+{
+  "development_readiness_sha256": "41284aedba371e3627f2fb6ad233b909a214b9a257278d2410fe63351e8bd01e",
+  "rule": "After all planned episodes are saved and all child workers exit, allow 30 seconds for coordinator shutdown, then terminate only that idle coordinator. Infrastructure failures stop without automatic retries.",
+  "script": "/home/aiub/kiyas/webagent/scripts/analysis/task2_supervise.py",
+  "script_sha256": "e479ee40b846b140711eef8322ebcb940918e4fce0b2bae4744b782a03f5bc0f"
+}

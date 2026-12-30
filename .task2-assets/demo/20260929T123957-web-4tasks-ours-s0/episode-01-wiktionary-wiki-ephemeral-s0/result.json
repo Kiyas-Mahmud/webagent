@@ -1,0 +1,38 @@
+{
+  "agent_steps": 3,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+    "repeat_id": 1,
+    "task": "wiktionary-wiki-ephemeral"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 3,
+    "executed": 3,
+    "executed_recoveries": 1,
+    "memory_exposures": 0,
+    "memory_queries": 1,
+    "memory_writes": 1,
+    "rejected": 0
+  },
+  "elapsed_seconds": 158.57577566300006,
+  "episode_id": "wiktionary-wiki-ephemeral-r1-C",
+  "executor_requests": 3,
+  "model_calls": {
+    "actor": 3,
+    "assessment": 3,
+    "memory_query": 1
+  },
+  "recovery_attempts": 1,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://en.wiktionary.org/wiki/ephemeral_lake"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.epa.gov/recycle/recycling-basics-and-benefits",
+        "score": 7.99,
+        "text": "Recycling basics and benefits",
+        "visible": true
+      },
+      {
+        "href": "https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables",
+        "score": 5.627,
+        "text": "How do I recycle...",
+        "visible": true
+      },
+      {
+        "href": "https://www.epa.gov/recycle/frequent-questions-recycling",
+        "score": 4.241,
+        "text": "Frequent questions on recycling",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 2137,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search EPA.gov",
+        "visible": true
+      }
+    ],
+    "url": "https://www.epa.gov/recycle"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9990956783294678,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'Reduce, Reuse, Recycle') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Recycling basics and benefits' -> https://www.epa.gov/recycle/recycling-basics-and-benefits\n  * 'How do I recycle...' -> https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables\n  * 'Frequent questions on recycling' -> https://www.epa.gov/recycle/frequent-questions-recycling\n- This page has a search box ('Search EPA.gov').\n- Already done successfully, do not redo: type 'recycling basics' into <input> 'parent_node: Search name=\"querytext\" placeholder=\"Search EPA'; press Enter <input> 'input value=\"recycling basics\" parent_node: Search name=\"que'.\nChoose your next action yourself from the current page."
+}

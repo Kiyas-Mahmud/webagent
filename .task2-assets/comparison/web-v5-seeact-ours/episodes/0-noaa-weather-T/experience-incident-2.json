@@ -1,0 +1,28 @@
+{
+  "incident_id": "incident-2",
+  "record": {
+    "episode_id": "noaa-weather-r0-T",
+    "failed_action": {
+      "action_type": "PRESS_KEY",
+      "element": null,
+      "value": "Enter"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-2",
+    "page_url": "https://www.noaa.gov/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://www.noaa.gov/weather"
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the NOAA page about weather."
+  },
+  "resolved": true,
+  "store_probability": 0.39109042286872864,
+  "stored": false
+}

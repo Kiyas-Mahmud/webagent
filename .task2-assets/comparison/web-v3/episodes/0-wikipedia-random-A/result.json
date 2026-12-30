@@ -1,0 +1,35 @@
+{
+  "agent_steps": 6,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Wikipedia community portal page.",
+    "repeat_id": 0,
+    "task": "wikipedia-random"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 0,
+    "executed": 1,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 343.5749594000008,
+  "episode_id": "wikipedia-random-r0-A",
+  "executor_requests": 1,
+  "model_calls": {
+    "actor": 6
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "native_max_failures",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+  }
+}

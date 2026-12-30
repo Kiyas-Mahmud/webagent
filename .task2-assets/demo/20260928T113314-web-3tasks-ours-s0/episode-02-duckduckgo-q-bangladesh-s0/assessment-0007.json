@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a7",
+    "actor_context": {
+      "action_id": "a7",
+      "action_type": "CLICK",
+      "after_observation_id": "o8",
+      "before_observation_id": "o7",
+      "episode_id": "duckduckgo-q-bangladesh-r2-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "3560",
+      "task_description": "Search DuckDuckGo for \"Bangladesh\".",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "duckduckgo-q-bangladesh-r2-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.7771068215370178,
+      "SUCCESS": 0.22289317846298218
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.655392587184906,
+          0.13847489655017853,
+          0.2274583876132965,
+          0.06953081488609314
+        ]
+      ],
+      "outcome": [
+        [
+          -0.5713360905647278,
+          0.6775490641593933
+        ]
+      ],
+      "recovery": [
+        [
+          -2.5336062908172607,
+          -0.8002036809921265,
+          0.13791263103485107,
+          -0.2643558979034424,
+          0.4647592306137085,
+          -1.145723581314087
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a7",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "duckduckgo-q-bangladesh-r2-C",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "05c57022fcca9239a2f64c9455e03fb4ae924f031c3d47aa85512443707f570d"
+    },
+    "before": {
+      "episode_id": "duckduckgo-q-bangladesh-r2-C",
+      "image": "images/0007.png",
+      "observation_id": "o7",
+      "sequence": 7,
+      "sha256": "76307961901ece88f20ce3c136e4b82396e386118047880eabf1f88aa6a0357c"
+    },
+    "episode_id": "duckduckgo-q-bangladesh-r2-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "3560",
+    "task_description": "Search DuckDuckGo for \"Bangladesh\".",
+    "task_id": "web.duckduckgo-q-bangladesh",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "duckduckgo.com"
+  }
+}

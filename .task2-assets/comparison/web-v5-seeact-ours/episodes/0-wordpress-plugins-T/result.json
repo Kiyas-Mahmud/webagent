@@ -1,0 +1,47 @@
+{
+  "agent_steps": 2,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the WordPress plugin directory.",
+    "repeat_id": 0,
+    "task": "wordpress-plugins"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 2,
+    "blocked_actions": 1,
+    "blocked_navigations": 0,
+    "executed": 2,
+    "executed_recoveries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "memory_writes": 0,
+    "no_action": 0,
+    "option_choices": 0,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 41.89010247199985,
+  "episode_id": "wordpress-plugins-r0-T",
+  "executor_requests": 2,
+  "model_calls": {
+    "assessment": 2,
+    "seeact_turn0": 2,
+    "seeact_turn1": 2
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://wordpress.org/plugins/"
+  }
+}

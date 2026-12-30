@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the EPA page about climate change.\nFAILURE MONITOR: your last action (click <input> 'Search') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- This page has a search box ('Search EPA.gov').\n- Already done successfully, do not redo: click <a> 'EPA Proposes Plan to Address Lauritzen Channel Contamination'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 2218,
+          "text": "climate change"
+        }
+      },
+      "label": "Search this site for 'climate change' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search"
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 2218,
+        "text": "climate change"
+      }
+    },
+    "label": "Search this site for 'climate change' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search"
+    }
+  },
+  "raw_response": "1"
+}

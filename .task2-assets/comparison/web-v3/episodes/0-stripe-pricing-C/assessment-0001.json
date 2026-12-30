@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "stripe-pricing-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4351",
+      "task_description": "Open the Stripe pricing page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "stripe-pricing-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9993489384651184,
+      "SUCCESS": 0.0006510305101983249
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.085861682891846,
+          2.571329355239868,
+          -2.8012337684631348,
+          1.3785741329193115
+        ]
+      ],
+      "outcome": [
+        [
+          -3.3682806491851807,
+          3.968021869659424
+        ]
+      ],
+      "recovery": [
+        [
+          -8.50606632232666,
+          -2.2130496501922607,
+          3.0682177543640137,
+          -1.037554144859314,
+          -0.06636655330657959,
+          -2.121248722076416
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "stripe-pricing-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "18303cc0822f2ba3c3314dc8a31fd61e8d1119abb47a35194ec3d60aaf2bbd06"
+    },
+    "before": {
+      "episode_id": "stripe-pricing-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "18303cc0822f2ba3c3314dc8a31fd61e8d1119abb47a35194ec3d60aaf2bbd06"
+    },
+    "episode_id": "stripe-pricing-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4351",
+    "task_description": "Open the Stripe pricing page.",
+    "task_id": "web.stripe-pricing",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "stripe.com"
+  }
+}

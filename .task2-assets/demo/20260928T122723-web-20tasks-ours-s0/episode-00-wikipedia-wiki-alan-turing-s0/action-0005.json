@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search results",
+      "id": "v-0",
+      "role": "listbox"
+    },
+    "tag": "ul",
+    "text": "Search results"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-3",
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4408
+        }
+      }
+    ],
+    "current_plan_item": 1,
+    "evaluation_previous_goal": "The search term 'Alan Turing' was entered into the search bar, but the page did not navigate to the correct article.",
+    "memory": "The search term 'Alan Turing' was entered into the search bar, but the page did not navigate to the correct article.",
+    "next_goal": "Click on the search button to initiate the search.",
+    "plan_update": [
+      "Enter 'Alan Turing' into the search bar",
+      "Click the search button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked ul role=listbox \"Search for pages containing \nA...\" id=v-0 aria-label=Search results",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0006",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 5,
+  "target": "4408",
+  "value": null
+}

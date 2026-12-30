@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "ch3",
+      "type": "checkbox"
+    },
+    "tag": "input",
+    "text": "house"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 58
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "No interactive elements found that match the word 'homes'.",
+    "memory": "Scanned the page for interactive elements related to the word 'homes', but none were found.",
+    "next_goal": "There are no interactive elements related to the word 'homes'. The task cannot be completed as stated.",
+    "plan_update": []
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked input type=checkbox checkbox-state=unchecked id=ch3",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "checked": true,
+        "click_x": 16.0,
+        "click_y": 118.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0001",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 0,
+  "target": "58",
+  "value": null
+}

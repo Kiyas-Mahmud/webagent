@@ -1,0 +1,98 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "f38971a7c292",
+      "similarity": 0.9710091948509216
+    },
+    {
+      "exclusion_reason": "SAME_EPISODE",
+      "memory_id": "406813c44119",
+      "similarity": 0.9710091948509216
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "b3e43ed92f4a",
+      "similarity": 0.9470992088317871
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "li",
+          "text": "ABOUT"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Open the page that explains what the IETF is (About the IETF).",
+      "recovery_attempts": [
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {},
+            "tag": "a",
+            "text": "Search"
+          },
+          "value": null
+        },
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {},
+            "tag": "input",
+            "text": "parent_node: Go aria-label=\"Search\" name=\"query\" placeholder=\"Search\""
+          },
+          "value": "explains what"
+        }
+      ],
+      "similarity": 0.971,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "li",
+          "text": "ABOUT"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Open the page that explains what the IETF is (About the IETF).",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {},
+            "tag": "input",
+            "text": "input value=\"explains what\" parent_node: Go aria-label=\"Search site\" name=\"query\" placeholder=\"Enter your query here\" va"
+          },
+          "value": "explains what"
+        },
+        {
+          "action_type": "PRESS_KEY",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": "Enter"
+        }
+      ],
+      "similarity": 0.947,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.7554447650909424,
+  "store_size": 71,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

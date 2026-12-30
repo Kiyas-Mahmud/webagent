@@ -1,0 +1,38 @@
+{
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the University of Wisconsin-Madison admissions page.",
+    "repeat_id": 1,
+    "task": "wisc-admissions"
+  },
+  "episode_id": "wisc-admissions-r1-S",
+  "settings": {
+    "actor_do_sample": false,
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "actor_max_new_tokens": 512,
+    "budget": {
+      "max_executor_requests": 15,
+      "max_model_calls": 102,
+      "seconds": 2700
+    },
+    "excluded_memory_tasks": [],
+    "experience_memory": {
+      "directory": "/home/aiub/kiyas/webagent/.task2-assets/comparison/web-v4-seeact/memory",
+      "threshold": 0.8390758037567139,
+      "write": true
+    },
+    "guard_regenerations": 2,
+    "max_agent_steps": 15,
+    "memory_encoder_authorized": true,
+    "memory_mode": "experience",
+    "native_history_items": 6,
+    "recovery_attempts_per_episode": 15,
+    "recovery_attempts_per_incident": 2,
+    "recovery_mode": "v3",
+    "recovery_options": true,
+    "recovery_trigger_probability": 0.9,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "seed": 42
+  },
+  "system": "S"
+}

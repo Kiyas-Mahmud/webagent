@@ -1,0 +1,160 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://en.wikipedia.org/wiki/Wikipedia:Community_portal",
+        "score": 10.639,
+        "text": "Community portal",
+        "visible": false
+      },
+      {
+        "href": "https://en.wikipedia.org/wiki/Portal:Current_events",
+        "score": 4.861,
+        "text": "Current events",
+        "visible": false
+      },
+      {
+        "href": "https://en.wikipedia.org/wiki/Wikipedia:Contents/Portals",
+        "score": 4.861,
+        "text": "Content portals",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4064,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wikipedia",
+        "visible": true
+      }
+    ],
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "span",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wikipedia",
+              "name": "search",
+              "placeholder": "Search Wikipedia",
+              "role": "combobox",
+              "title": "Search Wikipedia [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wikipedia"
+          },
+          "value": "box article Eiffel Tower"
+        }
+      ],
+      "similarity": 0.985,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "span",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Search Wikipedia for \"Marie Curie\" and open her article.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wikipedia",
+              "name": "search",
+              "placeholder": "Search Wikipedia",
+              "role": "combobox",
+              "title": "Search Wikipedia [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wikipedia"
+          },
+          "value": "Marie Curie"
+        },
+        {
+          "action_type": "PRESS_KEY",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "Enter"
+        }
+      ],
+      "similarity": 0.985,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "span",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wikipedia",
+              "name": "search",
+              "placeholder": "Search Wikipedia",
+              "role": "combobox",
+              "title": "Search Wikipedia [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wikipedia"
+          },
+          "value": "box article Eiffel Tower"
+        }
+      ],
+      "similarity": 0.98,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "p_failure": 0.9997205138206482,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Community portal' -> https://en.wikipedia.org/wiki/Wikipedia:Community_portal (hidden)\n  * 'Current events' -> https://en.wikipedia.org/wiki/Portal:Current_events (hidden)\n  * 'Content portals' -> https://en.wikipedia.org/wiki/Wikipedia:Contents/Portals\n- This page has a search box ('Search Wikipedia').\n- Earlier on this page: click <span> failed; then tried: type 'box article Eiffel Tower' into <input> 'Search Wikipedia' -> SUCCESS (resolved).\n- Earlier on this page: click <span> failed; then tried: type 'Marie Curie' into <input> 'Search Wikipedia' -> FAILURE; press Enter -> SUCCESS (resolved).\n- Earlier on this page: click <span> failed; then tried: type 'box article Eiffel Tower' into <input> 'Search Wikipedia' -> SUCCESS (resolved).\nChoose your next action yourself from the current page."
+}

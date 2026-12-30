@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a4",
+    "actor_context": {
+      "action_id": "a4",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o5",
+      "before_observation_id": "o4",
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+      "execution_status": "executed",
+      "incident_id": "incident-3",
+      "target": null,
+      "task_description": "Open the page listing the EU countries.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-3",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          0.05516523867845535
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a4",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "5f9a908a2433b124be2d9ce398a30aff808cbf818e2ccb8873ee6f02e0ca14dd"
+    },
+    "before": {
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "f80c8953bbc881a59608868f5c4a01445136384e8f4a6bf50538d6ae0b3ff114"
+    },
+    "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+    "execution_status": "executed",
+    "incident_id": "incident-3",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the page listing the EU countries.",
+    "task_id": "web.europa-principles-countries-history-eu-countrie",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "europa.eu"
+  }
+}

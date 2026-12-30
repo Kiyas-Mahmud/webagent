@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "actor_context": {
+      "action_id": "a3",
+      "action_type": "PRESS_KEY",
+      "after_observation_id": "o4",
+      "before_observation_id": "o3",
+      "episode_id": "wikipedia-random-r0-T",
+      "execution_status": "executed",
+      "incident_id": "incident-1",
+      "target": null,
+      "task_description": "Open the Wikipedia community portal page.",
+      "value": "Enter"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-random-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-1",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          6.357946395874023
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "PRESS_KEY",
+    "after": {
+      "episode_id": "wikipedia-random-r0-T",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "14a414bdbafdf2b78a8a077fb90aa847696c2d01f9561a2812b11c2de33a7a94"
+    },
+    "before": {
+      "episode_id": "wikipedia-random-r0-T",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "a2ed2ac27d5e5539b64b6d082674687a39dcb86e4aad691c72f58532289d7950"
+    },
+    "episode_id": "wikipedia-random-r0-T",
+    "execution_status": "executed",
+    "incident_id": "incident-1",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the Wikipedia community portal page.",
+    "task_id": "web.wikipedia-random",
+    "terminated": false,
+    "truncated": false,
+    "value": "Enter",
+    "website_domain": "wikipedia.org"
+  }
+}

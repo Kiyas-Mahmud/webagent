@@ -1,0 +1,51 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "38facefc4e9f",
+  "record": {
+    "episode_id": "wikipedia-wiki-marie-curie-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "span",
+        "text": ""
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-1",
+    "page_url": "https://en.wikipedia.org/wiki/Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "aria-label": "Search Wikipedia",
+            "name": "search",
+            "placeholder": "Search Wikipedia",
+            "role": "combobox",
+            "title": "Search Wikipedia [alt-f]",
+            "type": "search"
+          },
+          "tag": "input",
+          "text": "Search Wikipedia"
+        },
+        "value": "Marie Curie"
+      },
+      {
+        "action_type": "PRESS_KEY",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "Enter"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Search Wikipedia for \"Marie Curie\" and open her article."
+  },
+  "resolved": true,
+  "store_probability": 0.8132182955741882,
+  "store_size": 16,
+  "stored": true
+}

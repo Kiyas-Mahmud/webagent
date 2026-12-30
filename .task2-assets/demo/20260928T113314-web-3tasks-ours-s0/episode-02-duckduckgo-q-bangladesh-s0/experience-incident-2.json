@@ -1,0 +1,47 @@
+{
+  "incident_id": "incident-2",
+  "memory_id": "e2c752a28c9f",
+  "record": {
+    "episode_id": "duckduckgo-q-bangladesh-r2-C",
+    "failed_action": {
+      "action_type": "TYPE",
+      "element": {
+        "attributes": {},
+        "tag": "div",
+        "text": ""
+      },
+      "value": "Bangladesh"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-2",
+    "page_url": "https://duckduckgo.com/",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "aria-label": "Clear search input",
+            "type": "button"
+          },
+          "tag": "button",
+          "text": "Clear search input"
+        },
+        "value": null
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Search DuckDuckGo for \"Bangladesh\"."
+  },
+  "resolved": false,
+  "store_probability": 0.9963657855987549,
+  "store_size": 2,
+  "stored": true
+}

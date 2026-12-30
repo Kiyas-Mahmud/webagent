@@ -1,0 +1,21 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the cPanel pricing page.\nFAILURE MONITOR: your last action (click <button> 'Accept All') did not make progress (learned confidence 0.99).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Pricing' -> https://www.cpanel.net/pricing/ (hidden)\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Pricing' (https://www.cpanel.net/pricing/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.cpanel.net/pricing/"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'Pricing' (https://www.cpanel.net/pricing/)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://www.cpanel.net/pricing/"
+    }
+  },
+  "raw_response": "1"
+}

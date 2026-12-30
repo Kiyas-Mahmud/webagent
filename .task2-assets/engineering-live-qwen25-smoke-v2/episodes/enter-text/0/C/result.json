@@ -1,0 +1,46 @@
+{
+  "agent_steps": 2,
+  "block": {
+    "browser_reset_seed": 2203637563,
+    "eligible": true,
+    "goal": "Enter \"Juan\" into the text field and press Submit.",
+    "overlap": {
+      "goal_sha256": "b3e0caafb533ce68e0f14f24964e4544b9c3d88ec08583778dc008e5afee5572",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.enter-text",
+      "training_item_count": 1974
+    },
+    "repeat_id": 0,
+    "stage_reset_seed": 15743821740932388667,
+    "task": "enter-text"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 2,
+    "executed": 2,
+    "executed_recoveries": 1,
+    "memory_exposures": 0,
+    "memory_queries": 1,
+    "rejected": 0
+  },
+  "elapsed_seconds": 62.49376225600008,
+  "episode_id": "enter-text-r0-C",
+  "executor_requests": 2,
+  "model_calls": {
+    "actor": 2,
+    "assessment": 2,
+    "memory_query": 1
+  },
+  "recovery_attempts": 1,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "TYPE",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "enter-text-r0-B",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "41",
+      "task_description": "Enter \"Teodoro\" into the text field and press Submit.",
+      "value": "Teodoro"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "enter-text-r0-B",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9516201615333557,
+      "SUCCESS": 0.048379767686128616
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.6125255823135376,
+          1.3177745342254639,
+          -0.16808445751667023,
+          0.17303916811943054
+        ]
+      ],
+      "outcome": [
+        [
+          -1.304186463356018,
+          1.6748977899551392
+        ]
+      ],
+      "recovery": [
+        [
+          -4.420464038848877,
+          -1.2804124355316162,
+          0.7372841835021973,
+          -1.498761534690857,
+          1.1778870820999146,
+          -1.5471116304397583
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "enter-text-r0-B",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "0c329698b367d6d1cda291601bba2fec43864120ac5c0067ecd8fe292f838d8c"
+    },
+    "before": {
+      "episode_id": "enter-text-r0-B",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "7e99bd93a8cdcb5a57f7614865762ee1b8c40ad4707b27ddaeab390bb7741828"
+    },
+    "episode_id": "enter-text-r0-B",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "41",
+    "task_description": "Enter \"Teodoro\" into the text field and press Submit.",
+    "task_id": "miniwob.enter-text",
+    "terminated": false,
+    "truncated": false,
+    "value": "Teodoro",
+    "website_domain": "miniwob.local"
+  }
+}

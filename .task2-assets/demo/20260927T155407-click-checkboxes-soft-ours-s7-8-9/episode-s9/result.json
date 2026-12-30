@@ -1,0 +1,38 @@
+{
+  "agent_steps": 8,
+  "block": {
+    "browser_reset_seed": 9,
+    "goal": "Select words similar to homes and click Submit.",
+    "repeat_id": 2,
+    "task": "click-checkboxes-soft"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 3,
+    "executed": 3,
+    "executed_recoveries": 2,
+    "memory_exposures": 1,
+    "memory_queries": 2,
+    "memory_writes": 1,
+    "rejected": 0
+  },
+  "elapsed_seconds": 333.27664820099926,
+  "episode_id": "click-checkboxes-soft-r2-C",
+  "executor_requests": 3,
+  "model_calls": {
+    "actor": 8,
+    "assessment": 3,
+    "memory_actor": 1,
+    "memory_query": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "native_max_failures",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false
+  }
+}

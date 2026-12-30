@@ -1,0 +1,45 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "a6b3d9f5c914",
+  "record": {
+    "episode_id": "wikipedia-wiki-eiffel-tower-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "span",
+        "text": ""
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-1",
+    "page_url": "https://en.wikipedia.org/wiki/Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {
+            "aria-label": "Search Wikipedia",
+            "name": "search",
+            "placeholder": "Search Wikipedia",
+            "role": "combobox",
+            "title": "Search Wikipedia [alt-f]",
+            "type": "search"
+          },
+          "tag": "input",
+          "text": "Search Wikipedia"
+        },
+        "value": "box article Eiffel Tower"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Use the search box to open the Wikipedia article about the Eiffel Tower."
+  },
+  "resolved": true,
+  "store_probability": 0.8226243257522583,
+  "store_size": 2,
+  "stored": true
+}

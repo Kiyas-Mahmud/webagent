@@ -1,0 +1,44 @@
+{
+  "incident_id": "incident-7",
+  "record": {
+    "episode_id": "ietf-process-rfcs-r3-C",
+    "failed_action": {
+      "action_type": "PRESS_KEY",
+      "element": null,
+      "value": "Enter"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-7",
+    "page_url": "https://www.ietf.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "aria-label": "Search the email archive",
+            "id": "search-email-box",
+            "name": "q",
+            "placeholder": "Search the email archive",
+            "type": "search"
+          },
+          "tag": "input",
+          "text": "Search the email archive"
+        },
+        "value": "RFCs"
+      },
+      {
+        "action_type": "PRESS_KEY",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": "Enter"
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Open the IETF page about RFCs."
+  },
+  "resolved": false,
+  "store_probability": 0.496192991733551,
+  "stored": false
+}

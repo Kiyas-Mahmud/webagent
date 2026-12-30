@@ -1,0 +1,60 @@
+{
+  "incident_id": "incident-3",
+  "memory_id": "aec780f5af61",
+  "record": {
+    "episode_id": "wikipedia-wiki-alan-turing-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "aria-label": "Search results",
+          "id": "v-0",
+          "role": "listbox"
+        },
+        "tag": "ul",
+        "text": "Search results"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-3",
+    "page_url": "https://en.wikipedia.org/wiki/Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "aria-label": "Search results",
+            "id": "v-0",
+            "role": "listbox"
+          },
+          "tag": "ul",
+          "text": "Search results"
+        },
+        "value": null
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "aria-label": "Search results",
+            "id": "v-0",
+            "role": "listbox"
+          },
+          "tag": "ul",
+          "text": "Search results"
+        },
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Search Wikipedia for \"Alan Turing\" and open his article."
+  },
+  "resolved": false,
+  "store_probability": 0.829616129398346,
+  "store_size": 2,
+  "stored": true
+}

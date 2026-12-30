@@ -1,0 +1,30 @@
+{
+  "incident_id": "incident-12",
+  "memory_id": "048da4cd8e92",
+  "record": {
+    "episode_id": "cpanel-pricing-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 0.72}"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-12",
+    "page_url": "https://www.cpanel.net/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://www.cpanel.net/pricing/"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the cPanel pricing page."
+  },
+  "resolved": true,
+  "store_probability": 0.7528107762336731,
+  "store_size": 23,
+  "stored": true
+}

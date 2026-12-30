@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wordpress-plugins-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "input type=\"search\"|name=\"s\" placeholder=\"search plugins\"",
+      "task_description": "Open the WordPress plugin directory.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wordpress-plugins-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.999840259552002,
+      "SUCCESS": 0.00015973986592143774
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.502986907958984,
+          2.9124205112457275,
+          -2.387478828430176,
+          1.4381093978881836
+        ]
+      ],
+      "outcome": [
+        [
+          -4.11324405670166,
+          4.628560543060303
+        ]
+      ],
+      "recovery": [
+        [
+          -9.444226264953613,
+          -2.5082204341888428,
+          2.976343870162964,
+          -1.3815370798110962,
+          0.4508509635925293,
+          -2.3462979793548584
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wordpress-plugins-r0-T",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "33346072d196eb57d964f4c3ffeac0587cf2be2385a5f37404825a030c328d40"
+    },
+    "before": {
+      "episode_id": "wordpress-plugins-r0-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "028860e66fc6003531d0e1826309d340d69174882d2e5498f9e48cbbd06752c1"
+    },
+    "episode_id": "wordpress-plugins-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input type=\"search\"|name=\"s\" placeholder=\"search plugins\"",
+    "task_description": "Open the WordPress plugin directory.",
+    "task_id": "web.wordpress-plugins",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wordpress.org"
+  }
+}

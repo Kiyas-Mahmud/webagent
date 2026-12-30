@@ -1,0 +1,38 @@
+{
+  "incident_id": "incident-4",
+  "memory_id": "c3088bd360db",
+  "record": {
+    "episode_id": "ietf-about-r1-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "a",
+        "text": "Intellectual property rights (IPR)"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-4",
+    "page_url": "https://www.ietf.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {},
+          "tag": "li",
+          "text": "ABOUT"
+        },
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Open the page that explains what the IETF is (About the IETF)."
+  },
+  "resolved": false,
+  "store_probability": 0.7554447650909424,
+  "store_size": 72,
+  "stored": true
+}

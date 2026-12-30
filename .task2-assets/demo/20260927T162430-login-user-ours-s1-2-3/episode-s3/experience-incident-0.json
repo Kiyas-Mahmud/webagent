@@ -1,0 +1,56 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "5f27bd683d52",
+  "record": {
+    "episode_id": "login-user-r2-C",
+    "failed_action": {
+      "action_type": "TYPE",
+      "element": {
+        "attributes": {
+          "id": "username",
+          "type": "text"
+        },
+        "tag": "input",
+        "text": ""
+      },
+      "value": "kenda"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "http://127.0.0.1:44675/miniwob/login-user.html",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "password",
+            "type": "password"
+          },
+          "tag": "input",
+          "text": ""
+        },
+        "value": "Ttlh"
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "subbtn"
+          },
+          "tag": "button",
+          "text": "Login"
+        },
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Enter the username \"kenda\" and the password \"Ttlh\" into the text fields and press login."
+  },
+  "resolved": false,
+  "store_probability": 0.9970582723617554,
+  "store_size": 3,
+  "stored": true
+}

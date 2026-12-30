@@ -1,0 +1,51 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 46
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to correctly identify the checkboxes for 'unhappy' and 'actual'. Need to identify the correct checkboxes for 'unhappy' and 'actual'.",
+    "memory": "Continued attempts to select the correct checkboxes for 'unhappy' and 'actual'.",
+    "next_goal": "Click the checkbox labeled 'unhappy' and ensure the 'Submit' button is clicked.",
+    "plan_update": [
+      "Click the checkbox labeled 'unhappy' and ensure the 'Submit' button is clicked."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked input type=checkbox checkbox-state=checked id=ch0",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "checked": false,
+        "click_x": 16.0,
+        "click_y": 61.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0013",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 12,
+  "target": "46",
+  "value": null
+}

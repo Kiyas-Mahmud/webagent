@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a13",
+    "actor_context": {
+      "action_id": "a13",
+      "action_type": "SCROLL",
+      "after_observation_id": "o14",
+      "before_observation_id": "o13",
+      "episode_id": "arxiv-list-math-recent-r1-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+      "value": "{\"down\": true}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "arxiv-list-math-recent-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.7988459467887878,
+      "SUCCESS": 0.2011539787054062
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.28991416096687317,
+          -1.6503543853759766,
+          1.5984441041946411,
+          0.492904931306839
+        ]
+      ],
+      "outcome": [
+        [
+          -0.8060151934623718,
+          0.5730822682380676
+        ]
+      ],
+      "recovery": [
+        [
+          -5.040814399719238,
+          -0.11559809744358063,
+          -0.8757836818695068,
+          -0.8187490105628967,
+          1.840248465538025,
+          -0.7847284078598022
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a13",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "arxiv-list-math-recent-r1-T",
+      "image": "images/0014.png",
+      "observation_id": "o14",
+      "sequence": 14,
+      "sha256": "9481003db0fb8ff39abad997bcbbf81656ba86c7db3f88407c44e2a6849c1ca2"
+    },
+    "before": {
+      "episode_id": "arxiv-list-math-recent-r1-T",
+      "image": "images/0013.png",
+      "observation_id": "o13",
+      "sequence": 13,
+      "sha256": "34aa4bfa4dfefbf5c61ed216e81b13b71442668c7384d171ee2ca343cf7700e3"
+    },
+    "episode_id": "arxiv-list-math-recent-r1-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+    "task_id": "web.arxiv-list-math-recent",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true}",
+    "website_domain": "arxiv.org"
+  }
+}

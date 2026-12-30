@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wikipedia-wiki-marie-curie-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "351",
+      "task_description": "Search Wikipedia for \"Marie Curie\" and open her article.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-wiki-marie-curie-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.6117653846740723,
+      "SUCCESS": 0.38823458552360535
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.313784658908844,
+          -0.3192179203033447,
+          0.10881920158863068,
+          0.02413013204932213
+        ]
+      ],
+      "outcome": [
+        [
+          -0.07552740722894669,
+          0.3792116940021515
+        ]
+      ],
+      "recovery": [
+        [
+          -2.679438591003418,
+          -0.8083503842353821,
+          -0.3116007447242737,
+          0.31404516100883484,
+          0.5170098543167114,
+          -1.1498370170593262
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wikipedia-wiki-marie-curie-r1-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "4ec71a600a630b536db6d86b85c36af731d720e662422f4bc3c2f36cb8ef8918"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-marie-curie-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "2e48c307d51979e6fc8bcd9de7d7ddaa2c2bd27462fdb846568c73e9be9c15d7"
+    },
+    "episode_id": "wikipedia-wiki-marie-curie-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "351",
+    "task_description": "Search Wikipedia for \"Marie Curie\" and open her article.",
+    "task_id": "web.wikipedia-wiki-marie-curie",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wikipedia.org"
+  }
+}

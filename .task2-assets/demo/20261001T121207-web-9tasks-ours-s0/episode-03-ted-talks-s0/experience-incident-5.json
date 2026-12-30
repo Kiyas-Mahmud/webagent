@@ -1,0 +1,28 @@
+{
+  "incident_id": "incident-5",
+  "record": {
+    "episode_id": "ted-talks-r3-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 0.5}"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-5",
+    "page_url": "https://www.ted.com/",
+    "recovery_attempts": [
+      {
+        "action_type": "SCROLL",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "{\"down\": true, \"pages\": 0.5}"
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the TED page that lists talks."
+  },
+  "resolved": true,
+  "store_probability": 0.46057745814323425,
+  "stored": false
+}

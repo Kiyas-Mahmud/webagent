@@ -1,0 +1,782 @@
+loading models (about 7 minutes)...
+=== episode 1/20  wikipedia-wiki-alan-turing  seed 0  mode ours
+task: Search Wikipedia for "Alan Turing" and open his article.
+WARNING  [BrowserSession] ⚠️ Using glob patterns in allowed_domains. Note: Patterns like "*.example.com" will match both subdomains AND the main domain.
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 2/20  wikipedia-wiki-eiffel-tower  seed 0  mode ours
+task: Use the search box to open the Wikipedia article about the Eiffel Tower.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 12065524... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 52095)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 52095)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 3/20  wikipedia-wiki-photosynthesis  seed 0  mode ours
+task: Search Wikipedia for "photosynthesis" and open the article.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 652458B0... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 37969)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 52095)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 37969)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 4/20  wiktionary-wiki-serendipity  seed 0  mode ours
+task: Look up the word "serendipity" on Wiktionary.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 3137CABB... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 34779)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 37969)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 34779)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 5/20  wiktionary-wiki-ephemeral  seed 0  mode ours
+task: Look up the word "ephemeral" on Wiktionary.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 4E3753E0... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 58607)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 34779)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 58607)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 6/20  arxiv-abs-1706-03762  seed 0  mode ours
+task: Search arXiv for "Attention Is All You Need" and open the abstract page of that paper.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 41700763... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 33759)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 58607)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 33759)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 7/20  arxiv-list-cs-ai  seed 0  mode ours
+task: Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).
+WARNING  [BrowserSession] [SessionManager] Agent focus target 979A580F... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39647)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 33759)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39647)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 8/20  debian-distrib  seed 0  mode ours
+task: Open Debian's "Getting Debian" page, which lists the ways to obtain Debian.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 17A49088... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: ConnectionError: WebSocket connection closed
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 48879)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39647)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 48879)
+WARNING  [bubus] ================================================================================
+WARNING  [bubus] ⏱️  TIMEOUT ERROR - Handling took more than 3.0s for EventBus_9aa2d0bf.browser_use.browser.watchdog_base.AboutBlankWatchdog.on_TabClosedEvent(?▶ TabClosedEvent#82b6 ✅)
+WARNING  [bubus] ================================================================================
+WARNING  [bubus] 📣 BrowserStartEvent#4da0                                              [92m 3s[0m
+WARNING  [bubus]    ☑️ browser_use.browser.watchdog_base.BrowserSession.on_BrowserStartEvent(#4da0)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]       📣 TabCreatedEvent#08b1                                          [92m 3s[0m
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.BrowserSession.on_TabCreatedEvent(#08b1)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.DownloadsWatchdog.on_TabCreatedEvent(#08b1)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.SecurityWatchdog.on_TabCreatedEvent(#08b1)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.AboutBlankWatchdog.on_TabCreatedEvent(#08b1)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.PopupsWatchdog.on_TabCreatedEvent(#08b1)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.DOMWatchdog.on_TabCreatedEvent(#08b1)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]       📣 AgentFocusChangedEvent#b399                                   [92m 3s[0m
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.BrowserSession.on_AgentFocusChangedEvent(#b399)    [92m 0s[0m/10s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.RecordingWatchdog.on_AgentFocusChangedEvent(#b399)    [92m 0s[0m/10s   ✓
+WARNING  [bubus]       📣 BrowserConnectedEvent#fc2e                                    [92m 3s[0m
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.StorageStateWatchdog.on_BrowserConnectedEvent(#fc2e)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]             📣 LoadStorageStateEvent#c019                              [92m 3s[0m
+WARNING  [bubus]                ☑️ browser_use.browser.watchdog_base.StorageStateWatchdog.on_LoadStorageStateEvent(#c019)    [92m 0s[0m/45s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.PermissionsWatchdog.on_BrowserConnectedEvent(#fc2e)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.RecordingWatchdog.on_BrowserConnectedEvent(#fc2e)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.CaptchaWatchdog.on_BrowserConnectedEvent(#fc2e)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]       📣 TabClosedEvent#82b6                                            3s
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.BrowserSession.on_TabClosedEvent(#82b6)    [92m 0s[0m/ 3s   ✓
+WARNING  [bubus]          ☑️ browser_use.browser.watchdog_base.DownloadsWatchdog.on_TabClosedEvent(#82b6)    [92m 0s[0m/ 3s   ✓
+WARNING  [bubus]          ⏰ browser_use.browser.watchdog_base.AboutBlankWatchdog.on_TabClosedEvent(#82b6) ⌛️ [91m 3s[0m/[91m 3s[0m   ⬅️ [91mTIMEOUT HERE[0m ⏰
+WARNING  [bubus]             📣 NavigateToUrlEvent#1cc2                                  3s
+WARNING  [bubus]                ☑️ browser_use.browser.watchdog_base.BrowserSession.on_NavigateToUrlEvent(#1cc2)    [92m 0s[0m/30s   ✓
+WARNING  [bubus]                ➡️ browser_use.browser.watchdog_base.SecurityWatchdog.on_NavigateToUrlEvent(#1cc2) ⏳ [93m 3s[0m/30s   ⬅️ [93mINTERRUPTED[0m ✂️
+WARNING  [bubus]       📣 BrowserReconnectingEvent#d8a5                                 [91m 3s[0m
+WARNING  [bubus]       📣 BrowserReconnectingEvent#fe84                                 [91m 2s[0m
+WARNING  [bubus] 
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 48879)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 9/20  debian-security  seed 0  mode ours
+task: Open the Debian security information page.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 542CCC2D... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39991)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39991)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39991)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 10/20  creativecommons-cc-licenses  seed 0  mode ours
+task: Open the Creative Commons page that explains the CC licenses.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 19D5CA1D... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 43105)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 43105)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 11/20  gov-renew-adult-passport  seed 0  mode ours
+task: Search GOV.UK for "renew passport" and open the page about renewing an adult passport.
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 43105)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] [SessionManager] Agent focus target E8F6A729... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 40879)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 40879)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 12/20  gov-bank-holidays  seed 0  mode ours
+task: Use GOV.UK to find the page for checking the UK bank holidays.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 86287E4E... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 35199)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 40879)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 35199)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 13/20  ted-talks  seed 0  mode ours
+task: Open the TED page that lists talks.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 5A5B16A3... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 37691)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 35199)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 37691)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 14/20  jquery-download  seed 0  mode ours
+task: Open the jQuery download page.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 951633C5... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 51497)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 37691)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 51497)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 15/20  jquery-api-jquery-com  seed 0  mode ours
+task: Open the jQuery API documentation site.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 4B326B17... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 33011)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 51497)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 33011)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 16/20  epa-climate-change  seed 0  mode ours
+task: Open the EPA page about climate change.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 689D3C5C... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 45909)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 33011)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 45909)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 45909)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 17/20  ietf-process-rfcs  seed 0  mode ours
+task: Open the IETF page about RFCs.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 509D7612... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39303)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39303)
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 18/20  stanford-admission-stanford-edu  seed 0  mode ours
+task: Open Stanford University's admission page.
+WARNING  [BrowserSession] [SessionManager] Agent focus target E1983DB2... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 57589)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 39303)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 57589)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 57589)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 19/20  yale-admissions  seed 0  mode ours
+task: Open Yale's admissions page.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 989E4523... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 46287)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 46287)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 46287)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+=== episode 20/20  europa-principles-countries-history-eu-countrie  seed 0  mode ours
+task: Open the page listing the EU countries.
+WARNING  [BrowserSession] [SessionManager] Agent focus target 2E1B3AAC... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+WARNING  [BrowserSession] Cannot navigate - browser not connected
+ERROR    [BrowserSession] [SessionManager] ❌ Error during agent_focus recovery: RuntimeError: {'code': -32000, 'message': 'Not supported'}
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 44417)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 44417)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 44417)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed
+EPISODE ERROR (infrastructure, not a task result):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_agent.py", line 104, in main
+    result = await episode(system=MODES[args.mode], block=block, root=folder,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 113, in episode
+    before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 82, in main
+    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 26, in clamp_rounding
+    x, y, w, h = row['target_bbox']
+                 ~~~^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+0/20 completed  (20 infrastructure errors)  files: /home/aiub/kiyas/webagent/.task2-assets/demo/20260928T121647-web-20tasks-ours-s0

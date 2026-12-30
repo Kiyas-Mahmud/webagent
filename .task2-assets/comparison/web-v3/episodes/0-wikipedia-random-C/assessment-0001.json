@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wikipedia-random-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4488",
+      "task_description": "Open the Wikipedia community portal page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-random-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.981833279132843,
+      "SUCCESS": 0.01816675253212452
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.8868621587753296,
+          0.5147061347961426,
+          0.8169605135917664,
+          0.11397173255681992
+        ]
+      ],
+      "outcome": [
+        [
+          -2.0763862133026123,
+          1.9134421348571777
+        ]
+      ],
+      "recovery": [
+        [
+          -4.540868759155273,
+          -0.7139757871627808,
+          0.24038225412368774,
+          -0.3280428349971771,
+          0.21947917342185974,
+          -1.3001571893692017
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wikipedia-random-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "226ebe04cb784ce6f2af3586349cde0a7cf837b0da23b651234e0c2418a171ae"
+    },
+    "before": {
+      "episode_id": "wikipedia-random-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "c93f92cc1f9bbef91787a95e0cddbffc50184d50be8d9e5bc23129018b33fe4b"
+    },
+    "episode_id": "wikipedia-random-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4488",
+    "task_description": "Open the Wikipedia community portal page.",
+    "task_id": "web.wikipedia-random",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wikipedia.org"
+  }
+}

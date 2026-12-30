@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "actor_context": {
+      "action_id": "a3",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o4",
+      "before_observation_id": "o3",
+      "episode_id": "wikipedia-wiki-eiffel-tower-r0-T",
+      "execution_status": "executed",
+      "incident_id": "incident-2",
+      "target": null,
+      "task_description": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "value": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-wiki-eiffel-tower-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-2",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          4.548899173736572
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "wikipedia-wiki-eiffel-tower-r0-T",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "fa4c273f869cebb90299d15731aa867b059caad430fbc35bced7624ca62f536c"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-eiffel-tower-r0-T",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "81382b319031a5c26237fb01fd2b7c0a8126e16ecd5878b02f57ba28fe0fbca5"
+    },
+    "episode_id": "wikipedia-wiki-eiffel-tower-r0-T",
+    "execution_status": "executed",
+    "incident_id": "incident-2",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+    "task_id": "web.wikipedia-wiki-eiffel-tower",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "website_domain": "wikipedia.org"
+  }
+}

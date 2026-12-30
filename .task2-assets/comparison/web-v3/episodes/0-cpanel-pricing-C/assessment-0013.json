@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a13",
+    "actor_context": {
+      "action_id": "a13",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o14",
+      "before_observation_id": "o13",
+      "episode_id": "cpanel-pricing-r0-C",
+      "execution_status": "executed",
+      "incident_id": "incident-12",
+      "target": null,
+      "task_description": "Open the cPanel pricing page.",
+      "value": "https://www.cpanel.net/pricing/"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "cpanel-pricing-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-12",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          4.891661167144775
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a13",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "cpanel-pricing-r0-C",
+      "image": "images/0014.png",
+      "observation_id": "o14",
+      "sequence": 14,
+      "sha256": "83d1c6f492db64b92df2b57bb4ee1941f0bfaa872d61ee9288182f55b36f4d1b"
+    },
+    "before": {
+      "episode_id": "cpanel-pricing-r0-C",
+      "image": "images/0013.png",
+      "observation_id": "o13",
+      "sequence": 13,
+      "sha256": "50d51d8e8b86ea15a741c3d919efedd1d31773c15f776c8a185bafb17e57cea6"
+    },
+    "episode_id": "cpanel-pricing-r0-C",
+    "execution_status": "executed",
+    "incident_id": "incident-12",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the cPanel pricing page.",
+    "task_id": "web.cpanel-pricing",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://www.cpanel.net/pricing/",
+    "website_domain": "cpanel.net"
+  }
+}

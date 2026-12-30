@@ -1,0 +1,52 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.epa.gov/climate-change",
+        "score": 2.913,
+        "text": "Climate Change",
+        "visible": true
+      },
+      {
+        "href": "https://www.epa.gov/climatechange-science",
+        "score": 2.913,
+        "text": "Climate Change Science",
+        "visible": true
+      },
+      {
+        "href": "https://www.epa.gov/climateimpacts",
+        "score": 2.913,
+        "text": "Climate Change Impacts",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": true,
+      "at_top": false,
+      "page_h": 3081,
+      "scroll_y": 2361,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search EPA",
+        "visible": true
+      },
+      {
+        "label": "",
+        "visible": true
+      }
+    ],
+    "url": "https://search.epa.gov/epasearch/?querytext=climate+change&areaname=&areacontacts=&areasearchurl=&typeofsearch=epa&result_template=#/"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "ALTERNATIVE_TARGET"
+  },
+  "memory": [],
+  "p_failure": 0.9990919828414917,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Climate Change' -> https://www.epa.gov/climate-change\n  * 'Climate Change Science' -> https://www.epa.gov/climatechange-science\n  * 'Climate Change Impacts' -> https://www.epa.gov/climateimpacts\n- This page has a search box ('Search EPA').\n- This page has a search box.\n- Already done successfully, do not redo: type 'climate change' into <input> 'Search'; press Enter.\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a4",
+    "actor_context": {
+      "action_id": "a4",
+      "action_type": "TYPE",
+      "after_observation_id": "o5",
+      "before_observation_id": "o4",
+      "episode_id": "ted-talks-r0-T",
+      "execution_status": "executed",
+      "incident_id": "incident-3",
+      "target": "input type=\"search\"|parent_node: search for a talk placeholder=\"search for a talk\"",
+      "task_description": "Open the TED page that lists talks.",
+      "value": "talks"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "ted-talks-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-3",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          0.6238911747932434
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a4",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "ted-talks-r0-T",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "830cc3e03369ebcf6386d88279d67755f2cc52f276da717fd5efcfa31660b205"
+    },
+    "before": {
+      "episode_id": "ted-talks-r0-T",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "9e8754763d5e80542cabdcd83b17b9a0a28a64eaf97df2dc5dd3bb128dbbddc7"
+    },
+    "episode_id": "ted-talks-r0-T",
+    "execution_status": "executed",
+    "incident_id": "incident-3",
+    "phase": "recovery_assessment",
+    "target": "input type=\"search\"|parent_node: search for a talk placeholder=\"search for a talk\"",
+    "task_description": "Open the TED page that lists talks.",
+    "task_id": "web.ted-talks",
+    "terminated": true,
+    "truncated": false,
+    "value": "talks",
+    "website_domain": "ted.com"
+  }
+}

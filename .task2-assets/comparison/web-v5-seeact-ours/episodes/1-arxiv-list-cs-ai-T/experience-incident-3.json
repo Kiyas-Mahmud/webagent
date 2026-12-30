@@ -1,0 +1,34 @@
+{
+  "incident_id": "incident-3",
+  "memory_id": "33b3895f8aff",
+  "record": {
+    "episode_id": "arxiv-list-cs-ai-r1-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "form",
+        "text": "Subject search and browse: Physics Mathematics Quantitative Biology Computer Science Quantitative Finance Statistics Ele"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-3",
+    "page_url": "https://arxiv.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://arxiv.org/list/cs.AI/recent"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI)."
+  },
+  "resolved": true,
+  "store_probability": 0.7264436483383179,
+  "store_size": 43,
+  "stored": true
+}

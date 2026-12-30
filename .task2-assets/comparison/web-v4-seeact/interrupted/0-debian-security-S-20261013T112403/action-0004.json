@@ -1,0 +1,19 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 2,
+  "blocked_navigation": null,
+  "element": {
+    "description": "Planet",
+    "tag": "a"
+  },
+  "error": "Locator.click: Timeout 2000ms exceeded.\nCall log:\nwaiting for locator(\"a\").nth(4)\n  -   locator resolved to <a title=\"The Planet of Debian\" href=\"https://plane\u2026>Planet</a>\n  - attempting click action\n  -   waiting for element to be visible, enabled and stable\n  -   element is visible, enabled and stable\n  -   scrolling into view if needed\n  -   done scrolling\n  -   performing click action\n",
+  "execution_status": "rejected",
+  "history_line": "Failed to perform CLICK on Planet with value 'None': Locator.click: Timeout 2000ms exceeded.\nCall log:\nwaiting for locator(\"a\").nth(4)\n  -   locator resolved to <a title=\"The Planet of Debian\" href=\"https://plane\u2026>Planet</a>\n  - attempting click action\n  -   waiting for element to be visible, enabled and stable\n  -   element is visible, enabled and stable\n  -   scrolling into view if needed\n  -   done scrolling\n  -   performing click action\n",
+  "seeact_action": "CLICK",
+  "state_changed": true,
+  "step": 4,
+  "target": "F",
+  "url_after": "https://planet.debian.org/",
+  "url_before": "https://www.debian.org/",
+  "value": "None"
+}

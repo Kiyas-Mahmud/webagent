@@ -1,0 +1,62 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "username",
+      "type": "text"
+    },
+    "tag": "input",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 43,
+          "text": "juan"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Navigated to the login page and identified the username and password fields.",
+    "memory": "Visited the login page and located the username and password fields.",
+    "next_goal": "Enter the username 'juan' into the username field.",
+    "plan_update": [
+      "Enter username 'juan'",
+      "Enter password 'Jc'",
+      "Click the 'Login' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'juan'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'juan'",
+      "metadata": {
+        "input_x": 71.0,
+        "input_y": 88.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0001",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 0,
+  "target": "43",
+  "value": "juan"
+}

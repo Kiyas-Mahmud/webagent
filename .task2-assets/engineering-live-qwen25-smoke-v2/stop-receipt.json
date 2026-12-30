@@ -1,0 +1,8 @@
+{
+  "cause": "Host OOM at 12:01:20 then user power-off 12:09. Replay of the recorded requests reproduced it: peak allocation 23-29 GB per call, but the PyTorch caching allocator retained ~12 GB per call of distinct sequence lengths; on GB10 unified memory this exhausted host RAM after ~6-8 calls.",
+  "fix": "model_worker: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True, torch.cuda.empty_cache() after every model op, HOST_MEMORY_GUARD refuses an op below 16 GB; supervisor kills the run below 12 GB. Verified: 12 replayed calls, reserved flat 8.4 GB, available flat 111 GB, identical generation lengths.",
+  "interrupted": "click-checkboxes-soft r0 A during actor-0006 generation",
+  "next": "engineering-live-qwen25-smoke-v3",
+  "saved": "3/6: enter-text A, B, C all completed (fence fix confirmed live)",
+  "status": "SUPERSEDED_ENGINEERING_EVIDENCE"
+}

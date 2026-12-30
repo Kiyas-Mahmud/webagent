@@ -1,0 +1,64 @@
+{
+  "planned_episodes": 80,
+  "finished_episodes": 76,
+  "pairs": 38,
+  "by_split": {
+    "development": {
+      "pairs": 38,
+      "baseline_completed": 27,
+      "ours_completed": 21,
+      "helped": 0,
+      "hurt": 6,
+      "exact_sign_test_p": 0.03125,
+      "rescue_rate_on_baseline_failures": 0.0,
+      "harm_rate_on_baseline_successes": 0.2222222222222222
+    }
+  },
+  "summary": {
+    "baseline": {
+      "episodes": 38,
+      "completed": 27,
+      "recoveries": 0,
+      "memory_shown": 0,
+      "memory_written": 0,
+      "mean_seconds": 250
+    },
+    "ours": {
+      "episodes": 38,
+      "completed": 21,
+      "recoveries": 54,
+      "memory_shown": 3,
+      "memory_written": 25,
+      "mean_seconds": 344
+    }
+  },
+  "ours_minus_baseline": -0.15789473684210525,
+  "improved_pairs": [],
+  "worsened_pairs": [
+    [
+      0,
+      "gov-bank-holidays"
+    ],
+    [
+      0,
+      "wikipedia-wiki-alan-turing"
+    ],
+    [
+      1,
+      "gov-bank-holidays"
+    ],
+    [
+      1,
+      "wikipedia-wiki-alan-turing"
+    ],
+    [
+      1,
+      "wikipedia-wiki-photosynthesis"
+    ],
+    [
+      1,
+      "wiktionary-wiki-serendipity"
+    ]
+  ],
+  "exact_sign_test_p": 0.03125
+}

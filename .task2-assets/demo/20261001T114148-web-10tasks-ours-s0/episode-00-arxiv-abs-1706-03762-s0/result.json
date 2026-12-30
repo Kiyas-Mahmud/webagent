@@ -1,0 +1,43 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+    "repeat_id": 0,
+    "task": "arxiv-abs-1706-03762"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 14,
+    "blocked_actions": 8,
+    "executed": 14,
+    "executed_recoveries": 6,
+    "guard_blocks": 7,
+    "guard_overrides": 3,
+    "memory_exposures": 0,
+    "memory_queries": 6,
+    "memory_writes": 4,
+    "rejected": 0,
+    "uncertain_failures": 1
+  },
+  "elapsed_seconds": 1042.1472865800001,
+  "episode_id": "arxiv-abs-1706-03762-r0-C",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor": 15,
+    "actor_guard": 7,
+    "assessment": 14,
+    "memory_query": 6
+  },
+  "recovery_attempts": 6,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://github.com/arXiv/arxiv-search/releases"
+  }
+}

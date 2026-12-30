@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.\nFAILURE MONITOR: your last action (click <a> 'pdf') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search' -> https://arxiv.org/search\n  * 'Advanced search' -> https://arxiv.org/search/advanced (hidden)\n  * 'Search v0.5.6 released 2020-02-24' -> https://github.com/arXiv/arxiv-search/releases\n- Already done successfully, do not redo: type 'Attention Is All You Need' into <input> 'Search'; navigate https://arxiv.org/search/advanced; click <a> 'New search'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/search"
+        }
+      },
+      "label": "Open the link 'Search' (https://arxiv.org/search)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/search/advanced"
+        }
+      },
+      "label": "Open the link 'Advanced search' (https://arxiv.org/search/advanced)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://github.com/arXiv/arxiv-search/releases"
+        }
+      },
+      "label": "Open the link 'Search v0.5.6 released 2020-02-24' (https://github.com/arXiv/arxiv-search/releases)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://arxiv.org/search"
+      }
+    },
+    "label": "Open the link 'Search' (https://arxiv.org/search)"
+  },
+  "raw_response": "1"
+}

@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wordpress-download-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "1424",
+      "task_description": "Open the WordPress download page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wordpress-download-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9963135123252869,
+      "SUCCESS": 0.003686511190608144
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.842639923095703,
+          1.455193042755127,
+          -0.22366437315940857,
+          0.41268837451934814
+        ]
+      ],
+      "outcome": [
+        [
+          -2.816520929336548,
+          2.782860517501831
+        ]
+      ],
+      "recovery": [
+        [
+          -6.188443183898926,
+          -1.2067896127700806,
+          0.9624054431915283,
+          -0.4075465202331543,
+          -0.14314177632331848,
+          -1.5293285846710205
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wordpress-download-r1-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "5b47a917654416b60b5c7d3018e66dcbb213a046141dd19cc97366daaec65888"
+    },
+    "before": {
+      "episode_id": "wordpress-download-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "adc90cf9c25b9a5eab0d9b06138fb300bcb0efb3c562d98876e21fce4829611c"
+    },
+    "episode_id": "wordpress-download-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "1424",
+    "task_description": "Open the WordPress download page.",
+    "task_id": "web.wordpress-download",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wordpress.org"
+  }
+}

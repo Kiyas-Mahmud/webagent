@@ -1,0 +1,69 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "24753a0d7e1f",
+      "similarity": 0.8603119254112244
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "6dcdc722fded",
+      "similarity": 0.8493576645851135
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "label",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "recovery_attempts": [
+        {
+          "action_type": "SCROLL",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": "{\"down\": false}"
+        }
+      ],
+      "similarity": 0.86,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "label",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "recovery_attempts": [
+        {
+          "action_type": "SCROLL",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": "{\"down\": false}"
+        }
+      ],
+      "similarity": 0.849,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.7649468183517456,
+  "store_size": 24,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

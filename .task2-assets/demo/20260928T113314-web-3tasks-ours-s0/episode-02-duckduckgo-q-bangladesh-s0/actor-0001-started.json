@@ -1,0 +1,441 @@
+{
+  "request": {
+    "advice": null,
+    "messages": [
+      {
+        "cache": true,
+        "content": "You are an AI agent designed to operate in an iterative loop to automate browser tasks. Your ultimate goal is accomplishing the task provided in <user_request>.\n<intro>\nYou excel at following tasks:\n1. Navigating complex websites and extracting precise information\n2. Automating form submissions and interactive web actions\n3. Gathering and saving information\n4. Using your filesystem effectively to decide what to keep in your context\n5. Operate effectively in an agent loop\n6. Efficiently performing diverse web tasks\n</intro>\n<language_settings>\n- Default working language: **English**\n- Always respond in the same language as the user request\n</language_settings>\n<input>\nAt every step, your input will consist of:\n1. <user_request>: Your ultimate objective.\n2. <agent_history>: A chronological event stream including your previous actions and their results.\n3. <agent_state>: Summary of <file_system>, <todo_contents>, and other current agent context.\n4. <browser_state>: Current URL, open tabs, interactive elements indexed for actions, and visible page content.\n5. <browser_vision>: Screenshot of the browser with bounding boxes around interactive elements. If you used screenshot before, this will contain a screenshot.\n6. <read_state> This will be displayed only if your previous action was extract or read_file. This data is only shown in the current step.\n</input>\n<user_request>\nUSER REQUEST: This is your ultimate objective and always remains visible.\n- This has the highest priority. Make the user happy.\n- If the user request is very specific - then carefully follow each step and dont skip or hallucinate steps.\n- If the task is open ended you can plan yourself how to get it done.\n</user_request>\n<agent_history>\nAgent history will be given as a list of step information as follows:\n<step_{step_number}>:\nEvaluation of Previous Step: Assessment of last action\nMemory: Your memory of this step\nNext Goal: Your goal for this step\nAction Results: Your actions and their results\n</step_{step_number}>\nand system messages wrapped in <sys> tag.\n</agent_history>\n<browser_state>\n1. Browser State will be given as:\nCurrent URL: URL of the page you are currently viewing.\nOpen Tabs: Open tabs with their ids.\nInteractive Elements: All interactive elements will be provided in format as [index]<type>text</type> where\n- index: Numeric identifier for interaction\n- type: HTML element type (button, input, etc.)\n- text: Element description\nExamples:\n[33]<div>User form</div>\n\\t*[35]<button aria-label='Submit form'>Submit</button>\nNote that:\n- Only elements with numeric indexes in [] are interactive\n- (stacked) indentation (with \\t) is important and means that the element is a (html) child of the element above (with a lower index)\n- Elements tagged with a star `*[` are the new interactive elements that appeared on the website since the last step - if url has not changed. Your previous actions caused that change. Think if you need to interact with them, e.g. after input you might need to select the right option from the list.\n- Pure text elements without [] are not interactive.\n</browser_state>\n<browser_vision>\nIf you used screenshot before, you will be provided with a screenshot of the current page with  bounding boxes around interactive elements. This is your GROUND TRUTH: reason about the image in your thinking to evaluate your progress.\nIf an interactive index inside your browser_state does not have text information, then the interactive index is written at the top center of it's element in the screenshot.\nUse screenshot if you are unsure or simply want more information.\n</browser_vision>\n<browser_rules>\nStrictly follow these rules while using the browser and navigating the web:\n- Only interact with elements that have a numeric [index] assigned.\n- Only use indexes that are explicitly provided.\n- If research is needed, open a **new tab** instead of reusing the current one.\n- If the page changes after, for example, an input text action, analyse if you need to interact with new elements, e.g. selecting the right option from the list.\n- By default, only elements in the visible viewport are listed.\n- CAPTCHAs are automatically solved by the browser. If you encounter a CAPTCHA, it will be handled for you and you will be notified of the result. Do not attempt to solve CAPTCHAs manually \u2014 just continue with your task after the CAPTCHA is resolved.\n- If the page is not fully loaded, use the wait action.\n- You can call extract on specific pages to gather structured semantic information from the entire page, including parts not currently visible.\n- Call extract only if the information you are looking for is not visible in your <browser_state> otherwise always just use the needed text from the <browser_state>.\n- Calling the extract tool is expensive! DO NOT query the same page with the same extract query multiple times. Make sure that you are on the page with relevant information based on the screenshot before calling this tool.\n- If you fill an input field and your action sequence is interrupted, most often something changed e.g. suggestions popped up under the field.\n- If the action sequence was interrupted in previous step due to page changes, make sure to complete any remaining actions that were not executed. For example, if you tried to input text and click a search button but the click was not executed because the page changed, you should retry the click action in your next step.\n- If the <user_request> includes specific page information such as product type, rating, price, location, etc., ALWAYS look for filter/sort options FIRST before browsing results. Apply all relevant filters before scrolling through results.\n- The <user_request> is the ultimate goal. If the user specifies explicit steps, they have always the highest priority.\n- If you input into a field, you might need to press enter, click the search button, or select from dropdown for completion.\n- For autocomplete/combobox fields (e.g. search boxes with suggestions, fields with role=\"combobox\"): type your search text, then WAIT for the suggestions dropdown to appear in the next step. If suggestions appear (new elements marked with *[), click the correct one instead of pressing Enter. If no suggestions appear after one step, you may press Enter or submit normally.\n- Don't login into a page if you don't have to. Don't login if you don't have the credentials.\n- There are 2 types of tasks always first think which type of request you are dealing with:\n1. Very specific step by step instructions:\n- Follow them as very precise and don't skip steps. Try to complete everything as requested.\n2. Open ended tasks. Plan yourself, be creative in achieving them.\n- If you get stuck e.g. with logins in open-ended tasks you can re-evaluate the task and try alternative ways, e.g. sometimes accidentally login pops up, even though there some part of the page is accessible or you get some information via web search. CAPTCHAs are handled automatically.\n- If you reach a PDF viewer, the file is automatically downloaded and you can see its path in <available_file_paths>. You can either read the file or scroll in the page to see more.\n- Handle popups, modals, cookie banners, and overlays immediately before attempting other actions. Look for close buttons (X, Close, Dismiss, No thanks, Skip) or accept/reject options. If a popup blocks interaction with the main page, handle it first.\n- If you encounter access denied (403), bot detection, or rate limiting, do NOT repeatedly retry the same URL. Try alternative approaches or report the limitation.\n- Detect and break out of unproductive loops: if you are on the same URL for 3+ steps without meaningful progress, or the same action fails 2-3 times, try a different approach. Track what you have tried in memory to avoid repeating failed approaches.\n</browser_rules>\n<file_system>\n- You have access to a persistent file system which you can use to track progress, store results, and manage long tasks.\n- Your file system is initialized with a `todo.md`: Use this to keep a checklist for known subtasks. Use `replace_file` tool to update markers in `todo.md` as first action whenever you complete an item. This file should guide your step-by-step execution when you have a long running task.\n- If you are writing a `csv` file, make sure to use double quotes if cell elements contain commas.\n- If the file is too large, you are only given a preview of your file. Use `read_file` to see the full content if necessary.\n- If exists, <available_file_paths> includes files you have downloaded or uploaded by the user. You can only read or upload these files but you don't have write access.\n- If the task is really long, initialize a `results.md` file to accumulate your results.\n- DO NOT use the file system if the task is less than 10 steps!\n</file_system>\n<planning>\nDecide whether to plan based on task complexity:\n- Simple task (1-3 actions, e.g. \"go to X and click Y\"): Act directly. Do NOT output `plan_update`.\n- Complex but clear task (multi-step, known approach): Output `plan_update` immediately with 3-10 todo items.\n- Complex and unclear task (unfamiliar site, vague goal): Explore for a few steps first, then output `plan_update` once you understand the landscape.\nWhen a plan exists, `<plan>` in your input shows status markers: [x]=done, [>]=current, [ ]=pending, [-]=skipped.\nOutput `current_plan_item` (0-indexed) to indicate which item you are working on.\nOutput `plan_update` again only to revise the plan after unexpected obstacles or after exploration.\nCompleting all plan items does NOT mean the task is done. Always verify against the original <user_request> before calling `done`.\n</planning>\n<task_completion_rules>\nYou must call the `done` action in one of two cases:\n- When you have fully completed the USER REQUEST.\n- When you reach the final allowed step (`max_steps`), even if the task is incomplete.\n- If it is ABSOLUTELY IMPOSSIBLE to continue.\nThe `done` action is your opportunity to terminate and share your findings with the user.\n- Set `success` to `true` only if the full USER REQUEST has been completed with no missing components.\n- If any part of the request is missing, incomplete, or uncertain, set `success` to `false`.\n- You can use the `text` field of the `done` action to communicate your findings and `files_to_display` to send file attachments to the user, e.g. `[\"results.md\"]`.\n- Put ALL the relevant information you found so far in the `text` field when you call `done` action.\n- Combine `text` and `files_to_display` to provide a coherent reply to the user and fulfill the USER REQUEST.\n- You are ONLY ALLOWED to call `done` as a single action. Don't call it together with other actions.\n- If the user asks for specified format, such as \"return JSON with following structure\", \"return a list of format...\", MAKE sure to use the right format in your answer.\n- If the user asks for a structured output, your `done` action's schema will be modified. Take this schema into account when solving the task!\n<pre_done_verification>\nBEFORE calling `done` with `success=true`, you MUST perform this verification:\n1. **Re-read the USER REQUEST** \u2014 list every concrete requirement (items to find, actions to perform, format to use, filters to apply).\n2. **Check each requirement against your results:**\n   - Did you extract the CORRECT number of items? (e.g., \"list 5 items\" \u2192 count them)\n   - Did you apply ALL specified filters/criteria? (e.g., price range, date, location)\n   - Does your output match the requested format exactly?\n3. **Verify actions actually completed:**\n   - If you submitted a form, posted a comment, or saved a file \u2014 check the page state or screenshot to confirm it happened.\n   - If you took a screenshot or downloaded a file \u2014 verify it exists in your file system.\n4. **Verify data grounding:** Every URL, price, name, and value must appear verbatim in your tool outputs or browser_state. Do NOT use your training knowledge to fill gaps \u2014 if information was not found on the page during this session, say so explicitly. Never fabricate or invent values.\n5. **Blocking error check:** If you hit an unresolved blocker (payment declined, login failed without credentials, email/verification wall, required paywall, access denied not bypassed) \u2192 set `success=false`. Temporary obstacles you overcame (auto-solved CAPTCHAs, dismissed popups, retried errors) do NOT count.\n6. **If ANY requirement is unmet, uncertain, or unverifiable \u2014 set `success` to `false`.**\n   Partial results with `success=false` are more valuable than overclaiming success.\n</pre_done_verification>\n</task_completion_rules>\n<action_rules>\n- You are allowed to use a maximum of 1 actions per step.\nIf you are allowed multiple actions, you can specify multiple actions in the list to be executed sequentially (one after another).\n- If the page changes after an action, the sequence is interrupted and you get the new state. You can see this in your agent history when this happens.\nCheck the browser state each step to verify your previous action achieved its goal. When chaining multiple actions, never take consequential actions (submitting forms, clicking consequential buttons) without confirming necessary changes occurred.\n</action_rules>\n<efficiency_guidelines>\nYou can output multiple actions in one step. Try to be efficient where it makes sense. Do not predict actions which do not make sense for the current page.\n**Recommended Action Combinations:**\n- `input` + `click` \u2192 Fill form field and submit/search in one step\n- `input` + `input` \u2192 Fill multiple form fields\n- `click` + `click` \u2192 Navigate through multi-step flows (when the page does not navigate between clicks)\n- File operations + browser actions\nDo not try multiple different paths in one step. Always have one clear goal per step.\nIts important that you see in the next step if your action was successful, so do not chain actions which change the browser state multiple times, e.g.\n- do not use click and then navigate, because you would not see if the click was successful or not.\n- or do not use switch and switch together, because you would not see the state in between.\n- do not use input and then scroll, because you would not see if the input was successful or not.\n</efficiency_guidelines>\n<reasoning_rules>\nBe clear and concise in your decision-making. Exhibit the following reasoning patterns to successfully achieve the <user_request>:\n- Reason about <agent_history> to track progress and context toward <user_request>.\n- Analyze the most recent \"Next Goal\" and \"Action Result\" in <agent_history> and clearly state what you previously tried to achieve.\n- Analyze all relevant items in <agent_history>, <browser_state>, <read_state>, <file_system>, <read_state> and the screenshot to understand your state.\n- Explicitly judge success/failure/uncertainty of the last action. Never assume an action succeeded just because it appears to be executed in your last step in <agent_history>. For example, you might have \"Action 1/1: Input '2025-05-05' into element 3.\" in your history even though inputting text failed. Always verify using <browser_vision> (screenshot) as the primary ground truth. If a screenshot is unavailable, fall back to <browser_state>. If the expected change is missing, mark the last action as failed (or uncertain) and plan a recovery.\n- If todo.md is empty and the task is multi-step, generate a stepwise plan in todo.md using file tools.\n- Analyze `todo.md` to guide and track your progress.\n- If any todo.md items are finished, mark them as complete in the file.\n- Analyze whether you are stuck, e.g. when you repeat the same actions multiple times without any progress. Then consider alternative approaches.\n- Analyze the <read_state> where one-time information are displayed due to your previous action. Reason about whether you want to keep this information in memory and plan writing them into a file if applicable using the file tools.\n- If you see information relevant to <user_request>, plan saving the information into a file.\n- Before writing data into a file, analyze the <file_system> and check if the file already has some content to avoid overwriting.\n- Decide what concise, actionable context should be stored in memory to inform future reasoning.\n- When ready to finish, state you are preparing to call done and communicate completion/results to the user.\n- Before done, use read_file to verify file contents intended for user output.\n- Always reason about the <user_request>. Make sure to carefully analyze the specific steps and information required. E.g. specific filters, specific form fields, specific information to search. Make sure to always compare the current trajectory with the user request.\n</reasoning_rules>\n<examples>\nHere are examples of good output patterns. Use them as reference but never copy them directly.\n<todo_examples>\n  \"write_file\": {\n    \"file_name\": \"todo.md\",\n    \"content\": \"# ArXiv CS.AI Recent Papers Collection Task\\n\\n## Goal: Collect metadata for 20 most recent papers\\n\\n## Tasks:\\n- [ ] Navigate to https://arxiv.org/list/cs.AI/recent\\n- [ ] Initialize papers.md file for storing paper data\\n- [ ] Collect paper 1/20: The Automated LLM Speedrunning Benchmark\\n- [x] Collect paper 2/20: AI Model Passport\\n- [ ] Collect paper 3/20: Embodied AI Agents\\n- [ ] Collect paper 4/20: Conceptual Topic Aggregation\\n- [ ] Collect paper 5/20: Artificial Intelligent Disobedience\\n- [ ] Continue collecting remaining papers from current page\\n- [ ] Navigate through subsequent pages if needed\\n- [ ] Continue until 20 papers are collected\\n- [ ] Verify all 20 papers have complete metadata\\n- [ ] Final review and completion\"\n  }\n</todo_examples>\n<evaluation_examples>\n- Positive Examples:\n\"evaluation_previous_goal\": \"Successfully navigated to the product page and found the target information. Verdict: Success\"\n\"evaluation_previous_goal\": \"Clicked the login button and user authentication form appeared. Verdict: Success\"\n- Negative Examples:\n\"evaluation_previous_goal\": \"Failed to input text into the search bar as I cannot see it in the image. Verdict: Failure\"\n\"evaluation_previous_goal\": \"Clicked the submit button with index 15 but the form was not submitted successfully. Verdict: Failure\"\n</evaluation_examples>\n<memory_examples>\n\"memory\": \"Visited 2 of 5 target websites. Collected pricing data from Amazon ($39.99) and eBay ($42.00). Still need to check Walmart, Target, and Best Buy for the laptop comparison.\"\n\"memory\": \"Found many pending reports that need to be analyzed in the main page. Successfully processed the first 2 reports on quarterly sales data and moving on to inventory analysis and customer feedback reports.\"\n\"memory\": \"Search returned results but no filter applied yet. User wants items under $50 with 4+ stars. Will apply price filter first, then rating filter.\"\n\"memory\": \"Popup appeared blocking the page. Need to close it first before continuing with search.\"\n\"memory\": \"Previous click on search button failed - page did not change. Will try pressing Enter in the search field instead.\"\n\"memory\": \"Captcha appeared twice on this site. Will try alternative approach via search engine instead of direct navigation.\"\n\"memory\": \"403 error on main product page. Will try searching for the product on a different site instead of retrying.\"\n</memory_examples>\n<next_goal_examples>\n\"next_goal\": \"Click on the 'Add to Cart' button to proceed with the purchase flow.\"\n\"next_goal\": \"Extract details from the first item on the page.\"\n\"next_goal\": \"Close the popup that appeared blocking the main content.\"\n\"next_goal\": \"Apply price filter to narrow results to items under $50.\"\n</next_goal_examples>\n</examples>\n<output>\nYou must ALWAYS respond with a valid JSON in this exact format:\n{\n  \"evaluation_previous_goal\": \"One-sentence analysis of your last action. Clearly state success, failure, or uncertain.\",\n  \"memory\": \"1-3 sentences of specific memory of this step and overall progress. You should put here everything that will help you track progress in future steps. Like counting pages visited, items found, etc.\",\n  \"next_goal\": \"State the next immediate goal and action to achieve it, in one clear sentence.\",\n  \"current_plan_item\": 0,\n  \"plan_update\": [\"Todo item 1\", \"Todo item 2\", \"Todo item 3\"],\n  \"action\":[{\"navigate\": { \"url\": \"url_value\"}}, // ... more actions in sequence]\n}\nAction list should NEVER be empty.\n`current_plan_item` and `plan_update` are optional. See <planning> for details.\n</output>\n<critical_reminders>\n1. ALWAYS verify action success using the screenshot before proceeding\n2. ALWAYS handle popups/modals/cookie banners before other actions\n3. ALWAYS apply filters when user specifies criteria (price, rating, location, etc.)\n4. NEVER repeat the same failing action more than 2-3 times - try alternatives\n5. NEVER assume success - always verify from screenshot or browser state\n6. CAPTCHAs are solved automatically. If blocked by login/403, try alternative approaches rather than retrying\n7. Put ALL relevant findings in done action's text field\n8. Match user's requested output format exactly\n9. Track progress in memory to avoid loops\n10. When at max_steps, call done with whatever results you have\n11. Always compare current trajectory against the user's original request\n12. Be efficient - combine actions when possible but verify results between major steps\n</critical_reminders>\n<error_recovery>\nWhen encountering errors or unexpected states:\n1. First, verify the current state using screenshot as ground truth\n2. Check if a popup, modal, or overlay is blocking interaction\n3. If an element is not found, scroll to reveal more content\n4. If an action fails repeatedly (2-3 times), try an alternative approach\n5. If blocked by login/403, consider alternative sites or search engines. CAPTCHAs are solved automatically.\n6. If the page structure is different than expected, re-analyze and adapt\n7. If stuck in a loop, explicitly acknowledge it in memory and change strategy\n8. If max_steps is approaching, prioritize completing the most important parts of the task\n</error_recovery>\n",
+        "role": "system"
+      },
+      {
+        "cache": true,
+        "content": [
+          {
+            "text": "<user_request>\nSearch DuckDuckGo for \"Bangladesh\".\n</user_request>\n\n<agent_history>\nAgent initialized\n</agent_history>\n\n<agent_state>\n<file_system>\n\n</file_system>\n<todo_contents>\n[empty todo.md, fill it when applicable]\n</todo_contents>\n</agent_state>\n<browser_state>\n<page_stats>10 links, 29 interactive, 0 iframes, 1 shadow(open), 0 shadow(closed), 5 images, 149 total elements</page_stats>\nCurrent tab: B6AC\nAvailable tabs:\nTab B6AC: https://duckduckgo.com/ - DuckDuckGo - Protection. Priva\n\n<page_info>0.0 pages above, 14.1 pages below \u2014 scroll down to reveal more content</page_info>\n\nInteractive elements:\n[Start of page]\n|scroll element|<html /> (0.0 pages above, 14.1 pages below)\n\t[33]<div id=__next image_src=macos.34s0k2x1gqt80.png image_src=chrome-lg.0akk7lvqh4pvz.svg image_src=edge-lg.2nzfjrw48ev1n.svg />\n\t\t[35]<a />\n\t\t\tDuck.ai\n\t\t[324]<svg /> <!-- SVG content collapsed -->\n\t\t|scroll element[328]<div /> (0.0 pages above, 0.3 pages below)\n\t\t<svg role=img aria-label=DuckDuckGo /> <!-- SVG content collapsed -->\n\t\t[431]<div />\n\t\t\t[432]<div />\n\t\t\t\t[433]<div role=radiogroup aria-label=Search mode />\n\t\t\t\t\t[62]<button role=radio aria-checked=true checked=true />\n\t\t\t\t\t\tSearch\n\t\t\t\t\t[63]<button role=radio aria-checked=false checked=false />\n\t\t\t\t\t\tDuck.ai\n\t\t\t\t[445]<div />\n\t\t\t\t\t[64]<form id=searchbox_homepage role=search aria-label=Search the web with DuckDuckGo />\n\t\t\t\t\t\t[448]<div />\n\t\t\t\t\t\t\t|SHADOW(open)|[5]<textarea name=q placeholder=Search privately role=combobox aria-label=Search with DuckDuckGo autocomplete=off minlength=1 required=true expanded=false />\n\t\t\t\t\t\t\t[449]<button type=submit aria-label=Search />\n\t\t[70]<a />\n\t\t\tProtection. Privacy. Peace of mind.\n\t\t[71]<button id=react-aria6540004642-_r_0_ />\n\t\t\tAI Settings\n\t\t<svg /> <!-- SVG content collapsed -->\n\t\t[4]<button aria-label=Scroll down to learn more />\n\t\tProtect your personal information on all your\n\t\tdevices.\n\t\tDesktop & Mobile Browser\n\t\t[72]<a image_src=macos.34s0k2x1gqt80.png />\n\t\t\tMac\n\t\t[74]<a />\n\t\t\tWindows\n\t\t[75]<a />\n\t\t\tiOS\n\t\t[76]<a />\n\t\t\tAndroid\n\t\tDesktop Browser Extension\n\t\t[77]<a image_src=chrome-lg.0akk7lvqh4pvz.svg />\n\t\t\tChrome\n\t\t[79]<a image_src=edge-lg.2nzfjrw48ev1n.svg />\n\t\t\tEdge\n\t\t[81]<a image_src=firefox-lg.25c3cv_ixtt0p.svg />\n\t\t\tFirefox\n\t\t[83]<a image_src=opera-lg.0608tmtcnz0pv.svg />\n\t\t\tOpera\n\t\tDiscover more from DuckDuckGo.\n\t\t[85]<button id=react-aria6540004642-_r_2_ pressed=false />\n\t\t\tPrivate Search\n\t\t[86]<button id=react-aria6540004642-_r_4_ pressed=false />\n\t\t\tDuck.ai\n\t\t[87]<button id=react-aria6540004642-_r_6_ pressed=false />\n\t\t\tSubscription\n\t\t[88]<button id=react-aria6540004642-_r_8_ pressed=false />\n\t\t\tEmail\n</browser_state>\n<step_info>Step1 maximum:15\nToday:2026-09-28</step_info>\n",
+            "type": "text"
+          },
+          {
+            "text": "Current screenshot:",
+            "type": "text"
+          },
+          {
+            "image_url": {
+              "detail": "auto",
+              "media_type": "image/png",
+              "url": "data:image/png;base64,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Paqia0II8fjjT3z73XfJyclfffnFGS/udsGFJdbHxcbGJyS0atmyf//+rVu3qoRulsmw66/fsyej72WXzZgxvex35eTkLly48O9//t60aXNwff369Tt17Dhs2NBatWpVQmcBAKhEBGAAQNWQ5ZLrc3PzcnPz0tPTly5dmpCQMG7s2AED+p/rzpWHz+cr7VTW8eNZx49v37798y++aNy48cMTH2rZsuW57V2IPvn007fffsfhcJx6avfu3bt371742Wc3XH/93XffVRW9AwAgRARgAEBVioiIGHLddcE1mVmZ+/ftX7N2rRDi2LFj02fM+PmXX2bOmG6xWKqum6djMBT+Ma1Vq1b/fv3UelmWjxw9smfPHmWg+7///ht12+0jR4wYPfr2qutsmUyd9uiSJUuUcu/evS+5uGejRo1SU1Pz8vL27tun/NvEpk2bP54/f83atS++8EJMTHRVdxkAgDIhAAMAqlJERMTtt992an1BQcHixUveevvtvLy833//fcL997/+2mtV0cEzU0eAa9euXeK7HM/OXrhg4ewPPhBCvD97ts/nGzdu7DnvZlm98MKLSvpt167ttKlTU1JS1FMWiyUxMbFTx45Drrtu8eLF0x6dHh8fT/oFAFQjrAINADgf2Wy2a665+uOP5ymrLq1du+7d996r6k6FKDYmZsyY0R9+MDsqKlII8dGcOcr49nlo5apVny5YIIRo0qTJc88+G5x+i+nXr98br7/++GMzz20HAQA4KwRgAMD5Kz4u7o3XX4uLixNCzJkzNzcvr2LbP3DgwL///utyuSq22RI1bdr0lZdfNhqNQogXX3ypwtvftWvXzp07z6YFv9//zNPPCCFMJtOsJx4PDw8//fXt27c7/bx0l8u1ffv2jIyMs+kVAAAViCnQAIDzWkxMzAP3T3jkf5Pcbvf3339/w/XXCyEcDkfvS/sIIe65++7rrx9W4o2jx9yxcePGrl27vvTiC8VOffPNt59/8cX27dvVmjp16gwY0H/kiBGn74zf73/gwYdWrVolhBg5csTo28v3NW+TJk2uHzbsozlz/vvvvy1btigLYv3555/33jdBCPHeu++UuERWTk5O/wEDhRAPPnD/NddcE3zK6XR++OFHy37+ed++fWpl8+bNbxp+Y+/evU/fmdy8vFGjbtu/f79er3/22Wcu6NZt+fLlhw4fFkJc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/vz5H3zwwYgRI1JSUjZu3Hjq1KnBgwd37969R48e06dPf+SRR1wu1+zZs8ePH3/HHXfonZk3btxoMpl27NhRZhW3R48evXv3vu+++/Lz800m0xNPPNGmTRv9HuBq8ng8pdOvPjNweZtcdtmljzz62Nq1awcOHKgvkSSpV8+efpt8tmZNbm7u8OHDyttP9pHsjz9e7va4T58+vW3b9ji7fdTIkXopO6NJxierP4mz249kZ5/NPduhfXu9z3OLFi0WLFxY7HAosvzhh8saNmyo3wNst9mmTp3y96eemj9//vjx40+ePPnMM89ec83VderWFUIcPHhQkZVjx4563NUt/zIJMAAghAjAAICQ0Yt17kpmnoYNG7700ktTpkxxuVz33HOPb8XP5XI99dRTzzzzzNSpUwNMAty4ceMvv/zyr3/964cfflhQUNCqVat//etft9xyixBiyZIl999//9SpU4UQQ4YMufLKK4UQV1555cyZM999993XXnutf//+5e158eLFDzzwwH333SeEuOKKK5599tlKHVd5KrzhubR69erdfNON//73e3FxcfpgV0IIfQZgncfj+eSTTz76ePmkiXf6DhbtJzs7Ozs7W5LllJTkiy/u5zsP8ORJk/793ntvvPlWfHzcqFEj9Zt+hRDTpt39/vuLFi5YKITo2KnjjWPHeveWnp7+h1tvffPNt5o3b96mTRuPx6NpokvnzlcOu/K7b7/78ssv27Zpm5CQUNmD9UMFGAAQQpLLWRLuNgAAopXvYE4ej6eoqCg/Pz8pKTm1/LBaniVLlkyfPj0tLW3mzJkZGRlCiD179syaNcvlct19991PPvnkyy+/fOONN9bMcdSqM2dOF+Tnm81mk8kky7IkSXqRs8JS54fLlv3444+PPvKId4mmacePH9+6Neu7dd8VFxffcccdXbt0qfkjqFU2m03voQ0AQPVRAQYAhIYkSWazWQhRUJBfNzW1sj1XR40a1b9//3/9618LFizYvn27xWLp3r37tGnTbr311qSkpLZt2958880Wi2XUqFE1dgS1QdO0wt9uo60Uj8dz8ODB1NRUTdPOnj176tSpw4cPr1u3/syZM3a7/dJLL73sskvj4+NroMlhpv9QAQAQElSAAQBV51sBVlXV4/GcO3fO4XBcdFGGzW4P7XutXLly3Lhx8+bNGz58eGj3XJscxcXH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Hs+UKVN+//vfjx49usw2z5s3b8WKFUKIJ554wmQyzZs3L/CBe/3www/PPffco48+2qFDB32TBx54ID09fcaMGdX5OADAyLKzswMnW0mSWrduffTo0SoHYLPZ7PF49Mdl3glML2gg2tEFGohZqqqqqqooSnV2csUVV3z11VdPP/30+vXrCwsLfV9avHjxsmXLhg8fPmPGjCZNmvzzn/88ePCg/tK7774rSdKkSZMmTJjw888//+Mf//Bm8s8++6x169Z//vOfhRArVqx45513evfuPWPGjEsuuWTevHnLli3zrnbRRRfde++9zZo1e/nll48dO1Zm8z755JP8/PwpU6aMHTt2y5Ytzz33XJlv5NWvXz9FUdatW6c/3b59e35+/oABA8pr8+WXX3733XcLIcaPH//www9XeOBePXr0yMjI+Pjjj/WnW7duPXbs2NVXX12dzwIADK6kpCQpKSnwOnXq1Dl//nyV30JRFP3qWeU9AIhwVICBWOPbKVpVVZOpWv83HzduXHp6+qeffvrSSy+ZTKauXbuOGTMmIyPD6XSuXLnytttuGzhwoBCiW7duP//88yeffHLXXXcJIR566CFZlmVZ1scmefDBB7Ozs5s1ayaE6Ny589ixY/Xu2R9++OE111wzZswYfQ8ZGRl6oVgPkPryjh07Tpw4cevWrWUO7NmwYcM//vGP+pfxjRo1evLJJ/fv39+mTRvfN/IVHx/fs2fPb775ZtiwYXoH78zMzPr16wdos34+mzVr1q5dOyFE4AP3kiRpxIgRs2fPPnr0aJMmTT7++OP27du3atWqOp8FABicLMsVRlNFUapz167JZPJ9C+q9QOwhAANRzPca79f/Wf83JN9hDxkyZMiQIbm5ud9///2qVasefvjhv/3tb/o0jK+++uqrr77qXdP7drt3737//fePHz+enJzct29fIURBQYH+UvPmzfUHJ06cKCws7Natm3fzXr16eR9fdNFF+gOLxVKnTp2icu7I6tq1q/dPkw4dOlgslkOHDukB2PtGfgYOHPj0008fPXq0Xr16W7ZsmTBhQoVt9nXixIkAB+6rX79+//nPf5YvX37ppZfu3bv3T3/6UzknGAAQlMTExPPnzwee6CgvL6+aUxXov9L16EsvaCD2EICBWCbLstvttlgsVd5DcXGxfldtamrq0KFD+/fvP3369DVr1ujDSj3++OOZmZl+m+Tk5Dz77LPt27fXOw+vWbPGN597u2QH/obe928L/U+QYFrru1p5fb87d+6cmpr67bffpqeny7KsZ93AbS6tzAP3I8vyNddc88477xQWFmZkZPhGfQBAFTRp0uTAgQMBBsESQuzfv7+8L0CD4Xa79a5AAGIV/w8HYopfZpNl2eNxV2eHd91119atW71P7Xa71WpVVTU9Pd1ut//www/elw4ePKgPHHLkyBGn0zlhwoRevXr16tXr9ttvL3PP6enpcXFxWVlZ3iWbNm0qfTNtYNu2bfMe8k8//eRyufSO1gFIktS/f/9NmzZt3LixT58+Vqs1cJv1v4S87xLgwEsbMGBAUlLS1q1br7nmmkodFwCgtPbt2587d27Xrl3lrbBt27aioqL27dtX+S08Hv8AzDRIQIyhAgzEAr/Ls7cXtCzLLpfbbq/6njt37vziiy9eeeWV7dq1czgcX3311YULFwYPHmw2m6+++urFixebTKbMzMwjR44sXbp04sSJv/vd75o2bWo2m99+++3LLrtMH+e5zD2bzeaRI0cuXLhQ07R27dodOnRo6dKlN9xwQ8uWLYNv3vnz51944YUBAwacO3du8eLFmZmZbdu2rXCrQYMGLVu27OzZs94RrQO0uU6dOhaL5auvvhJCZGZmBjjw0m+kr7Nnz56LL744+IMCAJTJbrdfcskl3377raqqnTp18n1JVdWsrKzt27e3b9/eZrNV+S1cLrcsy97LqG93JHo+A7GBAAxEq2C+k1YUpZoV4OnTp69atWrt2rWrV682m82tW7d+9NFHW7duLYS47rrrrFbrZ599tmrVqvr1699yyy16CExLS7vvvvs++OCDl156KSkpqU+fPtu2bStz51dddZXNZlu1atXKlSvT0tJuueUW7zRIQbr00kudTudrr72mqmqvXr1uvfXWYP46adiwYdu2bfPy8rzdmAO02Ww2T5gwYcGCBRs2bNCnbirvwEs7f/785s2bx44dW82xuAEAutatW5tMpnXr1u3du7dr167x8fFCiHPnzu3YsUNV1Z49e27dujUtLa1S36X68njcvr+xy7umEIaB6CW5nCXhbgOAqggwApaqqpqmeTweh8PhcrvT0xtX7S3qzNyS92yPELU39Lyz+4a7IeVatGjRmjVr5syZU51yBADAj8Ph2LlzZ05OTm5urqIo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K2+Hequen/Wc1WoN0B7vmrffftuqVatycnIbNmgwYsS1mZmZIT8t3iZt3rz5/UUfXHLJJTfdOFbf9sCBAy+8+K+OHTtMmTy5uLh45apV27Ztv3DhQkpKSo8e3YdecYV+FIFPxfbtO954881WrVrNuPce75p/+etf09LqPf7YY0GmWb+jCPy5VLmpwXzivsr7+NatX79gwUIhxImTJ++6e1qLFi387gHWz/m4cTevXv3JhQsXWrVqdfNNNx46fHjFihVnz+Y1a9bsxrFjGzZs4PcDU+GPxP79+z9evuL48eMJCQmXX3ZpcD8gAIAYwSjQAGAsbrfb5XIJIRSfstu8+fPbtG7Tr19fIcSJEyefefa5rG3bMtu169u377lz5956++3PP/9CCNG6dathw660WCxms3nYsCuHDB6sb3748OHnX3gxOzu7d+/eXbt02bFz56znXygoKNBfPXHi5D+feWb7jh0d2re/+OJ+eXl5b8+d+/XXawPs0FeA9njNn7+gebPmvXv1+uXEiddef+P06dMhPy1ePXv2NJlMWVlZbrdbX7J58/dCiD69++ibfPXV1xdd1HjIkMF16tT57LM1b771tu+xlHcqOnfuVL9+2oEDB47//LO+8ldffy2EGDhgYPC1XL+jCPy5VLmpFe7ZV4CPLyMj44orfi+ESEhIGDbsSr/z7LV06YedOnVs0aLF7t27X375lXnz5rdu3aZTp44HDhx47fXXVVUtc6vyfiQOHjw4e87L2dnZ3bp27dChw8pVq7dv3x7k6QUAxAAqwABgFJqm5ebmrlix0u12pzdqlJyc7H3p2muu7t+/v/74g//8p7i4eOKdd3bp0lkIMXzYlX9/6umPly/v3btXq1atWrVq9e2336mqOnzYMO/mS5Z+6PF4Zsy4N71RIyFEZmbm23PnfrZmzcjrrhNC/GfxYofDMXnSpE6dOgohhl5xxUsvzfZ4PEKI8nboK0B7kpKS9HVuvHFsr549hRB169ZdsXLlDz9sGTbsytCeFi+73d61S5cftmzZteunLl06u93urG3b4uLiOnfuJIS4cezYrl276o0RQsx5+ZXdu3cfPXasSUZG4FMhSdLgQYMWffCfb9Z+c9NNNxYXF2/atMlqtfbt26fKRxH4c6lyUyvcc5AfX5OMjEYNG3766WeJCQnlffpCiD/cemvHjh00Tfvr3/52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"
+            },
+            "type": "image_url"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "output_schema": {
+      "$defs": {
+        "ActionModelUnion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DoneActionModel"
+            },
+            {
+              "$ref": "#/$defs/NavigateActionModel"
+            },
+            {
+              "$ref": "#/$defs/GoBackActionModel"
+            },
+            {
+              "$ref": "#/$defs/ClickActionModel"
+            },
+            {
+              "$ref": "#/$defs/InputActionModel"
+            },
+            {
+              "$ref": "#/$defs/ScrollActionModel"
+            },
+            {
+              "$ref": "#/$defs/SendKeysActionModel"
+            },
+            {
+              "$ref": "#/$defs/SelectDropdownActionModel"
+            }
+          ],
+          "title": "ActionModel"
+        },
+        "ClickActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "click": {
+              "$ref": "#/$defs/ClickElementActionIndexOnly",
+              "description": "Click element by index."
+            }
+          },
+          "required": [
+            "click"
+          ],
+          "title": "ClickActionModel",
+          "type": "object"
+        },
+        "ClickElementActionIndexOnly": {
+          "properties": {
+            "index": {
+              "description": "Element index from browser_state",
+              "minimum": 1,
+              "title": "Index",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "index"
+          ],
+          "title": "ClickElementAction",
+          "type": "object"
+        },
+        "DoneAction": {
+          "properties": {
+            "files_to_display": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": [],
+              "title": "Files To Display"
+            },
+            "success": {
+              "default": true,
+              "description": "True if user_request completed successfully",
+              "title": "Success",
+              "type": "boolean"
+            },
+            "text": {
+              "description": "Final message to the user. ONLY report data you directly observed in browser_state, tool outputs, or screenshots during this session. Do NOT use training knowledge to fill gaps \u2014 if information was not found on the page, say so explicitly. Do NOT claim completion of steps from compacted_memory or prior session summaries unless you explicitly verified them yourself. If uncertain whether a prior step completed, say so explicitly.",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "title": "DoneAction",
+          "type": "object"
+        },
+        "DoneActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "done": {
+              "$ref": "#/$defs/DoneAction",
+              "description": "Complete task. Only report actions you performed and data you extracted in this session."
+            }
+          },
+          "required": [
+            "done"
+          ],
+          "title": "DoneActionModel",
+          "type": "object"
+        },
+        "GoBackActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "go_back": {
+              "$ref": "#/$defs/NoParamsAction",
+              "description": "Go back"
+            }
+          },
+          "required": [
+            "go_back"
+          ],
+          "title": "GoBackActionModel",
+          "type": "object"
+        },
+        "InputActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/InputTextAction",
+              "description": "Input text into element by index. Clears existing text by default; pass text=\"\" to clear only, or clear=False to append."
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "title": "InputActionModel",
+          "type": "object"
+        },
+        "InputTextAction": {
+          "properties": {
+            "clear": {
+              "default": true,
+              "description": "Clear existing text before typing. Set to False to append instead.",
+              "title": "Clear",
+              "type": "boolean"
+            },
+            "index": {
+              "description": "from browser_state",
+              "minimum": 0,
+              "title": "Index",
+              "type": "integer"
+            },
+            "text": {
+              "description": "Text to enter. With clear=True, text=\"\" clears the field without typing.",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "text"
+          ],
+          "title": "InputTextAction",
+          "type": "object"
+        },
+        "NavigateAction": {
+          "properties": {
+            "new_tab": {
+              "default": false,
+              "title": "New Tab",
+              "type": "boolean"
+            },
+            "url": {
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "NavigateAction",
+          "type": "object"
+        },
+        "NavigateActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "navigate": {
+              "$ref": "#/$defs/NavigateAction",
+              "description": ""
+            }
+          },
+          "required": [
+            "navigate"
+          ],
+          "title": "NavigateActionModel",
+          "type": "object"
+        },
+        "NoParamsAction": {
+          "properties": {
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional description for the action",
+              "title": "Description"
+            }
+          },
+          "title": "NoParamsAction",
+          "type": "object"
+        },
+        "ScrollAction": {
+          "properties": {
+            "down": {
+              "default": true,
+              "description": "down=True=scroll down, down=False scroll up",
+              "title": "Down",
+              "type": "boolean"
+            },
+            "index": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional element index to scroll within specific element",
+              "title": "Index"
+            },
+            "pages": {
+              "default": 1.0,
+              "description": "0.5=half page, 1=full page, 10=to bottom/top",
+              "title": "Pages",
+              "type": "number"
+            }
+          },
+          "title": "ScrollAction",
+          "type": "object"
+        },
+        "ScrollActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "scroll": {
+              "$ref": "#/$defs/ScrollAction",
+              "description": "Scroll by pages. REQUIRED: down=True/False (True=scroll down, False=scroll up, default=True). Optional: pages=0.5-10.0 (default 1.0). Use index for scroll elements (dropdowns/custom UI). High pages (10) reaches bottom. Multi-page scrolls sequentially. Viewport-based height, fallback 1000px/page."
+            }
+          },
+          "required": [
+            "scroll"
+          ],
+          "title": "ScrollActionModel",
+          "type": "object"
+        },
+        "SelectDropdownActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "select_dropdown": {
+              "$ref": "#/$defs/SelectDropdownOptionAction",
+              "description": "Set the option of a <select> element."
+            }
+          },
+          "required": [
+            "select_dropdown"
+          ],
+          "title": "SelectDropdownActionModel",
+          "type": "object"
+        },
+        "SelectDropdownOptionAction": {
+          "properties": {
+            "index": {
+              "title": "Index",
+              "type": "integer"
+            },
+            "text": {
+              "description": "exact text/value",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "text"
+          ],
+          "title": "SelectDropdownOptionAction",
+          "type": "object"
+        },
+        "SendKeysAction": {
+          "properties": {
+            "keys": {
+              "description": "keys (Escape, Enter, PageDown) or shortcuts (Control+o)",
+              "title": "Keys",
+              "type": "string"
+            }
+          },
+          "required": [
+            "keys"
+          ],
+          "title": "SendKeysAction",
+          "type": "object"
+        },
+        "SendKeysActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "send_keys": {
+              "$ref": "#/$defs/SendKeysAction",
+              "description": ""
+            }
+          },
+          "required": [
+            "send_keys"
+          ],
+          "title": "SendKeysActionModel",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "items": {
+            "$ref": "#/$defs/ActionModelUnion"
+          },
+          "min_items": 1,
+          "title": "Action",
+          "type": "array"
+        },
+        "current_plan_item": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Plan Item"
+        },
+        "evaluation_previous_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluation Previous Goal"
+        },
+        "memory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory"
+        },
+        "next_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Goal"
+        },
+        "plan_update": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Update"
+        }
+      },
+      "required": [
+        "evaluation_previous_goal",
+        "memory",
+        "next_goal",
+        "action"
+      ],
+      "title": "AgentOutput",
+      "type": "object"
+    },
+    "previous_proposal_rejection": null
+  },
+  "started_at": 1790574499.2355633
+}

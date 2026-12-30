@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "PRESS_KEY",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "epa-climate-change-r1-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "input type=\"search\"|input value=\"climate change\" parent_node: search name=\"querytext\" placeholder=\"search epa.gov\"",
+      "task_description": "Open the EPA page about climate change.",
+      "value": "Enter"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "epa-climate-change-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.0022208895534276962,
+      "SUCCESS": 0.9977790713310242
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.7650638818740845,
+          -1.3552902936935425,
+          -1.8579708337783813,
+          0.9078687429428101
+        ]
+      ],
+      "outcome": [
+        [
+          2.935544013977051,
+          -3.1720800399780273
+        ]
+      ],
+      "recovery": [
+        [
+          -7.95275354385376,
+          -0.22810426354408264,
+          -2.290742874145508,
+          -0.7633879780769348,
+          0.31121742725372314,
+          -0.5442659258842468
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "PRESS_KEY",
+    "after": {
+      "episode_id": "epa-climate-change-r1-T",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "4b48890a8bc14894d238b92bcd204657180f5529ef55dbd13e98c5d9451ebc1e"
+    },
+    "before": {
+      "episode_id": "epa-climate-change-r1-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "1d062fb40737b47da921b06844ebd7fdc2909ac3aaf7367b008e44fb11462724"
+    },
+    "episode_id": "epa-climate-change-r1-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input type=\"search\"|input value=\"climate change\" parent_node: search name=\"querytext\" placeholder=\"search epa.gov\"",
+    "task_description": "Open the EPA page about climate change.",
+    "task_id": "web.epa-climate-change",
+    "terminated": false,
+    "truncated": false,
+    "value": "Enter",
+    "website_domain": "epa.gov"
+  }
+}

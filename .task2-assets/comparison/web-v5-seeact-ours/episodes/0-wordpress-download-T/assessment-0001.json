@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wordpress-download-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "a|download wordpress 7.1.3",
+      "task_description": "Open the WordPress download page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wordpress-download-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9968246221542358,
+      "SUCCESS": 0.0031754469964653254
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.904256582260132,
+          1.4866255521774292,
+          -0.20024374127388,
+          0.4345702528953552
+        ]
+      ],
+      "outcome": [
+        [
+          -2.8833224773406982,
+          2.8658039569854736
+        ]
+      ],
+      "recovery": [
+        [
+          -6.292325973510742,
+          -1.2378218173980713,
+          0.985877513885498,
+          -0.4287753403186798,
+          -0.10904797911643982,
+          -1.5621495246887207
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wordpress-download-r0-T",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "6f26d873dce7f1e44e0bbac072d4486821afb35e885fde6dd8954680189cc0c0"
+    },
+    "before": {
+      "episode_id": "wordpress-download-r0-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "7cce40600dc45430c3af3a1536cbeb0d838d84b65fda694c8047ba93b9d4a8e5"
+    },
+    "episode_id": "wordpress-download-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "a|download wordpress 7.1.3",
+    "task_description": "Open the WordPress download page.",
+    "task_id": "web.wordpress-download",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wordpress.org"
+  }
+}

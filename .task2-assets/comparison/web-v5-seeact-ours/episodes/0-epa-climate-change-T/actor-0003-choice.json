@@ -1,0 +1,53 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the EPA page about climate change.\nFAILURE MONITOR: your last action (click <input> 'input value=\"climate change\" parent_node: Search name=\"query') did not make progress (learned confidence 0.99).\n- Repeating exactly that action will be blocked.\n- This page has a search box ('Search EPA.gov').\n- Already done successfully, do not redo: type 'climate change' into <input> 'parent_node: Search name=\"querytext\" placeholder=\"Search EPA'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Search this site for 'climate change' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "F",
+        "value": "climate change"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Press Enter to submit 'climate change'",
+      "seeact": {
+        "action": "PRESS ENTER"
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'climate change' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "F",
+      "value": "climate change"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "1"
+}

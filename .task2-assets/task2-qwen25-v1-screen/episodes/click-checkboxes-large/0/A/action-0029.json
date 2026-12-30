@@ -1,0 +1,22 @@
+{
+  "actor_calls": 1,
+  "incident_id": null,
+  "native_output": null,
+  "native_results": [
+    {
+      "attachments": null,
+      "error": "Invalid model output format. Please follow the correct schema.\nDetails: 3 validation errors for AgentOutput\naction.0.done\n  Field required [type=missing, input_value={'click': {'element': '[4]'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.0.click\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'element': '[4]'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\ndone\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'text': \"All checkboxes ...ton.\", 'success': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+      "extracted_content": null,
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "recovery_proposal": false,
+  "step": 29
+}

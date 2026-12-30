@@ -1,0 +1,55 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {},
+    "tag": "span",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-0",
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 2194
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Typed 'Bangladesh' into the search box, but suggestions did not appear correctly.",
+    "memory": "Typed 'Bangladesh' into the search box, but suggestions did not appear correctly.",
+    "next_goal": "Click on the correct suggestion for 'Bangladesh' from the dropdown list.",
+    "plan_update": [
+      "Click on the correct suggestion for 'Bangladesh' from the dropdown list."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked span \"bangladesh\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 415.5,
+        "click_y": 416.828125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 1,
+  "target": "2194",
+  "value": null
+}

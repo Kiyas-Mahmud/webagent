@@ -1,0 +1,102 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "faf0a19f0825",
+      "similarity": 0.9074537754058838
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "24753a0d7e1f",
+      "similarity": 0.8787862658500671
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "6dcdc722fded",
+      "similarity": 0.8728454113006592
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "ACTION_MISMATCH",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "button",
+          "text": "Accept additional cookies"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Use GOV.UK to open the page for applying for your first provisional driving licence.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {},
+            "tag": "input",
+            "text": "aria-describedby=\"search-main-b70acacc__assistiveHint\" name=\"keywords\""
+          },
+          "value": "applying first provisional driving"
+        }
+      ],
+      "similarity": 0.907,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "label",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "recovery_attempts": [
+        {
+          "action_type": "SCROLL",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": "{\"down\": false}"
+        }
+      ],
+      "similarity": 0.879,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "label",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "recovery_attempts": [
+        {
+          "action_type": "SCROLL",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": "{\"down\": false}"
+        }
+      ],
+      "similarity": 0.873,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8590813279151917,
+  "store_size": 25,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

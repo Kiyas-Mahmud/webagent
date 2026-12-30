@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "TYPE",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "epa-recycle-r1-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "input type=\"search\"|parent_node: search name=\"querytext\" placeholder=\"search epa.gov\"",
+      "task_description": "Open the EPA page about how to recycle (recycling basics).",
+      "value": "recycling basics"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "epa-recycle-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.0038910505827516317,
+      "SUCCESS": 0.9961089491844177
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.610740303993225,
+          -1.1028307676315308,
+          -1.8574833869934082,
+          0.7629265189170837
+        ]
+      ],
+      "outcome": [
+        [
+          2.7688772678375244,
+          -2.7762999534606934
+        ]
+      ],
+      "recovery": [
+        [
+          -6.969171524047852,
+          -0.39456993341445923,
+          -1.8696911334991455,
+          -0.857354998588562,
+          0.41075581312179565,
+          -0.715218722820282
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "epa-recycle-r1-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "6d4bc85443abf4e2cac4284ff5958a9a745cd494bf827e3406d3e0074c0c7105"
+    },
+    "before": {
+      "episode_id": "epa-recycle-r1-T",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "6f20c15581551f08c6a22e910de9a5b6127beb345094e76fe24202e51ef638a9"
+    },
+    "episode_id": "epa-recycle-r1-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input type=\"search\"|parent_node: search name=\"querytext\" placeholder=\"search epa.gov\"",
+    "task_description": "Open the EPA page about how to recycle (recycling basics).",
+    "task_id": "web.epa-recycle",
+    "terminated": false,
+    "truncated": false,
+    "value": "recycling basics",
+    "website_domain": "epa.gov"
+  }
+}

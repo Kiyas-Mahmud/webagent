@@ -1,0 +1,7 @@
+{
+  "audit": "Refused (sources changed after freeze), as designed. Not a result; never pooled.",
+  "finding": "Qwen actor wrapped otherwise-valid native JSON in a whole-response ```json fence after an extra advisory user message; the strict parser rejected it and greedy decoding repeated it until native_max_failures. enter-text r0: A completed in 2 steps, B and C failed only through this interface rejection.",
+  "fix": "Adopt upstream Browser Use 0.13.10 llm/ollama/chat.py whole-response fence rule (_JSON_FENCE_RE) in the local adapter and in the independent audit; body never edited; identical for A/B/C.",
+  "next": "engineering-live-qwen25-smoke-v2",
+  "status": "SUPERSEDED_ENGINEERING_EVIDENCE"
+}

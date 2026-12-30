@@ -1,0 +1,19 @@
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:21<00:21, 21.95s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:23<00:00, 10.24s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:23<00:00, 11.99s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+System pass finished; score separately
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:22<00:22, 22.23s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:24<00:00, 10.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:24<00:00, 12.21s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+System pass finished; score separately
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:21<00:21, 21.71s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:23<00:00, 10.19s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:23<00:00, 11.92s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+System pass finished; score separately
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:40<02:02, 40.79s/it]Loading checkpoint shards:  50%|█████     | 2/4 [01:23<01:23, 41.65s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [02:05<00:42, 42.23s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:21<00:00, 31.82s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:21<00:00, 35.46s/it]
+trainable params: 46,006,272 || all params: 8,574,324,736 || trainable%: 0.5366
+System pass finished; score separately
+complete

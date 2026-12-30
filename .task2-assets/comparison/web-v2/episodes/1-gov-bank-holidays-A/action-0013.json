@@ -1,0 +1,59 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "/bank-holidays"
+    },
+    "tag": "a",
+    "text": "UK bank holidays"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 12108
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked on the search suggestion for 'bank holidays', but encountered a cookie consent page. Closed the cookie consent page and returned to the search results.",
+    "memory": "Visited the GOV.UK homepage and clicked on the search suggestion for 'bank holidays'. Encountered a cookie consent page and closed it.",
+    "next_goal": "Click on the link titled 'UK bank holidays' to proceed.",
+    "plan_update": [
+      "Close the cookie consent page and return to the search results",
+      "Click on the search suggestion for 'bank holidays' to proceed",
+      "Click on the link titled 'UK bank holidays' to proceed"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"UK bank holidays\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 232.5,
+        "click_y": 341.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0014",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 13,
+  "target": "12108",
+  "value": null
+}

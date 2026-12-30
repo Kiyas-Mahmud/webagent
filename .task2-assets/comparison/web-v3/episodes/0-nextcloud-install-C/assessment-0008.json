@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a8",
+    "actor_context": {
+      "action_id": "a8",
+      "action_type": "SCROLL",
+      "after_observation_id": "o9",
+      "before_observation_id": "o8",
+      "episode_id": "nextcloud-install-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the Nextcloud page for installing/downloading Nextcloud.",
+      "value": "{\"down\": true, \"pages\": 1.7}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "nextcloud-install-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.008445175364613533,
+      "SUCCESS": 0.9915547966957092
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.6469873189926147,
+          -1.5505391359329224,
+          -1.1445461511611938,
+          0.7722585201263428
+        ]
+      ],
+      "outcome": [
+        [
+          2.298916816711426,
+          -2.466762065887451
+        ]
+      ],
+      "recovery": [
+        [
+          -7.06186580657959,
+          -0.5987101793289185,
+          -1.9411804676055908,
+          -0.15080785751342773,
+          0.8199244141578674,
+          -0.9472421407699585
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a8",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "nextcloud-install-r0-C",
+      "image": "images/0009.png",
+      "observation_id": "o9",
+      "sequence": 9,
+      "sha256": "173dcf5ba7ba909b4072786060f571c4c3e68f0990e1506ad5891a8e9d37b2ab"
+    },
+    "before": {
+      "episode_id": "nextcloud-install-r0-C",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "f90f924cc4dcdc4f9590f544c902a398eae2f99efc82ea80cdde23eb51bc7671"
+    },
+    "episode_id": "nextcloud-install-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the Nextcloud page for installing/downloading Nextcloud.",
+    "task_id": "web.nextcloud-install",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.7}",
+    "website_domain": "nextcloud.com"
+  }
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "action_generation": "The goal is to search for \"Alan Turing\" on Wikipedia. The first step is to click on the search bar to begin typing the query.\n\nAction: CLICK on the search bar labeled 'Search Wikipedia'.",
+    "action_grounding": "ELEMENT: D\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.366,
+        0.046
+      ],
+      "description": "aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Search Wikipedia\" title=\"Search Wikipedia [alt-f]\"",
+      "tag_with_role": "input type=\"search\"",
+      "box_raw": [
+        266,
+        17,
+        404.296875,
+        32
+      ],
+      "box": [
+        266,
+        17,
+        670.296875,
+        49
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://en.wikipedia.org/wiki/Alan_Turing'> selector='input >> nth=1'>",
+      "tag": "input",
+      "idx": 3,
+      "option": "D"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Search this site for 'Alan Turing' (type it into the search box, then press Enter)",
+    "element": {
+      "center_point": [
+        0.366,
+        0.046
+      ],
+      "description": "aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Search Wikipedia\" title=\"Search Wikipedia [alt-f]\"",
+      "tag_with_role": "input role=\"combobox\" type=\"search\"",
+      "box_raw": [
+        266,
+        17,
+        404.296875,
+        32
+      ],
+      "box": [
+        266,
+        17,
+        670.296875,
+        49
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://en.wikipedia.org/wiki/Alan_Turing'> selector='input >> nth=1'>",
+      "tag": "input",
+      "idx": 3,
+      "option": "D"
+    },
+    "action": "TYPE",
+    "value": "Alan Turing"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Press Enter to submit the search",
+    "element": null,
+    "action": "PRESS ENTER",
+    "value": "None"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Open the link '\"Alan Turing\"' (https://web.archive.org/web/20100811233458/http://www.time.com/time/magazine/article/0,9171,990624-2,00.html)",
+    "element": null,
+    "action": "GOTO",
+    "value": "https://web.archive.org/web/20100811233458/http://www.time.com/time/magazine/article/0,9171,990624-2,00.html"
+  }
+]

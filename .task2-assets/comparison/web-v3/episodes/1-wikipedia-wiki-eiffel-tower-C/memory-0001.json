@@ -1,0 +1,102 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "a6b3d9f5c914",
+      "similarity": 0.9989257454872131
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "38facefc4e9f",
+      "similarity": 0.9964901804924011
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "a3f08d502a74",
+      "similarity": 0.7831992506980896
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "span",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wikipedia",
+              "name": "search",
+              "placeholder": "Search Wikipedia",
+              "role": "combobox",
+              "title": "Search Wikipedia [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wikipedia"
+          },
+          "value": "box article Eiffel Tower"
+        }
+      ],
+      "similarity": 0.999,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "span",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Search Wikipedia for \"Marie Curie\" and open her article.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wikipedia",
+              "name": "search",
+              "placeholder": "Search Wikipedia",
+              "role": "combobox",
+              "title": "Search Wikipedia [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wikipedia"
+          },
+          "value": "Marie Curie"
+        },
+        {
+          "action_type": "PRESS_KEY",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "Enter"
+        }
+      ],
+      "similarity": 0.996,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8195748925209045,
+  "store_size": 16,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

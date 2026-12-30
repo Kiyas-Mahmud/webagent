@@ -1,0 +1,44 @@
+{
+  "incident_id": "incident-5",
+  "memory_id": "b3e43ed92f4a",
+  "record": {
+    "episode_id": "ietf-about-r0-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "li",
+        "text": "ABOUT"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-5",
+    "page_url": "https://www.ietf.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {},
+          "tag": "input",
+          "text": "input value=\"explains what\" parent_node: Go aria-label=\"Search site\" name=\"query\" placeholder=\"Enter your query here\" va"
+        },
+        "value": "explains what"
+      },
+      {
+        "action_type": "PRESS_KEY",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": "Enter"
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Open the page that explains what the IETF is (About the IETF)."
+  },
+  "resolved": false,
+  "store_probability": 0.8254331350326538,
+  "store_size": 28,
+  "stored": true
+}

@@ -1,0 +1,99 @@
+[
+  {
+    "action_generation": "The goal is to open the page listing the institutions and bodies of the European Union. The relevant menu item is labeled \"Institutions, law, budget\" under the main navigation bar. The next logical step is to click on this menu item to proceed towards the desired page.\n\nAction: CLICK on the \"Institutions, law, budget\" menu item.",
+    "action_grounding": "ELEMENT: P\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.333,
+        0.222
+      ],
+      "description": "Institutions, law, budget",
+      "tag_with_role": "a",
+      "box_raw": [
+        336.875,
+        132,
+        178.328125,
+        56
+      ],
+      "box": [
+        336.875,
+        132,
+        515.203125,
+        188
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/types-institutions-and-bodies_en'> selector='a >> nth=46'>",
+      "tag": "a",
+      "idx": 15,
+      "option": "P"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "The goal is to navigate to the page listing the institutions and bodies of the European Union. The current page is titled \"Institutions, law, budget,\" which suggests that the relevant section might be accessible via the navigation menu. The highlighted element labeled \"Institutions, law, budget\" appears to be a dropdown menu that likely contains links to various sections related to EU institutions, laws, and budget.\n\nAction: CLICK on the \"Institutions, law, budget\" dropdown menu to explore further options.",
+    "action_grounding": "ELEMENT: P\nACTION: CLICK\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.333,
+        0.222
+      ],
+      "description": "Institutions, law, budget",
+      "tag_with_role": "a",
+      "box_raw": [
+        336.875,
+        132,
+        178.328125,
+        56
+      ],
+      "box": [
+        336.875,
+        132,
+        515.203125,
+        188
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/types-institutions-and-bodies_en'> selector='a >> nth=46'>",
+      "tag": "a",
+      "idx": 15,
+      "option": "P"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Open the link 'Institutions and bodies' (https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en)",
+    "element": null,
+    "action": "GOTO",
+    "value": "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en"
+  },
+  {
+    "action_generation": "The goal is to view the list of institutions and bodies of the European Union. The current page appears to be correctly navigated to the relevant section. There are no visible obstacles or distractions that would impede interaction with the page content.\n\n**Action:** CLICK on the 'Types of institutions and bodies' link to proceed to the detailed list of EU institutions and bodies.",
+    "action_grounding": "ELEMENT: AO\nACTION: CLICK\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.156,
+        0.533
+      ],
+      "description": "Types of institutions and bodies",
+      "tag_with_role": "a",
+      "box_raw": [
+        32,
+        370,
+        334.875,
+        27
+      ],
+      "box": [
+        32,
+        370,
+        366.875,
+        397
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/types-institutions-and-bodies_en'> selector='a >> nth=90'>",
+      "tag": "a",
+      "idx": 40,
+      "option": "AO"
+    },
+    "action": "CLICK",
+    "value": "None"
+  }
+]

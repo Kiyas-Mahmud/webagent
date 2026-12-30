@@ -1,0 +1,24 @@
+INFO     [BrowserSession] Setting viewport to 1920x1080 with device scale factor 1.0 whereas original device scale factor was 1.0
+WARNING  [BrowserSession] ⛔️ New tab created with disallowed URL: file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-button.html
+WARNING  [BrowserSession] [SessionManager] Agent focus target EBD720F2... detached! Current focus: None (already cleared). Auto-recovering by switching to another target...
+WARNING  [BrowserSession] [SessionManager] No tabs remain! Creating new tab for agent...
+INFO     [BrowserSession] ⛔️ Closed new tab with non-allowed URL: file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-button.html
+INFO     [BrowserSession] [SessionManager] Created new tab 665F217E... for agent
+INFO     [BrowserSession] [SessionManager] ✅ Agent focus recovered: 665F217E...
+WARNING  [BrowserSession] Failed to set up popup handling for tab EBD720F27CC89EBAB623AE114A04D070: Target EBD720F27CC89EBAB623AE114A04D070 not found - may have detached or never existed
+ERROR    [BrowserSession] 🚌 [BrowserSession.on_AgentFocusChangedEvent(#561c)]      ❌ Failed (2.01s): ValueError: Target EBD720F27CC89EBAB623AE114A04D070 not found - may have detached or never existed
+ERROR    [bubus] ❌ EventBus_f3fb0d0e🟢(⏳ 5 | ▶️ 2 | ✅ 1 ➡️ 31 👂) Error in event handler browser_use.browser.watchdog_base.BrowserSession.on_AgentFocusChangedEvent(?▶ AgentFocusChangedEvent#561c 🏃) -> 
+[91mValueError(Target EBD720F27CC89EBAB623AE114A04D070 not found - may have detached or never existed)[0m
+ValueError: Target EBD720F27CC89EBAB623AE114A04D070 not found - may have detached or never existed
+
+INFO     [BrowserSession] Setting viewport to 1920x1080 with device scale factor 1.0 whereas original device scale factor was 1.0
+INFO     [BrowserSession] Setting viewport to 1920x1080 with device scale factor 1.0 whereas original device scale factor was 1.0
+WARNING  [BrowserSession] 🔌 CDP WebSocket message handler exited unexpectedly (connection closed)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 1/3...
+INFO     [BrowserSession] [SessionManager] Cleared all owned data (targets, sessions, mappings)
+WARNING  [BrowserSession] 🔄 Reconnection attempt 1 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 54101)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 2/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 2 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 54101)
+WARNING  [BrowserSession] 🔄 WebSocket reconnection attempt 3/3...
+WARNING  [BrowserSession] 🔄 Reconnection attempt 3 failed: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 54101)
+ERROR    [BrowserSession] 🔄 All 3 reconnection attempts failed

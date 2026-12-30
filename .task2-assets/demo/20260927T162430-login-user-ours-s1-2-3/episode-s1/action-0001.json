@@ -1,0 +1,60 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "password",
+      "type": "password"
+    },
+    "tag": "input",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-0",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 48,
+          "text": "Jc"
+        }
+      }
+    ],
+    "current_plan_item": 1,
+    "evaluation_previous_goal": "The username field was successfully filled with 'juan'.",
+    "memory": "The username field has been filled with 'juan'. Next, I need to enter the password 'Jc' into the password field.",
+    "next_goal": "Enter the password 'Jc' into the password field.",
+    "plan_update": [
+      "Enter the password 'Jc' into the password field"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'Jc'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'Jc'",
+      "metadata": {
+        "input_x": 61.0,
+        "input_y": 140.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 1,
+  "target": "48",
+  "value": "Jc"
+}

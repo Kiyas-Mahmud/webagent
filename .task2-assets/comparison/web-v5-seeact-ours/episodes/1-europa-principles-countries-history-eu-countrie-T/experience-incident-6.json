@@ -1,0 +1,38 @@
+{
+  "incident_id": "incident-6",
+  "memory_id": "44e0fd8a6113",
+  "record": {
+    "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "a",
+        "text": "Principles, countries, history"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-6",
+    "page_url": "https://european-union.europa.eu/index_en",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {},
+          "tag": "input",
+          "text": "parent_node: Search name=\"keys\""
+        },
+        "value": "listing countries"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the page listing the EU countries."
+  },
+  "resolved": true,
+  "store_probability": 0.7986816763877869,
+  "store_size": 60,
+  "stored": true
+}

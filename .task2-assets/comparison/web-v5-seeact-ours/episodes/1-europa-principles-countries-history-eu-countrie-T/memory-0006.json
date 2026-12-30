@@ -1,0 +1,45 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "21bca4fcad63",
+      "similarity": 0.9920489192008972
+    },
+    {
+      "exclusion_reason": "SAME_EPISODE",
+      "memory_id": "9072590e5991",
+      "similarity": 0.7861396074295044
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "a",
+          "text": "Institutions, law, budget"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Open the page listing the institutions and bodies of the European Union.",
+      "recovery_attempts": [
+        {
+          "action_type": "NAVIGATE",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en"
+        }
+      ],
+      "similarity": 0.992,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.7986816763877869,
+  "store_size": 59,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

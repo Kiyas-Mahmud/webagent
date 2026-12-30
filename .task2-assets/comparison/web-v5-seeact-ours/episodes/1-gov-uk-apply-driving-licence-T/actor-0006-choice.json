@@ -1,0 +1,58 @@
+{
+  "chosen": 1,
+  "context": "Task: Use GOV.UK to open the page for applying for your first provisional driving licence.\nFAILURE MONITOR: your last action (click <button> 'Accept additional cookies') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Apply for your first provisional driving licence' -> https://www.gov.uk/apply-first-provisional-driving-licence\n  * 'DVLA: applying for a provisional driving licence by post survey' -> https://www.gov.uk/government/publications/dvla-applying-for-a-provisional-driving-licence-by-post-survey\n  * 'Apply online' -> https://www.gov.uk/replace-a-driving-licence/apply-online\n- This page has a search box ('keywords').\n- Already done successfully, do not redo: click <svg> 'parent_node: Search GOV.UK'; type 'apply for provisional driving licence' into <input> 'aria-describedby=\"search-main-0eab9130__assistiveHint\" name='; click <li> 'apply for provisional driving licence'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Apply for your first provisional driving licence' (https://www.gov.uk/apply-first-provisional-driving-licence)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/apply-first-provisional-driving-licence"
+      }
+    },
+    {
+      "label": "Open the link 'DVLA: applying for a provisional driving licence by post survey' (https://www.gov.uk/government/publications/dvla-applying-for-a-provisional-driving-licence-by-post-survey)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/government/publications/dvla-applying-for-a-provisional-driving-licence-by-post-survey"
+      }
+    },
+    {
+      "label": "Open the link 'Apply online' (https://www.gov.uk/replace-a-driving-licence/apply-online)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/replace-a-driving-licence/apply-online"
+      }
+    },
+    {
+      "label": "Search this site for 'applying first provisional driving' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "N",
+        "value": "applying first provisional driving"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'Apply for your first provisional driving licence' (https://www.gov.uk/apply-first-provisional-driving-licence)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://www.gov.uk/apply-first-provisional-driving-licence"
+    }
+  },
+  "raw_response": "1"
+}

@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "actor_context": {
+      "action_id": "a2",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o3",
+      "before_observation_id": "o2",
+      "episode_id": "jquery-download-r9-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the jQuery download page.",
+      "value": "https://jquery.com/download/"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "jquery-download-r9-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9980193376541138,
+      "SUCCESS": 0.001980661880224943
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -3.6251280307769775,
+          1.9422887563705444,
+          -2.1945133209228516,
+          1.371946096420288
+        ]
+      ],
+      "outcome": [
+        [
+          -3.039630651473999,
+          3.182710647583008
+        ]
+      ],
+      "recovery": [
+        [
+          -7.639398574829102,
+          -1.8130601644515991,
+          2.99272084236145,
+          -1.241026759147644,
+          -0.1404021680355072,
+          -1.757838249206543
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "jquery-download-r9-C",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "bb6596a41385763666bb9698807442a11e7ca7b35c280034e855b0bd537f60ca"
+    },
+    "before": {
+      "episode_id": "jquery-download-r9-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "bb6596a41385763666bb9698807442a11e7ca7b35c280034e855b0bd537f60ca"
+    },
+    "episode_id": "jquery-download-r9-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the jQuery download page.",
+    "task_id": "web.jquery-download",
+    "terminated": true,
+    "truncated": false,
+    "value": "https://jquery.com/download/",
+    "website_domain": "jquery.com"
+  }
+}

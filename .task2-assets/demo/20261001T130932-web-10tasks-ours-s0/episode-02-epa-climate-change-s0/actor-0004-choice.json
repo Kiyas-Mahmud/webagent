@@ -1,0 +1,23 @@
+{
+  "chosen": 0,
+  "context": "Task: Open the EPA page about climate change.\nFAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- This page has a search box ('Search EPA.gov').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      },
+      "label": "Scroll back to the top of the page"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": null,
+  "raw_response": "0"
+}

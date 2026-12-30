@@ -1,0 +1,37 @@
+{
+  "agent_steps": 12,
+  "block": {
+    "browser_reset_seed": 7,
+    "goal": "Select words similar to plump, pig, favor, end and click Submit.",
+    "repeat_id": 0,
+    "task": "click-checkboxes-soft"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 12,
+    "executed": 12,
+    "executed_recoveries": 4,
+    "memory_exposures": 0,
+    "memory_queries": 4,
+    "memory_writes": 2,
+    "rejected": 0
+  },
+  "elapsed_seconds": 445.85511470299934,
+  "episode_id": "click-checkboxes-soft-r0-C",
+  "executor_requests": 12,
+  "model_calls": {
+    "actor": 12,
+    "assessment": 12,
+    "memory_query": 4
+  },
+  "recovery_attempts": 4,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true
+  }
+}

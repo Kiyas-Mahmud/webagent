@@ -1,0 +1,35 @@
+{
+  "backend": "InternVL3.5-8B-HF",
+  "case_id": "gold_v16_40k_028280__step_0000",
+  "latency_seconds": 1.3863019429995802,
+  "method": null,
+  "model_calls": 1,
+  "output_mode": "heads",
+  "phase": "interaction_assessment",
+  "predictions": {
+    "failure_type_4": "ACTION_MISMATCH",
+    "outcome_label": "SUCCESS"
+  },
+  "raw_logits": {
+    "failure_type": [
+      [
+        0.6409885287284851,
+        -1.6058851480484009,
+        1.0880674123764038,
+        0.29032599925994873
+      ]
+    ],
+    "outcome": [
+      [
+        -0.11256276071071625,
+        -0.23122204840183258
+      ]
+    ]
+  },
+  "request_key": "d1e24115bc02d44b0435a7d6615db95bac0185c6192f5a4b835253015cc86e1c",
+  "row_id": "internvl_heads",
+  "status": "valid",
+  "system": "internvl_heads",
+  "task_id": "gold_v16_40k_028280",
+  "weight_variant": "trained"
+}

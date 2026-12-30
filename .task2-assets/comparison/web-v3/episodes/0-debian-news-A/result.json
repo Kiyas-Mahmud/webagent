@@ -1,0 +1,35 @@
+{
+  "agent_steps": 2,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Debian news page.",
+    "repeat_id": 0,
+    "task": "debian-news"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 0,
+    "executed": 1,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 62.762829008999915,
+  "episode_id": "debian-news-r0-A",
+  "executor_requests": 2,
+  "model_calls": {
+    "actor": 2
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.debian.org/project/news"
+  }
+}

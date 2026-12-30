@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wordpress-plugins-r1-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "a|plugins",
+      "task_description": "Open the WordPress plugin directory.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wordpress-plugins-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9996808767318726,
+      "SUCCESS": 0.0003191226569470018
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.383346080780029,
+          2.7550783157348633,
+          -2.8773365020751953,
+          1.5389139652252197
+        ]
+      ],
+      "outcome": [
+        [
+          -3.7293219566345215,
+          4.32029390335083
+        ]
+      ],
+      "recovery": [
+        [
+          -9.15615177154541,
+          -2.3889758586883545,
+          3.3207473754882812,
+          -1.261762022972107,
+          0.0837239921092987,
+          -2.28255033493042
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wordpress-plugins-r1-T",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "028860e66fc6003531d0e1826309d340d69174882d2e5498f9e48cbbd06752c1"
+    },
+    "before": {
+      "episode_id": "wordpress-plugins-r1-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "028860e66fc6003531d0e1826309d340d69174882d2e5498f9e48cbbd06752c1"
+    },
+    "episode_id": "wordpress-plugins-r1-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "a|plugins",
+    "task_description": "Open the WordPress plugin directory.",
+    "task_id": "web.wordpress-plugins",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wordpress.org"
+  }
+}

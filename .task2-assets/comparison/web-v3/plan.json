@@ -1,0 +1,1229 @@
+{
+  "schema": "web-comparison-v2",
+  "frozen_at": "2026-10-04T11:26:53+0600",
+  "repeats": 2,
+  "systems": {
+    "A": "baseline",
+    "C": "ours"
+  },
+  "settings": {
+    "budget": {
+      "max_model_calls": 102,
+      "max_executor_requests": 15,
+      "seconds": 2700
+    },
+    "max_agent_steps": 15,
+    "excluded_memory_tasks": [],
+    "recovery_attempts_per_incident": 2,
+    "recovery_attempts_per_episode": 15,
+    "recovery_mode": "v3",
+    "guard_regenerations": 2,
+    "recovery_options": true,
+    "recovery_trigger_probability": 0.9,
+    "seed": 42,
+    "actor_max_new_tokens": 512,
+    "actor_do_sample": false,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "memory_mode": "experience",
+    "experience_memory": {
+      "directory": "/home/aiub/kiyas/webagent/.task2-assets/comparison/web-v3/memory",
+      "threshold": 0.8390758037567139,
+      "write": true
+    }
+  },
+  "suite": "web-tasks-v2",
+  "episodes": [
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-math-recent",
+      "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-math-recent",
+      "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-news",
+      "goal": "Open the Debian news page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-news",
+      "goal": "Open the Debian news page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "coursera-degrees",
+      "goal": "Open the Coursera page that lists online degrees.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "coursera-degrees",
+      "goal": "Open the Coursera page that lists online degrees.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "cpanel-pricing",
+      "goal": "Open the cPanel pricing page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "cpanel-pricing",
+      "goal": "Open the cPanel pricing page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-laws-regulations",
+      "goal": "Open the EPA page about laws and regulations.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-laws-regulations",
+      "goal": "Open the EPA page about laws and regulations.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-recycle",
+      "goal": "Open the EPA page about how to recycle (recycling basics).",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-recycle",
+      "goal": "Open the EPA page about how to recycle (recycling basics).",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-institutions",
+      "goal": "Open the page listing the institutions and bodies of the European Union.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-institutions",
+      "goal": "Open the page listing the institutions and bodies of the European Union.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "github-pricing",
+      "goal": "Open the GitHub pricing page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "github-pricing",
+      "goal": "Open the GitHub pricing page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "gitlab-pricing",
+      "goal": "Open the GitLab pricing page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "gitlab-pricing",
+      "goal": "Open the GitLab pricing page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-uk-apply-driving-licence",
+      "goal": "Use GOV.UK to open the page for applying for your first provisional driving licence.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-uk-apply-driving-licence",
+      "goal": "Use GOV.UK to open the page for applying for your first provisional driving licence.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-uk-state-pension-age",
+      "goal": "Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-uk-state-pension-age",
+      "goal": "Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-about",
+      "goal": "Open the page that explains what the IETF is (About the IETF).",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-about",
+      "goal": "Open the page that explains what the IETF is (About the IETF).",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-meetings-upcoming",
+      "goal": "Open the IETF page listing upcoming meetings.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-meetings-upcoming",
+      "goal": "Open the IETF page listing upcoming meetings.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nextcloud-install",
+      "goal": "Open the Nextcloud page for installing/downloading Nextcloud.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nextcloud-install",
+      "goal": "Open the Nextcloud page for installing/downloading Nextcloud.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "noaa-weather",
+      "goal": "Open the NOAA page about weather.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "noaa-weather",
+      "goal": "Open the NOAA page about weather.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "stripe-pricing",
+      "goal": "Open the Stripe pricing page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "stripe-pricing",
+      "goal": "Open the Stripe pricing page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-random",
+      "goal": "Open the Wikipedia community portal page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-random",
+      "goal": "Open the Wikipedia community portal page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-black-hole",
+      "goal": "Use the search box to open the Wikipedia article about black holes.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-black-hole",
+      "goal": "Use the search box to open the Wikipedia article about black holes.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-marie-curie",
+      "goal": "Search Wikipedia for \"Marie Curie\" and open her article.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-marie-curie",
+      "goal": "Search Wikipedia for \"Marie Curie\" and open her article.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ubiquitous",
+      "goal": "Look up the word \"ubiquitous\" on Wiktionary.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ubiquitous",
+      "goal": "Look up the word \"ubiquitous\" on Wiktionary.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wisc-admissions",
+      "goal": "Open the University of Wisconsin-Madison admissions page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wisc-admissions",
+      "goal": "Open the University of Wisconsin-Madison admissions page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wordpress-download",
+      "goal": "Open the WordPress download page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wordpress-download",
+      "goal": "Open the WordPress download page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wordpress-plugins",
+      "goal": "Open the WordPress plugin directory.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "wordpress-plugins",
+      "goal": "Open the WordPress plugin directory.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-about",
+      "goal": "Open the 'About Yale' page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-about",
+      "goal": "Open the 'About Yale' page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "arxiv-list-math-recent",
+      "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "arxiv-list-math-recent",
+      "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "debian-news",
+      "goal": "Open the Debian news page.",
+      "system": "C",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "debian-news",
+      "goal": "Open the Debian news page.",
+      "system": "A",
+      "split": "development"
+    },
+    {
+      "repeat": 1,
+      "task": "coursera-degrees",
+      "goal": "Open the Coursera page that lists online degrees.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "coursera-degrees",
+      "goal": "Open the Coursera page that lists online degrees.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "cpanel-pricing",
+      "goal": "Open the cPanel pricing page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "cpanel-pricing",
+      "goal": "Open the cPanel pricing page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "epa-laws-regulations",
+      "goal": "Open the EPA page about laws and regulations.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "epa-laws-regulations",
+      "goal": "Open the EPA page about laws and regulations.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "epa-recycle",
+      "goal": "Open the EPA page about how to recycle (recycling basics).",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "epa-recycle",
+      "goal": "Open the EPA page about how to recycle (recycling basics).",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "europa-institutions",
+      "goal": "Open the page listing the institutions and bodies of the European Union.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "europa-institutions",
+      "goal": "Open the page listing the institutions and bodies of the European Union.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "github-pricing",
+      "goal": "Open the GitHub pricing page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "github-pricing",
+      "goal": "Open the GitHub pricing page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "gitlab-pricing",
+      "goal": "Open the GitLab pricing page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "gitlab-pricing",
+      "goal": "Open the GitLab pricing page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-uk-apply-driving-licence",
+      "goal": "Use GOV.UK to open the page for applying for your first provisional driving licence.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-uk-apply-driving-licence",
+      "goal": "Use GOV.UK to open the page for applying for your first provisional driving licence.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-uk-state-pension-age",
+      "goal": "Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-uk-state-pension-age",
+      "goal": "Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "ietf-about",
+      "goal": "Open the page that explains what the IETF is (About the IETF).",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "ietf-about",
+      "goal": "Open the page that explains what the IETF is (About the IETF).",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "ietf-meetings-upcoming",
+      "goal": "Open the IETF page listing upcoming meetings.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "ietf-meetings-upcoming",
+      "goal": "Open the IETF page listing upcoming meetings.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "nextcloud-install",
+      "goal": "Open the Nextcloud page for installing/downloading Nextcloud.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "nextcloud-install",
+      "goal": "Open the Nextcloud page for installing/downloading Nextcloud.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "noaa-weather",
+      "goal": "Open the NOAA page about weather.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "noaa-weather",
+      "goal": "Open the NOAA page about weather.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "stripe-pricing",
+      "goal": "Open the Stripe pricing page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "stripe-pricing",
+      "goal": "Open the Stripe pricing page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-random",
+      "goal": "Open the Wikipedia community portal page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-random",
+      "goal": "Open the Wikipedia community portal page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-black-hole",
+      "goal": "Use the search box to open the Wikipedia article about black holes.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-black-hole",
+      "goal": "Use the search box to open the Wikipedia article about black holes.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-marie-curie",
+      "goal": "Search Wikipedia for \"Marie Curie\" and open her article.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-marie-curie",
+      "goal": "Search Wikipedia for \"Marie Curie\" and open her article.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-ubiquitous",
+      "goal": "Look up the word \"ubiquitous\" on Wiktionary.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-ubiquitous",
+      "goal": "Look up the word \"ubiquitous\" on Wiktionary.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wisc-admissions",
+      "goal": "Open the University of Wisconsin-Madison admissions page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wisc-admissions",
+      "goal": "Open the University of Wisconsin-Madison admissions page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wordpress-download",
+      "goal": "Open the WordPress download page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wordpress-download",
+      "goal": "Open the WordPress download page.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wordpress-plugins",
+      "goal": "Open the WordPress plugin directory.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "wordpress-plugins",
+      "goal": "Open the WordPress plugin directory.",
+      "system": "A",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "yale-about",
+      "goal": "Open the 'About Yale' page.",
+      "system": "C",
+      "split": "held_out"
+    },
+    {
+      "repeat": 1,
+      "task": "yale-about",
+      "goal": "Open the 'About Yale' page.",
+      "system": "A",
+      "split": "held_out"
+    }
+  ],
+  "sources": {
+    "src/web_agent/eval/task2/live.py": "509cfcac5fa42350d1d72d76c89ccb47ce01550285249d760056aefe175943b2",
+    "src/web_agent/eval/task2/web_worker.py": "1c81ca01feeb9018a8782f791253def995f263b1d8922e892cf23b1f1aa7478b",
+    "src/web_agent/eval/task2/native_model.py": "00fef39202b827eae8be4360431dbf3276ee569a5b8e5a8677b1eff30cc3c358",
+    "src/web_agent/eval/task2/model_worker.py": "2ffd81931422ee726a2d300a3cc5be19850271412ae8ac66e7ff7d0af927396b",
+    "src/web_agent/eval/task2/assessment.py": "1b2f9f966f63b6b1ba3cc5dba2bee9fad60de165993735f8a7a6b3f0d3a03b18",
+    "src/web_agent/eval/task2/elements.py": "90ade5d4dd363c37fbbeef911125a1ca5207250e107056d76b251dc1b37b0e1e",
+    "src/web_agent/memory/experience.py": "d2653860305cb8cb22ef0f45b19d199e85fb97de43ea7bd593f3d0988ed8202a",
+    "scripts/compare_agents.py": "c06e00b17bb8a70e2b411abad58d10d6fcf3ad469354887157102bf377ff73a4",
+    "configs/eval/task2/web_tasks_v2.json": "e723ba89040d944cc7f16eacbc9c95a8f896b7e1139b54d74e8eb9240172752c",
+    "configs/eval/task2/qwen25_v1.json": "7979f80c288f3e02ff03d4e299cf76891d30175aa4104b43c60b4a3590b60312"
+  },
+  "analysis": "paired per (task, repeat): exact two-sided sign test on discordant pairs; completion = URL rule"
+}

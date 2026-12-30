@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wordpress-download-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "2086",
+      "task_description": "Open the WordPress download page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wordpress-download-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9992885589599609,
+      "SUCCESS": 0.00071146828122437
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -3.434360980987549,
+          1.811505675315857,
+          0.6245431900024414,
+          0.6065570116043091
+        ]
+      ],
+      "outcome": [
+        [
+          -3.6852123737335205,
+          3.562255859375
+        ]
+      ],
+      "recovery": [
+        [
+          -7.585155487060547,
+          -1.8077142238616943,
+          1.3151110410690308,
+          -1.1021912097930908,
+          0.9301451444625854,
+          -2.022388458251953
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wordpress-download-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "bf975d5e622c9f6b7ae5fd664d5252237659946261d397e0dbae63deb15c06ff"
+    },
+    "before": {
+      "episode_id": "wordpress-download-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "adc90cf9c25b9a5eab0d9b06138fb300bcb0efb3c562d98876e21fce4829611c"
+    },
+    "episode_id": "wordpress-download-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "2086",
+    "task_description": "Open the WordPress download page.",
+    "task_id": "web.wordpress-download",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wordpress.org"
+  }
+}

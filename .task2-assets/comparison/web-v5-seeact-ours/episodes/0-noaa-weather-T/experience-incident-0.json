@@ -1,0 +1,38 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "7dfb217b65cb",
+  "record": {
+    "episode_id": "noaa-weather-r0-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "form",
+        "text": "Find your local weather"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://www.noaa.gov/",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {},
+          "tag": "input",
+          "text": "parent_node: Enter Search Terms aria-label=\"Enter Search Terms\" name=\"query\" placeholder=\"Search NOAA sites\""
+        },
+        "value": "weather"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the NOAA page about weather."
+  },
+  "resolved": true,
+  "store_probability": 0.7732433080673218,
+  "store_size": 30,
+  "stored": true
+}

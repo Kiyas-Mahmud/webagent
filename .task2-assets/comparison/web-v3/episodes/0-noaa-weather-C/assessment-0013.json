@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a13",
+    "actor_context": {
+      "action_id": "a13",
+      "action_type": "TYPE",
+      "after_observation_id": "o14",
+      "before_observation_id": "o13",
+      "episode_id": "noaa-weather-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "35",
+      "task_description": "Open the NOAA page about weather.",
+      "value": "climate"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "noaa-weather-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9338291883468628,
+      "SUCCESS": 0.06617080420255661
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.657220482826233,
+          1.36821711063385,
+          -1.2941381931304932,
+          0.39706265926361084
+        ]
+      ],
+      "outcome": [
+        [
+          -1.0488020181655884,
+          1.598252296447754
+        ]
+      ],
+      "recovery": [
+        [
+          -4.11507511138916,
+          -1.395407795906067,
+          1.6244386434555054,
+          -1.2150781154632568,
+          0.6051883697509766,
+          -1.4410039186477661
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a13",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "noaa-weather-r0-C",
+      "image": "images/0014.png",
+      "observation_id": "o14",
+      "sequence": 14,
+      "sha256": "c4b3344c0140948b69d89b18ffd9f7f3c7517d71415595458dc3a82eb4f89b78"
+    },
+    "before": {
+      "episode_id": "noaa-weather-r0-C",
+      "image": "images/0013.png",
+      "observation_id": "o13",
+      "sequence": 13,
+      "sha256": "c4b3344c0140948b69d89b18ffd9f7f3c7517d71415595458dc3a82eb4f89b78"
+    },
+    "episode_id": "noaa-weather-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "35",
+    "task_description": "Open the NOAA page about weather.",
+    "task_id": "web.noaa-weather",
+    "terminated": false,
+    "truncated": false,
+    "value": "climate",
+    "website_domain": "noaa.gov"
+  }
+}

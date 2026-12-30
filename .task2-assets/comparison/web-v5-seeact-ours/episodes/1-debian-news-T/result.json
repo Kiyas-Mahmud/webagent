@@ -1,0 +1,47 @@
+{
+  "agent_steps": 7,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Debian news page.",
+    "repeat_id": 1,
+    "task": "debian-news"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 1,
+    "blocked_actions": 1,
+    "blocked_navigations": 0,
+    "executed": 1,
+    "executed_recoveries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "memory_writes": 0,
+    "no_action": 5,
+    "option_choices": 0,
+    "rejected": 1,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 133.5239993310006,
+  "episode_id": "debian-news-r1-T",
+  "executor_requests": 7,
+  "model_calls": {
+    "assessment": 1,
+    "seeact_turn0": 7,
+    "seeact_turn1": 7
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "seeact_max_no_op",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://micronews.debian.org/feeds/atom.xml"
+  }
+}

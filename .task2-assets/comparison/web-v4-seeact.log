@@ -1,0 +1,430 @@
+0/84 already done; running 84
+seeact worker: {'seeact': '0.2.9.0', 'playwright': '1.44.0'}
+loading models (about 7 minutes)...
+
+[1/84] seeact   wikipedia-wiki-alan-turing  (repeat 0)
+   completed=True  steps=5  recoveries=0  memory shown=0  266s
+
+[2/84] seeact   wikipedia-wiki-eiffel-tower  (repeat 0)
+   completed=True  steps=4  recoveries=0  memory shown=0  205s
+
+[3/84] seeact   wikipedia-wiki-photosynthesis  (repeat 0)
+   completed=True  steps=3  recoveries=0  memory shown=0  192s
+
+[4/84] seeact   wiktionary-wiki-serendipity  (repeat 0)
+   completed=True  steps=3  recoveries=0  memory shown=0  101s
+
+[5/84] seeact   wiktionary-wiki-ephemeral  (repeat 0)
+   completed=True  steps=4  recoveries=0  memory shown=0  134s
+
+[6/84] seeact   arxiv-list-cs-ai  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  310s
+
+[7/84] seeact   debian-security  (repeat 0)
+   INFRASTRUCTURE ERROR (not a result; rerun on next `run`):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/compare_agents.py", line 120, in run
+    r = await seeact_episode(block=block, root=folder_for(out, e), browser_worker=browser, model_worker=model,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/seeact_live.py", line 63, in seeact_episode
+    budget.charge('seeact_turn0')
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/live.py", line 34, in charge
+    if not self.available():raise BudgetExhausted('Total model/wall-clock budget exhausted')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web_agent.eval.task2.live.BudgetExhausted: Total model/wall-clock budget exhausted
+
+
+[8/84] seeact   creativecommons-cc-licenses  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  193s
+
+[9/84] seeact   gov-renew-adult-passport  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  200s
+
+[10/84] seeact   gov-bank-holidays  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  191s
+
+[11/84] seeact   ted-talks  (repeat 0)
+   completed=True  steps=4  recoveries=0  memory shown=0  172s
+
+[12/84] seeact   jquery-download  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  26s
+
+[13/84] seeact   jquery-api-jquery-com  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  96s
+
+[14/84] seeact   epa-climate-change  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  357s
+
+[15/84] seeact   ietf-process-rfcs  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  240s
+
+[16/84] seeact   stanford-admission-stanford-edu  (repeat 0)
+   completed=True  steps=3  recoveries=0  memory shown=0  161s
+
+[17/84] seeact   yale-admissions  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  26s
+
+[18/84] seeact   europa-principles-countries-history-eu-countrie  (repeat 0)
+   completed=True  steps=3  recoveries=0  memory shown=0  61s
+
+[19/84] seeact   arxiv-list-math-recent  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  288s
+
+[20/84] seeact   debian-news  (repeat 0)
+   completed=False  steps=3  recoveries=0  memory shown=0  29s
+
+[21/84] seeact   coursera-degrees  (repeat 0)
+   INFRASTRUCTURE ERROR (not a result; rerun on next `run`):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/compare_agents.py", line 120, in run
+    r = await seeact_episode(block=block, root=folder_for(out, e), browser_worker=browser, model_worker=model,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/seeact_live.py", line 42, in seeact_episode
+    reset = await asyncio.to_thread(browser_worker.call, 'reset', episode_id=episode_id, task=block['task'], seed=block['browser_reset_seed'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 194, in main
+    start.goto(task['start_url'], wait_until='load', timeout=60000)
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 8686, in goto
+    self._sync(
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_page.py", line 519, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 60000ms exceeded.
+Call log:
+navigating to "https://www.coursera.org/", waiting until "load"
+
+
+
+
+[22/84] seeact   cpanel-pricing  (repeat 0)
+   completed=True  steps=3  recoveries=0  memory shown=0  54s
+
+[23/84] seeact   epa-laws-regulations  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  234s
+
+[24/84] seeact   epa-recycle  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  367s
+
+[25/84] seeact   europa-institutions  (repeat 0)
+   completed=True  steps=3  recoveries=0  memory shown=0  53s
+
+[26/84] seeact   github-pricing  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  76s
+
+[27/84] seeact   gitlab-pricing  (repeat 0)
+   completed=True  steps=3  recoveries=0  memory shown=0  87s
+
+[28/84] seeact   gov-uk-apply-driving-licence  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  214s
+
+[29/84] seeact   gov-uk-state-pension-age  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  195s
+
+[30/84] seeact   ietf-about  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  225s
+
+[31/84] seeact   ietf-meetings-upcoming  (repeat 0)
+   completed=False  steps=5  recoveries=0  memory shown=0  96s
+
+[32/84] seeact   nextcloud-install  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  949s
+
+[33/84] seeact   noaa-weather  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  250s
+
+[34/84] seeact   stripe-pricing  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  121s
+
+[35/84] seeact   wikipedia-random  (repeat 0)
+   completed=True  steps=6  recoveries=0  memory shown=0  227s
+
+[36/84] seeact   wikipedia-wiki-black-hole  (repeat 0)
+   completed=True  steps=4  recoveries=0  memory shown=0  302s
+
+[37/84] seeact   wikipedia-wiki-marie-curie  (repeat 0)
+   completed=True  steps=3  recoveries=0  memory shown=0  181s
+
+[38/84] seeact   wiktionary-wiki-ubiquitous  (repeat 0)
+   completed=True  steps=14  recoveries=0  memory shown=0  336s
+
+[39/84] seeact   wisc-admissions  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  36s
+
+[40/84] seeact   wordpress-download  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  27s
+
+[41/84] seeact   wordpress-plugins  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  42s
+
+[42/84] seeact   yale-about  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  37s
+
+[43/84] seeact   wikipedia-wiki-alan-turing  (repeat 1)
+   completed=True  steps=3  recoveries=0  memory shown=0  206s
+
+[44/84] seeact   wikipedia-wiki-eiffel-tower  (repeat 1)
+   completed=True  steps=4  recoveries=0  memory shown=0  228s
+
+[45/84] seeact   wikipedia-wiki-photosynthesis  (repeat 1)
+   completed=True  steps=3  recoveries=0  memory shown=0  190s
+
+[46/84] seeact   wiktionary-wiki-serendipity  (repeat 1)
+   completed=True  steps=4  recoveries=0  memory shown=0  149s
+
+[47/84] seeact   wiktionary-wiki-ephemeral  (repeat 1)
+   completed=True  steps=4  recoveries=0  memory shown=0  136s
+
+[48/84] seeact   arxiv-list-cs-ai  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  400s
+
+[49/84] seeact   debian-security  (repeat 1)
+   completed=True  steps=3  recoveries=0  memory shown=0  59s
+
+[50/84] seeact   creativecommons-cc-licenses  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  217s
+
+[51/84] seeact   gov-renew-adult-passport  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  194s
+
+[52/84] seeact   gov-bank-holidays  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  193s
+
+[53/84] seeact   ted-talks  (repeat 1)
+   completed=True  steps=4  recoveries=0  memory shown=0  174s
+
+[54/84] seeact   jquery-download  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  29s
+
+[55/84] seeact   jquery-api-jquery-com  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  95s
+
+[56/84] seeact   epa-climate-change  (repeat 1)
+   completed=True  steps=6  recoveries=0  memory shown=0  120s
+
+[57/84] seeact   ietf-process-rfcs  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  242s
+
+[58/84] seeact   stanford-admission-stanford-edu  (repeat 1)
+   completed=True  steps=3  recoveries=0  memory shown=0  118s
+
+[59/84] seeact   yale-admissions  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  25s
+
+[60/84] seeact   europa-principles-countries-history-eu-countrie  (repeat 1)
+   completed=True  steps=3  recoveries=0  memory shown=0  56s
+
+[61/84] seeact   arxiv-list-math-recent  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  567s
+
+[62/84] seeact   debian-news  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  136s
+
+[63/84] seeact   coursera-degrees  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  83s
+
+[64/84] seeact   cpanel-pricing  (repeat 1)
+   completed=True  steps=3  recoveries=0  memory shown=0  55s
+
+[65/84] seeact   epa-laws-regulations  (repeat 1)
+   completed=True  steps=3  recoveries=0  memory shown=0  47s
+
+[66/84] seeact   epa-recycle  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  266s
+
+[67/84] seeact   europa-institutions  (repeat 1)
+   completed=True  steps=5  recoveries=0  memory shown=0  85s
+
+[68/84] seeact   github-pricing  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  71s
+
+[69/84] seeact   gitlab-pricing  (repeat 1)
+   completed=True  steps=5  recoveries=0  memory shown=0  150s
+
+[70/84] seeact   gov-uk-apply-driving-licence  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  243s
+
+[71/84] seeact   gov-uk-state-pension-age  (repeat 1)
+   completed=False  steps=11  recoveries=0  memory shown=0  147s
+
+[72/84] seeact   ietf-about  (repeat 1)
+run finished; episodes saved
+69/84 already done; running 15
+seeact worker: {'seeact': '0.2.9.0', 'playwright': '1.44.0'}
+loading models (about 7 minutes)...
+
+[70/84] seeact   debian-security  (repeat 0)
+   completed=False  steps=15  recoveries=0  memory shown=0  296s
+
+[71/84] seeact   coursera-degrees  (repeat 0)
+   INFRASTRUCTURE ERROR (not a result; rerun on next `run`):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/compare_agents.py", line 120, in run
+    try:
+         
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/seeact_live.py", line 42, in seeact_episode
+    reset = await asyncio.to_thread(browser_worker.call, 'reset', episode_id=episode_id, task=block['task'], seed=block['browser_reset_seed'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 194, in main
+    start.goto(task['start_url'], wait_until='load', timeout=60000)
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 8686, in goto
+    self._sync(
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_page.py", line 519, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 60000ms exceeded.
+Call log:
+navigating to "https://www.coursera.org/", waiting until "load"
+
+
+
+
+[72/84] seeact   ietf-about  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  228s
+
+[73/84] seeact   ietf-meetings-upcoming  (repeat 1)
+   completed=True  steps=8  recoveries=0  memory shown=0  140s
+
+[74/84] seeact   nextcloud-install  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  347s
+
+[75/84] seeact   noaa-weather  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  223s
+
+[76/84] seeact   stripe-pricing  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  121s
+
+[77/84] seeact   wikipedia-random  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  357s
+
+[78/84] seeact   wikipedia-wiki-black-hole  (repeat 1)
+   completed=False  steps=15  recoveries=0  memory shown=0  965s
+
+[79/84] seeact   wikipedia-wiki-marie-curie  (repeat 1)
+   completed=True  steps=4  recoveries=0  memory shown=0  217s
+
+[80/84] seeact   wiktionary-wiki-ubiquitous  (repeat 1)
+   completed=True  steps=4  recoveries=0  memory shown=0  139s
+
+[81/84] seeact   wisc-admissions  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  35s
+
+[82/84] seeact   wordpress-download  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  28s
+
+[83/84] seeact   wordpress-plugins  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  40s
+
+[84/84] seeact   yale-about  (repeat 1)
+   completed=True  steps=2  recoveries=0  memory shown=0  27s
+run finished; episodes saved
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/compare_agents.py", line 247, in main
+    asyncio.run(run(args.dir))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1987, in _run_once
+    handle._run()
+  File "/usr/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/aiub/kiyas/webagent/scripts/compare_agents.py", line 88, in run
+    raise SystemExit('Frozen source changed since freeze: '+', '.join(changed))
+SystemExit: Frozen source changed since freeze: scripts/compare_agents.py
+83/84 already done; running 1
+seeact worker: {'seeact': '0.2.9.0', 'playwright': '1.44.0'}
+loading models (about 7 minutes)...
+
+[84/84] seeact   coursera-degrees  (repeat 0)
+   INFRASTRUCTURE ERROR (not a result; rerun on next `run`):
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/compare_agents.py", line 122, in run
+    r = await seeact_episode(block=block, root=folder_for(out, e), browser_worker=browser, model_worker=model,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/seeact_live.py", line 42, in seeact_episode
+    reset = await asyncio.to_thread(browser_worker.call, 'reset', episode_id=episode_id, task=block['task'], seed=block['browser_reset_seed'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/ipc.py", line 44, in call
+    raise RuntimeError(result.get('traceback',result['error']))
+RuntimeError: Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py", line 194, in main
+    start.goto(task['start_url'], wait_until='load', timeout=60000)
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 8686, in goto
+    self._sync(
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_page.py", line 519, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 60000ms exceeded.
+Call log:
+navigating to "https://www.coursera.org/", waiting until "load"
+
+
+
+run finished; episodes saved
+83/84 already done; running 1
+seeact worker: {'seeact': '0.2.9.0', 'playwright': '1.44.0'}
+loading models (about 7 minutes)...
+
+[84/84] seeact   coursera-degrees  (repeat 0)
+   completed=True  steps=2  recoveries=0  memory shown=0  72s
+run finished; episodes saved

@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "yale-admissions-r18-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "2245",
+      "task_description": "Open Yale's admissions page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "yale-admissions-r18-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9994763731956482,
+      "SUCCESS": 0.000523656141012907
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.230696201324463,
+          2.588907480239868,
+          -2.5726866722106934,
+          1.4339619874954224
+        ]
+      ],
+      "outcome": [
+        [
+          -3.523193120956421,
+          4.03095817565918
+        ]
+      ],
+      "recovery": [
+        [
+          -8.670201301574707,
+          -2.2998411655426025,
+          3.157721757888794,
+          -1.0187188386917114,
+          -0.004456307739019394,
+          -2.1674957275390625
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "yale-admissions-r18-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "675c51095a351e623c8820f729484199c6c3cb7525ae9d4e649565f6115b0da7"
+    },
+    "before": {
+      "episode_id": "yale-admissions-r18-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "675c51095a351e623c8820f729484199c6c3cb7525ae9d4e649565f6115b0da7"
+    },
+    "episode_id": "yale-admissions-r18-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "2245",
+    "task_description": "Open Yale's admissions page.",
+    "task_id": "web.yale-admissions",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "yale.edu"
+  }
+}

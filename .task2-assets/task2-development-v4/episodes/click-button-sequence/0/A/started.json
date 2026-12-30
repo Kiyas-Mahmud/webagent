@@ -1,0 +1,37 @@
+{
+  "block": {
+    "browser_reset_seed": 2678875675,
+    "eligible": true,
+    "goal": "Click button ONE, then click button TWO.",
+    "overlap": {
+      "goal_sha256": "a15baeaeb5a0e3da023b6078035daf48313ff8ec9d9d814b48397b13aa63af0e",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-button-sequence",
+      "training_item_count": 1974
+    },
+    "repeat_id": 0,
+    "stage_reset_seed": 3649152045839836699,
+    "task": "click-button-sequence"
+  },
+  "episode_id": "click-button-sequence-r0-A",
+  "settings": {
+    "actor_do_sample": false,
+    "actor_max_new_tokens": 512,
+    "budget": {
+      "max_executor_requests": 30,
+      "max_model_calls": 102,
+      "seconds": 600
+    },
+    "excluded_memory_tasks": [],
+    "max_agent_steps": 30,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "recovery_attempts_per_episode": 4,
+    "recovery_attempts_per_incident": 2,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "seed": 42
+  },
+  "system": "A"
+}

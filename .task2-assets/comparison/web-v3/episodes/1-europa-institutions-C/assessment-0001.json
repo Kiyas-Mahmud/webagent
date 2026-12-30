@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "europa-institutions-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "1775",
+      "task_description": "Open the page listing the institutions and bodies of the European Union.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "europa-institutions-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.2809898555278778,
+      "SUCCESS": 0.7190101742744446
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.544093906879425,
+          -1.233144760131836,
+          0.20490142703056335,
+          0.12383058667182922
+        ]
+      ],
+      "outcome": [
+        [
+          0.5404086112976074,
+          -0.3991483151912689
+        ]
+      ],
+      "recovery": [
+        [
+          -2.995333433151245,
+          -1.0788685083389282,
+          -0.857738196849823,
+          1.0021109580993652,
+          1.154793620109558,
+          -1.439482569694519
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "europa-institutions-r1-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "b8aaa5173c7552c7c2929c4e8178362ba645011c2a41c7387f7bb1936a979e27"
+    },
+    "before": {
+      "episode_id": "europa-institutions-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "93794786ff8f3ddc9849e633f0aa5c68749d571a3b738e671fd82de9d2ce35fd"
+    },
+    "episode_id": "europa-institutions-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "1775",
+    "task_description": "Open the page listing the institutions and bodies of the European Union.",
+    "task_id": "web.europa-institutions",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "europa.eu"
+  }
+}

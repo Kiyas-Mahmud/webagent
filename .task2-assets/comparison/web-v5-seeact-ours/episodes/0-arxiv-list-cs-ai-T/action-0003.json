@@ -1,0 +1,24 @@
+{
+  "action_type": "SELECT",
+  "actor_calls": 2,
+  "blocked_navigation": null,
+  "element": {
+    "attributes": {},
+    "tag": "a",
+    "text": "51-100"
+  },
+  "error": "Locator.select_option: Error: Element is not a <select> element\nCall log:\nwaiting for locator(\"a\").nth(14)\n  -   locator resolved to <a href=\"/list/cs.AI/recent?skip=50&show=50\">51-100</a>\n  - attempting select option action\n  -   waiting for element to be visible and enabled\n",
+  "execution_status": "rejected",
+  "history_line": "Failed to perform SELECT on 51-100 with value 'Computer Science': Locator.select_option: Error: Element is not a <select> element\nCall log:\nwaiting for locator(\"a\").nth(14)\n  -   locator resolved to <a href=\"/list/cs.AI/recent?skip=50&show=50\">51-100</a>\n  - attempting select option action\n  -   waiting for element to be visible and enabled\n",
+  "incident_id": null,
+  "note_shown": false,
+  "recovery_option": null,
+  "recovery_proposal": false,
+  "seeact_action": "SELECT",
+  "state_changed": false,
+  "step": 3,
+  "target": "U",
+  "url_after": "https://arxiv.org/list/cs.AI/recent",
+  "url_before": "https://arxiv.org/list/cs.AI/recent",
+  "value": "Computer Science"
+}

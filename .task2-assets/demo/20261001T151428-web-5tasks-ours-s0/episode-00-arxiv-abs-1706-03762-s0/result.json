@@ -1,0 +1,44 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+    "repeat_id": 0,
+    "task": "arxiv-abs-1706-03762"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 14,
+    "blocked_actions": 5,
+    "executed": 14,
+    "executed_recoveries": 5,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "memory_exposures": 0,
+    "memory_queries": 5,
+    "memory_writes": 4,
+    "option_choices": 7,
+    "rejected": 0,
+    "uncertain_failures": 3
+  },
+  "elapsed_seconds": 415.1083552559994,
+  "episode_id": "arxiv-abs-1706-03762-r0-C",
+  "executor_requests": 14,
+  "model_calls": {
+    "actor": 15,
+    "actor_choice": 8,
+    "assessment": 14,
+    "memory_query": 5
+  },
+  "recovery_attempts": 5,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://arxiv.org/search/?query=Attention+Is+All+You+Need&searchtype=all&abstracts=show&order=-announced_date_first&size=50"
+  }
+}

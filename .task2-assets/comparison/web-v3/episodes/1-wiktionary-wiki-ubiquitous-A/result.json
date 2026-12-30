@@ -1,0 +1,35 @@
+{
+  "agent_steps": 4,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Look up the word \"ubiquitous\" on Wiktionary.",
+    "repeat_id": 1,
+    "task": "wiktionary-wiki-ubiquitous"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 0,
+    "executed": 4,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 201.58612730999994,
+  "episode_id": "wiktionary-wiki-ubiquitous-r1-A",
+  "executor_requests": 4,
+  "model_calls": {
+    "actor": 4
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://en.wiktionary.org/wiki/ubiquitous"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the page that explains what the IETF is (About the IETF).",
+    "repeat_id": 0,
+    "task": "ietf-about"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 15,
+    "blocked_actions": 5,
+    "blocked_navigations": 0,
+    "executed": 15,
+    "executed_recoveries": 4,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 4,
+    "memory_writes": 2,
+    "no_action": 0,
+    "option_choices": 4,
+    "rejected": 0,
+    "uncertain_failures": 8
+  },
+  "elapsed_seconds": 213.57647397799974,
+  "episode_id": "ietf-about-r0-T",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor_choice": 7,
+    "assessment": 15,
+    "memory_query": 4,
+    "seeact_turn0": 11,
+    "seeact_turn1": 11
+  },
+  "recovery_attempts": 4,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.ietf.org/blog/iana-protocol-parameters-explained/"
+  }
+}

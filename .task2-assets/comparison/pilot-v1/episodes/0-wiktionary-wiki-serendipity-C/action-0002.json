@@ -1,0 +1,57 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {},
+    "tag": "div",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-1",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 4035,
+          "text": "serendipity"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked on the search bar but the search term 'serendipity' was not correctly entered.",
+    "memory": "Clicked on the search bar but the search term 'serendipity' was not correctly entered.",
+    "next_goal": "Enter the word 'serendipity' into the search bar.",
+    "plan_update": [
+      "Enter 'serendipity' into the search bar"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'serendipity'\n\u26a0\ufe0f Note: the field's actual value '' differs from typed text 'serendipity'. The page may have reformatted or autocompleted your input.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'serendipity'\n\u26a0\ufe0f Note: the field's actual value '' differs from typed text 'serendipity'. The page may have reformatted or autocompleted your input.",
+      "metadata": {
+        "input_x": 485.1484375,
+        "input_y": 33.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 2,
+  "target": "4035",
+  "value": "serendipity"
+}

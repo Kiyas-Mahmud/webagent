@@ -1,0 +1,36 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the Nextcloud page for installing/downloading Nextcloud.\nFAILURE MONITOR: your last action (click <a> 'title=\"Nextcloud\"') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Download' -> https://nextcloud.com/install/ (hidden)\n- This page has a search box ('Search here..').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Download' (https://nextcloud.com/install/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://nextcloud.com/install/"
+      }
+    },
+    {
+      "label": "Scroll to the top and search this site for 'installing downloading'",
+      "seeact": {
+        "action": "PRESS HOME"
+      },
+      "then": {
+        "resolve": "search"
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'Download' (https://nextcloud.com/install/)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://nextcloud.com/install/"
+    }
+  },
+  "raw_response": "1"
+}

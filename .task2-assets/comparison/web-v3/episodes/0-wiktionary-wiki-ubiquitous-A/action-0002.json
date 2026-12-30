@@ -1,0 +1,56 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {},
+    "tag": "button",
+    "text": "Search"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4009
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The search term 'ubiquitous' was entered into the search bar, and the search button was clicked.",
+    "memory": "The search term 'ubiquitous' was entered into the search bar, and the search button was clicked.",
+    "next_goal": "The search results for 'ubiquitous' are displayed, and the user needs to review the information provided.",
+    "plan_update": [
+      "Click on the search bar to start the search for 'ubiquitous'",
+      "Press the 'Search' button to initiate the search for 'ubiquitous'"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked button \"Search\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 734.6484375,
+        "click_y": 33.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "4009",
+  "value": null
+}

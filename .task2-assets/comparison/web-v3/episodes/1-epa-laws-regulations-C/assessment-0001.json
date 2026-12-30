@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "epa-laws-regulations-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "530",
+      "task_description": "Open the EPA page about laws and regulations.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "epa-laws-regulations-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.24555717408657074,
+      "SUCCESS": 0.7544428706169128
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.6533416509628296,
+          -1.3370686769485474,
+          0.22758343815803528,
+          0.16757914423942566
+        ]
+      ],
+      "outcome": [
+        [
+          0.6457540988922119,
+          -0.47669562697410583
+        ]
+      ],
+      "recovery": [
+        [
+          -3.2970995903015137,
+          -1.2576578855514526,
+          -0.916763424873352,
+          1.169546127319336,
+          1.2666226625442505,
+          -1.556196689605713
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "epa-laws-regulations-r1-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "022e3ba045dcb79774ee716b82287721c3d3b46c2ac69a117bb33daa0f0d429a"
+    },
+    "before": {
+      "episode_id": "epa-laws-regulations-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "b576f23c6a3994428f4b04d8d371cf1c113c987f29dd86db13d1a9ef61455e88"
+    },
+    "episode_id": "epa-laws-regulations-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "530",
+    "task_description": "Open the EPA page about laws and regulations.",
+    "task_id": "web.epa-laws-regulations",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "epa.gov"
+  }
+}

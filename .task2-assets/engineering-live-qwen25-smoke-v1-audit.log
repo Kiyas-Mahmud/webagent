@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/reporting.py", line 146, in <module>
+    print(json.dumps(audit(args.root),indent=2))
+                     ^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/task2/reporting.py", line 49, in audit
+    if file_hash(path)!=digest:raise ValueError('Frozen identity changed: '+path)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Frozen identity changed: /home/aiub/kiyas/webagent/src/web_agent/eval/task2/campaign_v2.py

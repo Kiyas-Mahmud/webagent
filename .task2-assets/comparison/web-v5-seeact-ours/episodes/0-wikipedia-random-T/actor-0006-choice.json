@@ -1,0 +1,68 @@
+{
+  "chosen": 4,
+  "context": "Task: Open the Wikipedia community portal page.\nFAILURE MONITOR: your last action (navigate https://en.wikipedia.org/wiki/Wikipedia:Community_portal) did not make progress (learned confidence 0.90).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Qaf\u00e1r af' -> https://aa.wikipedia.org/wiki/Wikipedia:Community_Portal (hidden)\n  * 'Chahta anumpa' -> https://cho.wikipedia.org/wiki/Wikipedia:Community_Portal (hidden)\n  * '\u0f47\u0f7c\u0f44\u0f0b\u0f41' -> https://dz.wikipedia.org/wiki/Wikipedia:Community_Portal (hidden)\n- This page has a search box ('Search Wikipedia').\n- This page has a search box ('Search all village pumps & archives').\n- Already done successfully, do not redo: type ''community portal'' into <input> 'aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Sea'; press Enter.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Qaf\u00e1r af' (https://aa.wikipedia.org/wiki/Wikipedia:Community_Portal)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://aa.wikipedia.org/wiki/Wikipedia:Community_Portal"
+      }
+    },
+    {
+      "label": "Open the link 'Chahta anumpa' (https://cho.wikipedia.org/wiki/Wikipedia:Community_Portal)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://cho.wikipedia.org/wiki/Wikipedia:Community_Portal"
+      }
+    },
+    {
+      "label": "Open the link '\u0f47\u0f7c\u0f44\u0f0b\u0f41' (https://dz.wikipedia.org/wiki/Wikipedia:Community_Portal)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://dz.wikipedia.org/wiki/Wikipedia:Community_Portal"
+      }
+    },
+    {
+      "label": "Search this site for 'community portal' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "D",
+        "value": "community portal"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'community portal' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "D",
+      "value": "community portal"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

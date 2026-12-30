@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a4",
+    "actor_context": {
+      "action_id": "a4",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o5",
+      "before_observation_id": "o4",
+      "episode_id": "arxiv-list-cs-ai-r1-T",
+      "execution_status": "executed",
+      "incident_id": "incident-3",
+      "target": null,
+      "task_description": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "value": "https://arxiv.org/list/cs.AI/recent"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "arxiv-list-cs-ai-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-3",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          3.0695455074310303
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a4",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "arxiv-list-cs-ai-r1-T",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "eaa8497977278eefba709da73168994cccb34982cee6b04c0ae2b3e088ae4386"
+    },
+    "before": {
+      "episode_id": "arxiv-list-cs-ai-r1-T",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "01b4b46588800c61b4f18d0fb3ab9b16045ac05862406f5bdabc6f507a81b592"
+    },
+    "episode_id": "arxiv-list-cs-ai-r1-T",
+    "execution_status": "executed",
+    "incident_id": "incident-3",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+    "task_id": "web.arxiv-list-cs-ai",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://arxiv.org/list/cs.AI/recent",
+    "website_domain": "arxiv.org"
+  }
+}

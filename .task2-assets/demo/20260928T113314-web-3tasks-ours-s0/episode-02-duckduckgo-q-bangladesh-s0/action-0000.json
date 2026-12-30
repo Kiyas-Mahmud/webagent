@@ -1,0 +1,62 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search with DuckDuckGo",
+      "name": "q",
+      "placeholder": "Search privately",
+      "role": "combobox"
+    },
+    "tag": "textarea",
+    "text": "Search with DuckDuckGo"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 5,
+          "text": "Bangladesh"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Navigated to the DuckDuckGo homepage.",
+    "memory": "Visited the DuckDuckGo homepage.",
+    "next_goal": "Click on the search box to start entering the search query.",
+    "plan_update": [
+      "Click on the search box to start entering the search query."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'Bangladesh'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'Bangladesh'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "metadata": {
+        "input_x": 629.0,
+        "input_y": 363.828125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0001",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 0,
+  "target": "5",
+  "value": "Bangladesh"
+}

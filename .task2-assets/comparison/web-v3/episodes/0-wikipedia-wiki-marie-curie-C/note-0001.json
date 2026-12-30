@@ -1,0 +1,84 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Marie+Curie",
+        "score": 13.451,
+        "text": "Search for pages containing Marie Curie",
+        "visible": false
+      },
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28charity%29&wprov=acrw1_1",
+        "score": 8.104,
+        "text": "Marie Curie (charity)United Kingdom charitable organisation",
+        "visible": false
+      },
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28musical%29&wprov=acrw1_2",
+        "score": 8.104,
+        "text": "Marie Curie (musical)2018 South Korean musical",
+        "visible": false
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3599,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wikipedia",
+        "visible": true
+      }
+    ],
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "span",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wikipedia",
+              "name": "search",
+              "placeholder": "Search Wikipedia",
+              "role": "combobox",
+              "title": "Search Wikipedia [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wikipedia"
+          },
+          "value": "box article Eiffel Tower"
+        }
+      ],
+      "similarity": 0.996,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "p_failure": 0.9997569918632507,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <span>) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search for pages containing Marie Curie' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Marie+Curie (hidden)\n  * 'Marie Curie (charity)United Kingdom charitable organisation' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28charity%29&wprov=acrw1_1 (hidden)\n  * 'Marie Curie (musical)2018 South Korean musical' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Marie+Curie+%28musical%29&wprov=acrw1_2 (hidden)\n- This page has a search box ('Search Wikipedia').\n- Earlier on this page: click <span> failed; then tried: type 'box article Eiffel Tower' into <input> 'Search Wikipedia' -> SUCCESS (resolved).\n- Already done successfully, do not redo: type 'Marie Curie' into <input> 'Search Wikipedia'.\nChoose your next action yourself from the current page."
+}

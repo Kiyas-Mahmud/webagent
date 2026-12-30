@@ -1,0 +1,33 @@
+{
+  "request": {
+    "advice": {
+      "engineering_fixture": true
+    },
+    "messages": [
+      {
+        "cache": false,
+        "content": "Engineering fixture",
+        "role": "user"
+      }
+    ],
+    "output_schema": {
+      "properties": {
+        "action": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Action",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "Output",
+      "type": "object"
+    },
+    "previous_proposal_rejection": null
+  },
+  "started_at": 1789553468.7931669
+}

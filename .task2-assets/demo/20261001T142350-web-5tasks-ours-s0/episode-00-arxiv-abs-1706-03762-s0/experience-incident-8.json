@@ -1,0 +1,45 @@
+{
+  "incident_id": "incident-8",
+  "memory_id": "ef8e75420e40",
+  "record": {
+    "episode_id": "arxiv-abs-1706-03762-r0-C",
+    "failed_action": {
+      "action_type": "NAVIGATE",
+      "element": null,
+      "value": "https://arxiv.org/search/?query=Attention%20Is%20All%20You%20Need&searchtype=all&doctype=export&format=bibtex&sort=plts"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-8",
+    "page_url": "https://arxiv.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "query",
+            "name": "query",
+            "placeholder": "Search term...",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": "Search term or terms"
+        },
+        "value": "Attention Is All You Need"
+      },
+      {
+        "action_type": "PRESS_KEY",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": "Enter"
+      }
+    ],
+    "resolved": false,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper."
+  },
+  "resolved": false,
+  "store_probability": 0.8234403729438782,
+  "store_size": 3,
+  "stored": true
+}

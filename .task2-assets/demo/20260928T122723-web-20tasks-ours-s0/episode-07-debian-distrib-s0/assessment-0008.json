@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a8",
+    "actor_context": {
+      "action_id": "a8",
+      "action_type": "SCROLL",
+      "after_observation_id": "o9",
+      "before_observation_id": "o8",
+      "episode_id": "debian-distrib-r7-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open Debian's \"Getting Debian\" page, which lists the ways to obtain Debian.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "debian-distrib-r7-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9997802376747131,
+      "SUCCESS": 0.0002197997091570869
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.326357841491699,
+          2.3675332069396973,
+          -2.1328885555267334,
+          1.5265482664108276
+        ]
+      ],
+      "outcome": [
+        [
+          -4.209308624267578,
+          4.213265419006348
+        ]
+      ],
+      "recovery": [
+        [
+          -9.105011940002441,
+          -2.125824213027954,
+          2.8434157371520996,
+          -1.8551641702651978,
+          0.5684840679168701,
+          -1.9492156505584717
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a8",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "debian-distrib-r7-C",
+      "image": "images/0009.png",
+      "observation_id": "o9",
+      "sequence": 9,
+      "sha256": "2234d78f85b0649599e85b61f666a90cffa811fecbf9fb9fe6f2790ee8203e32"
+    },
+    "before": {
+      "episode_id": "debian-distrib-r7-C",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "2234d78f85b0649599e85b61f666a90cffa811fecbf9fb9fe6f2790ee8203e32"
+    },
+    "episode_id": "debian-distrib-r7-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open Debian's \"Getting Debian\" page, which lists the ways to obtain Debian.",
+    "task_id": "web.debian-distrib",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "debian.org"
+  }
+}

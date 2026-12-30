@@ -1,0 +1,57 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "dd078c19c2d4",
+  "record": {
+    "episode_id": "click-checkboxes-soft-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "id": "ch3",
+          "type": "checkbox"
+        },
+        "tag": "input",
+        "text": "pork"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "http://127.0.0.1:44771/miniwob/click-checkboxes-soft.html",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "ch1",
+            "type": "checkbox"
+          },
+          "tag": "input",
+          "text": "fat"
+        },
+        "value": null
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "ch1",
+            "type": "checkbox"
+          },
+          "tag": "input",
+          "text": "fat"
+        },
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Select words similar to plump, pig, favor, end and click Submit."
+  },
+  "resolved": false,
+  "store_probability": 0.9542283415794373,
+  "store_size": 1,
+  "stored": true
+}

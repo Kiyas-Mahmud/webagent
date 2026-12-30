@@ -1,0 +1,62 @@
+{
+  "chosen": 4,
+  "context": "Task: Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.\nFAILURE MONITOR: your last action (navigate) did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Apply for a passport' -> https://www.gov.uk/apply-renew-passport\n  * 'Passports, travel and living abroad' -> https://www.gov.uk/browse/abroad (hidden)\n  * 'News' -> https://www.gov.uk/search/news-and-communications (hidden)\n- This page has a search box ('keywords').\n- Already done successfully, do not redo: navigate https://www.gov.uk/apply-renew-passport.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Apply for a passport' (https://www.gov.uk/apply-renew-passport)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/apply-renew-passport"
+      }
+    },
+    {
+      "label": "Open the link 'Passports, travel and living abroad' (https://www.gov.uk/browse/abroad)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/browse/abroad"
+      }
+    },
+    {
+      "label": "Open the link 'News' (https://www.gov.uk/search/news-and-communications)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/search/news-and-communications"
+      }
+    },
+    {
+      "label": "Search this site for 'renew passport' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "G",
+        "value": "renew passport"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'renew passport' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "G",
+      "value": "renew passport"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

@@ -1,0 +1,64 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search the email archive",
+      "id": "search-email-box",
+      "name": "q",
+      "placeholder": "Search the email archive",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search the email archive"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-10",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 1310,
+          "text": "RFCs"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Scrolling down did not make progress as the page is at the bottom.",
+    "memory": "The page is at the bottom, and previous attempts to search for 'RFCs' did not yield results.",
+    "next_goal": "Since the page is at the bottom and previous searches did not yield results, I will try a different approach.",
+    "plan_update": [
+      "Search for 'RFCs' in the email archive",
+      "Search for 'RFCs' in the datatracker"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'RFCs'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'RFCs'",
+      "metadata": {
+        "input_x": 416.5,
+        "input_y": 360.171875
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0012",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 11,
+  "target": "1310",
+  "value": "RFCs"
+}

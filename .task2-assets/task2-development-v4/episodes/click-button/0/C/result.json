@@ -1,0 +1,45 @@
+{
+  "agent_steps": 1,
+  "block": {
+    "browser_reset_seed": 3271357024,
+    "eligible": true,
+    "goal": "Click on the \"cancel\" button.",
+    "overlap": {
+      "goal_sha256": "1f54bda2cf68fc893cdaafcf59ffbd8dec5b25b96585795d4fcd12bc618e7592",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-button",
+      "training_item_count": 1974
+    },
+    "repeat_id": 0,
+    "stage_reset_seed": 10688854962156139104,
+    "task": "click-button"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 1,
+    "executed": 1,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 52.347241912000754,
+  "episode_id": "click-button-r0-C",
+  "executor_requests": 1,
+  "model_calls": {
+    "actor": 1,
+    "assessment": 1
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true
+  }
+}

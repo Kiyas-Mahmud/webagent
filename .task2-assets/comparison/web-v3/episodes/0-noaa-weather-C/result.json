@@ -1,0 +1,44 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the NOAA page about weather.",
+    "repeat_id": 0,
+    "task": "noaa-weather"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 14,
+    "blocked_actions": 10,
+    "executed": 14,
+    "executed_recoveries": 7,
+    "guard_blocks": 15,
+    "guard_overrides": 7,
+    "memory_exposures": 0,
+    "memory_queries": 8,
+    "memory_writes": 4,
+    "option_choices": 2,
+    "rejected": 0
+  },
+  "elapsed_seconds": 891.7138219059998,
+  "episode_id": "noaa-weather-r0-C",
+  "executor_requests": 14,
+  "model_calls": {
+    "actor": 15,
+    "actor_choice": 9,
+    "actor_guard": 15,
+    "assessment": 14,
+    "memory_query": 8
+  },
+  "recovery_attempts": 8,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "about:blank"
+  }
+}

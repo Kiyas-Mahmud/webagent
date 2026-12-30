@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "actor_context": {
+      "action_id": "a2",
+      "action_type": "TYPE",
+      "after_observation_id": "o3",
+      "before_observation_id": "o2",
+      "episode_id": "wikipedia-wiki-marie-curie-r0-C",
+      "execution_status": "executed",
+      "incident_id": "incident-1",
+      "target": "4255",
+      "task_description": "Search Wikipedia for \"Marie Curie\" and open her article.",
+      "value": "Marie Curie"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-wiki-marie-curie-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-1",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          -0.5684406161308289
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    }
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "wikipedia-wiki-marie-curie-r0-C",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "9cd5eb348da38d3b7f8cc348be07f00bd3db7913cdae0bed4955ead0a80e3b5c"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-marie-curie-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "dbb01a8071d2f56f7187919f3d2ae8ae0e27ba2576928091238d04e7710a68aa"
+    },
+    "episode_id": "wikipedia-wiki-marie-curie-r0-C",
+    "execution_status": "executed",
+    "incident_id": "incident-1",
+    "phase": "recovery_assessment",
+    "target": "4255",
+    "task_description": "Search Wikipedia for \"Marie Curie\" and open her article.",
+    "task_id": "web.wikipedia-wiki-marie-curie",
+    "terminated": false,
+    "truncated": false,
+    "value": "Marie Curie",
+    "website_domain": "wikipedia.org"
+  }
+}

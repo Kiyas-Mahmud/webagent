@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "actor_context": {
+      "action_id": "a2",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o3",
+      "before_observation_id": "o2",
+      "episode_id": "arxiv-list-math-recent-r0-T",
+      "execution_status": "executed",
+      "incident_id": "incident-1",
+      "target": null,
+      "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+      "value": "https://arxiv.org/list/math/recent"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "arxiv-list-math-recent-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-1",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          4.822794437408447
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "arxiv-list-math-recent-r0-T",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "6d3d61ab65bfe84541fa4227646fc15a21c9e43f0bf1893ba6c0d64f05a6c471"
+    },
+    "before": {
+      "episode_id": "arxiv-list-math-recent-r0-T",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "768e311807c86031f31f410bf8be4f2b9c0bfab2e277fb6ebb7ad6e95c85794f"
+    },
+    "episode_id": "arxiv-list-math-recent-r0-T",
+    "execution_status": "executed",
+    "incident_id": "incident-1",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+    "task_id": "web.arxiv-list-math-recent",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://arxiv.org/list/math/recent",
+    "website_domain": "arxiv.org"
+  }
+}

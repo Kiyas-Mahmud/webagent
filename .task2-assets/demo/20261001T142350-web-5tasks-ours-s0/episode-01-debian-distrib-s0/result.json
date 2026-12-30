@@ -1,0 +1,44 @@
+{
+  "agent_steps": 10,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open Debian's \"Getting Debian\" page, which lists the ways to obtain Debian.",
+    "repeat_id": 1,
+    "task": "debian-distrib"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 5,
+    "blocked_actions": 7,
+    "executed": 5,
+    "executed_recoveries": 2,
+    "guard_blocks": 8,
+    "guard_overrides": 4,
+    "memory_exposures": 0,
+    "memory_queries": 2,
+    "memory_writes": 1,
+    "option_choices": 0,
+    "rejected": 5
+  },
+  "elapsed_seconds": 692.6884273329997,
+  "episode_id": "debian-distrib-r1-C",
+  "executor_requests": 10,
+  "model_calls": {
+    "actor": 10,
+    "actor_choice": 2,
+    "actor_guard": 8,
+    "assessment": 5,
+    "memory_query": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "native_max_failures",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.debian.org/"
+  }
+}

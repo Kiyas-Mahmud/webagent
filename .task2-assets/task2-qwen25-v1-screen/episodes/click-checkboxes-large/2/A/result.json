@@ -1,0 +1,44 @@
+{
+  "agent_steps": 20,
+  "block": {
+    "browser_reset_seed": 128210198,
+    "eligible": true,
+    "goal": "Select crgffE0, dd, bAjzIH, oPc, KOs, uwpKqz, XwU3t, bm1hIe, 3a6, oc710, dvu7h, 19 and click Submit.",
+    "overlap": {
+      "goal_sha256": "f0744686423a62ba29ccba599ebce1f0767f01990ad5f991340f8cf1ff12241a",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-checkboxes-large",
+      "training_item_count": 1974
+    },
+    "repeat_id": 2,
+    "stage_reset_seed": 12649623059962287382,
+    "task": "click-checkboxes-large"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 0,
+    "executed": 20,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 1003.8686449880006,
+  "episode_id": "click-checkboxes-large-r2-A",
+  "executor_requests": 20,
+  "model_calls": {
+    "actor": 20
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": -1.0,
+    "terminated": true
+  }
+}

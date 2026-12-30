@@ -1,0 +1,67 @@
+=== episode 1/3  wikipedia-wiki-alan-turing  seed 0  mode ours
+task: Search Wikipedia for "Alan Turing" and open his article.
+step  0  TYPE      target=347 value=Alan Turing
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'SUCCESS', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.32
+step  1  CLICK     target=4475 value=None
+          P1 heads: {'failure_type': 'NONE', 'outcome_label': 'SUCCESS', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.36
+step  2  -         target=None value=None  REJECTED: Invalid model output format. Please follow the correct schem
+COMPLETED: True  steps=3  stop=environment_terminal  recoveries=0  memory shown=0  memory written=0  155s
+=== episode 2/3  debian-distrib  seed 0  mode ours
+task: Open the Debian page for getting (downloading) Debian.
+================================================================================
+================================================================================
+================================================================================
+================================================================================
+================================================================================
+================================================================================
+step  0  SCROLL    target=None value={"down": true, "pages": 1.0}
+          P1 heads: {'failure_type': 'NONE', 'outcome_label': 'SUCCESS', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.00
+step  1  CLICK     target=388 value=None  REJECTED: Failed to click element 388: Event handler browser_use.brows
+step  2  SCROLL    target=None value={"down": true, "pages": 1.5}
+          P1 heads: {'failure_type': 'NONE', 'outcome_label': 'SUCCESS', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.01
+step  3  CLICK     target=388 value=None  REJECTED: Failed to click element 388: Event handler browser_use.brows
+step  4  CLICK     target=388 value=None  REJECTED: Failed to click element 388: Event handler browser_use.brows
+step  5  CLICK     target=388 value=None  REJECTED: Failed to click element 388: Event handler browser_use.brows
+step  6  CLICK     target=388 value=None  REJECTED: Failed to click element 388: Event handler browser_use.brows
+step  7  CLICK     target=388 value=None  REJECTED: Failed to click element 388: Event handler browser_use.brows
+COMPLETED: False  steps=8  stop=native_max_failures  recoveries=0  memory shown=0  memory written=0  366s
+=== episode 3/3  duckduckgo-q-bangladesh  seed 0  mode ours
+task: Search DuckDuckGo for "Bangladesh".
+step  0  TYPE      target=5 value=Bangladesh
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.78
+          P4 memory: 0 admitted of 0 (empty store) store=0 P(store)=0.99
+step  1  CLICK     target=2194 value=None  [recovery attempt]
+          P1 heads: {'outcome_label': 'SUCCESS'}
+step  2  TYPE      target=2509 value=Bangladesh
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.72
+          P4 memory: 0 admitted of 1 (SAME_EPISODE) store=1 P(store)=1.00
+step  3  CLICK     target=2578 value=None  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+          P4 memory: 0 admitted of 1 (SAME_EPISODE) store=1 P(store)=0.81
+step  4  CLICK     target=2578 value=None  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+step  5  TYPE      target=2299 value=Bangladesh
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.72
+          P4 memory: 0 admitted of 2 (SAME_EPISODE, SAME_EPISODE) store=2 P(store)=1.00
+step  6  TYPE      target=2299 value=Bangladesh  [recovery attempt]
+          P1 heads: {'outcome_label': 'FAILURE'}
+step  7  CLICK     target=3560 value=None
+          P1 heads: {'failure_type': 'ACTION_MISMATCH', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.78
+step  8  TYPE      target=3853 value=Bangladesh
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.71
+step  9  CLICK     target=4151 value=None
+          P1 heads: {'failure_type': 'ACTION_MISMATCH', 'outcome_label': 'FAILURE', 'recovery_strategy': 'ALTERNATIVE_TARGET'}  P(failure)=0.75
+step 10  CLICK     target=4229 value=None
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'REPLAN'}  P(failure)=1.00
+step 11  CLICK     target=4229 value=None
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'REPLAN'}  P(failure)=1.00
+step 12  CLICK     target=4456 value=None
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'REPLAN'}  P(failure)=1.00
+step 13  CLICK     target=4456 value=None
+          P1 heads: {'failure_type': 'PERCEPTION_ERROR', 'outcome_label': 'FAILURE', 'recovery_strategy': 'REPLAN'}  P(failure)=1.00
+step 14  -         target=None value=None
+P4 write incident-0: resolved=True P(store)=0.99 stored=True -> 6e1a7d25648d (store size 1)
+P4 write incident-2: resolved=False P(store)=1.00 stored=True -> e2c752a28c9f (store size 2)
+P4 write incident-5: resolved=False P(store)=1.00 stored=True -> 6c6b091745b7 (store size 3)
+COMPLETED: False  steps=15  stop=agent_done  recoveries=4  memory shown=0  memory written=3  556s
+1/3 completed  files: /home/aiub/kiyas/webagent/.task2-assets/demo/20260928T113314-web-3tasks-ours-s0

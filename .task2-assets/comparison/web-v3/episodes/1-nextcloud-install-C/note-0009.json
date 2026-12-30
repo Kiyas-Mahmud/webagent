@@ -1,0 +1,36 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://nextcloud.com/install/",
+        "score": 3.892,
+        "text": "Download",
+        "visible": false
+      }
+    ],
+    "scroll": {
+      "at_bottom": true,
+      "at_top": false,
+      "page_h": 7602,
+      "scroll_y": 6882,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search here..",
+        "visible": true
+      }
+    ],
+    "url": "https://nextcloud.com/"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "ALTERNATIVE_TARGET"
+  },
+  "memory": [],
+  "p_failure": 0.99945467710495,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Download' -> https://nextcloud.com/install/ (hidden)\n- This page has a search box ('Search here..').\nChoose your next action yourself from the current page."
+}

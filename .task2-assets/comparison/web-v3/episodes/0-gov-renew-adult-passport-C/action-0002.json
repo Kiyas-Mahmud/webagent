@@ -1,0 +1,58 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "search-main-6ae7d189",
+      "name": "keywords",
+      "role": "combobox",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-1",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 23,
+          "text": "renew passport"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Search this site for 'renew passport' (type it into the search box, then press Enter)",
+    "next_goal": "Search this site for 'renew passport' (type it into the search box, then press Enter)"
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'renew passport'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'renew passport'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "metadata": {
+        "input_x": 450.0,
+        "input_y": 695.53125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 2,
+  "target": "23",
+  "value": "renew passport"
+}

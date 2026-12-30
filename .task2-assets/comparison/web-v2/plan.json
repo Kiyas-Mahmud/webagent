@@ -1,0 +1,530 @@
+{
+  "schema": "web-comparison-v1",
+  "frozen_at": "2026-09-29T13:05:19+0600",
+  "repeats": 2,
+  "systems": {
+    "A": "baseline",
+    "C": "ours"
+  },
+  "settings": {
+    "budget": {
+      "max_model_calls": 102,
+      "max_executor_requests": 15,
+      "seconds": 1800
+    },
+    "max_agent_steps": 15,
+    "excluded_memory_tasks": [],
+    "recovery_attempts_per_incident": 2,
+    "recovery_attempts_per_episode": 4,
+    "recovery_trigger_probability": 0.9,
+    "seed": 42,
+    "actor_max_new_tokens": 512,
+    "actor_do_sample": false,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "memory_mode": "experience",
+    "experience_memory": {
+      "directory": "/home/aiub/kiyas/webagent/.task2-assets/comparison/web-v2/memory",
+      "threshold": 0.8390758037567139,
+      "write": true
+    }
+  },
+  "suite": "web-tasks-v1",
+  "episodes": [
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-abs-1706-03762",
+      "goal": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-abs-1706-03762",
+      "goal": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-distrib",
+      "goal": "Open Debian's \"Getting Debian\" page, which lists the ways to obtain Debian.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-distrib",
+      "goal": "Open Debian's \"Getting Debian\" page, which lists the ways to obtain Debian.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "C"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "A"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "arxiv-abs-1706-03762",
+      "goal": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "arxiv-abs-1706-03762",
+      "goal": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "debian-distrib",
+      "goal": "Open Debian's \"Getting Debian\" page, which lists the ways to obtain Debian.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "debian-distrib",
+      "goal": "Open Debian's \"Getting Debian\" page, which lists the ways to obtain Debian.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "A"
+    },
+    {
+      "repeat": 1,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "C"
+    },
+    {
+      "repeat": 1,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "A"
+    }
+  ],
+  "sources": {
+    "src/web_agent/eval/task2/live.py": "f7a9523e2973aa77df3da5b34ba13397d8bb3e4e16eb59333cbc4e30121e52ef",
+    "src/web_agent/eval/task2/web_worker.py": "e58e6c8ebfa8369854e6e37ec70c032bf8fb5738f5e08b8601b5e266fe80c2f0",
+    "src/web_agent/eval/task2/native_model.py": "fa1ccc5a3962b23e3b3a05b3b3210c87c6419265c8c8f9b1366145e93995354d",
+    "src/web_agent/eval/task2/model_worker.py": "a3c9e1d3bfae135f01fad95eb571b979b2186ede2c8369c9bded6d4cc626b371",
+    "src/web_agent/eval/task2/assessment.py": "2d851b6d1617be9960609bca32f0316e3a39cba343adffd0cd0ba93debae7cef",
+    "src/web_agent/eval/task2/elements.py": "90ade5d4dd363c37fbbeef911125a1ca5207250e107056d76b251dc1b37b0e1e",
+    "src/web_agent/memory/experience.py": "d2653860305cb8cb22ef0f45b19d199e85fb97de43ea7bd593f3d0988ed8202a",
+    "scripts/compare_agents.py": "d4c070c15cc47e0f5b3993a582da7b1a2810c6c67d02056b744c07c1bdd85ac5",
+    "configs/eval/task2/web_tasks_v1.json": "17c4662eb647115b6d3d44fff4f3da8c3347a18bc0719b0c2dfc744556101ffc",
+    "configs/eval/task2/qwen25_v1.json": "5f634af62bea02fe6f4a5d9be9991e83288b940613f58392a82e19f312391420"
+  },
+  "analysis": "paired per (task, repeat): exact two-sided sign test on discordant pairs; completion = URL rule"
+}

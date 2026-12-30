@@ -1,0 +1,16 @@
+{
+  "task": [
+    "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI)."
+  ],
+  "website": "https://arxiv.org/",
+  "num_step": 6,
+  "action_history": [
+    "[select] parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics -> CLICK",
+    "[select] parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics -> SELECT: cs.AI",
+    "Failed to perform SELECT on Subject search and browse: Physics Mathematics Quantitative Biology Computer Science Quantitative Finance Statistics Electrical Engineering and Systems Science Economics with value 'cs.AI': Locator.select_option: Error: Element is not a <select> element\nCall log:\nwaiting for locator(\"*\").nth(56)\n  -   locator resolved to <p class=\"tagline\">arXiv is a free distribution service and an open-\u2026</p>\n  - attempting select option action\n  -   waiting for element to be visible and enabled\n",
+    "[form role=\"search\"] Subject search and browse: Physics Mathematics Quantitative Biology Computer Science Quantitative Finance Statistics Electrical Engineering and Systems Science Economics -> CLICK",
+    "GOTO: https://arxiv.org/list/cs.AI/recent",
+    "[a] Lili Meng -> CLICK"
+  ],
+  "blocked_navigations": 0
+}

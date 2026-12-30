@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "noaa-weather-r1-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "input type=\"text\"|parent_node: enter search terms aria-label=\"enter search terms\" name=\"query\" placeholder=\"search noaa sites\"",
+      "task_description": "Open the NOAA page about weather.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "noaa-weather-r1-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.999292254447937,
+      "SUCCESS": 0.0007077090558595955
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.020609378814697,
+          2.542638063430786,
+          -2.5509161949157715,
+          1.4164921045303345
+        ]
+      ],
+      "outcome": [
+        [
+          -3.3530471324920654,
+          3.8997223377227783
+        ]
+      ],
+      "recovery": [
+        [
+          -8.377472877502441,
+          -2.2499725818634033,
+          3.140697717666626,
+          -1.0906881093978882,
+          0.07501152157783508,
+          -2.147067070007324
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "noaa-weather-r1-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "015f8ad1f93bfea90855cbb16ca3e6f08ef8ed217677b7dd3d744a7c45175930"
+    },
+    "before": {
+      "episode_id": "noaa-weather-r1-T",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "7af6c64d27cd43f46eef6162c61470afa39c44137c48da029e5db264471b7cf7"
+    },
+    "episode_id": "noaa-weather-r1-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input type=\"text\"|parent_node: enter search terms aria-label=\"enter search terms\" name=\"query\" placeholder=\"search noaa sites\"",
+    "task_description": "Open the NOAA page about weather.",
+    "task_id": "web.noaa-weather",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "noaa.gov"
+  }
+}

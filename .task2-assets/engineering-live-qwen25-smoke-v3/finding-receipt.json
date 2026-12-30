@@ -1,0 +1,8 @@
+{
+  "finding_empty_action": "click-checkboxes-soft A: Qwen returned action [] (claiming no interactive elements while browser_state listed 3 checkboxes + Submit). The local adapter rejected empty lists; upstream Browser Use 0.13.10 _get_model_output_with_retry instead sends one clarification and then inserts done(success=False). Adapter aligned to upstream (same principle as the v4 action-list correction).",
+  "finding_memory": "C: 5 queries, 15 candidates, 0 admitted (12 BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION, 3 CORRECTIVE_ARGUMENT_UNAVAILABLE). Frozen retrieval/admission rules not changed after observation; exposure reported.",
+  "finding_tab_id": "Browser Use prompt includes a random Chromium-derived tab id; it was the only A/B prompt difference and flipped greedy output on call 1. Random across systems, so the paired test stays valid; it lowers power. Native prompt not edited.",
+  "memory": "Allocator fix verified live: 6 episodes, host MemAvailable 83-100 GB throughout, no growth.",
+  "next": "engineering-live-qwen25-smoke-v4",
+  "status": "ENGINEERING_EVIDENCE_AUDIT_PASS"
+}

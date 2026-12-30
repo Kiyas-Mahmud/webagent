@@ -1,0 +1,45 @@
+{
+  "agent_steps": 1,
+  "block": {
+    "browser_reset_seed": 1076879855,
+    "eligible": true,
+    "goal": "Click the button.",
+    "overlap": {
+      "goal_sha256": "c9d5f4fa423aa2d3c17c1825a432ed37a272919b2fcc06493996386d1c2df9e5",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-test",
+      "training_item_count": 1974
+    },
+    "repeat_id": 0,
+    "stage_reset_seed": 4379549209023472111,
+    "task": "click-test"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 1,
+    "executed": 1,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 49.17298990500058,
+  "episode_id": "click-test-r0-C",
+  "executor_requests": 1,
+  "model_calls": {
+    "actor": 1,
+    "assessment": 1
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true
+  }
+}

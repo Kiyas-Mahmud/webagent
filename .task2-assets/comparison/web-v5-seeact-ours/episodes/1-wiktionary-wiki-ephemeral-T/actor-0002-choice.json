@@ -1,0 +1,62 @@
+{
+  "chosen": 4,
+  "context": "Task: Look up the word \"ephemeral\" on Wiktionary.\nFAILURE MONITOR: your last action (click <input> 'aria-label=\"Search Wiktionary\" name=\"search\" placeholder=\"Se') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'view' -> https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/October_14\n  * '\u2190 yesterday' -> https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/October_13\n  * 'About Word of the Day' -> https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day\n- This page has a search box ('Search Wiktionary').\n- This page has a search box ('search').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'view' (https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/October_14)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/October_14"
+      }
+    },
+    {
+      "label": "Open the link '\u2190 yesterday' (https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/October_13)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/October_13"
+      }
+    },
+    {
+      "label": "Open the link 'About Word of the Day' (https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day"
+      }
+    },
+    {
+      "label": "Search this site for 'ephemeral' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "D",
+        "value": "ephemeral"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'ephemeral' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "D",
+      "value": "ephemeral"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

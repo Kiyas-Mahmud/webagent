@@ -1,0 +1,38 @@
+{
+  "agent_steps": 5,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the jQuery download page.",
+    "repeat_id": 1,
+    "task": "jquery-download"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 5,
+    "executed": 5,
+    "executed_recoveries": 2,
+    "memory_exposures": 0,
+    "memory_queries": 2,
+    "memory_writes": 1,
+    "rejected": 0
+  },
+  "elapsed_seconds": 200.93173110300086,
+  "episode_id": "jquery-download-r1-C",
+  "executor_requests": 5,
+  "model_calls": {
+    "actor": 5,
+    "assessment": 5,
+    "memory_query": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://jquery.com/download/"
+  }
+}

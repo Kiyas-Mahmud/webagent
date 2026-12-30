@@ -1,0 +1,111 @@
+{
+  "planned_episodes": 168,
+  "finished_episodes": 168,
+  "pairs": 84,
+  "by_split": {
+    "development": {
+      "pairs": 40,
+      "baseline_completed": 28,
+      "ours_completed": 35,
+      "helped": 8,
+      "hurt": 1,
+      "exact_sign_test_p": 0.0390625,
+      "rescue_rate_on_baseline_failures": 0.6666666666666666,
+      "harm_rate_on_baseline_successes": 0.03571428571428571
+    },
+    "held_out": {
+      "pairs": 44,
+      "baseline_completed": 33,
+      "ours_completed": 37,
+      "helped": 5,
+      "hurt": 1,
+      "exact_sign_test_p": 0.21875,
+      "rescue_rate_on_baseline_failures": 0.45454545454545453,
+      "harm_rate_on_baseline_successes": 0.030303030303030304
+    }
+  },
+  "summary": {
+    "baseline": {
+      "episodes": 84,
+      "completed": 61,
+      "recoveries": 0,
+      "memory_shown": 0,
+      "memory_written": 0,
+      "mean_seconds": 220
+    },
+    "ours": {
+      "episodes": 84,
+      "completed": 72,
+      "recoveries": 53,
+      "memory_shown": 10,
+      "memory_written": 34,
+      "mean_seconds": 175
+    }
+  },
+  "ours_minus_baseline": 0.13095238095238096,
+  "improved_pairs": [
+    [
+      0,
+      "cpanel-pricing"
+    ],
+    [
+      0,
+      "epa-climate-change"
+    ],
+    [
+      0,
+      "gov-bank-holidays"
+    ],
+    [
+      0,
+      "gov-renew-adult-passport"
+    ],
+    [
+      0,
+      "ietf-process-rfcs"
+    ],
+    [
+      0,
+      "wikipedia-random"
+    ],
+    [
+      0,
+      "wikipedia-wiki-alan-turing"
+    ],
+    [
+      0,
+      "wikipedia-wiki-eiffel-tower"
+    ],
+    [
+      0,
+      "wikipedia-wiki-marie-curie"
+    ],
+    [
+      1,
+      "cpanel-pricing"
+    ],
+    [
+      1,
+      "epa-climate-change"
+    ],
+    [
+      1,
+      "gov-uk-apply-driving-licence"
+    ],
+    [
+      1,
+      "ted-talks"
+    ]
+  ],
+  "worsened_pairs": [
+    [
+      0,
+      "wikipedia-wiki-black-hole"
+    ],
+    [
+      1,
+      "jquery-api-jquery-com"
+    ]
+  ],
+  "exact_sign_test_p": 0.00738525390625
+}

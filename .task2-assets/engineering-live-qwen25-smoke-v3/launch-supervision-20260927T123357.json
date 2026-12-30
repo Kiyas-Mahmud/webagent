@@ -1,0 +1,7 @@
+{
+  "phase": "screen",
+  "plan_sha256": "b6bbe43ba6ce63de7df8231c9608d48f20b40d30cd2932756fce7c5d499606e1",
+  "rule": "Run under a shutdown/sleep inhibitor. After all planned episodes are saved and all child workers exit, allow 30 seconds for coordinator shutdown, then terminate only that idle coordinator. Infrastructure failures stop without automatic retries.",
+  "script": "/home/aiub/kiyas/webagent/scripts/analysis/task2_supervise_v2.py",
+  "script_sha256": "6e33d48ed89fc272cf56adc192dc23000cc6d82d32840fc1d24da251b62e0b34"
+}

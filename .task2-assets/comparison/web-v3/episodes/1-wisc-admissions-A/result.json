@@ -1,0 +1,35 @@
+{
+  "agent_steps": 2,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the University of Wisconsin-Madison admissions page.",
+    "repeat_id": 1,
+    "task": "wisc-admissions"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 0,
+    "executed": 1,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 65.53179952599999,
+  "episode_id": "wisc-admissions-r1-A",
+  "executor_requests": 2,
+  "model_calls": {
+    "actor": 2
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://www.wisc.edu/admissions/"
+  }
+}

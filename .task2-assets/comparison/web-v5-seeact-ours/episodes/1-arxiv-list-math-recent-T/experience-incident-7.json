@@ -1,0 +1,30 @@
+{
+  "incident_id": "incident-7",
+  "memory_id": "a15266814d48",
+  "record": {
+    "episode_id": "arxiv-list-math-recent-r1-T",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true}"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-7",
+    "page_url": "https://arxiv.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://arxiv.org/list/math.GM/recent?skip=0&show=50"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the arXiv list of recent papers in Mathematics (math)."
+  },
+  "resolved": true,
+  "store_probability": 0.7409645915031433,
+  "store_size": 62,
+  "stored": true
+}

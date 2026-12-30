@@ -1,0 +1,62 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "ch3",
+      "type": "checkbox"
+    },
+    "tag": "input",
+    "text": "calm"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": false,
+          "index": 58,
+          "text": "quiet"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to select the checkbox labeled 'unusual' as instructed.",
+    "memory": "Attempted to select checkboxes labeled 'unusual', 'quiet', 'dumb', and then click 'Submit'. Currently, 'launch' is selected.",
+    "next_goal": "Select the checkbox labeled 'quiet' as it matches the word 'quiet'.",
+    "plan_update": [
+      "Select the checkbox labeled 'quiet'",
+      "Select the checkbox labeled 'dumb'",
+      "Click the 'Submit' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'quiet'\n\u26a0\ufe0f Note: the field's actual value 'on' differs from typed text 'quiet'. The page may have reformatted or autocompleted your input.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'quiet'\n\u26a0\ufe0f Note: the field's actual value 'on' differs from typed text 'quiet'. The page may have reformatted or autocompleted your input.",
+      "metadata": {
+        "input_x": 16.0,
+        "input_y": 118.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0009",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 8,
+  "target": "58",
+  "value": "quiet"
+}

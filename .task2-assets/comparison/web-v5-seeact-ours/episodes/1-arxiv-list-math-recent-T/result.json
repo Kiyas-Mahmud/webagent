@@ -1,0 +1,50 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+    "repeat_id": 1,
+    "task": "arxiv-list-math-recent"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 15,
+    "blocked_actions": 4,
+    "blocked_navigations": 0,
+    "executed": 15,
+    "executed_recoveries": 6,
+    "guard_blocks": 7,
+    "guard_overrides": 3,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 7,
+    "memory_writes": 4,
+    "no_action": 0,
+    "option_choices": 6,
+    "rejected": 0,
+    "uncertain_failures": 2
+  },
+  "elapsed_seconds": 216.01462588200047,
+  "episode_id": "arxiv-list-math-recent-r1-T",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor_choice": 6,
+    "actor_guard": 7,
+    "assessment": 15,
+    "memory_query": 7,
+    "seeact_turn0": 9,
+    "seeact_turn1": 9
+  },
+  "recovery_attempts": 6,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://arxiv.org/list/math.GM/recent?skip=0&show=50"
+  }
+}

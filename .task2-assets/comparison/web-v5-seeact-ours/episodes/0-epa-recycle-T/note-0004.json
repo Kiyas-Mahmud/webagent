@@ -1,0 +1,48 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables",
+        "score": 5.828,
+        "text": "How do I recycle... Common Recyclables",
+        "visible": true
+      },
+      {
+        "href": "https://www.epa.gov/recycle/frequent-questions-recycling",
+        "score": 4.442,
+        "text": "Frequent questions about recycling.",
+        "visible": true
+      },
+      {
+        "href": "https://www.epa.gov/recycle/electronics-donation-and-recycling",
+        "score": 4.442,
+        "text": "Used Electronics",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 5365,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search EPA.gov",
+        "visible": true
+      }
+    ],
+    "url": "https://www.epa.gov/recycle/recycling-basics-and-benefits"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.998006284236908,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'Recycling Basics and Benefits') did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'How do I recycle... Common Recyclables' -> https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables\n  * 'Frequent questions about recycling.' -> https://www.epa.gov/recycle/frequent-questions-recycling\n  * 'Used Electronics' -> https://www.epa.gov/recycle/electronics-donation-and-recycling\n- This page has a search box ('Search EPA.gov').\n- Already done successfully, do not redo: type 'how recycle recycling basics' into <input> 'parent_node: Search name=\"querytext\" placeholder=\"Search EPA'; press Enter.\nChoose your next action yourself from the current page."
+}

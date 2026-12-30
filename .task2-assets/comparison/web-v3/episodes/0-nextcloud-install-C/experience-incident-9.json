@@ -1,0 +1,28 @@
+{
+  "incident_id": "incident-9",
+  "record": {
+    "episode_id": "nextcloud-install-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 1.7}"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-9",
+    "page_url": "https://nextcloud.com/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://nextcloud.com/install/"
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the Nextcloud page for installing/downloading Nextcloud."
+  },
+  "resolved": true,
+  "store_probability": 0.4449436366558075,
+  "stored": false
+}

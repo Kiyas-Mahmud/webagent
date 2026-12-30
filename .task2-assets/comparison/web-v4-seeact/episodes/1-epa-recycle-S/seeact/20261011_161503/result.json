@@ -1,0 +1,25 @@
+{
+  "task": [
+    "Open the EPA page about how to recycle (recycling basics)."
+  ],
+  "website": "https://www.epa.gov/",
+  "num_step": 15,
+  "action_history": [
+    "[input type=\"search\"] parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\" -> CLICK",
+    "[input type=\"search\"] parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\" -> CLICK",
+    "[input type=\"search\"] parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\" -> CLICK",
+    "[input type=\"search\"] parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\" -> TYPE: recycling basics",
+    "[button type=\"submit\"] Search -> CLICK",
+    "[dt] Reduce, Reuse, Recycle -> CLICK",
+    "[a] Facts and Figures about Materials, Waste and Recycling -> CLICK",
+    "[button type=\"button\"] Environmental Topics -> CLICK",
+    "[nav role=\"navigation\"] Environmental Topics Environmental Topics Air Bed Bugs Chemicals, Toxics, and Pesticide Emergency Response Environmental Information by Location Health Land, Waste, and Cleanup Lead Mold Radon Research Science Topics Water Topics A-Z Topic Index Laws & Regulations Report a Violation About EPA -> CLICK",
+    "[button type=\"button\"] Environmental Topics -> CLICK",
+    "[a] Land, Waste, and Cleanup -> CLICK",
+    "[a] Land, Waste, and Cleanup Topics -> CLICK",
+    "[a] Land, Waste, and Cleanup Topics -> CLICK",
+    "[a] Land, Waste, and Cleanup Topics -> CLICK",
+    "[li] Land, Waste, and Cleanup Topics -> CLICK"
+  ],
+  "blocked_navigations": 0
+}

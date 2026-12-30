@@ -1,0 +1,137 @@
+{
+  "details": {
+    "agent_s2/interaction_assessment": {
+      "eligible": 240,
+      "outcome_mcc": 0.0,
+      "prediction_counts": {
+        "SUCCESS": 238
+      },
+      "statuses": {
+        "parse_error": 2,
+        "valid": 238
+      },
+      "truth_counts": {
+        "FAILURE": 180,
+        "SUCCESS": 60
+      },
+      "valid": 238
+    },
+    "agent_s2/recovery_assessment": {
+      "eligible": 120,
+      "outcome_mcc": 0.0,
+      "prediction_counts": {
+        "SUCCESS": 120
+      },
+      "statuses": {
+        "valid": 120
+      },
+      "truth_counts": {
+        "FAILURE": 60,
+        "SUCCESS": 60
+      },
+      "valid": 120
+    },
+    "browser_use/interaction_assessment": {
+      "eligible": 240,
+      "outcome_mcc": 0.0,
+      "prediction_counts": {
+        "SUCCESS": 228
+      },
+      "statuses": {
+        "parse_error": 12,
+        "valid": 228
+      },
+      "truth_counts": {
+        "FAILURE": 180,
+        "SUCCESS": 60
+      },
+      "valid": 228
+    },
+    "browser_use/recovery_assessment": {
+      "eligible": 120,
+      "outcome_mcc": 0.0,
+      "prediction_counts": {
+        "SUCCESS": 112
+      },
+      "statuses": {
+        "parse_error": 8,
+        "valid": 112
+      },
+      "truth_counts": {
+        "FAILURE": 60,
+        "SUCCESS": 60
+      },
+      "valid": 112
+    },
+    "pc03/interaction_assessment": {
+      "eligible": 240,
+      "outcome_mcc": 0.5583249548589211,
+      "prediction_counts": {
+        "FAILURE": 155,
+        "SUCCESS": 85
+      },
+      "statuses": {
+        "valid": 240
+      },
+      "truth_counts": {
+        "FAILURE": 180,
+        "SUCCESS": 60
+      },
+      "valid": 240
+    },
+    "pc03/recovery_assessment": {
+      "eligible": 120,
+      "outcome_mcc": 0.8844395746351074,
+      "prediction_counts": {
+        "FAILURE": 63,
+        "SUCCESS": 57
+      },
+      "statuses": {
+        "valid": 120
+      },
+      "truth_counts": {
+        "FAILURE": 60,
+        "SUCCESS": 60
+      },
+      "valid": 120
+    },
+    "webvoyager/interaction_assessment": {
+      "eligible": 240,
+      "outcome_mcc": 0.0,
+      "prediction_counts": {
+        "SUCCESS": 220
+      },
+      "statuses": {
+        "parse_error": 20,
+        "valid": 220
+      },
+      "truth_counts": {
+        "FAILURE": 180,
+        "SUCCESS": 60
+      },
+      "valid": 220
+    },
+    "webvoyager/recovery_assessment": {
+      "eligible": 120,
+      "outcome_mcc": 0.0,
+      "prediction_counts": {
+        "SUCCESS": 109
+      },
+      "statuses": {
+        "parse_error": 11,
+        "valid": 109
+      },
+      "truth_counts": {
+        "FAILURE": 60,
+        "SUCCESS": 60
+      },
+      "valid": 109
+    }
+  },
+  "limitations": "Does not establish native agent performance or browser completion; baselines are adapted prompts using Qwen.",
+  "metric_checks": 60,
+  "records": 1440,
+  "report_sha256": "3c25f525e44f2454279e497ad3edc6b56561621f4ba402856145b285d1176d25",
+  "scope": "Frozen code/identity/completeness, raw-output reparsing, trained-logit decoding, independent sklearn metric recomputation",
+  "status": "PASS"
+}

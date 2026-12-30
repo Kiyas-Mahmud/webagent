@@ -1,0 +1,38 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Search DuckDuckGo for \"Bangladesh\".",
+    "repeat_id": 2,
+    "task": "duckduckgo-q-bangladesh"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 14,
+    "executed": 14,
+    "executed_recoveries": 4,
+    "memory_exposures": 0,
+    "memory_queries": 4,
+    "memory_writes": 3,
+    "rejected": 0
+  },
+  "elapsed_seconds": 556.3488022270003,
+  "episode_id": "duckduckgo-q-bangladesh-r2-C",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor": 15,
+    "assessment": 14,
+    "memory_query": 4
+  },
+  "recovery_attempts": 4,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://duckduckgo.com/static-pages/home-error/418.html?bno=84f2&is_tor=0&is_ar=0&is_netp=0"
+  }
+}

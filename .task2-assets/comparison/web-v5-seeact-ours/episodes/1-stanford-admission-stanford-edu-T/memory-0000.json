@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "24828066dbe3",
+      "similarity": 0.9999999403953552
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "button",
+          "text": "Admissions & Aid"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Open Stanford University's admission page.",
+      "recovery_attempts": [
+        {
+          "action_type": "NAVIGATE",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "https://www.stanford.edu/admissions-aid"
+        }
+      ],
+      "similarity": 1.0,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.9225784540176392,
+  "store_size": 57,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

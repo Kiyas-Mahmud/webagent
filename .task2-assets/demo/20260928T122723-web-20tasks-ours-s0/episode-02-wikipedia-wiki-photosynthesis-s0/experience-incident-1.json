@@ -1,0 +1,36 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "3c27682ba883",
+  "record": {
+    "episode_id": "wikipedia-wiki-photosynthesis-r2-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis&wprov=acrw1_0"
+        },
+        "tag": "a",
+        "text": "Photosynthesis Biological process to convert light into chemical energy"
+      },
+      "value": null
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-1",
+    "page_url": "https://en.wikipedia.org/wiki/Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Search Wikipedia for \"photosynthesis\" and open the article."
+  },
+  "resolved": false,
+  "store_probability": 0.9844222068786621,
+  "store_size": 4,
+  "stored": true
+}

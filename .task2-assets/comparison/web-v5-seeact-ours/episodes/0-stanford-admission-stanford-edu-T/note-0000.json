@@ -1,0 +1,42 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.stanford.edu/admissions-aid",
+        "score": 3.807,
+        "text": "Admissions & Aid",
+        "visible": true
+      },
+      {
+        "href": "https://www.linkedin.com/school/stanford-university/",
+        "score": 3.807,
+        "text": "LinkedIn",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 21018,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "How can we help?",
+        "visible": true
+      }
+    ],
+    "url": "https://www.stanford.edu/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9411444664001465,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <button> 'Admissions & Aid') did not make progress (learned confidence 0.94).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Admissions & Aid' -> https://www.stanford.edu/admissions-aid\n  * 'LinkedIn' -> https://www.linkedin.com/school/stanford-university/\n- This page has a search box ('How can we help?').\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,55 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 62
+        }
+      }
+    ],
+    "current_plan_item": 1,
+    "evaluation_previous_goal": "Clicked on the checkbox labeled '3l'.",
+    "memory": "Checked the checkboxes labeled '3Ymo68L', 'qZ2', and '3l'. Next, I need to click on the checkboxes labeled '5l', 'E9hj', 'CiyQz', '3v', and 'dPpS'.",
+    "next_goal": "Click on the checkbox labeled '5l'.",
+    "plan_update": [
+      "Click on the checkbox labeled '5l'",
+      "Click on the checkbox labeled 'E9hj'",
+      "Click on the checkbox labeled 'CiyQz'",
+      "Click on the checkbox labeled '3v'",
+      "Click on the checkbox labeled 'dPpS'"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked input type=checkbox checkbox-state=unchecked id=ch4",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "checked": true,
+        "click_x": 16.0,
+        "click_y": 137.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 3,
+  "target": "62",
+  "value": null
+}

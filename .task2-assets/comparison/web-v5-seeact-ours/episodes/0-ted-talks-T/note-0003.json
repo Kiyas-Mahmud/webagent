@@ -1,0 +1,52 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.ted.com/playlists",
+        "score": 0.923,
+        "text": "TED Playlists100+ collections of TED Talks, for curious minds",
+        "visible": false
+      },
+      {
+        "href": "https://www.ted.com/watch/tedx-talks",
+        "score": 0.923,
+        "text": "TEDx TalksTalks from independently organized local events",
+        "visible": false
+      },
+      {
+        "href": "https://www.ted.com/about/programs/ted-fluent",
+        "score": 0.923,
+        "text": "TED FluentWatch TED Talks in your language",
+        "visible": false
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3816,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Type to search",
+        "visible": true
+      },
+      {
+        "label": "Search for a talk",
+        "visible": true
+      }
+    ],
+    "url": "https://www.ted.com/talks"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "ALTERNATIVE_TARGET"
+  },
+  "memory": [],
+  "p_failure": 0.9110639095306396,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (navigate https://www.ted.com/talks) did not make progress (learned confidence 0.91).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'TED Playlists100+ collections of TED Talks, for curious minds' -> https://www.ted.com/playlists (hidden)\n  * 'TEDx TalksTalks from independently organized local events' -> https://www.ted.com/watch/tedx-talks (hidden)\n  * 'TED FluentWatch TED Talks in your language' -> https://www.ted.com/about/programs/ted-fluent (hidden)\n- This page has a search box ('Type to search').\n- This page has a search box ('Search for a talk').\n- Already done successfully, do not redo: type 'talks' into <input> 'parent_node: Type to search aria-label=\"Type to search\" plac'; press Enter.\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,50 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "e83bef7d74c0",
+      "similarity": 1.0
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "f38971a7c292",
+      "similarity": 0.8196045160293579
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "b3e43ed92f4a",
+      "similarity": 0.7847917079925537
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "li",
+          "text": "About RFCs"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Open the IETF page about RFCs.",
+      "recovery_attempts": [
+        {
+          "action_type": "NAVIGATE",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "https://www.ietf.org/process/rfcs/"
+        }
+      ],
+      "similarity": 1.0,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8164247274398804,
+  "store_size": 56,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

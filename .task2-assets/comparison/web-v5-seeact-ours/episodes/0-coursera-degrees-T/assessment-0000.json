@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "coursera-degrees-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "a role=\"button\"|degrees",
+      "task_description": "Open the Coursera page that lists online degrees.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "coursera-degrees-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.2023608684539795,
+      "SUCCESS": 0.7976391315460205
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.6034253239631653,
+          -1.3116528987884521,
+          0.03946533426642418,
+          0.08700735867023468
+        ]
+      ],
+      "outcome": [
+        [
+          0.6970250010490417,
+          -0.6745787262916565
+        ]
+      ],
+      "recovery": [
+        [
+          -3.1841537952423096,
+          -0.7939967513084412,
+          -1.0623681545257568,
+          0.8308961987495422,
+          0.9312118887901306,
+          -1.2470886707305908
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "coursera-degrees-r0-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "40203323e34d233e80cc8f0ab1a421722f550c7f55f09e973ba52982afc70266"
+    },
+    "before": {
+      "episode_id": "coursera-degrees-r0-T",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "7961e4eb836c578d6c6f3c1ce3e7253bf74ccfb7276f28e0f008c313d100f48f"
+    },
+    "episode_id": "coursera-degrees-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "a role=\"button\"|degrees",
+    "task_description": "Open the Coursera page that lists online degrees.",
+    "task_id": "web.coursera-degrees",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "coursera.org"
+  }
+}

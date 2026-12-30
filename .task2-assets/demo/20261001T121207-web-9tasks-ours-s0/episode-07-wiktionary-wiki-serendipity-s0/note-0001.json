@@ -1,0 +1,57 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "Search Wiktionary",
+      "submit": "Search",
+      "value": "serendipity"
+    },
+    "goal_links": [
+      {
+        "href": "https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=serendipity&wprov=acrw1_0",
+        "score": 4.475,
+        "text": "serendipity",
+        "visible": true
+      },
+      {
+        "href": "https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=serendipity+berry&wprov=acrw1_1",
+        "score": 4.475,
+        "text": "serendipity berry",
+        "visible": true
+      },
+      {
+        "href": "https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=serendipity+berries&wprov=acrw1_2",
+        "score": 4.475,
+        "text": "serendipity berries",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4041,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wiktionary",
+        "visible": true
+      },
+      {
+        "label": "search",
+        "visible": true
+      }
+    ],
+    "url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "ALTERNATIVE_TARGET"
+  },
+  "memory": [],
+  "p_failure": 0.9950805902481079,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <div>) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'serendipity' -> https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=serendipity&wprov=acrw1_0\n  * 'serendipity berry' -> https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=serendipity+berry&wprov=acrw1_1\n  * 'serendipity berries' -> https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=serendipity+berries&wprov=acrw1_2\n- This page has a search box ('Search Wiktionary').\n- This page has a search box ('search').\n- Already done successfully, do not redo: type 'serendipity' into <input> 'Search Wiktionary'.\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,62 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search Wikipedia",
+      "id": "searchInput",
+      "name": "search",
+      "placeholder": "Search Wikipedia",
+      "title": "Search Wikipedia [alt-f]",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search Wikipedia"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 347
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Navigated to the Wikipedia homepage.",
+    "memory": "Visited the Wikipedia homepage.",
+    "next_goal": "Click on the search box to begin entering the search term.",
+    "plan_update": [
+      "Click on the search box to start the search process."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked input type=search id=searchInput name=search aria-label=Search Wikipedia",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 468.1484375,
+        "click_y": 33.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0001",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 0,
+  "target": "347",
+  "value": null
+}

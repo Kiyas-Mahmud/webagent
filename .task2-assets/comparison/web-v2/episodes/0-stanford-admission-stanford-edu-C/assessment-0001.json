@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "stanford-admission-stanford-edu-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "99",
+      "task_description": "Open Stanford University's admission page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "stanford-admission-stanford-edu-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.25482478737831116,
+      "SUCCESS": 0.7451751828193665
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.5845768451690674,
+          -1.4822115898132324,
+          0.3259112238883972,
+          0.10129396617412567
+        ]
+      ],
+      "outcome": [
+        [
+          0.526279628276825,
+          -0.5467634797096252
+        ]
+      ],
+      "recovery": [
+        [
+          -3.1935908794403076,
+          -1.087538480758667,
+          -1.0413897037506104,
+          1.0987569093704224,
+          1.189440369606018,
+          -1.44003427028656
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "stanford-admission-stanford-edu-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "e6d3382b38d051fad558e59347e84ba1095addfdd981265b4c2a6d1e141bb0cf"
+    },
+    "before": {
+      "episode_id": "stanford-admission-stanford-edu-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "4ea112035130634e13edb98ad24db541d4d656939b5fa703bbef8778a52e6851"
+    },
+    "episode_id": "stanford-admission-stanford-edu-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "99",
+    "task_description": "Open Stanford University's admission page.",
+    "task_id": "web.stanford-admission-stanford-edu",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "stanford.edu"
+  }
+}

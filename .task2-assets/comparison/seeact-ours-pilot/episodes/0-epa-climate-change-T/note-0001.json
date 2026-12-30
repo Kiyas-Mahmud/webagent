@@ -1,0 +1,34 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "Search EPA.gov",
+      "submit": "Search",
+      "value": ""
+    },
+    "goal_links": [],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 2541,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search EPA.gov",
+        "visible": true
+      }
+    ],
+    "url": "https://www.epa.gov/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9815120100975037,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <input> 'parent_node: Search name=\"querytext\" placeholder=\"Search EPA') did not make progress (learned confidence 0.98).\n- Repeating exactly that action will be blocked.\n- This page has a search box ('Search EPA.gov').\nChoose your next action yourself from the current page."
+}

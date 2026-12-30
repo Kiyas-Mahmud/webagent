@@ -1,0 +1,68 @@
+{
+  "chosen": 4,
+  "context": "Task: Open the page that explains what the IETF is (About the IETF).\nFAILURE MONITOR: your last action (click <li> 'ABOUT') did not make progress (learned confidence 0.96).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'What\u2019s the deal with Media Over QUIC?' -> https://www.ietf.org/blog/moq-overview/\n  * 'IANA Protocol Parameters Explained' -> https://www.ietf.org/blog/iana-protocol-parameters-explained/\n  * 'From NetFlow to IPFIX via PSAMP: 13 years of Standardization Explained' -> https://www.ietf.org/blog/netflow-ipfix-psamp-13-years-standardization-explained/\n- This page has a search box ('Enter your query here').\n- This page has a search box ('Search the email archive').\n- Already done successfully, do not redo: type 'explains what' into <input> 'parent_node: Go aria-label=\"Search\" name=\"query\" placeholder'; press Enter.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'What\u2019s the deal with Media Over QUIC?' (https://www.ietf.org/blog/moq-overview/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.ietf.org/blog/moq-overview/"
+      }
+    },
+    {
+      "label": "Open the link 'IANA Protocol Parameters Explained' (https://www.ietf.org/blog/iana-protocol-parameters-explained/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.ietf.org/blog/iana-protocol-parameters-explained/"
+      }
+    },
+    {
+      "label": "Open the link 'From NetFlow to IPFIX via PSAMP: 13 years of Standardization Explained' (https://www.ietf.org/blog/netflow-ipfix-psamp-13-years-standardization-explained/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.ietf.org/blog/netflow-ipfix-psamp-13-years-standardization-explained/"
+      }
+    },
+    {
+      "label": "Search this site for 'explains what' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "U",
+        "value": "explains what"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'explains what' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "U",
+      "value": "explains what"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

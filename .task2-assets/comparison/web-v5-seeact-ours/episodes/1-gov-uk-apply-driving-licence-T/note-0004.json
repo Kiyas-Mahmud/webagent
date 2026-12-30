@@ -1,0 +1,48 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.gov.uk/apply-first-provisional-driving-licence",
+        "score": 11.218,
+        "text": "Apply for your first provisional driving licence",
+        "visible": true
+      },
+      {
+        "href": "https://www.gov.uk/government/publications/dvla-applying-for-a-provisional-driving-licence-by-post-survey",
+        "score": 7.941,
+        "text": "DVLA: applying for a provisional driving licence by post survey",
+        "visible": true
+      },
+      {
+        "href": "https://www.gov.uk/replace-a-driving-licence/apply-online",
+        "score": 5.069,
+        "text": "Apply online",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 2919,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "keywords",
+        "visible": true
+      }
+    ],
+    "url": "https://www.gov.uk/search/all?keywords=apply+for+your+first+provisional+driving+licence"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "ALTERNATIVE_TARGET"
+  },
+  "memory": [],
+  "p_failure": 0.996393620967865,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <button> 'Accept additional cookies') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Apply for your first provisional driving licence' -> https://www.gov.uk/apply-first-provisional-driving-licence\n  * 'DVLA: applying for a provisional driving licence by post survey' -> https://www.gov.uk/government/publications/dvla-applying-for-a-provisional-driving-licence-by-post-survey\n  * 'Apply online' -> https://www.gov.uk/replace-a-driving-licence/apply-online\n- This page has a search box ('keywords').\n- Already done successfully, do not redo: click <svg> 'parent_node: Search GOV.UK'; type 'apply for provisional driving licence' into <input> 'aria-describedby=\"search-main-0eab9130__assistiveHint\" name='; click <li> 'apply for provisional driving licence'.\nChoose your next action yourself from the current page."
+}

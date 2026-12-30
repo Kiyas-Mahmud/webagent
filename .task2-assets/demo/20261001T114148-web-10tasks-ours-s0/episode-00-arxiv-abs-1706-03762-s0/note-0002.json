@@ -1,0 +1,43 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://arxiv.org/search",
+        "score": 2.958,
+        "text": "Search",
+        "visible": true
+      },
+      {
+        "href": "https://arxiv.org/search/advanced",
+        "score": 2.958,
+        "text": "Advanced search",
+        "visible": false
+      },
+      {
+        "href": "https://arxiv.org/search/astro-ph",
+        "score": 2.958,
+        "text": "astro-ph archive",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": true,
+      "at_top": false,
+      "page_h": 868,
+      "scroll_y": 148,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "url": "https://arxiv.org/archive/astro-ph"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9007256031036377,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (type 'Attention Is All You Need' into <a> 'Submit') did not make progress (learned confidence 0.90).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search' -> https://arxiv.org/search\n  * 'Advanced search' -> https://arxiv.org/search/advanced (hidden)\n  * 'astro-ph archive' -> https://arxiv.org/search/astro-ph\n- Already done successfully, do not redo: click <a> 'Astrophysics'.\nChoose your next action yourself from the current page."
+}

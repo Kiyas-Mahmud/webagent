@@ -1,0 +1,25 @@
+{
+  "native_proposal": {
+    "action": [
+      {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/search/advanced"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Open the link 'Advanced search' (https://arxiv.org/search/advanced)",
+    "next_goal": "Open the link 'Advanced search' (https://arxiv.org/search/advanced)"
+  },
+  "recovery_option": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://arxiv.org/search/advanced"
+      }
+    },
+    "label": "Open the link 'Advanced search' (https://arxiv.org/search/advanced)"
+  },
+  "status": "valid"
+}

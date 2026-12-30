@@ -1,0 +1,62 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "arxiv-search-input",
+      "name": "query",
+      "placeholder": "Search papers by title, author, abstract, or ID...",
+      "type": "text"
+    },
+    "tag": "input",
+    "text": "Search arXiv"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-0",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": false,
+          "index": 108,
+          "text": "Attention Is All You Need"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to click the 'Search' button correctly, leading to an unintended page change.",
+    "memory": "Visited the arXiv homepage and attempted to navigate to the search page by clicking on the 'Search' link. However, the action resulted in a page change that did not align with the intended goal.",
+    "next_goal": "Click on the 'Search' input field to begin entering the search query.",
+    "plan_update": [
+      "Click on the 'Search' input field to start entering the search query"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'Attention Is All You Need'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'Attention Is All You Need'",
+      "metadata": {
+        "input_x": 640.0,
+        "input_y": 94.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 1,
+  "target": "108",
+  "value": "Attention Is All You Need"
+}

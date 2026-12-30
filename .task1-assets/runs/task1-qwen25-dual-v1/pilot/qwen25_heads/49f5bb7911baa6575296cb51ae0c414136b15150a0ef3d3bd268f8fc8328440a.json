@@ -1,0 +1,35 @@
+{
+  "backend": "Qwen2.5-VL-7B-Instruct",
+  "case_id": "gold_v16_40k_001620__step_0002",
+  "latency_seconds": 1.1669606329996896,
+  "method": null,
+  "model_calls": 1,
+  "output_mode": "heads",
+  "phase": "interaction_assessment",
+  "predictions": {
+    "failure_type_4": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE"
+  },
+  "raw_logits": {
+    "failure_type": [
+      [
+        -3.7076728343963623,
+        1.7143763303756714,
+        -2.1888139247894287,
+        1.3891912698745728
+      ]
+    ],
+    "outcome": [
+      [
+        -2.9409968852996826,
+        3.0040972232818604
+      ]
+    ]
+  },
+  "request_key": "49f5bb7911baa6575296cb51ae0c414136b15150a0ef3d3bd268f8fc8328440a",
+  "row_id": "qwen25_heads",
+  "status": "valid",
+  "system": "qwen25_heads",
+  "task_id": "gold_v16_40k_001620",
+  "weight_variant": "trained"
+}

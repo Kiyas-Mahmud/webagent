@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wiktionary-wiki-serendipity-r3-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4036",
+      "task_description": "Look up the word \"serendipity\" on Wiktionary.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wiktionary-wiki-serendipity-r3-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9948658347129822,
+      "SUCCESS": 0.005134206265211105
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.5465691089630127,
+          0.938338041305542,
+          1.0723623037338257,
+          0.35126858949661255
+        ]
+      ],
+      "outcome": [
+        [
+          -2.684166431427002,
+          2.5825161933898926
+        ]
+      ],
+      "recovery": [
+        [
+          -5.547035217285156,
+          -1.2855277061462402,
+          0.7309641242027283,
+          -0.8768901228904724,
+          0.7257190346717834,
+          -1.5319170951843262
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wiktionary-wiki-serendipity-r3-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "84733df954383f0862811f7df639adae3e87788f164738b4e779c5d6c160d619"
+    },
+    "before": {
+      "episode_id": "wiktionary-wiki-serendipity-r3-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "0a56b8d02947dd2638a9d10eef4b614706d4e94c48ec9cd83840cf2a6d7c7006"
+    },
+    "episode_id": "wiktionary-wiki-serendipity-r3-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4036",
+    "task_description": "Look up the word \"serendipity\" on Wiktionary.",
+    "task_id": "web.wiktionary-wiki-serendipity",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wiktionary.org"
+  }
+}

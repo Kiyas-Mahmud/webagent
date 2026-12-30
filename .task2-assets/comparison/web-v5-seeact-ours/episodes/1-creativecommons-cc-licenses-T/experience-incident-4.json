@@ -1,0 +1,44 @@
+{
+  "incident_id": "incident-4",
+  "memory_id": "c71fed98453d",
+  "record": {
+    "episode_id": "creativecommons-cc-licenses-r1-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "a",
+        "text": "What We Do"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-4",
+    "page_url": "https://creativecommons.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "SCROLL",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": "{\"down\": false}"
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {},
+          "tag": "a",
+          "text": "Creative Commons"
+        },
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Open the Creative Commons page that explains the CC licenses."
+  },
+  "resolved": false,
+  "store_probability": 0.8971493244171143,
+  "store_size": 46,
+  "stored": true
+}

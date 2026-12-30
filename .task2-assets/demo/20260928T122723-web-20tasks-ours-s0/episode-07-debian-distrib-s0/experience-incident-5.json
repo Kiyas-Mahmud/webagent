@@ -1,0 +1,36 @@
+{
+  "incident_id": "incident-5",
+  "memory_id": "2ed2f2c5ee00",
+  "record": {
+    "episode_id": "debian-distrib-r7-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-5",
+    "page_url": "https://www.debian.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "SCROLL",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": "{\"down\": true, \"pages\": 1.0}"
+      },
+      {
+        "action_type": "SCROLL",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "value": "{\"down\": true, \"pages\": 1.0}"
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Open Debian's \"Getting Debian\" page, which lists the ways to obtain Debian."
+  },
+  "resolved": false,
+  "store_probability": 0.6544913649559021,
+  "store_size": 9,
+  "stored": true
+}

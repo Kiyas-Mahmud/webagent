@@ -1,0 +1,90 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "click-button-r0-B",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "37",
+      "task_description": "Click on the \"cancel\" button.",
+      "value": null
+    },
+    "checkpoint_sha256": "35eec6c940836e581abe597006cbf4d9aedbcba06c574ba3d8c2829f667d28cb",
+    "episode_id": "click-button-r0-B",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.5209062099456787,
+          0.8759536147117615,
+          -0.2640005350112915,
+          -0.09129270166158676
+        ]
+      ],
+      "outcome": [
+        [
+          -2.1725027561187744,
+          1.9538275003433228
+        ]
+      ],
+      "recovery": [
+        [
+          -4.211630344390869,
+          -1.0843497514724731,
+          1.5148563385009766,
+          -0.018017016351222992,
+          1.0306938886642456,
+          -1.3709018230438232
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "click-button-r0-B",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "f1ddf05017f8938f7695ef00650d611ec0864d6cc2f7f2ee4f56693b1a729387"
+    },
+    "before": {
+      "episode_id": "click-button-r0-B",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "2633434a0c9a28d604c35b2ced14ec1a647813ef2a8604c19c33e00d8240e555"
+    },
+    "episode_id": "click-button-r0-B",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "37",
+    "task_description": "Click on the \"cancel\" button.",
+    "task_id": "miniwob.click-button",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

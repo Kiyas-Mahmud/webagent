@@ -1,0 +1,56 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {},
+    "tag": "div",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4356
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The search suggestion for 'Eiffel Tower' is visible, indicating the search input was successful.",
+    "memory": "The search input 'Eiffel Tower' was entered into the search bar, and the suggestion dropdown is visible.",
+    "next_goal": "Click on the 'Eiffel Tower' suggestion to navigate to the corresponding Wikipedia article.",
+    "plan_update": [
+      "Type 'Eiffel Tower' into the search bar",
+      "Click on the 'Eiffel Tower' suggestion"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked div",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 455.1484375,
+        "click_y": 33.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "4356",
+  "value": null
+}

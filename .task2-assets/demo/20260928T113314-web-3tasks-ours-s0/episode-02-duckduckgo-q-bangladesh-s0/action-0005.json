@@ -1,0 +1,63 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search with DuckDuckGo",
+      "name": "q",
+      "placeholder": "Search privately",
+      "role": "combobox",
+      "type": "text"
+    },
+    "tag": "input",
+    "text": "Search with DuckDuckGo"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 2299,
+          "text": "Bangladesh"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to input text into the search box as suggestions did not appear correctly.",
+    "memory": "Failed to input 'Bangladesh' into the search box on DuckDuckGo due to incorrect suggestions.",
+    "next_goal": "Try entering the search term directly without waiting for suggestions.",
+    "plan_update": [
+      "Try entering the search term directly without waiting for suggestions."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'Bangladesh'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'Bangladesh'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "metadata": {
+        "input_x": 630.0,
+        "input_y": 302.53125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0006",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 5,
+  "target": "2299",
+  "value": "Bangladesh"
+}

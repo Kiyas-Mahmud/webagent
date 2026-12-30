@@ -1,0 +1,38 @@
+{
+  "block": {
+    "browser_reset_seed": 1920254561,
+    "eligible": true,
+    "goal": "Select words similar to unhappy, actual and click Submit.",
+    "overlap": {
+      "goal_sha256": "aaef2d86b0951c7ab482a003d52a0f270b6cb1f6245b7b48659e57ba566f43d1",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-checkboxes-soft",
+      "training_item_count": 1974
+    },
+    "repeat_id": 0,
+    "stage_reset_seed": 5554604918627943009,
+    "task": "click-checkboxes-soft"
+  },
+  "episode_id": "click-checkboxes-soft-r0-A",
+  "settings": {
+    "actor_do_sample": false,
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "actor_max_new_tokens": 512,
+    "budget": {
+      "max_executor_requests": 30,
+      "max_model_calls": 102,
+      "seconds": 1800
+    },
+    "excluded_memory_tasks": [],
+    "max_agent_steps": 30,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "recovery_attempts_per_episode": 4,
+    "recovery_attempts_per_incident": 2,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "seed": 42
+  },
+  "system": "A"
+}

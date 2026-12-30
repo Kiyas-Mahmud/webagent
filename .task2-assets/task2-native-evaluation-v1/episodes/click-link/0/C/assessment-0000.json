@@ -1,0 +1,90 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "click-link-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "37",
+      "task_description": "Click on the link \"eget\".",
+      "value": null
+    },
+    "checkpoint_sha256": "35eec6c940836e581abe597006cbf4d9aedbcba06c574ba3d8c2829f667d28cb",
+    "episode_id": "click-link-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -3.497683525085449,
+          1.6742534637451172,
+          -1.388576865196228,
+          0.5964375734329224
+        ]
+      ],
+      "outcome": [
+        [
+          -3.4632773399353027,
+          3.033588409423828
+        ]
+      ],
+      "recovery": [
+        [
+          -5.808002471923828,
+          -1.0592039823532104,
+          1.7585365772247314,
+          -0.3954971730709076,
+          0.9974959492683411,
+          -1.19430673122406
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "click-link-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "d3deeee3acda289d5a8c18ba90c6a5828d7c9ecc13192ae7b368f2575ed0fafc"
+    },
+    "before": {
+      "episode_id": "click-link-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "df4b5c022c6bbb7856f3c64a4322e9877e2556273e958daf1f3535a92fec0273"
+    },
+    "episode_id": "click-link-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "37",
+    "task_description": "Click on the link \"eget\".",
+    "task_id": "miniwob.click-link",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

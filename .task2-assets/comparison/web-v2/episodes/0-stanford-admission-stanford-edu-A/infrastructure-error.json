@@ -1,0 +1,8 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py\", line 92, in main\n    current.wait_for_load_state('load', timeout=30000)\n  File \"/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 8784, in wait_for_load_state\n    self._sync(self._impl_obj.wait_for_load_state(state=state, timeout=timeout))\n  File \"/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_page.py\", line 535, in wait_for_load_state\n    return await self._main_frame.wait_for_load_state(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 243, in wait_for_load_state\n    return await self._wait_for_load_state_impl(state, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/table2-envs/miniwob-feasibility/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 271, in _wait_for_load_state_impl\n    await waiter.result()\nplaywright._impl._errors.TimeoutError: Timeout 30000ms exceeded.\n=========================== logs ===========================\n\"domcontentloaded\" event fired\n\"commit\" event fired\n============================================================\n",
+  "error_type": "RuntimeError",
+  "executor_requests": 2,
+  "model_calls": {
+    "actor": 3
+  }
+}

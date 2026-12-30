@@ -1,0 +1,50 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the page listing the EU countries.",
+    "repeat_id": 1,
+    "task": "europa-principles-countries-history-eu-countrie"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 8,
+    "blocked_actions": 4,
+    "blocked_navigations": 0,
+    "executed": 8,
+    "executed_recoveries": 2,
+    "guard_blocks": 5,
+    "guard_overrides": 0,
+    "invalid_outputs": 5,
+    "limit_hits": 0,
+    "memory_exposures": 1,
+    "memory_queries": 2,
+    "memory_writes": 2,
+    "no_action": 5,
+    "option_choices": 3,
+    "rejected": 2,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 362.82784640800037,
+  "episode_id": "europa-principles-countries-history-eu-countrie-r1-T",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor_choice": 4,
+    "actor_guard": 5,
+    "assessment": 8,
+    "memory_query": 2,
+    "seeact_turn0": 12,
+    "seeact_turn1": 12
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en"
+  }
+}

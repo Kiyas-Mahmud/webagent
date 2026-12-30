@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "SCROLL",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the page listing the EU countries.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "europa-principles-countries-history-eu-countrie-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.8920679092407227,
+      "SUCCESS": 0.10793211311101913
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.7979116439819336,
+          -0.6421123147010803,
+          1.4334572553634644,
+          0.26120972633361816
+        ]
+      ],
+      "outcome": [
+        [
+          -1.19111967086792,
+          0.9209200739860535
+        ]
+      ],
+      "recovery": [
+        [
+          -3.8014578819274902,
+          -0.5375885963439941,
+          -0.12980130314826965,
+          -1.070391297340393,
+          1.6428788900375366,
+          -0.992002546787262
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "f8e0a94e27cab8e23206c88e4625eaf242bac004d0364499bcac0a6136626146"
+    },
+    "before": {
+      "episode_id": "europa-principles-countries-history-eu-countrie-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "d2742def3cc6cc6e29f34a0062f76ab58e5dd587265f5c4a9cb4751cb942c751"
+    },
+    "episode_id": "europa-principles-countries-history-eu-countrie-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the page listing the EU countries.",
+    "task_id": "web.europa-principles-countries-history-eu-countrie",
+    "terminated": true,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "europa.eu"
+  }
+}

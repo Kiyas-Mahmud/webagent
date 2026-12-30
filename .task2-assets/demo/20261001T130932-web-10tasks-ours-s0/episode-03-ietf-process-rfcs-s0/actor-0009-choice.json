@@ -1,0 +1,58 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the IETF page about RFCs.\nFAILURE MONITOR: your last action (press Enter) did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- Already done successfully, do not redo: type 'RFCs' into <input> 'Search the email archive'; type 'RFCs' into <input> 'Search the email archive'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 1310,
+          "text": "RFCs"
+        }
+      },
+      "label": "Search this site for 'RFCs' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search"
+      }
+    },
+    {
+      "action": {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      },
+      "label": "Scroll back to the top of the page"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 1310,
+        "text": "RFCs"
+      }
+    },
+    "label": "Search this site for 'RFCs' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search"
+    }
+  },
+  "raw_response": "1"
+}

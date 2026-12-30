@@ -1,0 +1,34 @@
+{
+  "incident_id": "incident-11",
+  "memory_id": "2d648b5a7cc7",
+  "record": {
+    "episode_id": "debian-news-r0-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "a",
+        "text": "Contribute!"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-11",
+    "page_url": "https://www.debian.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://www.debian.org/News/"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the Debian news page."
+  },
+  "resolved": true,
+  "store_probability": 0.7197083830833435,
+  "store_size": 17,
+  "stored": true
+}

@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "actor_context": {
+      "action_id": "a2",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o3",
+      "before_observation_id": "o2",
+      "episode_id": "wiktionary-wiki-ephemeral-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Look up the word \"ephemeral\" on Wiktionary.",
+      "value": "https://en.wiktionary.org/wiki/ephemeral_lake"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wiktionary-wiki-ephemeral-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9943324327468872,
+      "SUCCESS": 0.005667566787451506
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -3.071362018585205,
+          1.4519529342651367,
+          -1.441630244255066,
+          1.040124535560608
+        ]
+      ],
+      "outcome": [
+        [
+          -2.713837146759033,
+          2.453474283218384
+        ]
+      ],
+      "recovery": [
+        [
+          -6.567401885986328,
+          -1.4018299579620361,
+          2.503999948501587,
+          -1.3249303102493286,
+          -0.07750692963600159,
+          -1.4379009008407593
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "wiktionary-wiki-ephemeral-r0-C",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "470065a2c4cb60f2c4ac0db9ad1f56e58fc73d7dde9e3b2d192274ad6a2210df"
+    },
+    "before": {
+      "episode_id": "wiktionary-wiki-ephemeral-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "98100ba12d3e80f3ea3fcf43b156063539e763e8121d1cdb80692988070d99db"
+    },
+    "episode_id": "wiktionary-wiki-ephemeral-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Look up the word \"ephemeral\" on Wiktionary.",
+    "task_id": "web.wiktionary-wiki-ephemeral",
+    "terminated": true,
+    "truncated": false,
+    "value": "https://en.wiktionary.org/wiki/ephemeral_lake",
+    "website_domain": "wiktionary.org"
+  }
+}

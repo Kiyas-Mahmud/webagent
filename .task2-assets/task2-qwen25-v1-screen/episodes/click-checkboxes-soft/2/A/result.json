@@ -1,0 +1,44 @@
+{
+  "agent_steps": 4,
+  "block": {
+    "browser_reset_seed": 953181252,
+    "eligible": true,
+    "goal": "Select words similar to dumb, archaic and click Submit.",
+    "overlap": {
+      "goal_sha256": "745dd67aefdd73011584ab649584d07010b339b4bcfa199ba9a24a1f4f49349a",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-checkboxes-soft",
+      "training_item_count": 1974
+    },
+    "repeat_id": 2,
+    "stage_reset_seed": 5165112724636591172,
+    "task": "click-checkboxes-soft"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 0,
+    "executed": 3,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 140.801237486,
+  "episode_id": "click-checkboxes-soft-r2-A",
+  "executor_requests": 3,
+  "model_calls": {
+    "actor": 5
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": true
+  }
+}

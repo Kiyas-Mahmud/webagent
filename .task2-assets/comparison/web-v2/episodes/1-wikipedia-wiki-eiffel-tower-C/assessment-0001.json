@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wikipedia-wiki-eiffel-tower-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4646",
+      "task_description": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-wiki-eiffel-tower-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.49119287729263306,
+      "SUCCESS": 0.5088071227073669
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.088991679251194,
+          -0.3954574167728424,
+          0.10997359454631805,
+          0.1106996014714241
+        ]
+      ],
+      "outcome": [
+        [
+          0.1474703550338745,
+          0.11223819851875305
+        ]
+      ],
+      "recovery": [
+        [
+          -2.6788156032562256,
+          -0.8779358267784119,
+          -0.3422224223613739,
+          0.3510493040084839,
+          0.6782285571098328,
+          -1.152818202972412
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "LOOP_DETECTED",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wikipedia-wiki-eiffel-tower-r1-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "5c69fbc1584ed6f73c4ae87db9c8215423c25c07b26cf7566cb6a0f3bb6a7284"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-eiffel-tower-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "d6be72f95aed927fe81fd7d9e500993e9979a9f598b2cdc05cf0891b2c0d8696"
+    },
+    "episode_id": "wikipedia-wiki-eiffel-tower-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4646",
+    "task_description": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+    "task_id": "web.wikipedia-wiki-eiffel-tower",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wikipedia.org"
+  }
+}

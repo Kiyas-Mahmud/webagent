@@ -1,0 +1,61 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the Nextcloud page for installing/downloading Nextcloud.\nFAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Download' -> https://nextcloud.com/install/ (hidden)\n- This page has a search box ('Search here..').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://nextcloud.com/install/"
+        }
+      },
+      "label": "Open the link 'Download' (https://nextcloud.com/install/)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 62,
+          "text": "installing downloading"
+        }
+      },
+      "label": "Search this site for 'installing downloading' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      },
+      "label": "Scroll back to the top of the page"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://nextcloud.com/install/"
+      }
+    },
+    "label": "Open the link 'Download' (https://nextcloud.com/install/)"
+  },
+  "raw_response": "1"
+}

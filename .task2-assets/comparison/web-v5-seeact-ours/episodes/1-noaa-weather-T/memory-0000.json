@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "7dfb217b65cb",
+      "similarity": 0.8471054434776306
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "form",
+          "text": "Find your local weather"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Open the NOAA page about weather.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {},
+            "tag": "input",
+            "text": "parent_node: Enter Search Terms aria-label=\"Enter Search Terms\" name=\"query\" placeholder=\"Search NOAA sites\""
+          },
+          "value": "weather"
+        }
+      ],
+      "similarity": 0.847,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8512221574783325,
+  "store_size": 74,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

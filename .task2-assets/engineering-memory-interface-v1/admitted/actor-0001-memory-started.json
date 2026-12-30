@@ -1,0 +1,80 @@
+{
+  "request": {
+    "advice": {
+      "engineering_fixture": true,
+      "memory_instruction": "Advisory training labels only; missing values/reflections are unknown. Ground your action in the current page.",
+      "retrieved_training_examples": [
+        {
+          "evidence_basis": "training_dataset_labels",
+          "final_task_success": null,
+          "image_paths": {
+            "failure_state_reference": "/home/aiub/kiyas/webagent_full/data/original/final_data_set_40k/images/gold_v16_40k_000003/after_0001.png",
+            "post_recovery_state_reference": "/home/aiub/kiyas/webagent_full/data/original/final_data_set_40k/images/gold_v16_40k_000003/after_0002.png"
+          },
+          "independently_verified": false,
+          "labelled_recovery_success": true,
+          "material": {
+            "canonical_task_id": "gold_v16_40k_000003",
+            "episode_id": "gold_v16_40k_000003",
+            "executed_recovery_action": "NAVIGATE",
+            "executed_recovery_action_sha256": "ac4a25aeb59d37ac916031385569c7c054e659ba3c8ef3481f7bf913bfe53f1e",
+            "failed_action": "CLICK",
+            "failed_action_available": true,
+            "failure_type": "ACTION_MISMATCH",
+            "failure_type_available": true,
+            "observed_failure_basis": "source_outcome_failure",
+            "post_recovery_state_sha256": "46d7c8b76172b1505c9e0e1479b100624e6ea93717729799da544163b9ac3336",
+            "pre_recovery_state_sha256": "72aa44367e7ed0e1fcb8775448e06a2275accd3d5e4c578cf9e6e6aaab16a16d",
+            "recovery_action_value": "",
+            "recovery_sample_id": "gold_v16_40k_000003__step_0001",
+            "recovery_strategy": "BACKTRACK",
+            "reflection_text": "",
+            "source_action_type": "CLICK",
+            "source_dataset_role": "original_gold",
+            "source_failure_type": "ACTION_MISMATCH",
+            "source_outcome_label": "FAILURE",
+            "source_record_sha256": "8fc84f54603119edde76da29329f76fcadc8729e4b66e65c3eeaefb26c14f43e",
+            "source_review_status": "pending",
+            "source_sample_id": "gold_v16_40k_000003__step_0000",
+            "source_step_index": 0,
+            "source_transition_kind": "adjacent_failure_then_recovery",
+            "task_description": "Find the requested site information for the current task.",
+            "transition_sha256": "6c41003257ce14809401900d79c5a6f809b29d9ed96d8fd330aee261efd42f2c",
+            "website_domain": "cloudflare.com"
+          },
+          "memory_id": "p4-review-1195deb731eab84ee8122533",
+          "recorded_source_review_status": "pending",
+          "source_dataset_sha256": "0522807d74256fa303a20d5b8f3bb1653de44aad187660a655580c708c7ae3de",
+          "source_split": "train",
+          "user_accepts_existing_dataset_review": true
+        }
+      ]
+    },
+    "messages": [
+      {
+        "cache": false,
+        "content": "Engineering fixture",
+        "role": "user"
+      }
+    ],
+    "output_schema": {
+      "properties": {
+        "action": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Action",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "Output",
+      "type": "object"
+    },
+    "previous_proposal_rejection": null
+  },
+  "started_at": 1789553468.8239102
+}

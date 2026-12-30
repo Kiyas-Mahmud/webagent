@@ -1,0 +1,90 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "click-button-sequence-r0-B",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4",
+      "task_description": "Click button ONE, then click button TWO.",
+      "value": null
+    },
+    "checkpoint_sha256": "35eec6c940836e581abe597006cbf4d9aedbcba06c574ba3d8c2829f667d28cb",
+    "episode_id": "click-button-sequence-r0-B",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.064827799797058,
+          0.1951674073934555,
+          -0.22819899022579193,
+          -0.13155792653560638
+        ]
+      ],
+      "outcome": [
+        [
+          -0.9179736375808716,
+          0.624267041683197
+        ]
+      ],
+      "recovery": [
+        [
+          -2.6341729164123535,
+          -0.8650690913200378,
+          0.8069420456886292,
+          0.2185572385787964,
+          0.7729604840278625,
+          -0.9739615321159363
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "click-button-sequence-r0-B",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "7bf0cb57fed30791450bacd7d666d2a41dd28180aef21369fd8023ac82aba9aa"
+    },
+    "before": {
+      "episode_id": "click-button-sequence-r0-B",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "b4401647482766cca8e801292a9dc5549a164ef1ba9b22cf71295df9b307ed67"
+    },
+    "episode_id": "click-button-sequence-r0-B",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4",
+    "task_description": "Click button ONE, then click button TWO.",
+    "task_id": "miniwob.click-button-sequence",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "miniwob.local"
+  }
+}

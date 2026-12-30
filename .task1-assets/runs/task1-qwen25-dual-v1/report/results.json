@@ -1,0 +1,1775 @@
+{
+  "metrics_on": "valid responses; all_case_accuracy includes missing/invalid as incorrect",
+  "paired_comparisons": {
+    "interaction_assessment/failure_type_4/agent_s2_base/agent_s2_trained": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "macro_f1": {
+          "ci95": [
+            -0.0037932669511616945,
+            0.0
+          ],
+          "difference": -0.0011467889908256812
+        },
+        "mcc": {
+          "ci95": [
+            -0.07016216752054528,
+            0.0
+          ],
+          "difference": -0.03649861916169541
+        }
+      },
+      "pairs": 82,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 81
+    },
+    "interaction_assessment/failure_type_4/agent_s2_base/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.4285714285714286,
+            0.6035502958579881
+          ],
+          "difference": 0.5176470588235295
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.31491505929748825,
+            0.39782989428822757
+          ],
+          "difference": 0.357280701754386
+        },
+        "macro_f1": {
+          "ci95": [
+            0.4258299368847002,
+            0.5268384406635269
+          ],
+          "difference": 0.47801765586192085
+        },
+        "mcc": {
+          "ci95": [
+            0.5642118944334858,
+            0.725232889475207
+          ],
+          "difference": 0.6412940329364692
+        }
+      },
+      "pairs": 170,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 166
+    },
+    "interaction_assessment/failure_type_4/agent_s2_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.3894736842105263,
+            0.5894736842105263
+          ],
+          "difference": 0.48958333333333337
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.5204678362573099,
+            0.5988700564971752
+          ],
+          "difference": 0.5611111111111111
+        },
+        "macro_f1": {
+          "ci95": [
+            0.3651875224431858,
+            0.532651179678732
+          ],
+          "difference": 0.46309596892008076
+        },
+        "mcc": {
+          "ci95": [
+            0.5933862559948293,
+            0.8022915747298028
+          ],
+          "difference": 0.7003333221784532
+        }
+      },
+      "pairs": 96,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 95
+    },
+    "interaction_assessment/failure_type_4/browser_use_base/browser_use_trained": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.0,
+            0.11290322580645162
+          ],
+          "difference": 0.04838709677419356
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.0,
+            0.06306306306306309
+          ],
+          "difference": 0.02857142857142858
+        },
+        "macro_f1": {
+          "ci95": [
+            0.0,
+            0.0899125775722642
+          ],
+          "difference": 0.04442346900249192
+        },
+        "mcc": {
+          "ci95": [
+            0.0,
+            0.27834391859301694
+          ],
+          "difference": 0.17505932598746982
+        }
+      },
+      "pairs": 62,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 62
+    },
+    "interaction_assessment/failure_type_4/browser_use_base/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.3448275862068966,
+            0.595505617977528
+          ],
+          "difference": 0.471264367816092
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.33641117091694533,
+            0.5452905842472324
+          ],
+          "difference": 0.3855820105820106
+        },
+        "macro_f1": {
+          "ci95": [
+            0.39695387006515537,
+            0.5400711004907133
+          ],
+          "difference": 0.47300504171411034
+        },
+        "mcc": {
+          "ci95": [
+            0.5679162034181882,
+            0.8062004865358534
+          ],
+          "difference": 0.6898596534163755
+        }
+      },
+      "pairs": 87,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 86
+    },
+    "interaction_assessment/failure_type_4/browser_use_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.26415094339622636,
+            0.5
+          ],
+          "difference": 0.38317757009345793
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.41212519040619905,
+            0.5380137844611528
+          ],
+          "difference": 0.47691334598355467
+        },
+        "macro_f1": {
+          "ci95": [
+            0.29537132277627987,
+            0.4630481990518164
+          ],
+          "difference": 0.3829354359424597
+        },
+        "mcc": {
+          "ci95": [
+            0.33932517858951144,
+            0.6316067387228612
+          ],
+          "difference": 0.47811500421611186
+        }
+      },
+      "pairs": 107,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 106
+    },
+    "interaction_assessment/failure_type_4/webvoyager_base/qwen25_heads": {
+      "intervals": null,
+      "pairs": 0
+    },
+    "interaction_assessment/failure_type_4/webvoyager_base/webvoyager_trained": {
+      "intervals": null,
+      "pairs": 0
+    },
+    "interaction_assessment/failure_type_4/webvoyager_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.3067564229249012,
+            0.5454545454545454
+          ],
+          "difference": 0.4269662921348314
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.3390890151515152,
+            0.5822222222222222
+          ],
+          "difference": 0.39201482479784366
+        },
+        "macro_f1": {
+          "ci95": [
+            0.30480912524958553,
+            0.47998929043529726
+          ],
+          "difference": 0.3982155706390713
+        },
+        "mcc": {
+          "ci95": [
+            0.562186586022251,
+            0.9779338542119208
+          ],
+          "difference": 0.8034034110430599
+        }
+      },
+      "pairs": 89,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 88
+    },
+    "interaction_assessment/outcome_label/agent_s2_base/agent_s2_trained": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "macro_f1": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "mcc": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        }
+      },
+      "pairs": 82,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 81
+    },
+    "interaction_assessment/outcome_label/agent_s2_base/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.5614035087719298,
+            0.727810650887574
+          ],
+          "difference": 0.6470588235294118
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.2817806363452324,
+            0.4154835113438391
+          ],
+          "difference": 0.35107655502392343
+        },
+        "macro_f1": {
+          "ci95": [
+            0.5746681030979854,
+            0.7101254153653755
+          ],
+          "difference": 0.6433865613553114
+        },
+        "mcc": {
+          "ci95": [
+            0.5230232672362151,
+            0.7833385300018009
+          ],
+          "difference": 0.6584470091152769
+        }
+      },
+      "pairs": 170,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 166
+    },
+    "interaction_assessment/outcome_label/agent_s2_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.42105263157894735,
+            0.6210526315789473
+          ],
+          "difference": 0.5208333333333334
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.3257485569985569,
+            0.4285714285714286
+          ],
+          "difference": 0.3787878787878788
+        },
+        "macro_f1": {
+          "ci95": [
+            0.5140408820533044,
+            0.657592526051024
+          ],
+          "difference": 0.5876760867686457
+        },
+        "mcc": {
+          "ci95": [
+            0.5887609651089163,
+            0.8118441408859887
+          ],
+          "difference": 0.7029019463944166
+        }
+      },
+      "pairs": 96,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 95
+    },
+    "interaction_assessment/outcome_label/browser_use_base/browser_use_trained": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.0,
+            0.11290322580645162
+          ],
+          "difference": 0.04838709677419356
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.0,
+            0.08536585365853655
+          ],
+          "difference": 0.038461538461538436
+        },
+        "macro_f1": {
+          "ci95": [
+            0.0,
+            0.16827188171705726
+          ],
+          "difference": 0.08132814101250257
+        },
+        "mcc": {
+          "ci95": [
+            0.0,
+            0.2739676533065082
+          ],
+          "difference": 0.17316743975225835
+        }
+      },
+      "pairs": 62,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 62
+    },
+    "interaction_assessment/outcome_label/browser_use_base/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.3908045977011494,
+            0.6395577475829628
+          ],
+          "difference": 0.5172413793103448
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.2460301459293395,
+            0.41410353535353545
+          ],
+          "difference": 0.33425925925925926
+        },
+        "macro_f1": {
+          "ci95": [
+            0.4812592899423782,
+            0.6640679660169915
+          ],
+          "difference": 0.5738353936487818
+        },
+        "mcc": {
+          "ci95": [
+            0.46077640565338396,
+            0.7917971357086314
+          ],
+          "difference": 0.6338603061051317
+        }
+      },
+      "pairs": 87,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 86
+    },
+    "interaction_assessment/outcome_label/browser_use_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.3207547169811321,
+            0.5700934579439252
+          ],
+          "difference": 0.4485981308411215
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.20817619505608154,
+            0.38008128508386146
+          ],
+          "difference": 0.2973408541498791
+        },
+        "macro_f1": {
+          "ci95": [
+            0.3669375101411601,
+            0.5976954590302151
+          ],
+          "difference": 0.4862705702257941
+        },
+        "mcc": {
+          "ci95": [
+            0.2992612804612796,
+            0.6553990033974704
+          ],
+          "difference": 0.4726139779796131
+        }
+      },
+      "pairs": 107,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 106
+    },
+    "interaction_assessment/outcome_label/webvoyager_base/qwen25_heads": {
+      "intervals": null,
+      "pairs": 0
+    },
+    "interaction_assessment/outcome_label/webvoyager_base/webvoyager_trained": {
+      "intervals": null,
+      "pairs": 0
+    },
+    "interaction_assessment/outcome_label/webvoyager_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.3820224719101124,
+            0.6222222222222222
+          ],
+          "difference": 0.5056179775280899
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.2511452017139623,
+            0.4657061100131753
+          ],
+          "difference": 0.359192037470726
+        },
+        "macro_f1": {
+          "ci95": [
+            0.4585882734308522,
+            0.6439362423302227
+          ],
+          "difference": 0.5533251240242598
+        },
+        "mcc": {
+          "ci95": [
+            0.5370638705319043,
+            1.0644886730536915
+          ],
+          "difference": 0.8477318909082134
+        }
+      },
+      "pairs": 89,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 88
+    },
+    "recovery_assessment/outcome_label/agent_s2_base/agent_s2_trained": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "macro_f1": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "mcc": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        }
+      },
+      "pairs": 32,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 32
+    },
+    "recovery_assessment/outcome_label/agent_s2_base/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.31182795698924726,
+            0.5604395604395604
+          ],
+          "difference": 0.43956043956043955
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.38735457935012413,
+            0.5
+          ],
+          "difference": 0.4454106280193237
+        },
+        "macro_f1": {
+          "ci95": [
+            0.5244971894649069,
+            0.6752752150207786
+          ],
+          "difference": 0.6031118443508932
+        },
+        "mcc": {
+          "ci95": [
+            0.7918244078305291,
+            1.1126514053616128
+          ],
+          "difference": 0.9758694169536011
+        }
+      },
+      "pairs": 91,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 90
+    },
+    "recovery_assessment/outcome_label/agent_s2_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            -0.08333333333333326,
+            0.25
+          ],
+          "difference": 0.08333333333333326
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.1785714285714286,
+            0.5161290322580645
+          ],
+          "difference": 0.38333333333333336
+        },
+        "macro_f1": {
+          "ci95": [
+            0.15064935064935064,
+            0.5345454545454545
+          ],
+          "difference": 0.3765062523683213
+        },
+        "mcc": {
+          "ci95": [
+            0.32461667004554856,
+            1.0230638811346737
+          ],
+          "difference": 0.732968629735762
+        }
+      },
+      "pairs": 36,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 36
+    },
+    "recovery_assessment/outcome_label/browser_use_base/browser_use_trained": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "macro_f1": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "mcc": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        }
+      },
+      "pairs": 20,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 20
+    },
+    "recovery_assessment/outcome_label/browser_use_base/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            0.1333333333333333,
+            0.4666666666666667
+          ],
+          "difference": 0.30000000000000004
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.33333333333333326,
+            0.5652173913043479
+          ],
+          "difference": 0.46825396825396826
+        },
+        "macro_f1": {
+          "ci95": [
+            0.4355555555555556,
+            0.6475324675324676
+          ],
+          "difference": 0.5589603283173734
+        },
+        "mcc": {
+          "ci95": [
+            0.7844645405527361,
+            1.2033553133277972
+          ],
+          "difference": 1.042698507714643
+        }
+      },
+      "pairs": 30,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 30
+    },
+    "recovery_assessment/outcome_label/browser_use_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            -0.05714285714285716,
+            0.22857142857142854
+          ],
+          "difference": 0.08571428571428574
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.41379310344827586,
+            0.5344827586206897
+          ],
+          "difference": 0.4838709677419355
+        },
+        "macro_f1": {
+          "ci95": [
+            0.1501225490196078,
+            0.5555555555555556
+          ],
+          "difference": 0.42179487179487174
+        },
+        "mcc": {
+          "ci95": [
+            0.44949578991428535,
+            1.0884315376570763
+          ],
+          "difference": 0.8513229932441672
+        }
+      },
+      "pairs": 35,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 35
+    },
+    "recovery_assessment/outcome_label/webvoyager_base/qwen25_heads": {
+      "intervals": null,
+      "pairs": 0
+    },
+    "recovery_assessment/outcome_label/webvoyager_base/webvoyager_trained": {
+      "intervals": null,
+      "pairs": 0
+    },
+    "recovery_assessment/outcome_label/webvoyager_trained/qwen25_heads": {
+      "direction": "second_minus_first",
+      "intervals": {
+        "accuracy": {
+          "ci95": [
+            -0.1578947368421052,
+            0.36842105263157887
+          ],
+          "difference": 0.10526315789473684
+        },
+        "balanced_accuracy": {
+          "ci95": [
+            0.32352941176470584,
+            0.5
+          ],
+          "difference": 0.43333333333333335
+        },
+        "macro_f1": {
+          "ci95": [
+            0.1637931034482759,
+            0.59375
+          ],
+          "difference": 0.42310924369747904
+        },
+        "mcc": {
+          "ci95": [
+            0.44908871313907184,
+            1.0
+          ],
+          "difference": 0.7601169500660919
+        }
+      },
+      "pairs": 19,
+      "resamples": 10000,
+      "seed": 20250831,
+      "task_groups": 19
+    }
+  },
+  "profile": {
+    "contrasts": [
+      [
+        "browser_use_base",
+        "browser_use_trained"
+      ],
+      [
+        "agent_s2_base",
+        "agent_s2_trained"
+      ],
+      [
+        "webvoyager_base",
+        "webvoyager_trained"
+      ],
+      [
+        "browser_use_base",
+        "qwen25_heads"
+      ],
+      [
+        "agent_s2_base",
+        "qwen25_heads"
+      ],
+      [
+        "webvoyager_base",
+        "qwen25_heads"
+      ],
+      [
+        "browser_use_trained",
+        "qwen25_heads"
+      ],
+      [
+        "agent_s2_trained",
+        "qwen25_heads"
+      ],
+      [
+        "webvoyager_trained",
+        "qwen25_heads"
+      ]
+    ],
+    "development_requests_per_row": 18,
+    "name": "qwen25_dual_v1",
+    "pilot_requests_per_row": 360,
+    "rows": [
+      {
+        "id": "browser_use_base",
+        "method": "browser_use",
+        "output_mode": "generation",
+        "weight_variant": "base"
+      },
+      {
+        "id": "agent_s2_base",
+        "method": "agent_s2",
+        "output_mode": "generation",
+        "weight_variant": "base"
+      },
+      {
+        "id": "webvoyager_base",
+        "method": "webvoyager",
+        "output_mode": "generation",
+        "weight_variant": "base"
+      },
+      {
+        "id": "browser_use_trained",
+        "method": "browser_use",
+        "output_mode": "generation",
+        "weight_variant": "trained"
+      },
+      {
+        "id": "agent_s2_trained",
+        "method": "agent_s2",
+        "output_mode": "generation",
+        "weight_variant": "trained"
+      },
+      {
+        "id": "webvoyager_trained",
+        "method": "webvoyager",
+        "output_mode": "generation",
+        "weight_variant": "trained"
+      },
+      {
+        "id": "qwen25_heads",
+        "method": null,
+        "output_mode": "heads",
+        "weight_variant": "trained"
+      }
+    ],
+    "seed": 42,
+    "study": "selected-model follow-up recorded-transition validation comparison"
+  },
+  "status": "complete",
+  "study": "selected-model validation follow-up: Qwen2.5 base, trained decoder and trained heads",
+  "systems": {
+    "interaction_assessment": {
+      "agent_s2_base": {
+        "eligible": 240,
+        "endpoints": {
+          "failure_type_4": {
+            "accuracy": 0.2235294117647059,
+            "all_case_accuracy": 0.15833333333333333,
+            "balanced_accuracy": 0.25,
+            "confusion_matrix": [
+              [
+                38,
+                0,
+                0,
+                0
+              ],
+              [
+                49,
+                0,
+                0,
+                0
+              ],
+              [
+                74,
+                0,
+                0,
+                1
+              ],
+              [
+                8,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "NONE",
+              "PERCEPTION_ERROR",
+              "ACTION_MISMATCH",
+              "LOOP_DETECTED"
+            ],
+            "macro_f1": 0.09178743961352658,
+            "mcc": 0.011725812376999958,
+            "per_class_recall": {
+              "ACTION_MISMATCH": 0.0,
+              "LOOP_DETECTED": 0.0,
+              "NONE": 1.0,
+              "PERCEPTION_ERROR": 0.0
+            },
+            "valid_denominator": 170
+          },
+          "outcome_label": {
+            "accuracy": 0.2235294117647059,
+            "all_case_accuracy": 0.15833333333333333,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                38,
+                0
+              ],
+              [
+                132,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.18269230769230768,
+            "mcc": 0.0,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 1.0
+            },
+            "valid_denominator": 170
+          }
+        },
+        "latency_seconds_total": 905.212476257997,
+        "model_calls_known": 240,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "parse_error": 70,
+          "valid": 170
+        },
+        "valid": 170
+      },
+      "agent_s2_trained": {
+        "eligible": 240,
+        "endpoints": {
+          "failure_type_4": {
+            "accuracy": 0.3125,
+            "all_case_accuracy": 0.125,
+            "balanced_accuracy": 0.3333333333333333,
+            "confusion_matrix": [
+              [
+                30,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                60,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "NONE",
+              "PERCEPTION_ERROR",
+              "ACTION_MISMATCH",
+              "LOOP_DETECTED"
+            ],
+            "macro_f1": 0.11904761904761904,
+            "mcc": 0.0,
+            "per_class_recall": {
+              "ACTION_MISMATCH": 0.0,
+              "LOOP_DETECTED": null,
+              "NONE": 1.0,
+              "PERCEPTION_ERROR": 0.0
+            },
+            "valid_denominator": 96
+          },
+          "outcome_label": {
+            "accuracy": 0.3125,
+            "all_case_accuracy": 0.125,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                30,
+                0
+              ],
+              [
+                66,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.23809523809523808,
+            "mcc": 0.0,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 1.0
+            },
+            "valid_denominator": 96
+          }
+        },
+        "latency_seconds_total": 569.9788304399972,
+        "model_calls_known": 240,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 2,
+          "parse_error": 142,
+          "valid": 96
+        },
+        "valid": 96
+      },
+      "browser_use_base": {
+        "eligible": 240,
+        "endpoints": {
+          "failure_type_4": {
+            "accuracy": 0.3103448275862069,
+            "all_case_accuracy": 0.1125,
+            "balanced_accuracy": 0.25,
+            "confusion_matrix": [
+              [
+                27,
+                0,
+                0,
+                0
+              ],
+              [
+                16,
+                0,
+                0,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "NONE",
+              "PERCEPTION_ERROR",
+              "ACTION_MISMATCH",
+              "LOOP_DETECTED"
+            ],
+            "macro_f1": 0.11842105263157894,
+            "mcc": 0.0,
+            "per_class_recall": {
+              "ACTION_MISMATCH": 0.0,
+              "LOOP_DETECTED": 0.0,
+              "NONE": 1.0,
+              "PERCEPTION_ERROR": 0.0
+            },
+            "valid_denominator": 87
+          },
+          "outcome_label": {
+            "accuracy": 0.3103448275862069,
+            "all_case_accuracy": 0.1125,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                27,
+                0
+              ],
+              [
+                60,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.23684210526315788,
+            "mcc": 0.0,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 1.0
+            },
+            "valid_denominator": 87
+          }
+        },
+        "latency_seconds_total": 969.2034416010038,
+        "model_calls_known": 240,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 135,
+          "parse_error": 18,
+          "valid": 87
+        },
+        "valid": 87
+      },
+      "browser_use_trained": {
+        "eligible": 240,
+        "endpoints": {
+          "failure_type_4": {
+            "accuracy": 0.3644859813084112,
+            "all_case_accuracy": 0.1625,
+            "balanced_accuracy": 0.3602150537634408,
+            "confusion_matrix": [
+              [
+                34,
+                0,
+                0,
+                0
+              ],
+              [
+                11,
+                0,
+                0,
+                0
+              ],
+              [
+                57,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "NONE",
+              "PERCEPTION_ERROR",
+              "ACTION_MISMATCH",
+              "LOOP_DETECTED"
+            ],
+            "macro_f1": 0.1623134328358209,
+            "mcc": 0.15547614881374616,
+            "per_class_recall": {
+              "ACTION_MISMATCH": 0.08064516129032258,
+              "LOOP_DETECTED": null,
+              "NONE": 1.0,
+              "PERCEPTION_ERROR": 0.0
+            },
+            "valid_denominator": 107
+          },
+          "outcome_label": {
+            "accuracy": 0.3644859813084112,
+            "all_case_accuracy": 0.1625,
+            "balanced_accuracy": 0.5342465753424658,
+            "confusion_matrix": [
+              [
+                34,
+                0
+              ],
+              [
+                68,
+                5
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.3141025641025641,
+            "mcc": 0.15109947130387485,
+            "per_class_recall": {
+              "FAILURE": 0.0684931506849315,
+              "SUCCESS": 1.0
+            },
+            "valid_denominator": 107
+          }
+        },
+        "latency_seconds_total": 643.5442995430058,
+        "model_calls_known": 240,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 34,
+          "parse_error": 99,
+          "valid": 107
+        },
+        "valid": 107
+      },
+      "qwen25_heads": {
+        "eligible": 240,
+        "endpoints": {
+          "failure_type_4": {
+            "accuracy": 0.725,
+            "all_case_accuracy": 0.725,
+            "balanced_accuracy": 0.5917525773195876,
+            "confusion_matrix": [
+              [
+                48,
+                9,
+                3,
+                0
+              ],
+              [
+                0,
+                71,
+                0,
+                0
+              ],
+              [
+                21,
+                21,
+                55,
+                0
+              ],
+              [
+                0,
+                12,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "NONE",
+              "PERCEPTION_ERROR",
+              "ACTION_MISMATCH",
+              "LOOP_DETECTED"
+            ],
+            "macro_f1": 0.5564006490753124,
+            "mcc": 0.6302842361730951,
+            "per_class_recall": {
+              "ACTION_MISMATCH": 0.5670103092783505,
+              "LOOP_DETECTED": 0.0,
+              "NONE": 0.8,
+              "PERCEPTION_ERROR": 1.0
+            },
+            "valid_denominator": 240
+          },
+          "outcome_label": {
+            "accuracy": 0.8541666666666666,
+            "all_case_accuracy": 0.8541666666666666,
+            "balanced_accuracy": 0.8472222222222223,
+            "confusion_matrix": [
+              [
+                50,
+                10
+              ],
+              [
+                25,
+                155
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.8196457326892109,
+            "mcc": 0.6487491201346025,
+            "per_class_recall": {
+              "FAILURE": 0.8611111111111112,
+              "SUCCESS": 0.8333333333333334
+            },
+            "valid_denominator": 240
+          }
+        },
+        "latency_seconds_total": 282.4318369730081,
+        "model_calls_known": 240,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "valid": 240
+        },
+        "valid": 240
+      },
+      "webvoyager_base": {
+        "eligible": 240,
+        "endpoints": {
+          "failure_type_4": {
+            "accuracy": null,
+            "all_case_accuracy": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "NONE",
+              "PERCEPTION_ERROR",
+              "ACTION_MISMATCH",
+              "LOOP_DETECTED"
+            ],
+            "macro_f1": null,
+            "mcc": null,
+            "per_class_recall": {
+              "ACTION_MISMATCH": null,
+              "LOOP_DETECTED": null,
+              "NONE": null,
+              "PERCEPTION_ERROR": null
+            },
+            "valid_denominator": 0
+          },
+          "outcome_label": {
+            "accuracy": null,
+            "all_case_accuracy": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": null,
+            "mcc": null,
+            "per_class_recall": {
+              "FAILURE": null,
+              "SUCCESS": null
+            },
+            "valid_denominator": 0
+          }
+        },
+        "latency_seconds_total": 890.9317478780104,
+        "model_calls_known": 240,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "parse_error": 240
+        },
+        "valid": 0
+      },
+      "webvoyager_trained": {
+        "eligible": 240,
+        "endpoints": {
+          "failure_type_4": {
+            "accuracy": 0.2808988764044944,
+            "all_case_accuracy": 0.10416666666666667,
+            "balanced_accuracy": 0.22321428571428573,
+            "confusion_matrix": [
+              [
+                25,
+                0,
+                3,
+                0
+              ],
+              [
+                7,
+                0,
+                0,
+                0
+              ],
+              [
+                53,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "NONE",
+              "PERCEPTION_ERROR",
+              "ACTION_MISMATCH",
+              "LOOP_DETECTED"
+            ],
+            "macro_f1": 0.10964912280701754,
+            "mcc": -0.23018703830821535,
+            "per_class_recall": {
+              "ACTION_MISMATCH": 0.0,
+              "LOOP_DETECTED": 0.0,
+              "NONE": 0.8928571428571429,
+              "PERCEPTION_ERROR": 0.0
+            },
+            "valid_denominator": 89
+          },
+          "outcome_label": {
+            "accuracy": 0.2808988764044944,
+            "all_case_accuracy": 0.10416666666666667,
+            "balanced_accuracy": 0.44642857142857145,
+            "confusion_matrix": [
+              [
+                25,
+                3
+              ],
+              [
+                61,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.21929824561403508,
+            "mcc": -0.27567494942570275,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 0.8928571428571429
+            },
+            "valid_denominator": 89
+          }
+        },
+        "latency_seconds_total": 994.7885854820161,
+        "model_calls_known": 240,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 25,
+          "parse_error": 126,
+          "valid": 89
+        },
+        "valid": 89
+      }
+    },
+    "recovery_assessment": {
+      "agent_s2_base": {
+        "eligible": 120,
+        "endpoints": {
+          "outcome_label": {
+            "accuracy": 0.4945054945054945,
+            "all_case_accuracy": 0.375,
+            "balanced_accuracy": 0.4891304347826087,
+            "confusion_matrix": [
+              [
+                45,
+                1
+              ],
+              [
+                45,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.33088235294117646,
+            "mcc": -0.10425720702853737,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 0.9782608695652174
+            },
+            "valid_denominator": 91
+          }
+        },
+        "latency_seconds_total": 392.48790166800336,
+        "model_calls_known": 120,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 29,
+          "valid": 91
+        },
+        "valid": 91
+      },
+      "agent_s2_trained": {
+        "eligible": 120,
+        "endpoints": {
+          "outcome_label": {
+            "accuracy": 0.8055555555555556,
+            "all_case_accuracy": 0.24166666666666667,
+            "balanced_accuracy": 0.48333333333333334,
+            "confusion_matrix": [
+              [
+                29,
+                1
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.4461538461538462,
+            "mcc": -0.07559289460184544,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 0.9666666666666667
+            },
+            "valid_denominator": 36
+          }
+        },
+        "latency_seconds_total": 238.96563087400318,
+        "model_calls_known": 120,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 5,
+          "parse_error": 79,
+          "valid": 36
+        },
+        "valid": 36
+      },
+      "browser_use_base": {
+        "eligible": 120,
+        "endpoints": {
+          "outcome_label": {
+            "accuracy": 0.6666666666666666,
+            "all_case_accuracy": 0.16666666666666666,
+            "balanced_accuracy": 0.47619047619047616,
+            "confusion_matrix": [
+              [
+                20,
+                1
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.4,
+            "mcc": -0.12156613477096617,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 0.9523809523809523
+            },
+            "valid_denominator": 30
+          }
+        },
+        "latency_seconds_total": 443.63947394300703,
+        "model_calls_known": 120,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 89,
+          "parse_error": 1,
+          "valid": 30
+        },
+        "valid": 30
+      },
+      "browser_use_trained": {
+        "eligible": 120,
+        "endpoints": {
+          "outcome_label": {
+            "accuracy": 0.8571428571428571,
+            "all_case_accuracy": 0.25,
+            "balanced_accuracy": 0.4838709677419355,
+            "confusion_matrix": [
+              [
+                30,
+                1
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.46153846153846156,
+            "mcc": -0.06160411036336975,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 0.967741935483871
+            },
+            "valid_denominator": 35
+          }
+        },
+        "latency_seconds_total": 216.2327940389987,
+        "model_calls_known": 120,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 11,
+          "parse_error": 74,
+          "valid": 35
+        },
+        "valid": 35
+      },
+      "qwen25_heads": {
+        "eligible": 120,
+        "endpoints": {
+          "outcome_label": {
+            "accuracy": 0.9166666666666666,
+            "all_case_accuracy": 0.9166666666666666,
+            "balanced_accuracy": 0.9166666666666666,
+            "confusion_matrix": [
+              [
+                51,
+                9
+              ],
+              [
+                1,
+                59
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.9162946428571428,
+            "mcc": 0.8408409924953906,
+            "per_class_recall": {
+              "FAILURE": 0.9833333333333333,
+              "SUCCESS": 0.85
+            },
+            "valid_denominator": 120
+          }
+        },
+        "latency_seconds_total": 229.13512842400633,
+        "model_calls_known": 120,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "valid": 120
+        },
+        "valid": 120
+      },
+      "webvoyager_base": {
+        "eligible": 120,
+        "endpoints": {
+          "outcome_label": {
+            "accuracy": null,
+            "all_case_accuracy": 0.0,
+            "balanced_accuracy": null,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": null,
+            "mcc": null,
+            "per_class_recall": {
+              "FAILURE": null,
+              "SUCCESS": null
+            },
+            "valid_denominator": 0
+          }
+        },
+        "latency_seconds_total": 445.4040678049914,
+        "model_calls_known": 120,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "parse_error": 120
+        },
+        "valid": 0
+      },
+      "webvoyager_trained": {
+        "eligible": 120,
+        "endpoints": {
+          "outcome_label": {
+            "accuracy": 0.7894736842105263,
+            "all_case_accuracy": 0.125,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                15,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "labels": [
+              "SUCCESS",
+              "FAILURE"
+            ],
+            "macro_f1": 0.4411764705882353,
+            "mcc": 0.0,
+            "per_class_recall": {
+              "FAILURE": 0.0,
+              "SUCCESS": 1.0
+            },
+            "valid_denominator": 19
+          }
+        },
+        "latency_seconds_total": 547.7736429220222,
+        "model_calls_known": 120,
+        "model_calls_unknown_records": 0,
+        "statuses": {
+          "abstention": 15,
+          "parse_error": 86,
+          "valid": 19
+        },
+        "valid": 19
+      }
+    }
+  }
+}

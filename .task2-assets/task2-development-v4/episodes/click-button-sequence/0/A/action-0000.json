@@ -1,0 +1,48 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "No previous goal evaluated as this is the first step.",
+    "memory": "Starting task to click button ONE then button TWO. Currently on the task page with two buttons visible.",
+    "next_goal": "Click button ONE first, then proceed to click button TWO.",
+    "plan_update": []
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked button \"ONE\" id=subbtn",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 68.0,
+        "click_y": 183.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0001",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 0,
+  "target": "4",
+  "value": null
+}

@@ -1,0 +1,53 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 47,
+          "text": "5n5"
+        }
+      }
+    ],
+    "current_plan_item": 1,
+    "evaluation_previous_goal": "Successfully entered the username 'macie'.",
+    "memory": "The username field has been filled with 'macie'. Next, I need to enter the password '5n5' into the password field.",
+    "next_goal": "Enter the password '5n5' into the password field.",
+    "plan_update": [
+      "Enter the username 'macie'",
+      "Enter the password '5n5'"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed '5n5'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed '5n5'",
+      "metadata": {
+        "input_x": 61.0,
+        "input_y": 140.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "47",
+  "value": "5n5"
+}

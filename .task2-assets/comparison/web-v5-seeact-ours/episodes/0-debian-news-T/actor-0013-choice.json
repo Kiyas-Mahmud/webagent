@@ -1,0 +1,34 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the Debian news page.\nFAILURE MONITOR: your last action (click <a> 'Contribute!') did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Debian Press Release' -> https://www.debian.org/News/\n  * 'Debian Project News' -> https://www.debian.org/News/weekly/\n- Already done successfully, do not redo: click <a> 'Contribute!'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Debian Press Release' (https://www.debian.org/News/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.debian.org/News/"
+      }
+    },
+    {
+      "label": "Open the link 'Debian Project News' (https://www.debian.org/News/weekly/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.debian.org/News/weekly/"
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'Debian Press Release' (https://www.debian.org/News/)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://www.debian.org/News/"
+    }
+  },
+  "raw_response": "1"
+}

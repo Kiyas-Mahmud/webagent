@@ -1,0 +1,26 @@
+{
+  "task": [
+    "Open the NOAA page about weather."
+  ],
+  "website": "https://www.noaa.gov/",
+  "num_step": 16,
+  "action_history": [
+    "[input type=\"text\"] parent_node: Enter Search Terms aria-label=\"Enter Search Terms\" name=\"query\" placeholder=\"Search NOAA sites\" -> CLICK",
+    "[input type=\"text\"] parent_node: Enter Search Terms aria-label=\"Enter Search Terms\" name=\"query\" placeholder=\"Search NOAA sites\" -> TYPE: weather",
+    "[input type=\"text\"] input value=\"weather\" parent_node: Enter Search Terms aria-label=\"Enter Search Terms\" name=\"query\" placeholder=\"Search NOAA sites\" -> CLICK",
+    "[input type=\"submit\"] parent_node: Enter Search Terms aria-label=\"Search\" name=\"commit\" -> CLICK",
+    "Navigation to https://search.usa.gov/search?utf8=%E2%9C%93&affiliate=noaa.gov&query=weather&commit= was blocked: outside the allowed websites for this task",
+    "[a] National Oceanic and Atmospheric Administration -> CLICK",
+    "[form] Find your local weather -> CLICK",
+    "[a] #Isaias: Get the latest forecasts, imagery and more -> CLICK",
+    "[a] parent_node: National Oceanic and Atmospheric Administration title=\"National Oceanic and Atmospheric Administration home\" -> CLICK",
+    "[a] National Oceanic and Atmospheric Administration -> CLICK",
+    "[a] #Isaias: Get the latest forecasts, imagery and more -> CLICK",
+    "[a] parent_node: National Oceanic and Atmospheric Administration title=\"National Oceanic and Atmospheric Administration home\" -> CLICK",
+    "[form] Find your local weather -> CLICK",
+    "[a] #Isaias: Get the latest forecasts, imagery and more -> CLICK",
+    "[a] Latest Hurricane Center forecast -> CLICK",
+    "NONE"
+  ],
+  "blocked_navigations": 1
+}

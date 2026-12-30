@@ -1,0 +1,39 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "5d7f63a3a2b1",
+  "record": {
+    "episode_id": "noaa-weather-r1-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-1",
+    "page_url": "https://www.noaa.gov/",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {
+            "aria-label": "Enter Search Terms",
+            "name": "query",
+            "placeholder": "Search NOAA sites",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": "Enter Search Terms"
+        },
+        "value": "weather"
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the NOAA page about weather."
+  },
+  "resolved": true,
+  "store_probability": 0.5065382122993469,
+  "store_size": 29,
+  "stored": true
+}

@@ -1,0 +1,38 @@
+{
+  "block": {
+    "browser_reset_seed": 3456579945,
+    "eligible": true,
+    "goal": "Enter \"Teodoro\" into the text field and press Submit.",
+    "overlap": {
+      "goal_sha256": "6212c0d694f1294e76fdc4c3bd912007d4cd50df420b08eb64a9179ce3297333",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.enter-text",
+      "training_item_count": 1974
+    },
+    "repeat_id": 0,
+    "stage_reset_seed": 11107333533164058985,
+    "task": "enter-text"
+  },
+  "episode_id": "enter-text-r0-C",
+  "settings": {
+    "actor_do_sample": false,
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "actor_max_new_tokens": 512,
+    "budget": {
+      "max_executor_requests": 30,
+      "max_model_calls": 102,
+      "seconds": 1800
+    },
+    "excluded_memory_tasks": [],
+    "max_agent_steps": 30,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "recovery_attempts_per_episode": 4,
+    "recovery_attempts_per_incident": 2,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "seed": 42
+  },
+  "system": "C"
+}

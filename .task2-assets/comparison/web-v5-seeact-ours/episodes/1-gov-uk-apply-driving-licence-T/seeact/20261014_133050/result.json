@@ -1,0 +1,17 @@
+{
+  "task": [
+    "Use GOV.UK to open the page for applying for your first provisional driving licence."
+  ],
+  "website": "https://www.gov.uk/",
+  "num_step": 7,
+  "action_history": [
+    "[button type=\"button\"] Menu -> CLICK",
+    "[svg] parent_node: Search GOV.UK -> CLICK",
+    "[input role=\"combobox\" type=\"search\"] aria-describedby=\"search-main-0eab9130__assistiveHint\" name=\"keywords\" -> TYPE: apply for provisional driving licence",
+    "[li role=\"option\"] apply for provisional driving licence -> CLICK",
+    "[button type=\"submit\"] Accept additional cookies -> CLICK",
+    "GOTO: https://www.gov.uk/apply-first-provisional-driving-licence",
+    "[button] Get a provisional licence , Hide this section -> CLICK"
+  ],
+  "blocked_navigations": 0
+}

@@ -1,0 +1,10 @@
+{
+  "cause": "Host power-off chosen from the desktop session dialog at 16:50:59 (systemd-logind: The system will power off now!). Chromium was killed first, producing the CDP disconnect in execution.log. No software defect in the Task 2 code path.",
+  "decision": "Not resumed. Superseded by protocol task2-qwen25-v1 (user decision 2026-09-27: selected Qwen2.5-VL-7B as actor/assessor; harder families with base-agent headroom). The three saved episodes stay immutable and are not pooled with any later run.",
+  "evidence": "journalctl 2026-09-16 16:50:59-16:51:04: gnome-shell endSessionDialog, systemd-logind power off, systemd-poweroff.service",
+  "expected": 90,
+  "interrupted_episode": "episodes/click-link/1/A (actor-0001 started, no raw response, no result)",
+  "prevention": "task2_supervise_v2.py runs the coordinator under a systemd shutdown/sleep inhibitor and status.json records the coordinator pid.",
+  "saved_episodes": 3,
+  "stopped_at": "2026-09-16T16:51:04+06:00"
+}

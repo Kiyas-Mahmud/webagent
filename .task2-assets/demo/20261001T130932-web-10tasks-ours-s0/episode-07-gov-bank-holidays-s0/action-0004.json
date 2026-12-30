@@ -1,0 +1,44 @@
+{
+  "action_type": "NAVIGATE",
+  "actor_calls": 1,
+  "execution_status": "rejected",
+  "incident_id": "incident-3",
+  "native_output": {
+    "action": [
+      {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.gov.uk/bank-holidays/england-and-wales.ics"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Open the link 'Add bank holidays for England and Wales to your calendar (ICS, 14KB)' (https://www.gov.uk/bank-holidays/england-and-wales.ics)",
+    "next_goal": "Open the link 'Add bank holidays for England and Wales to your calendar (ICS, 14KB)' (https://www.gov.uk/bank-holidays/england-and-wales.ics)"
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": "Navigation failed - site unavailable: https://www.gov.uk/bank-holidays/england-and-wales.ics",
+      "extracted_content": null,
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0005",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 4,
+  "target": null,
+  "value": "https://www.gov.uk/bank-holidays/england-and-wales.ics"
+}

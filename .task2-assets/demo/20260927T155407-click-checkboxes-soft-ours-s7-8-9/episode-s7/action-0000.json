@@ -1,0 +1,55 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "ch3",
+      "type": "checkbox"
+    },
+    "tag": "input",
+    "text": "pork"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 58
+        }
+      }
+    ],
+    "evaluation_previous_goal": "No interactive elements found that match the user's request.",
+    "memory": "No interactive elements found that match the user's request.",
+    "next_goal": "There are no interactive elements that match the user's request."
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked input type=checkbox checkbox-state=unchecked id=ch3",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "checked": true,
+        "click_x": 16.0,
+        "click_y": 118.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0001",
+    "deferred_actions": 6,
+    "proposed_actions": 7,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 0,
+  "target": "58",
+  "value": null
+}

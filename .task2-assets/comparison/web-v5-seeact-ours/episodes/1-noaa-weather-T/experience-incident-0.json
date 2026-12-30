@@ -1,0 +1,34 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "32ba4b928e7d",
+  "record": {
+    "episode_id": "noaa-weather-r1-T",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "input",
+        "text": "parent_node: Enter Search Terms aria-label=\"Enter Search Terms\" name=\"query\" placeholder=\"Search NOAA sites\""
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://www.noaa.gov/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://www.noaa.gov/weather"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the NOAA page about weather."
+  },
+  "resolved": true,
+  "store_probability": 0.8512221574783325,
+  "store_size": 75,
+  "stored": true
+}

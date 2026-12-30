@@ -1,0 +1,48 @@
+{
+  "action_type": "SCROLL",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "scroll": {
+          "down": true,
+          "pages": 1.0
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Continued scrolling down the EPA homepage to explore more content.",
+    "memory": "Scrolled down 720px on the EPA homepage to explore more content.",
+    "next_goal": "Continue scrolling down to explore more content on the EPA page.",
+    "plan_update": [
+      "Continue scrolling down to explore more content on the EPA page."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "\ud83d\udd0d Scrolled down 720px",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Scrolled down 720px",
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": null,
+  "value": "{\"down\": true, \"pages\": 1.0}"
+}

@@ -1,0 +1,43 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://arxiv.org/search",
+        "score": 0.675,
+        "text": "Search",
+        "visible": true
+      },
+      {
+        "href": "https://arxiv.org/search/advanced",
+        "score": 0.675,
+        "text": "Advanced search",
+        "visible": false
+      },
+      {
+        "href": "https://github.com/arXiv/arxiv-search/releases",
+        "score": 0.675,
+        "text": "Search v0.5.6 released 2020-02-24",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 11796,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9996838569641113,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'pdf') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search' -> https://arxiv.org/search\n  * 'Advanced search' -> https://arxiv.org/search/advanced (hidden)\n  * 'Search v0.5.6 released 2020-02-24' -> https://github.com/arXiv/arxiv-search/releases\n- Already done successfully, do not redo: type 'Attention Is All You Need' into <input> 'Search'; navigate https://arxiv.org/search/advanced; click <a> 'New search'.\nChoose your next action yourself from the current page."
+}

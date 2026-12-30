@@ -1,0 +1,48 @@
+{
+  "action_type": "SCROLL",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "scroll": {
+          "down": true,
+          "pages": 1.5
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Scrolling down did not reveal more content.",
+    "memory": "Continued to scroll down the EPA homepage to explore more content.",
+    "next_goal": "Continue scrolling down the EPA homepage to explore more content.",
+    "plan_update": [
+      "Scroll down 1.5 pages"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "\ud83d\udd0d Scrolled down 1.5 pages",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Scrolled down 1.5 pages",
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0009",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 8,
+  "target": null,
+  "value": "{\"down\": true, \"pages\": 1.5}"
+}

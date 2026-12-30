@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://www.epa.gov/office-inspector-general/about-epas-office-inspector-general"
+    },
+    "tag": "a",
+    "text": "Inspector General"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 3544
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The search box was clicked, but no progress was made towards finding the EPA page about climate change.",
+    "memory": "The search box was clicked, but the page did not change, indicating no progress towards the goal.",
+    "next_goal": "Click on the search box to start a new search.",
+    "plan_update": [
+      "Click on the search box to start a new search"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Inspector General\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 688.421875,
+        "click_y": 360.734375
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0014",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 13,
+  "target": "3544",
+  "value": null
+}

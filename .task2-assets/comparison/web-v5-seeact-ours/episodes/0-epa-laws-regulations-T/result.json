@@ -1,0 +1,49 @@
+{
+  "agent_steps": 6,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the EPA page about laws and regulations.",
+    "repeat_id": 0,
+    "task": "epa-laws-regulations"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 6,
+    "blocked_actions": 1,
+    "blocked_navigations": 0,
+    "executed": 6,
+    "executed_recoveries": 1,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 1,
+    "memory_writes": 1,
+    "no_action": 0,
+    "option_choices": 1,
+    "rejected": 0,
+    "uncertain_failures": 1
+  },
+  "elapsed_seconds": 91.11523986800012,
+  "episode_id": "epa-laws-regulations-r0-T",
+  "executor_requests": 6,
+  "model_calls": {
+    "actor_choice": 1,
+    "assessment": 6,
+    "memory_query": 1,
+    "seeact_turn0": 5,
+    "seeact_turn1": 5
+  },
+  "recovery_attempts": 1,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://www.epa.gov/laws-regulations"
+  }
+}

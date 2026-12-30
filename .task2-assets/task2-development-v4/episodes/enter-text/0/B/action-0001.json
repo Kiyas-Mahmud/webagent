@@ -1,0 +1,46 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 5
+        }
+      }
+    ],
+    "evaluation_previous_goal": "Successfully entered 'Teodoro' into the text field.",
+    "memory": "Text 'Teodoro' has been entered into the text field. The next step is to submit the form.",
+    "next_goal": "Click the Submit button to complete the task."
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked button \"Submit\" id=subbtn",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 55.7421875,
+        "click_y": 116.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "5",
+  "value": null
+}

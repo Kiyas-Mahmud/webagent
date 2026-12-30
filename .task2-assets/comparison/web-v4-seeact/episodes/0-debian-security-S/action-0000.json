@@ -1,0 +1,19 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 2,
+  "blocked_navigation": null,
+  "element": {
+    "description": "Wiki",
+    "tag": "a"
+  },
+  "error": "Locator.click: Timeout 2000ms exceeded.\nCall log:\nwaiting for locator(\"a\").nth(5)\n  -   locator resolved to <a title=\"The Debian Wiki\" href=\"https://wiki.debia\u2026>Wiki</a>\n  - attempting click action\n  -   waiting for element to be visible, enabled and stable\n  -   element is visible, enabled and stable\n  -   scrolling into view if needed\n  -   done scrolling\n  -   performing click action\n",
+  "execution_status": "rejected",
+  "history_line": "Failed to perform CLICK on Wiki with value 'None': Locator.click: Timeout 2000ms exceeded.\nCall log:\nwaiting for locator(\"a\").nth(5)\n  -   locator resolved to <a title=\"The Debian Wiki\" href=\"https://wiki.debia\u2026>Wiki</a>\n  - attempting click action\n  -   waiting for element to be visible, enabled and stable\n  -   element is visible, enabled and stable\n  -   scrolling into view if needed\n  -   done scrolling\n  -   performing click action\n",
+  "seeact_action": "CLICK",
+  "state_changed": true,
+  "step": 0,
+  "target": "G",
+  "url_after": "https://wiki.debian.org/?pow_referer=",
+  "url_before": "https://www.debian.org/",
+  "value": "None"
+}

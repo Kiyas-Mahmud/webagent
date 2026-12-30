@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing&wprov=acrw1_0"
+    },
+    "tag": "a",
+    "text": "Alan Turing English computer scientist (1912\u20131954)"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4433
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The search term 'Alan Turing' was entered into the search bar.",
+    "memory": "The search term 'Alan Turing' was entered into the search bar, and the search results page is now visible.",
+    "next_goal": "Click on the link labeled 'Alan Turing English computer scientist (1912\u20131954)' to open his Wikipedia article.",
+    "plan_update": [
+      "Click on the link labeled 'Alan Turing English computer scientist (1912\u20131954)' to open his Wikipedia article."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Alan Turing\nEnglish computer s...\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 455.1484375,
+        "click_y": 80.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "4433",
+  "value": null
+}

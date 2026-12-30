@@ -1,0 +1,38 @@
+{
+  "agent_steps": 3,
+  "block": {
+    "browser_reset_seed": 2,
+    "goal": "Enter the username \"cierra\" and the password \"CA9\" into the text fields and press login.",
+    "repeat_id": 1,
+    "task": "login-user"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 3,
+    "executed": 3,
+    "executed_recoveries": 2,
+    "memory_exposures": 2,
+    "memory_queries": 2,
+    "memory_writes": 1,
+    "rejected": 0
+  },
+  "elapsed_seconds": 152.17591257599997,
+  "episode_id": "login-user-r1-C",
+  "executor_requests": 3,
+  "model_calls": {
+    "actor": 3,
+    "assessment": 3,
+    "memory_actor": 2,
+    "memory_query": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true
+  }
+}

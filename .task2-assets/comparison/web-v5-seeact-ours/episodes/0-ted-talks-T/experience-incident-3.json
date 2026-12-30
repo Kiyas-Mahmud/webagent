@@ -1,0 +1,34 @@
+{
+  "incident_id": "incident-3",
+  "memory_id": "61237a193e4c",
+  "record": {
+    "episode_id": "ted-talks-r0-T",
+    "failed_action": {
+      "action_type": "NAVIGATE",
+      "element": null,
+      "value": "https://www.ted.com/talks"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-3",
+    "page_url": "https://www.ted.com/",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {},
+          "tag": "input",
+          "text": "parent_node: Search for a talk placeholder=\"Search for a talk\""
+        },
+        "value": "talks"
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the TED page that lists talks."
+  },
+  "resolved": true,
+  "store_probability": 0.9236162900924683,
+  "store_size": 11,
+  "stored": true
+}

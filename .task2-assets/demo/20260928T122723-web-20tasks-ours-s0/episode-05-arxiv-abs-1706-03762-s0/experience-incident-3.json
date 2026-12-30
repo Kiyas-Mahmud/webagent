@@ -1,0 +1,63 @@
+{
+  "incident_id": "incident-3",
+  "memory_id": "23bde8776933",
+  "record": {
+    "episode_id": "arxiv-abs-1706-03762-r5-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "id": "arxiv-search-input",
+          "name": "query",
+          "placeholder": "Search papers by title, author, abstract, or ID...",
+          "type": "text"
+        },
+        "tag": "input",
+        "text": "Search arXiv"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-3",
+    "page_url": "https://arxiv.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "arxiv-search-input",
+            "name": "query",
+            "placeholder": "Search papers by title, author, abstract, or ID...",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": "Search arXiv"
+        },
+        "value": null
+      },
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "FAILURE",
+        "element": {
+          "attributes": {
+            "id": "arxiv-search-input",
+            "name": "query",
+            "placeholder": "Search papers by title, author, abstract, or ID...",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": "Search arXiv"
+        },
+        "value": null
+      }
+    ],
+    "resolved": false,
+    "strategy": "REPLAN",
+    "task_goal": "Search arXiv for \"Attention Is All You Need\" and open the abstract page of that paper."
+  },
+  "resolved": false,
+  "store_probability": 0.8002569675445557,
+  "store_size": 7,
+  "stored": true
+}

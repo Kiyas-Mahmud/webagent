@@ -1,0 +1,51 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 53
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Selected the checkbox labeled 'unwise' as it is similar to 'dumb'.",
+    "memory": "Selected the checkbox labeled 'unwise' as it is similar to 'dumb'.",
+    "next_goal": "Click the 'Submit' button to complete the task.",
+    "plan_update": [
+      "Select the checkbox labeled 'unwise'",
+      "Click the 'Submit' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked label \"unwise\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 16.0,
+        "click_y": 99.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "53",
+  "value": null
+}

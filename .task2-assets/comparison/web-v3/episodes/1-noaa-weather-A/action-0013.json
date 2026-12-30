@@ -1,0 +1,48 @@
+{
+  "action_type": "SCROLL",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "scroll": {
+          "down": true,
+          "pages": 2.7
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Scrolling down the NOAA page has not revealed new content.",
+    "memory": "Continuously scrolled down the NOAA page 2.7 pages multiple times. The page content has not changed.",
+    "next_goal": "Since the page content has not changed, consider trying a different approach or stopping the current action.",
+    "plan_update": [
+      "Scroll down 2.7 pages"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "\ud83d\udd0d Scrolled down 2.7 pages",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Scrolled down 2.7 pages",
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0014",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 13,
+  "target": null,
+  "value": "{\"down\": true, \"pages\": 2.7}"
+}

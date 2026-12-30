@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": "NO_RECORDED_ELEMENT_ON_CURRENT_PAGE",
+      "memory_id": "979e9724fe3a",
+      "similarity": 0.9595437049865723
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "0f1003715843",
+      "similarity": 0.9367538094520569
+    },
+    {
+      "exclusion_reason": "NO_RECORDED_ELEMENT_ON_CURRENT_PAGE",
+      "memory_id": "dd078c19c2d4",
+      "similarity": 0.9020695686340332
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": null,
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Select words similar to quiet, launch, unusual, dumb and click Submit.",
+      "recovery_attempts": [
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": null
+        },
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": null
+        }
+      ],
+      "similarity": 0.937,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8807386755943298,
+  "store_size": 4,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

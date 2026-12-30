@@ -1,0 +1,50 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 6
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to select the checkbox labeled 'unusual' as instructed.",
+    "memory": "Failed to select the checkbox labeled 'unusual'. Currently, 'launch' is selected.",
+    "next_goal": "Select the checkbox labeled 'unusual' as it matches the word 'unusual'.",
+    "plan_update": [
+      "Select the checkbox labeled 'unusual'",
+      "Select the checkbox labeled 'quiet'",
+      "Select the checkbox labeled 'dumb'",
+      "Click the 'Submit' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Element index 6 not available - page may have changed. Try refreshing browser state.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0011",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 10,
+  "target": "6",
+  "value": null
+}

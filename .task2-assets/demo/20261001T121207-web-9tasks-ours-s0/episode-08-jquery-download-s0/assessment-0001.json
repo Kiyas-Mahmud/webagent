@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "jquery-download-r8-C",
+      "execution_status": "executed",
+      "incident_id": "incident-0",
+      "target": null,
+      "task_description": "Open the jQuery download page.",
+      "value": "https://jquery.com/download/"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "jquery-download-r8-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-0",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          5.625905990600586
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "jquery-download-r8-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "bb6596a41385763666bb9698807442a11e7ca7b35c280034e855b0bd537f60ca"
+    },
+    "before": {
+      "episode_id": "jquery-download-r8-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "9a0bb60ea9574ed40db586554cdee54797ad02c73493d6c63ee27fac32ff43aa"
+    },
+    "episode_id": "jquery-download-r8-C",
+    "execution_status": "executed",
+    "incident_id": "incident-0",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the jQuery download page.",
+    "task_id": "web.jquery-download",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://jquery.com/download/",
+    "website_domain": "jquery.com"
+  }
+}

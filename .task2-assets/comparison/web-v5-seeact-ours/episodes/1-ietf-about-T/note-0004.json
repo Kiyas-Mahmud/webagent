@@ -1,0 +1,97 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4586,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "url": "https://www.ietf.org/process/ipr/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "li",
+          "text": "ABOUT"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Open the page that explains what the IETF is (About the IETF).",
+      "recovery_attempts": [
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {},
+            "tag": "a",
+            "text": "Search"
+          },
+          "value": null
+        },
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {},
+            "tag": "input",
+            "text": "parent_node: Go aria-label=\"Search\" name=\"query\" placeholder=\"Search\""
+          },
+          "value": "explains what"
+        }
+      ],
+      "similarity": 0.971,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "li",
+          "text": "ABOUT"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Open the page that explains what the IETF is (About the IETF).",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {},
+            "tag": "input",
+            "text": "input value=\"explains what\" parent_node: Go aria-label=\"Search site\" name=\"query\" placeholder=\"Enter your query here\" va"
+          },
+          "value": "explains what"
+        },
+        {
+          "action_type": "PRESS_KEY",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": "Enter"
+        }
+      ],
+      "similarity": 0.947,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "p_failure": 0.9647598266601562,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'Intellectual property rights (IPR)') did not make progress (learned confidence 0.96).\n- Repeating exactly that action will be blocked.\n- Earlier on this page: click <li> 'ABOUT' failed; then tried: click <a> 'Search' -> FAILURE; type 'explains what' into <input> 'parent_node: Go aria-label=\"Search\" name=\"query\" placeholder' -> SUCCESS (resolved).\n- Earlier on this page: click <li> 'ABOUT' failed; then tried: type 'explains what' into <input> 'input value=\"explains what\" parent_node: Go aria-label=\"Sear' -> FAILURE; press Enter -> FAILURE (not resolved).\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,37 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "6146d33003dd",
+  "record": {
+    "episode_id": "stanford-admission-stanford-edu-r17-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "id": "headlessui-popover-button-_R_3f6dipbsnpftb_",
+          "type": "button"
+        },
+        "tag": "button",
+        "text": "Admissions & Aid"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://www.stanford.edu/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://www.stanford.edu/admissions-aid"
+      }
+    ],
+    "resolved": true,
+    "strategy": "BACKTRACK",
+    "task_goal": "Open Stanford University's admission page."
+  },
+  "resolved": true,
+  "store_probability": 0.9632635116577148,
+  "store_size": 18,
+  "stored": true
+}

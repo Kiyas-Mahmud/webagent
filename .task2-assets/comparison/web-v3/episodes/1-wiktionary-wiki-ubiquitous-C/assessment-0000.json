@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "TYPE",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "wiktionary-wiki-ubiquitous-r1-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "311",
+      "task_description": "Look up the word \"ubiquitous\" on Wiktionary.",
+      "value": "ubiquitous"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wiktionary-wiki-ubiquitous-r1-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.2206123024225235,
+      "SUCCESS": 0.7793877720832825
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.38583752512931824,
+          -0.4919463098049164,
+          -0.41809579730033875,
+          0.2347884327173233
+        ]
+      ],
+      "outcome": [
+        [
+          0.7839837074279785,
+          -0.47811803221702576
+        ]
+      ],
+      "recovery": [
+        [
+          -4.252746105194092,
+          -0.37166035175323486,
+          -0.5877179503440857,
+          -0.9978444576263428,
+          0.8566396832466125,
+          -0.9491170048713684
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "wiktionary-wiki-ubiquitous-r1-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "01036afef8109e62c580749993bbdc9f6f19df9e1da4611aa0e9e1e9841fbdd1"
+    },
+    "before": {
+      "episode_id": "wiktionary-wiki-ubiquitous-r1-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "63d2e112f053bdf91cf427f92c5e387e45697470ac8659bee88a5646552a19b5"
+    },
+    "episode_id": "wiktionary-wiki-ubiquitous-r1-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "311",
+    "task_description": "Look up the word \"ubiquitous\" on Wiktionary.",
+    "task_id": "web.wiktionary-wiki-ubiquitous",
+    "terminated": false,
+    "truncated": false,
+    "value": "ubiquitous",
+    "website_domain": "wiktionary.org"
+  }
+}

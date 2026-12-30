@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a7",
+    "actor_context": {
+      "action_id": "a7",
+      "action_type": "CLICK",
+      "after_observation_id": "o8",
+      "before_observation_id": "o7",
+      "episode_id": "ietf-meetings-upcoming-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "button role=\"button\"|meetings",
+      "task_description": "Open the IETF page listing upcoming meetings.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "ietf-meetings-upcoming-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.2842458486557007,
+      "SUCCESS": 0.7157540917396545
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.5875445008277893,
+          -1.4560593366622925,
+          0.4197998642921448,
+          0.10253549367189407
+        ]
+      ],
+      "outcome": [
+        [
+          0.44959917664527893,
+          -0.4738979637622833
+        ]
+      ],
+      "recovery": [
+        [
+          -3.157545328140259,
+          -1.1279282569885254,
+          -1.0977774858474731,
+          1.0928521156311035,
+          1.1481391191482544,
+          -1.4329272508621216
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a7",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "ietf-meetings-upcoming-r0-T",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "47b19f14868249457ad9b68c6dce16cb6cbdc4a7a58c1b8c7f95489b082aef57"
+    },
+    "before": {
+      "episode_id": "ietf-meetings-upcoming-r0-T",
+      "image": "images/0007.png",
+      "observation_id": "o7",
+      "sequence": 7,
+      "sha256": "3a60bab9e6d172f99ae96471bf723f37dbd993ae29ef15375372787549b3e136"
+    },
+    "episode_id": "ietf-meetings-upcoming-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "button role=\"button\"|meetings",
+    "task_description": "Open the IETF page listing upcoming meetings.",
+    "task_id": "web.ietf-meetings-upcoming",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "ietf.org"
+  }
+}

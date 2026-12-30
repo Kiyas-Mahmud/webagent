@@ -1,0 +1,16 @@
+{
+  "task": [
+    "Open the EPA page about climate change."
+  ],
+  "website": "https://www.epa.gov/",
+  "num_step": 6,
+  "action_history": [
+    "[input type=\"search\"] parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\" -> TYPE: climate change",
+    "[input type=\"search\"] input value=\"climate change\" parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\" -> CLICK",
+    "[input type=\"search\"] input value=\"climate change\" parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\" -> TYPE: climate change",
+    "PRESS ENTER",
+    "GOTO: https://www.epa.gov/climate-change",
+    "[input type=\"search\"] parent_node: Search name=\"querytext\" placeholder=\"Search EPA.gov\" -> TYPE: climate change"
+  ],
+  "blocked_navigations": 0
+}

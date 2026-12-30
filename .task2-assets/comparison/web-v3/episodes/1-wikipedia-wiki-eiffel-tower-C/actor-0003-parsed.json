@@ -1,0 +1,38 @@
+{
+  "native_proposal": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 4250,
+          "text": "box article Eiffel Tower"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Search this site for 'box article Eiffel Tower' (type it into the search box, then press Enter)",
+    "next_goal": "Search this site for 'box article Eiffel Tower' (type it into the search box, then press Enter)"
+  },
+  "recovery_option": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 4250,
+        "text": "box article Eiffel Tower"
+      }
+    },
+    "label": "Search this site for 'box article Eiffel Tower' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "status": "valid"
+}

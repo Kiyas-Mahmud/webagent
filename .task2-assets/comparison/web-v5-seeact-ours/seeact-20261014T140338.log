@@ -1,0 +1,42 @@
+Initializing model gpt-4oClicked on element: Deny
+Navigated to https://www.cpanel.net/pricing/
+Clicked on element: Explore cPanel AI
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Exception ignored in: <coroutine object SeeActAgent.page_on_close_handler at 0xf06503be5000>
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Task was destroyed but it is pending!
+task: <Task pending name='Task-3250' coro=<SeeActAgent.page_on_close_handler() done, defined at /home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py:334> wait_for=<Future finished result=None> cb=[AsyncIOEventEmitter._emit_run.<locals>.callback() at /home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69]>
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 338, in page_on_close_handler
+    await self.page.title()
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 512, in wrap_api_call
+    return await cb()
+           ^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 85, in inner_send
+    callback = self._connection._send_message_to_server(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 316, in _send_message_to_server
+    raise self._closed_error
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed

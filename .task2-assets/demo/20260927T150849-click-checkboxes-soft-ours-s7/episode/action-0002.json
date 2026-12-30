@@ -1,0 +1,55 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": "incident-0",
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 50
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to select the correct checkboxes as the target elements were not correctly identified.",
+    "memory": "Selected the checkbox labeled 'fat', but the task requires selecting words similar to 'plump', 'pig', 'favor', and 'end'.",
+    "next_goal": "Select the checkboxes labeled 'fat', 'like', 'finish', and 'end', then click the 'Submit' button.",
+    "plan_update": [
+      "Select checkbox labeled 'fat'",
+      "Select checkbox labeled 'like'",
+      "Select checkbox labeled 'finish'",
+      "Select checkbox labeled 'end'",
+      "Click the 'Submit' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked input type=checkbox checkbox-state=checked id=ch1",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "checked": false,
+        "click_x": 16.0,
+        "click_y": 80.5
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 4,
+    "proposed_actions": 5,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 2,
+  "target": "50",
+  "value": null
+}

@@ -1,0 +1,59 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://github.com/arXiv/arxiv-search/releases"
+    },
+    "tag": "a",
+    "text": "Search v0.5.6 released 2020-02-24"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 28471
+        }
+      }
+    ],
+    "current_plan_item": 2,
+    "evaluation_previous_goal": "The search term 'Attention Is All You Need' was entered into the search box, and the search button was clicked to initiate the search.",
+    "memory": "The search term 'Attention Is All You Need' was entered into the search box, and the search button was clicked to initiate the search.",
+    "next_goal": "Click on the abstract link of the paper titled 'Attention Is All You Need'.",
+    "plan_update": [
+      "Type 'Attention Is All You Need' into the search box",
+      "Click the 'Search' button to initiate the search",
+      "Click on the abstract link of the paper titled 'Attention Is All You Need'"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Search v0.5.6 released 2020-02...\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 1095.1796875,
+        "click_y": 157.765625
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0010",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 9,
+  "target": "28471",
+  "value": null
+}

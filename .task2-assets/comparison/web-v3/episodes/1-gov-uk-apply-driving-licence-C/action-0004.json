@@ -1,0 +1,58 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://apply-for-driving-licence.service.gov.uk/service-start?start=DFP&locale=en",
+      "role": "button"
+    },
+    "tag": "a",
+    "text": "Start now"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4851
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked on the 'Apply for your first provisional driving licence' link.",
+    "memory": "Visited the GOV.UK page for applying for a provisional driving licence.",
+    "next_goal": "Click on the 'Start now' button to proceed with the application process.",
+    "plan_update": [
+      "Click on the 'Start now' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a role=button \"Start now\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 238.25,
+        "click_y": 360.609375
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0005",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 4,
+  "target": "4851",
+  "value": null
+}

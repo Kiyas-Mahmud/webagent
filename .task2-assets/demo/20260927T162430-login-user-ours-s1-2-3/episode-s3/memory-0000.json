@@ -1,0 +1,113 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "6f7c688d6b25",
+      "similarity": 0.9665093421936035
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "b7c05a50a464",
+      "similarity": 0.9578034281730652
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "TYPE",
+        "element": {
+          "attributes": {
+            "id": "username",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": ""
+        },
+        "value": "cierra"
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Enter the username \"cierra\" and the password \"CA9\" into the text fields and press login.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "password",
+              "type": "password"
+            },
+            "tag": "input",
+            "text": ""
+          },
+          "value": "CA9"
+        },
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "subbtn"
+            },
+            "tag": "button",
+            "text": "Login"
+          },
+          "value": null
+        }
+      ],
+      "similarity": 0.967,
+      "suggested_strategy": "ALTERNATIVE_TARGET"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "TYPE",
+        "element": {
+          "attributes": {
+            "id": "username",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": ""
+        },
+        "value": "juan"
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Enter the username \"juan\" and the password \"Jc\" into the text fields and press login.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "password",
+              "type": "password"
+            },
+            "tag": "input",
+            "text": ""
+          },
+          "value": "Jc"
+        },
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "subbtn"
+            },
+            "tag": "button",
+            "text": "Login"
+          },
+          "value": null
+        }
+      ],
+      "similarity": 0.958,
+      "suggested_strategy": "ALTERNATIVE_TARGET"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.9970582723617554,
+  "store_size": 2,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

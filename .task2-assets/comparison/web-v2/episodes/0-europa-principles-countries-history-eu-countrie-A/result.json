@@ -1,0 +1,35 @@
+{
+  "agent_steps": 2,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the page listing the EU countries.",
+    "repeat_id": 0,
+    "task": "europa-principles-countries-history-eu-countrie"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 0,
+    "executed": 2,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 76.0418177069987,
+  "episode_id": "europa-principles-countries-history-eu-countrie-r0-A",
+  "executor_requests": 2,
+  "model_calls": {
+    "actor": 2
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en"
+  }
+}

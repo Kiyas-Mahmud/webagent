@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "complete two-action proposal preserved",
+    "native max_actions_per_step selects first",
+    "exact TYPE value retained"
+  ],
+  "proposed": [
+    {
+      "input": {
+        "clear": true,
+        "index": 1,
+        "text": " Exact 42! "
+      }
+    },
+    {
+      "click": {
+        "index": 2
+      }
+    }
+  ],
+  "scope": "Actual native get_model_output with stub generation; zero browser episodes/GPU calls",
+  "script_sha256": "66a169d20eb4a23550a98e7a93a19b1eaa131f66a89c80f6c3c26c40469ad107",
+  "selected": [
+    {
+      "input": {
+        "clear": true,
+        "index": 1,
+        "text": " Exact 42! "
+      }
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "noaa-weather-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "form|find your local weather",
+      "task_description": "Open the NOAA page about weather.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "noaa-weather-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9946151375770569,
+      "SUCCESS": 0.00538481492549181
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.730759382247925,
+          1.697139024734497,
+          -0.5339024066925049,
+          0.49035587906837463
+        ]
+      ],
+      "outcome": [
+        [
+          -2.5065195560455322,
+          2.7122533321380615
+        ]
+      ],
+      "recovery": [
+        [
+          -5.929924488067627,
+          -1.6140375137329102,
+          1.5867843627929688,
+          -0.5614333748817444,
+          0.12088799476623535,
+          -1.895027995109558
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "noaa-weather-r0-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "fbdeb140048c77f2da14c6140b03e9608e6f748eddd5e61c8a18c0c5b1cbe887"
+    },
+    "before": {
+      "episode_id": "noaa-weather-r0-T",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "7af6c64d27cd43f46eef6162c61470afa39c44137c48da029e5db264471b7cf7"
+    },
+    "episode_id": "noaa-weather-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "form|find your local weather",
+    "task_description": "Open the NOAA page about weather.",
+    "task_id": "web.noaa-weather",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "noaa.gov"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://jquery.com/download/"
+    },
+    "tag": "a",
+    "text": "Download"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 250
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to click the 'Download jQuery' button as the element index 252 is not available, indicating a potential page change or incorrect element identification.",
+    "memory": "Encountered a perception error while trying to click the 'Download jQuery' button. The element index 252 was not available, suggesting a page change or incorrect element identification.",
+    "next_goal": "Locate and click the 'Download jQuery' button again.",
+    "plan_update": [
+      "Click the 'Download jQuery' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Download\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 87.0,
+        "click_y": 209.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 3,
+  "target": "250",
+  "value": null
+}

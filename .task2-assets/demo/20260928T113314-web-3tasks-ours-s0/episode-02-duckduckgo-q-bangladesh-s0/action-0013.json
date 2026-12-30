@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "mailto:error+84f2@duckduckgo.com?subject=Error getting results"
+    },
+    "tag": "a",
+    "text": "email us"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4456
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to input 'Bangladesh' into the search box as suggestions did not appear correctly.",
+    "memory": "Failed to input 'Bangladesh' into the search box on DuckDuckGo due to incorrect suggestions. Tried entering the search term directly without waiting for suggestions.",
+    "next_goal": "Close the popup that appeared blocking the main content.",
+    "plan_update": [
+      "Close the popup that appeared blocking the main content."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"email us\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 540.0,
+        "click_y": 420.03125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0014",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 13,
+  "target": "4456",
+  "value": null
+}

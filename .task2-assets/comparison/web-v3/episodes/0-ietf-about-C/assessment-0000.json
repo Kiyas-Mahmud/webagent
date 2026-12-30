@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "ietf-about-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "93",
+      "task_description": "Open the page that explains what the IETF is (About the IETF).",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "ietf-about-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.27790647745132446,
+      "SUCCESS": 0.7220935225486755
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.5732438564300537,
+          -1.4750548601150513,
+          0.3865259885787964,
+          0.04925037547945976
+        ]
+      ],
+      "outcome": [
+        [
+          0.4481714963912964,
+          -0.506698489189148
+        ]
+      ],
+      "recovery": [
+        [
+          -2.997913122177124,
+          -1.0200598239898682,
+          -1.16972017288208,
+          1.2008808851242065,
+          1.0786293745040894,
+          -1.3567068576812744
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "BACKTRACK"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "ietf-about-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "b7d1eaf74ad82a3571dbf3e773b88623e12670de4393dc463aa941a1d1c92f24"
+    },
+    "before": {
+      "episode_id": "ietf-about-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "2d37a7332146913b9cf588b6d62268c3e6a06061f870314edebe345f9283bb9b"
+    },
+    "episode_id": "ietf-about-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "93",
+    "task_description": "Open the page that explains what the IETF is (About the IETF).",
+    "task_id": "web.ietf-about",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "ietf.org"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/task2/web_worker.py\", line 186, in main\n    'controls': bind_controls(clamp_rounding(current.evaluate(CONTROL_JAVASCRIPT)), observation_id),\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/benchmarks/miniwob_controls.py\", line 181, in bind_controls\n    c['hit_point'] = _validated_hit_point(c.get('hit_point'), c['target_bbox'])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/benchmarks/miniwob_controls.py\", line 200, in _validated_hit_point\n    raise ValueError('control hit point lies outside its own target box')\nValueError: control hit point lies outside its own target box\n",
+  "error_type": "RuntimeError",
+  "executor_requests": 6,
+  "model_calls": {
+    "actor": 7,
+    "actor_choice": 3,
+    "assessment": 6,
+    "memory_query": 1
+  }
+}

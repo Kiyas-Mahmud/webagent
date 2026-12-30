@@ -1,0 +1,58 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Clear search input",
+      "type": "button"
+    },
+    "tag": "button",
+    "text": "Clear search input"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-2",
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 2578
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to input text into the search box as suggestions did not appear correctly.",
+    "memory": "Attempted to search for 'Bangladesh' on DuckDuckGo but suggestions did not appear correctly.",
+    "next_goal": "Click on the correct suggestion for 'Bangladesh' from the dropdown list.",
+    "plan_update": [
+      "Click on the correct suggestion for 'Bangladesh' from the dropdown list."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked button aria-label=Clear search input",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 888.0,
+        "click_y": 302.53125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 3,
+  "target": "2578",
+  "value": null
+}

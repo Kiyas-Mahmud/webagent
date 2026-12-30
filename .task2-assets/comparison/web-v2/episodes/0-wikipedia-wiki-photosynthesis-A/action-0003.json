@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis&wprov=acrw1_0"
+    },
+    "tag": "a",
+    "text": "Photosynthesis Biological process to convert light into chemical energy"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4483
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Successfully clicked on the 'Photosynthesis' link to open the article.",
+    "memory": "Visited the Wikipedia search results page for 'photosynthesis'. Clicked on the 'Photosynthesis' link to open the article.",
+    "next_goal": "Open the 'Photosynthesis' article on Wikipedia.",
+    "plan_update": [
+      "Open the 'Photosynthesis' article on Wikipedia"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Photosynthesis\nBiological proc...\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 455.1484375,
+        "click_y": 80.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 3,
+  "target": "4483",
+  "value": null
+}

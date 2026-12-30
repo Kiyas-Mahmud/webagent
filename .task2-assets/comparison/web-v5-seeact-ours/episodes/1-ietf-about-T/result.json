@@ -1,0 +1,50 @@
+{
+  "agent_steps": 13,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the page that explains what the IETF is (About the IETF).",
+    "repeat_id": 1,
+    "task": "ietf-about"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 4,
+    "blocked_actions": 4,
+    "blocked_navigations": 0,
+    "executed": 4,
+    "executed_recoveries": 1,
+    "guard_blocks": 12,
+    "guard_overrides": 1,
+    "invalid_outputs": 9,
+    "limit_hits": 0,
+    "memory_exposures": 4,
+    "memory_queries": 4,
+    "memory_writes": 3,
+    "no_action": 9,
+    "option_choices": 0,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 309.3237528080008,
+  "episode_id": "ietf-about-r1-T",
+  "executor_requests": 13,
+  "model_calls": {
+    "actor_choice": 4,
+    "actor_guard": 12,
+    "assessment": 4,
+    "memory_query": 4,
+    "seeact_turn0": 13,
+    "seeact_turn1": 13
+  },
+  "recovery_attempts": 6,
+  "status": "complete",
+  "stop_reason": "seeact_max_no_op",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.ietf.org/process/ipr/"
+  }
+}

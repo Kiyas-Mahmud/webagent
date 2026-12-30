@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "/list/cs.AI/recent?skip=50&show=50"
+    },
+    "tag": "a",
+    "text": "51-100"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 1423
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Successfully navigated to the arXiv list of recent papers in Computer Science, Artificial Intelligence.",
+    "memory": "Visited the arXiv homepage and navigated to the 'Computer Science' section. Collected the titles and authors of the first 10 papers.",
+    "next_goal": "Continue collecting titles and authors of the next set of papers.",
+    "plan_update": [
+      "Collect titles and authors of the next set of papers"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"51-100\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 196.3125,
+        "click_y": 278.25
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "1423",
+  "value": null
+}

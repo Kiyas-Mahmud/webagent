@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the EPA page about how to recycle (recycling basics).\nYou scrolled to the top to use the search box.",
+  "options": [
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 426,
+          "text": "how recycle recycling basics"
+        }
+      },
+      "label": "Search this site for 'how recycle recycling basics' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 426,
+        "text": "how recycle recycling basics"
+      }
+    },
+    "label": "Search this site for 'how recycle recycling basics' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "1"
+}

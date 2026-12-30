@@ -1,0 +1,53 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "keywords",
+      "submit": "Search GOV.UK",
+      "value": "renew passport"
+    },
+    "goal_links": [
+      {
+        "href": "https://www.gov.uk/apply-renew-passport",
+        "score": 6.294,
+        "text": "Apply for a passport",
+        "visible": true
+      },
+      {
+        "href": "https://www.gov.uk/browse/abroad",
+        "score": 2.944,
+        "text": "Passports, travel and living abroad",
+        "visible": false
+      },
+      {
+        "href": "https://www.gov.uk/search/news-and-communications",
+        "score": 2.097,
+        "text": "News",
+        "visible": false
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 5079,
+      "scroll_y": 2,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "keywords",
+        "visible": true
+      }
+    ],
+    "url": "https://www.gov.uk/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9991112351417542,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <span>) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Apply for a passport' -> https://www.gov.uk/apply-renew-passport\n  * 'Passports, travel and living abroad' -> https://www.gov.uk/browse/abroad (hidden)\n  * 'News' -> https://www.gov.uk/search/news-and-communications (hidden)\n- This page has a search box ('keywords').\nChoose your next action yourself from the current page."
+}

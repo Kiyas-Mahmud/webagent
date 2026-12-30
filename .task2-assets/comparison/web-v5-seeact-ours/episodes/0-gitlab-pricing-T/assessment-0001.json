@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "gitlab-pricing-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "li role=\"none\"|resources",
+      "task_description": "Open the GitLab pricing page.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "gitlab-pricing-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.27824392914772034,
+      "SUCCESS": 0.721756100654602
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.5658448934555054,
+          -1.4122310876846313,
+          0.33884188532829285,
+          0.12656845152378082
+        ]
+      ],
+      "outcome": [
+        [
+          0.4659147560596466,
+          -0.48727431893348694
+        ]
+      ],
+      "recovery": [
+        [
+          -3.114875078201294,
+          -1.0802490711212158,
+          -0.9328504800796509,
+          1.0392943620681763,
+          1.162807822227478,
+          -1.4028611183166504
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "gitlab-pricing-r0-T",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "04099c048507afc81aada708e56e1a5dbccc276a1e081cb7c6558926b16aad42"
+    },
+    "before": {
+      "episode_id": "gitlab-pricing-r0-T",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "842931db61908e2b0af5a813013b428c20a3b134994fdc773ddfb4d84c6b68ee"
+    },
+    "episode_id": "gitlab-pricing-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "li role=\"none\"|resources",
+    "task_description": "Open the GitLab pricing page.",
+    "task_id": "web.gitlab-pricing",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "gitlab.com"
+  }
+}

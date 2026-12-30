@@ -1,0 +1,62 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "b7c05a50a464",
+      "similarity": 0.8940626978874207
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "TYPE",
+        "element": {
+          "attributes": {
+            "id": "username",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": ""
+        },
+        "value": "juan"
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Enter the username \"juan\" and the password \"Jc\" into the text fields and press login.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "password",
+              "type": "password"
+            },
+            "tag": "input",
+            "text": ""
+          },
+          "value": "Jc"
+        },
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "id": "subbtn"
+            },
+            "tag": "button",
+            "text": "Login"
+          },
+          "value": null
+        }
+      ],
+      "similarity": 0.894,
+      "suggested_strategy": "ALTERNATIVE_TARGET"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.984499454498291,
+  "store_size": 1,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

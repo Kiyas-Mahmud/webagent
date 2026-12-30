@@ -1,0 +1,48 @@
+{
+  "action_type": "NAVIGATE",
+  "actor_calls": 1,
+  "execution_status": "rejected",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ietf.org/about/rfc"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to navigate to the IETF page about RFCs due to timeout.",
+    "memory": "Failed to navigate to the IETF page about RFCs due to timeout.",
+    "next_goal": "Try an alternative approach to reach the IETF page about RFCs.",
+    "plan_update": [
+      "Try an alternative approach to reach the IETF page about RFCs."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": "Navigation failed: Event handler browser_use.browser.watchdog_base.BrowserSession.on_NavigateToUrlEvent#9856(?\u25b6 NavigateToUrlEvent#b8eb \ud83c\udfc3) timed out after 30.0s and interrupted any processing of 1 child events",
+      "extracted_content": null,
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0009",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 8,
+  "target": null,
+  "value": "https://www.ietf.org/about/rfc"
+}

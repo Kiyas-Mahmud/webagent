@@ -1,0 +1,13 @@
+
+==================================== ERRORS ====================================
+___________ ERROR collecting tests/task2/test_validation_feedback.py ___________
+ImportError while importing test module '/home/aiub/kiyas/webagent/tests/task2/test_validation_feedback.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/task2/test_validation_feedback.py:7: in <module>
+    from pydantic import BaseModel
+E   ModuleNotFoundError: No module named 'pydantic'
+=========================== short test summary info ============================
+ERROR tests/task2/test_validation_feedback.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.26s

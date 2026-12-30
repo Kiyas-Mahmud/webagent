@@ -1,0 +1,108 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "1cedf3f1bb23",
+      "similarity": 0.9995598793029785
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "e26a9409f311",
+      "similarity": 0.9430223107337952
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "efb83433eccf",
+      "similarity": 0.5915738940238953
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "div",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Look up the word \"ephemeral\" on Wiktionary.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wiktionary",
+              "name": "search",
+              "placeholder": "Search Wiktionary",
+              "role": "combobox",
+              "title": "Search Wiktionary [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wiktionary"
+          },
+          "value": "ephemeral"
+        },
+        {
+          "action_type": "PRESS_KEY",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "Enter"
+        }
+      ],
+      "similarity": 1.0,
+      "suggested_strategy": "ALTERNATIVE_TARGET"
+    },
+    {
+      "diagnosed_failure": "ACTION_MISMATCH",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "div",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Look up the word \"serendipity\" on Wiktionary.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wiktionary",
+              "name": "search",
+              "placeholder": "Search Wiktionary",
+              "role": "combobox",
+              "title": "Search Wiktionary [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wiktionary"
+          },
+          "value": "serendipity"
+        },
+        {
+          "action_type": "PRESS_KEY",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "Enter"
+        }
+      ],
+      "similarity": 0.943,
+      "suggested_strategy": "ALTERNATIVE_TARGET"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8537622094154358,
+  "store_size": 18,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

@@ -1,0 +1,180 @@
+[
+  {
+    "action_generation": "The goal is to find the page for checking UK bank holidays on GOV.UK. The first step is to interact with the search bar to enter a query related to bank holidays. The search bar is clearly visible and accessible.\n\nAction: CLICK on the search bar labeled 'Search'.",
+    "action_grounding": "ELEMENT: K\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.371,
+        0.896
+      ],
+      "description": "Search",
+      "tag_with_role": "label",
+      "box_raw": [
+        160,
+        632.53125,
+        630,
+        25
+      ],
+      "box": [
+        160,
+        632.53125,
+        790,
+        657.53125
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/bank-holidays'> selector='* >> nth=194'>",
+      "tag": "label",
+      "idx": 10,
+      "option": "K"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Scroll to the top and search this site for 'bank holidays'",
+    "element": null,
+    "action": "PRESS HOME",
+    "value": "None"
+  },
+  {
+    "action_generation": "SELECT: Click on the 'Menu' button located at the top right corner of the screen.",
+    "action_grounding": "ELEMENT: I\nACTION: CLICK\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.787,
+        0.491
+      ],
+      "description": "Menu",
+      "tag_with_role": "button type=\"button\"",
+      "box_raw": [
+        955,
+        323,
+        104,
+        61
+      ],
+      "box": [
+        955,
+        323,
+        1059,
+        384
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/bank-holidays'> selector='button >> nth=3'>",
+      "tag": "button",
+      "idx": 8,
+      "option": "I"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET: The 'Menu' button located near the top-right corner of the screen.",
+    "action_grounding": "ELEMENT: G\nACTION: CLICK\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.787,
+        0.491
+      ],
+      "description": "Menu",
+      "tag_with_role": "button type=\"button\"",
+      "box_raw": [
+        955,
+        323,
+        104,
+        61
+      ],
+      "box": [
+        955,
+        323,
+        1059,
+        384
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/bank-holidays'> selector='button >> nth=3'>",
+      "tag": "button",
+      "idx": 6,
+      "option": "G"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "SELECT: Accept additional cookies\nThe 'Accept additional cookies' button is clearly visible and needs to be selected to proceed with navigating the site.",
+    "action_grounding": "ELEMENT: A\nACTION: CLICK\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.217,
+        0.378
+      ],
+      "description": "Accept additional cookies",
+      "tag_with_role": "button type=\"submit\"",
+      "box_raw": [
+        160,
+        253,
+        236,
+        38
+      ],
+      "box": [
+        160,
+        253,
+        396,
+        291
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/bank-holidays'> selector='button >> nth=0'>",
+      "tag": "button",
+      "idx": 0,
+      "option": "A"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Search this site for 'bank holidays' (type it into the search box, then press Enter)",
+    "element": {
+      "center_point": [
+        0.352,
+        0.737
+      ],
+      "description": "aria-describedby=\"search-main-3724b122__assistiveHint\" name=\"keywords\"",
+      "tag_with_role": "input role=\"combobox\" type=\"search\"",
+      "box_raw": [
+        160,
+        505.53125,
+        580,
+        50
+      ],
+      "box": [
+        160,
+        505.53125,
+        740,
+        555.53125
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/bank-holidays'> selector='input >> nth=1'>",
+      "tag": "input",
+      "idx": 12,
+      "option": "M"
+    },
+    "action": "TYPE",
+    "value": "bank holidays"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Press Enter to submit the search",
+    "element": null,
+    "action": "PRESS ENTER",
+    "value": "None"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Open the link 'UK bank holidays' (https://www.gov.uk/bank-holidays)",
+    "element": null,
+    "action": "GOTO",
+    "value": "https://www.gov.uk/bank-holidays"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Open the link 'Add bank holidays for England and Wales to your calendar (ICS, 14KB)' (https://www.gov.uk/bank-holidays/england-and-wales.ics)",
+    "element": null,
+    "action": "GOTO",
+    "value": "https://www.gov.uk/bank-holidays/england-and-wales.ics"
+  }
+]

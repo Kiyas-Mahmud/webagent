@@ -1,0 +1,58 @@
+{
+  "chosen": 2,
+  "context": "Task: Open the page listing the institutions and bodies of the European Union.\nFAILURE MONITOR: your last action (click <a> 'Institutions, law, budget') did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'See all EU institutions and bodies' -> https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en (hidden)\n  * 'Institutions and bodies' -> https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en (hidden)\n  * 'Latest news from EU institutions and bodies' -> https://european-union.europa.eu/news-and-events/press-releases_en (hidden)\n- This page has a search box ('keys').\n- Already done successfully, do not redo: click <a> 'Institutions, law, budget'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'See all EU institutions and bodies' (https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies_en"
+      }
+    },
+    {
+      "label": "Open the link 'Institutions and bodies' (https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en"
+      }
+    },
+    {
+      "label": "Open the link 'Latest news from EU institutions and bodies' (https://european-union.europa.eu/news-and-events/press-releases_en)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://european-union.europa.eu/news-and-events/press-releases_en"
+      }
+    },
+    {
+      "label": "Search this site for 'listing institutions bodies' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "H",
+        "value": "listing institutions bodies"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'Institutions and bodies' (https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en"
+    }
+  },
+  "raw_response": "2"
+}

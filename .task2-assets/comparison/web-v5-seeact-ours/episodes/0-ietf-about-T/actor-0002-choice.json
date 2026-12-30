@@ -1,0 +1,17 @@
+{
+  "chosen": 2,
+  "context": "Task: Open the page that explains what the IETF is (About the IETF).\nFAILURE MONITOR: your last action (click <li> 'ABOUT') did not make progress (learned confidence 0.98).\n- Repeating exactly that action will be blocked.\n- This page has a search box ('Search the email archive').\n- This page has a search box ('Search datatracker').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Scroll to the top and search this site for 'explains what'",
+      "seeact": {
+        "action": "PRESS HOME"
+      },
+      "then": {
+        "resolve": "search"
+      }
+    }
+  ],
+  "picked": null,
+  "raw_response": "2"
+}

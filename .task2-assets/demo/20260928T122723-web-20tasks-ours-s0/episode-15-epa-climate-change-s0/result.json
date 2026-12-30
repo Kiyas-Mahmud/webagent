@@ -1,0 +1,38 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the EPA page about climate change.",
+    "repeat_id": 15,
+    "task": "epa-climate-change"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 14,
+    "executed": 14,
+    "executed_recoveries": 4,
+    "memory_exposures": 0,
+    "memory_queries": 4,
+    "memory_writes": 1,
+    "rejected": 0
+  },
+  "elapsed_seconds": 512.4680135110011,
+  "episode_id": "epa-climate-change-r15-C",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor": 15,
+    "assessment": 14,
+    "memory_query": 4
+  },
+  "recovery_attempts": 4,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.epa.gov/"
+  }
+}

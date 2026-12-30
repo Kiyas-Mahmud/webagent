@@ -1,0 +1,34 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "Search EPA.gov",
+      "submit": "Search",
+      "value": "climate change"
+    },
+    "goal_links": [],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 2566,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search EPA.gov",
+        "visible": true
+      }
+    ],
+    "url": "https://www.epa.gov/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9880304932594299,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <input> 'input value=\"climate change\" parent_node: Search name=\"query') did not make progress (learned confidence 0.99).\n- Repeating exactly that action will be blocked.\n- This page has a search box ('Search EPA.gov').\n- Already done successfully, do not redo: type 'climate change' into <input> 'parent_node: Search name=\"querytext\" placeholder=\"Search EPA'.\nChoose your next action yourself from the current page."
+}

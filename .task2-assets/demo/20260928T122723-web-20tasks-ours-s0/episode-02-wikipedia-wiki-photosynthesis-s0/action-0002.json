@@ -1,0 +1,47 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": "incident-1",
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4639
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The action aimed to click on the 'Read' button to open the Wikipedia article for 'photosynthesis', but the target element index was incorrect.",
+    "memory": "The task involved navigating to the Wikipedia homepage, searching for 'photosynthesis', and opening the article. The previous action attempted to click on the 'Read' button but used an incorrect element index.",
+    "next_goal": "Identify the correct element index for the 'Read' button and click on it to open the article.",
+    "plan_update": [
+      "Correct the element index for the 'Read' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Element index 4639 not available - page may have changed. Try refreshing browser state.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 2,
+  "target": "4639",
+  "value": null
+}

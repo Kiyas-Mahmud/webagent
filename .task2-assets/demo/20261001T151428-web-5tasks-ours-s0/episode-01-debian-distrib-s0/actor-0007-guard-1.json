@@ -1,0 +1,21 @@
+{
+  "blocked_proposal": {
+    "action": [
+      {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.debian.org/"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Failed to locate the 'Getting Debian' page after multiple attempts.",
+    "memory": "Attempted to click on the 'Download' link to locate the 'Getting Debian' page but encountered a timeout error.",
+    "next_goal": "Try navigating to the main menu or search functionality to locate the 'Getting Debian' page.",
+    "plan_update": [
+      "Navigate to the main menu",
+      "Search for the 'Getting Debian' page"
+    ]
+  },
+  "reason": "'navigate https://www.debian.org/' was already tried on this page and did not make progress. Choose a different action."
+}

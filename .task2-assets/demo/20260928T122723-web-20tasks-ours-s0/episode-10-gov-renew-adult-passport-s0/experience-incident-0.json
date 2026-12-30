@@ -1,0 +1,38 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "8203cd345405",
+  "record": {
+    "episode_id": "gov-renew-adult-passport-r10-C",
+    "failed_action": {
+      "action_type": "TYPE",
+      "element": {
+        "attributes": {},
+        "tag": "div",
+        "text": ""
+      },
+      "value": "renew passport"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://www.gov.uk/",
+    "recovery_attempts": [
+      {
+        "action_type": "CLICK",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {},
+          "tag": "mark",
+          "text": ""
+        },
+        "value": null
+      }
+    ],
+    "resolved": true,
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport."
+  },
+  "resolved": true,
+  "store_probability": 0.9972432851791382,
+  "store_size": 10,
+  "stored": true
+}

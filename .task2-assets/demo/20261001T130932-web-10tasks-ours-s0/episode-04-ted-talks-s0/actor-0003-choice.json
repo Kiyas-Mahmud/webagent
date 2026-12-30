@@ -1,0 +1,40 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the TED page that lists talks.\nFAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 0.98).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'TED TalksBrowse the library of TED talks and speakers' -> https://www.ted.com/talks (hidden)\n  * 'TED Playlists100+ collections of TED Talks, for curious minds' -> https://www.ted.com/playlists (hidden)\n  * 'TEDx TalksTalks from independently organized local events' -> https://www.ted.com/watch/tedx-talks (hidden)\n- This page has a search box ('Type to search').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ted.com/talks"
+        }
+      },
+      "label": "Open the link 'TED TalksBrowse the library of TED talks and speakers' (https://www.ted.com/talks)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ted.com/playlists"
+        }
+      },
+      "label": "Open the link 'TED Playlists100+ collections of TED Talks, for curious minds' (https://www.ted.com/playlists)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.ted.com/talks"
+      }
+    },
+    "label": "Open the link 'TED TalksBrowse the library of TED talks and speakers' (https://www.ted.com/talks)"
+  },
+  "raw_response": "1"
+}

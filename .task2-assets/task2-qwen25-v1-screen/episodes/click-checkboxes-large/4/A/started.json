@@ -1,0 +1,38 @@
+{
+  "block": {
+    "browser_reset_seed": 2596652106,
+    "eligible": true,
+    "goal": "Select VtsF, uPOO, tCY, vY2UBJ, OrU2B, 7zqP, x6rP, Xg, wYv4 and click Submit.",
+    "overlap": {
+      "goal_sha256": "451d029b5f8779af21d56d245db741f31b120a8a32615e3ab8eb49d5dc1614c0",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-checkboxes-large",
+      "training_item_count": 1974
+    },
+    "repeat_id": 4,
+    "stage_reset_seed": 3649808746257171530,
+    "task": "click-checkboxes-large"
+  },
+  "episode_id": "click-checkboxes-large-r4-A",
+  "settings": {
+    "actor_do_sample": false,
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "actor_max_new_tokens": 512,
+    "budget": {
+      "max_executor_requests": 30,
+      "max_model_calls": 102,
+      "seconds": 1800
+    },
+    "excluded_memory_tasks": [],
+    "max_agent_steps": 30,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "recovery_attempts_per_episode": 4,
+    "recovery_attempts_per_incident": 2,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "seed": 42
+  },
+  "system": "A"
+}

@@ -1,0 +1,38 @@
+{
+  "agent_steps": 6,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Look up the word \"serendipity\" on Wiktionary.",
+    "repeat_id": 0,
+    "task": "wiktionary-wiki-serendipity"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 5,
+    "executed": 5,
+    "executed_recoveries": 2,
+    "memory_exposures": 0,
+    "memory_queries": 2,
+    "memory_writes": 1,
+    "rejected": 0
+  },
+  "elapsed_seconds": 352.6816270720001,
+  "episode_id": "wiktionary-wiki-serendipity-r0-C",
+  "executor_requests": 6,
+  "model_calls": {
+    "actor": 6,
+    "assessment": 5,
+    "memory_query": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://en.wiktionary.org/wiki/serendipity"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search the email archive",
+      "id": "search-email-box",
+      "name": "q",
+      "placeholder": "Search the email archive",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search the email archive"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-10",
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 1310
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Typed 'RFCs' into the search box, but no progress was made.",
+    "memory": "Typed 'RFCs' into the search box, but the page did not change.",
+    "next_goal": "Click the 'Go' button to submit the search query.",
+    "plan_update": [
+      "Search for 'RFCs' in the email archive"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked input type=search id=search-email-box name=q aria-label=Search the email arc",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 416.5,
+        "click_y": 360.171875
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0013",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 12,
+  "target": "1310",
+  "value": null
+}

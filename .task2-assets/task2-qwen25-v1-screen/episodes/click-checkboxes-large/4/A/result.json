@@ -1,0 +1,44 @@
+{
+  "agent_steps": 25,
+  "block": {
+    "browser_reset_seed": 2596652106,
+    "eligible": true,
+    "goal": "Select VtsF, uPOO, tCY, vY2UBJ, OrU2B, 7zqP, x6rP, Xg, wYv4 and click Submit.",
+    "overlap": {
+      "goal_sha256": "451d029b5f8779af21d56d245db741f31b120a8a32615e3ab8eb49d5dc1614c0",
+      "matching_source_tasks": [],
+      "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+      "schema_version": "miniwob.train-overlap.v1",
+      "task_id": "miniwob.click-checkboxes-large",
+      "training_item_count": 1974
+    },
+    "repeat_id": 4,
+    "stage_reset_seed": 3649808746257171530,
+    "task": "click-checkboxes-large"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 0,
+    "executed": 25,
+    "executed_recoveries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 1032.5794462140002,
+  "episode_id": "click-checkboxes-large-r4-A",
+  "executor_requests": 25,
+  "model_calls": {
+    "actor": 25
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": -1.0,
+    "terminated": true
+  }
+}

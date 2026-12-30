@@ -1,0 +1,68 @@
+{
+  "chosen": 4,
+  "context": "Task: Open the TED page that lists talks.\nFAILURE MONITOR: your last action (navigate https://www.ted.com/talks) did not make progress (learned confidence 0.97).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'TED Playlists100+ collections of TED Talks, for curious minds' -> https://www.ted.com/playlists (hidden)\n  * 'TEDx TalksTalks from independently organized local events' -> https://www.ted.com/watch/tedx-talks (hidden)\n  * 'TED FluentWatch TED Talks in your language' -> https://www.ted.com/about/programs/ted-fluent (hidden)\n- This page has a search box ('Type to search').\n- This page has a search box ('Search for a talk').\n- Already done successfully, do not redo: type 'talks' into <input> 'parent_node: Type to search aria-label=\"Type to search\" plac'; press Enter.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'TED Playlists100+ collections of TED Talks, for curious minds' (https://www.ted.com/playlists)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.ted.com/playlists"
+      }
+    },
+    {
+      "label": "Open the link 'TEDx TalksTalks from independently organized local events' (https://www.ted.com/watch/tedx-talks)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.ted.com/watch/tedx-talks"
+      }
+    },
+    {
+      "label": "Open the link 'TED FluentWatch TED Talks in your language' (https://www.ted.com/about/programs/ted-fluent)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.ted.com/about/programs/ted-fluent"
+      }
+    },
+    {
+      "label": "Search this site for 'talks' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "O",
+        "value": "talks"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'talks' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "O",
+      "value": "talks"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

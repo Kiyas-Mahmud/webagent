@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "a6b3d9f5c914",
+      "similarity": 0.9959239363670349
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "a3f08d502a74",
+      "similarity": 0.7805646061897278
+    },
+    {
+      "exclusion_reason": "BELOW_THRESHOLD",
+      "memory_id": "b2098925a4ed",
+      "similarity": 0.6532739996910095
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "span",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "SUCCESS",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wikipedia",
+              "name": "search",
+              "placeholder": "Search Wikipedia",
+              "role": "combobox",
+              "title": "Search Wikipedia [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wikipedia"
+          },
+          "value": "box article Eiffel Tower"
+        }
+      ],
+      "similarity": 0.996,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8132182955741882,
+  "store_size": 15,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}
