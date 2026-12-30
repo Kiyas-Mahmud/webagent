@@ -36,7 +36,20 @@
   Before, a 503 start page (Statcounter, three browsers at once) was scored as an agent failure. SeeAct was not checked: not installed here.
 - Practice with the real model on three forms outside the suite (first 3 of 6 episodes; not a result): alone 0/2,
   WebFARM 0/1. Causes are the actor's own: a field left empty, the wrong of two "Calculate" buttons. No harness error. Tasks not changed.
-- Next: SeeAct pilot on the other PC (commands in docs/LAB_RUN_PLAN_2026-12-30.md 2.5), then freeze and run.
+- **WebFARM v3.4: repeat rule** (`settings.repeat_rule = 3`, `ablation.RepeatRule`, both agents, configurations 3-6; 1 and 2 unchanged).
+  Reason, from development tasks of the first run: the assessor judges single steps, so 14 TED scrolls (P(FAILURE) about 0.01) and
+  11 clicks on one IETF menu button (0.33-0.45, as in October) never opened recovery, while the simple rules did on the third time.
+  An action made for the third time on a page is now a failure even if the assessor disagrees; its output is kept under `trained`.
+  Replayed on the saved development steps it fires in the TED, IETF and arXiv loops and once (a scroll) in Creative Commons.
+  Live check, full WebFARM on 8 development tasks chosen for it (`dev-repeat-rule-20261230`, not a result): 4/8, the same as before the
+  rule. TED won by the rule, Creative Commons lost by it (three useful scrolls); EPA, IETF and Stanford failed without the rule firing
+  (missing action field five times, agent stopped early twice). The rule was not tuned further.
+  Decided by the user before any held-out score was read. Disclose in the thesis: WebFARM differs from the October version by this rule.
+- First run (commit b244039) stopped at 110/1,104 and kept as `.task2-assets/comparison/retired-six-browser-use-20261230`: not a result.
+- **Browser Use run frozen and started 2026-12-30 on this PC** (second start, with the repeat rule, `qwen25_shared`, 1,104 episodes):
+  `.task2-assets/comparison/six-browser-use`, user service `webfarm-browser-use`, log `.task2-assets/six-browser-use.log`,
+  daily control with `scripts/lab.sh start|stop|status|report` (guide for the team mate: docs/DAILY_RUN_GUIDE.md; reports go to branch `results/live-six-browser-use`). The 17 source files in its plan.json must not change until it ends.
+- Next: SeeAct pilot on the other PC (commands in docs/LAB_RUN_PLAN_2026-12-30.md 2.5), then freeze and run there.
 
 ## 2026-12-30 — Browser Use installed on the RTX 5060 Ti PC (live runs moved here)
 - User decision: Browser Use runs on this PC (16 GB GPU, x86), SeeAct on another PC. LAB_RUN_PLAN still says PC 3 / PC 4.

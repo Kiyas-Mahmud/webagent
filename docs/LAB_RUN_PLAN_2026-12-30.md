@@ -184,6 +184,7 @@ git push -u origin results/locked-test-qwen2vl-2b
 > **২ থেকে ৫ নম্বরের code লেখা হয়েছে (30 December)।** `scripts/compare_agents.py`-এ system-এর নাম: Browser Use = `A A2 A3 A4 A5 C`, SeeAct = `S S2 S3 S4 S5 T` (১ থেকে ৬ নম্বর, এই ক্রমে)। Command ২.৫-এ।
 >
 > - **Simple rules:** action-এর পরে screenshot আর URL একদম না বদলালে, অথবা একই page-এ একই action তৃতীয়বার হলে failure ধরা হয়।
+> - **WebFARM v3.4 (30 December):** trained assessor একবারে একটা step দেখে, তাই একই কাজ বারবার করলে ধরতে পারে না (TED scroll, IETF menu)। তাই ৩–৬ নম্বরে assessor-এর সাথে একটা নিয়ম যোগ হয়েছে: একই page-এ একই action তৃতীয়বার হলে failure (`repeat_rule: 3`)। ১ আর ২ নম্বর আগের মতোই। Development task-এর log দেখে ঠিক করা, held-out-এর ফল দেখার আগে।
 > - **Guard বন্ধ থাকলে** fail করা action আটকানো হয় না, তবে recovery option-এর তালিকায় দেখানোও হয় না। Note-এর "will be blocked" লাইন বাদ যায়।
 > - **Memory:** প্রতিটা configuration-এর আলাদা folder, `memory/<system>`।
 > - **16 GB GPU:** `--backend qwen25_shared` দিতে হবে (agent আর assessor একই model copy ব্যবহার করে)। একটা agent-এর ৬টা configuration একই backend-এ চলবে।

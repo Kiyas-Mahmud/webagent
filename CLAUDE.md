@@ -13,3 +13,5 @@ older documents remain authoritative only for unaffected offline training
 history and architecture context.
 
 All design docs live in `docs/`: `AGENT.md`, `PROJECT_SPECIFICATION.md`, `ARCHITECTURE_DESIGN.md`, `MODEL_TRAINING_PLAN.md`, `IMPLEMENTATION_PLAN.md`.
+
+A live comparison is running on the lab PC. When someone asks to start, continue, stop or check the run, or to push the daily report, follow `docs/DAILY_RUN_GUIDE.md` (`scripts/lab.sh start|stop|status|report`) and nothing else; do not edit the frozen source files.

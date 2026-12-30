@@ -8,7 +8,7 @@ import time
 
 from web_agent.eval.task1.core import write_new
 from web_agent.eval.task2.assessment import Observation, ExecutedTransition, describe_action, recovery_advice, recovery_note
-from web_agent.eval.task2.ablation import RuleDetector, configuration
+from web_agent.eval.task2.ablation import RepeatRule, RuleDetector, configuration
 from web_agent.eval.task2.native_model import LocalInternVL
 from web_agent.eval.task2.elements import element_summary
 
@@ -197,6 +197,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
     v3=system!='A' and settings.get('recovery_mode')=='v3'
     blocked=[]
     rules=RuleDetector(same_action,page_path) if config.detector=='rules' else None
+    repeats=RepeatRule(same_action,page_path,settings['repeat_rule']) if v3 and config.detector=='trained' and settings.get('repeat_rule') else None
 
     async def guard(completion):
         if not blocked:return None
@@ -289,6 +290,13 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
             else:
                 budget.charge('assessment')
                 assessment=await asyncio.to_thread(model_worker.call,'assess',transition=asdict(transition),image_root=reset['image_root'])
+                if repeats:
+                    assessment=repeats.apply(assessment,transition,identity=xpath,url_before=before.get('url'),url_after=after.get('url'),
+                                             gate=settings.get('recovery_trigger_probability'))
+            if repeats and assessment.get('rule'):
+                counters['repeat_failures']=counters.get('repeat_failures',0)+1
+                # The first two times looked successful; do not also tell the actor that it worked.
+                succeeded[:]=[x for x in succeeded if (x['action_type'],x['element'],x['value'])!=(action['action_type'],element,action['value'])]
             counters['assessments']+=1
             write_new(root/f'assessment-{step:04d}.json',{'transition':asdict(transition),'assessment':assessment})
             failed=assessment['signals']['outcome_label']=='FAILURE'

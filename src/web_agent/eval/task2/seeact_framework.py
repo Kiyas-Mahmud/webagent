@@ -20,7 +20,7 @@ import re
 import time
 
 from web_agent.eval.task1.core import write_new
-from web_agent.eval.task2.ablation import RuleDetector, configuration
+from web_agent.eval.task2.ablation import RepeatRule, RuleDetector, configuration
 from web_agent.eval.task2.assessment import ExecutedTransition, describe_action, recovery_note
 from web_agent.eval.task2.live import Budget, BudgetExhausted, observation, page_path, same_action, search_query
 from web_agent.eval.task2.seeact_common import action_type
@@ -108,6 +108,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
     budget = Budget(**settings['budget'])
     gate = settings.get('recovery_trigger_probability'); regenerations = settings.get('guard_regenerations', 2) if config.guard else 0
     rules = RuleDetector(same_action, page_path) if config.detector == 'rules' else None
+    repeats = RepeatRule(same_action, page_path, settings['repeat_rule']) if config.detector == 'trained' and settings.get('repeat_rule') else None
     counters = {'executed': 0, 'rejected': 0, 'no_action': 0, 'invalid_outputs': 0, 'limit_hits': 0, 'blocked_navigations': 0,
                 'executed_recoveries': 0, 'assessments': 0, 'memory_queries': 0, 'memory_exposures': 0, 'memory_writes': 0,
                 'blocked_actions': 0, 'guard_blocks': 0, 'guard_overrides': 0, 'option_choices': 0, 'uncertain_failures': 0}
@@ -146,6 +147,13 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
         else:
             budget.charge('assessment')
             assessment = await asyncio.to_thread(model_worker.call, 'assess', transition=asdict(transition), image_root=reset['image_root'])
+            if repeats:
+                assessment = repeats.apply(assessment, transition, identity=action['target'], url_before=before.get('url'),
+                                           url_after=after.get('url'), gate=gate)
+        if repeats and assessment.get('rule'):
+            counters['repeat_failures'] = counters.get('repeat_failures', 0)+1
+            # The first two times looked successful; do not also tell the actor that it worked.
+            succeeded[:] = [x for x in succeeded if (x['action_type'], x['element'], x['value']) != (action['action_type'], element, action['value'])]
         counters['assessments'] += 1
         write_new(root/f'assessment-{step:04d}.json', {'transition': asdict(transition), 'assessment': assessment})
         failed = assessment['signals']['outcome_label'] == 'FAILURE'

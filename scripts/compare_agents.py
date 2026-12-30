@@ -69,7 +69,7 @@ def freeze(out, repeats, only=None, systems=('A', 'C'), backend='qwen25'):
         suite['tasks'] = [t for t in suite['tasks'] if t['id'] in only]
     base = json.loads(SETTINGS.read_text())
     calibration = json.loads(CALIBRATION.read_text())
-    settings = dict(base['settings'], actor_label=base['actor_label'], max_agent_steps=15, memory_mode='experience',
+    settings = dict(base['settings'], actor_label=base['actor_label'], max_agent_steps=15, memory_mode='experience', repeat_rule=3,
                     experience_memory={'directory': str(out/'memory'), 'threshold': calibration['admission_threshold'], 'write': True})
     settings['budget'] = dict(settings['budget'], max_executor_requests=15)
     order = []

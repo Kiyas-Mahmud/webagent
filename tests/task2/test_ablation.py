@@ -122,6 +122,61 @@ def test_rule_detector():
     assert result['signals'] == {'outcome_label': 'SUCCESS'} and 'outcome_probabilities' not in result and result['model_calls'] == 0
 
 
+def judged(t, label, p):
+    return {'episode_id': 'e', 'action_id': t.action_id, 'incident_id': None, 'phase': t.phase, 'model_calls': 1,
+            'signals': {'outcome_label': label, 'failure_type': 'NONE'}, 'outcome_probabilities': {'FAILURE': p, 'SUCCESS': 1-p}}
+
+
+def test_repeat_rule_adds_failures_and_keeps_the_trained_output():
+    rule = ablation.RepeatRule(live.same_action, live.page_path, 3)
+    def step(n, label, p, page='https://a.org/x'):
+        t = transition(n); a = judged(t, label, p)
+        return a, rule.apply(a, t, identity='xp', url_before=page, url_after=page, gate=.9)
+    # The IETF menu and TED scrolling of 2026-12-30: every step alone looks fine or uncertain.
+    for n, (label, p) in enumerate((('SUCCESS', .36), ('SUCCESS', .33))):
+        a, out = step(n, label, p); assert out is a
+    a, out = step(2, 'SUCCESS', .45)
+    assert out['signals']['outcome_label'] == 'FAILURE' and out['rule'] == 'repeated_action' and out['times_on_page'] == 3
+    assert 'outcome_probabilities' not in out and out['trained']['outcome_probabilities']['FAILURE'] == .45
+    assert out['trained']['signals']['outcome_label'] == 'SUCCESS' and a['signals']['outcome_label'] == 'SUCCESS'
+    assert step(3, 'FAILURE', .65)[1]['rule'] == 'repeated_action'      # an uncertain failure would have been ignored
+    a, out = step(4, 'FAILURE', .97); assert out is a                   # a confident one keeps its confidence
+    a, out = step(5, 'SUCCESS', .1, 'https://a.org/new'); assert out is a
+    for bad in (True, 1, '3'):
+        with pytest.raises(ValueError):
+            ablation.RepeatRule(live.same_action, live.page_path, bad)
+
+
+@pytest.mark.parametrize('system', ['A', 'A2', 'A3', 'A4', 'A5', 'C'])
+@pytest.mark.parametrize('rule', [None, 3])
+def test_browser_use_repeat_rule_opens_recovery_on_the_third_time(tmp_path, monkeypatch, system, rule):
+    monkeypatch.setattr(ablation.RuleDetector, 'REPEATS', 99)  # leave only the rule under test
+    extra = dict(V3, **({'repeat_rule': rule} if rule else {}))
+    r, issued, _ = test_live_loop.run_loop(tmp_path, monkeypatch, system, .01, acting=3, label='SUCCESS', **extra)
+    trained = ablation.CONFIGURATIONS[system].detector == 'trained'
+    assert r['counters'].get('repeat_failures', 0) == int(bool(rule) and trained)
+    if trained:
+        assert issued[1] is issued[2] is None and bool(issued[3]) == bool(rule)
+        if rule:
+            assert 'did not make progress' in issued[3]['text'] and 'learned confidence' not in issued[3]['text']
+            assert 'Already done successfully' not in issued[3]['text']
+
+
+@pytest.mark.parametrize('system', ['S3', 'S4', 'S5', 'T'])
+@pytest.mark.parametrize('rule', [None, 3])
+def test_seeact_repeat_rule_opens_recovery_on_the_third_time(tmp_path, monkeypatch, system, rule):
+    sc = seeact.Scenario(tmp_path, turns=[CLICK_A, CLICK_A, CLICK_A, [CLICK_A, CLICK_B]], verdicts={}, terminal_after=4,
+                         elements=seeact.ELEMENTS[:2])
+    if rule:
+        plain = seeact.settings
+        monkeypatch.setattr(seeact, 'settings', lambda path: plain(path, repeat_rule=rule))
+    r = seeact_run(tmp_path, sc, system)
+    assert r['counters'].get('repeat_failures', 0) == int(bool(rule))
+    assert (tmp_path/'ep'/'note-0002.json').exists() == bool(rule)
+    # With the rule the third click opens recovery, whose only option here is to go back; without it the loop goes on.
+    assert sc.executed[3][0] == ('GO BACK' if rule else 'CLICK')
+
+
 def test_note_default_still_announces_the_block():
     t = transition(0)
     judged = {'episode_id': 'e', 'action_id': 'a0', 'incident_id': None, 'phase': t.phase, 'signals': {'outcome_label': 'FAILURE'}}
@@ -136,7 +191,7 @@ def test_freeze_six_configurations_with_separate_memories(tmp_path, monkeypatch)
     plan = json.loads((tmp_path/'run/plan.json').read_text())
     order = [e['system'] for e in plan['episodes']]
     assert order == ['A', 'A2', 'A3', 'A4', 'A5', 'C', 'C', 'A5', 'A4', 'A3', 'A2', 'A']
-    assert plan['model_backend'] == 'qwen25_shared'
+    assert plan['model_backend'] == 'qwen25_shared' and plan['settings']['repeat_rule'] == 3
     assert {'src/web_agent/eval/task2/ablation.py', 'src/web_agent/eval/task2/shared_model.py'} <= set(plan['sources'])
     stores = {s: module.settings_for(plan, s)['experience_memory'] for s in ('A4', 'C')}
     assert stores['A4']['directory'] == str(tmp_path/'run/memory/A4') and stores['C']['directory'] == str(tmp_path/'run/memory/C')

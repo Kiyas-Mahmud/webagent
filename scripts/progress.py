@@ -17,6 +17,27 @@ def fmt(seconds):
     return f'{seconds//3600}h{seconds%3600//60:02d}m' if seconds >= 3600 else f'{seconds//60}m{seconds%60:02d}s'
 
 
+NAMES = {'1': 'Agent alone', '2': 'Simple rules', '3': 'Assessor + guidance', '4': 'WebFARM, no guard',
+         '5': 'WebFARM, no memory', '6': 'Full WebFARM'}
+
+
+def by_configuration(run, current):
+    """One bar per configuration of a frozen six-configuration run."""
+    plan = json.loads((run/'plan.json').read_text()); systems = list(plan['systems'])
+    if len(systems) != 6:
+        return []
+    lines = ['', f"{'':24}{'finished':>32}{'task completed':>19}"]
+    for i, s in enumerate(systems, 1):
+        planned = [e for e in plan['episodes'] if e['system'] == s]
+        paths = [run/'episodes'/f"{e['repeat']}-{e['task']}-{s}"/'result.json' for e in planned]
+        done = [json.loads(p.read_text())['completion'] for p in paths if p.exists()]
+        filled = 20*len(done)//len(planned)
+        rate = f'{sum(done)}/{len(done)} ({100*sum(done)/len(done):.0f}%)' if done else '-'
+        now = '  <- now' if current is not None and current.name.rsplit('-', 1)[-1] == s else ''
+        lines.append(f"{i} {NAMES[str(i)]:21} [{'█'*filled}{'░'*(20-filled)}] {len(done):3}/{len(planned)}{rate:>17}{now}")
+    return lines+['']
+
+
 def snapshot(run):
     if (run/'plan.json').exists():  # compare_agents.py run
         total = len(json.loads((run/'plan.json').read_text())['episodes'])
@@ -40,10 +61,12 @@ def snapshot(run):
     lines.append(f"completed OK: {sum(r['completion'] for r in done)}/{len(done)}   "
                  f"recoveries: {sum(r['counters']['executed_recoveries'] for r in done)}   "
                  f"memory written: {sum(r['counters'].get('memory_writes', 0) for r in done)}")
+    if (run/'plan.json').exists():
+        lines += by_configuration(run, current)
     if current is not None:
         steps = len(list(current.glob('action-*.json')))
         name = re.sub(r'^episode-\d+-|-s\d+$', '', current.name)
-        name = re.sub(r'-([ABCST]\d?)$', lambda m: '  ['+{'A': 'baseline', 'C': 'ours'}.get(m[1], m[1])+']', name)
+        name = re.sub(r'-([ABCST]\d?)$', lambda m: '  ['+{'A': 'baseline', 'C': 'ours', 'S': 'baseline', 'T': 'ours'}.get(m[1], m[1])+']', name)
         lines.append(f"now: {name}  step {steps}/15")
     elif not episodes:
         lines.append('now: loading models (about 7 minutes)...')

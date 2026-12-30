@@ -6,7 +6,8 @@ import pytest
 from web_agent.eval.task2 import live
 
 
-def run_loop(tmp_path, monkeypatch, system, p_fail=None, **extra):
+def run_loop(tmp_path, monkeypatch, system, p_fail=None, acting=1, label='FAILURE', **extra):
+    # The agent types the same text in each of its first `acting` steps; every step is judged `label`.
     views=ModuleType('browser_use.agent.views');views.AgentStepInfo=lambda **kw:kw
     monkeypatch.setitem(sys.modules,'browser_use.agent.views',views)
     issued=[]; seq=0; order=[]
@@ -22,9 +23,9 @@ def run_loop(tmp_path, monkeypatch, system, p_fail=None, **extra):
             await self.llm.ready()  # the real Browser Use step awaits this inside ainvoke
             issued.append(self.llm.advice)
             self.llm.budget.charge('actor');self.llm.calls+=1
-            self.state.last_model_output=Output() if info['step_number']==0 else None
-            self.state.last_result=[result] if info['step_number']==0 else []
-            if info['step_number']==0:
+            self.state.last_model_output=Output() if info['step_number']<acting else None
+            self.state.last_result=[result] if info['step_number']<acting else []
+            if info['step_number']<acting:
                 (tmp_path/'episode'/f'actor-{self.llm.calls:04d}-parsed.json').write_text(json.dumps({'native_proposal':Output().model_dump()}))
     class Browser:
         async def stop(self):pass
@@ -41,7 +42,7 @@ def run_loop(tmp_path, monkeypatch, system, p_fail=None, **extra):
             if op=='facts':return {'url':'u','scroll':{'at_bottom':True},'goal_links':[],'search_boxes':[],'field':None}
             if op=='assess':
                 t=kw['transition']; order.append(('assess',t['action_id']))
-                out={k:t[k] for k in ('episode_id','action_id','phase','incident_id')}|{'signals':{'outcome_label':'FAILURE'}}
+                out={k:t[k] for k in ('episode_id','action_id','phase','incident_id')}|{'signals':{'outcome_label':label}}
                 if p_fail is not None and t['phase']=='interaction_assessment':
                     out['outcome_probabilities']={'SUCCESS':1-p_fail,'FAILURE':p_fail}
                 return out

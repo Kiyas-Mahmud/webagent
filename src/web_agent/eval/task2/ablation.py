@@ -8,8 +8,13 @@
   5    A5           S5      trained assessor       yes             yes           -
   6    C            T       trained assessor       yes             yes           yes
 
-A, C, S and T keep the ids and the behaviour of the October runs. B is the older
-name of A5 in the MiniWoB campaigns.
+A, C, S and T keep the ids of the October runs, and their behaviour unless the
+settings contain `repeat_rule`. B is the older name of A5 in the MiniWoB campaigns.
+
+`repeat_rule` (WebFARM v3.4, 2026-12-30): the trained assessor sees one step at a
+time, so an action that changes the page but leads nowhere (opening and closing a
+menu, scrolling on and on) looks successful every time. Configurations 3-6 then
+also count: the third time the same action is made on a page is a failure.
 """
 from dataclasses import dataclass
 import math
@@ -81,6 +86,33 @@ class RuleDetector:
                 'action_id': transition.action_id, 'incident_id': transition.incident_id,
                 'signals': {'outcome_label': 'FAILURE' if rule else 'SUCCESS'},
                 'rule': rule, 'times_on_page': times, 'model_calls': 0}
+
+
+class RepeatRule(RuleDetector):
+    """The repeated-action rule on top of the trained assessor (configurations 3-6).
+
+    It only adds failures. A step the assessor already calls a failure with at
+    least `gate` confidence is returned unchanged; otherwise the trained output is
+    kept under `trained` and the step is handled like a rule failure (no
+    probability, hence no gate and no confidence in the note).
+    """
+
+    def __init__(self, same_action, page_path, repeats):
+        super().__init__(same_action, page_path)
+        if type(repeats) is not int or repeats < 2:
+            raise ValueError('repeat_rule must be a whole number of at least 2')
+        self.REPEATS = repeats
+
+    def apply(self, assessment, transition, *, identity, url_before, url_after, gate=None):
+        times = super().assess(transition, identity=identity, url_before=url_before, url_after=url_after)['times_on_page']
+        p = assessment.get('outcome_probabilities', {}).get('FAILURE')
+        confident = assessment['signals']['outcome_label'] == 'FAILURE' and (
+            transition.phase != 'interaction_assessment' or None in (p, gate) or p >= gate)
+        if times < self.REPEATS or confident:
+            return assessment
+        kept = {k: v for k, v in assessment.items() if k not in ('signals', 'outcome_probabilities')}
+        return dict(kept, signals=dict(assessment['signals'], outcome_label='FAILURE'), rule='repeated_action', times_on_page=times,
+                    trained={'signals': assessment['signals'], 'outcome_probabilities': assessment.get('outcome_probabilities')})
 
 
 def exact_sign_p(better, worse):
