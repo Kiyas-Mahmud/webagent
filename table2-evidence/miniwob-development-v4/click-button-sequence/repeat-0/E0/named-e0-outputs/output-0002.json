@@ -1,0 +1,44 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-button-sequence",
+  "observation_id": "miniwob-label-memory-development-v5:E0:miniwob.click-button-sequence:repeat-0:seed-42:obs:3",
+  "screenshot_sha256": "dad2a2c75221af9243091fc82f3f7a4a85e47e11d293a9fed2b50bb90f78558a",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o3:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": true, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.271084, 0.327103, 0.120482, 0.186916], \"text\": \"ONE\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o3:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"text\": \"TWO\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v3\"}",
+  "input_suffix_sha256": "7f6dad88043891412b724ce644df95c0cb6427f5d5e11d52be376fa58ef47e35",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": [0.271084, 0.327103, 0.120482, 0.186916],\n  \"value\": \"ONE\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "ONE",
+    "bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "one",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o3:c0",
+    "original_bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "resolved_bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "action_type_preserved": true
+  }
+}

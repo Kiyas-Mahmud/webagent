@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "evidence_type": "SAVED_TRAIN_VECTOR_REPLAY",
+  "count": 1974,
+  "dimension": 768,
+  "threshold": 0.7371385097503662,
+  "actual_model_inferences": 0,
+  "new_embeddings": 0,
+  "scripted_embedding_dispatches": 3,
+  "live_episodes": 0,
+  "memory_writes": 0,
+  "missing_corrective_values": 1974,
+  "missing_reflections": 1974,
+  "source_files_unchanged": true,
+  "before_sha256": {
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/manifest.json": "4b577b79e2f8e04424572aa25223a81fa15a8f1f3cb483ef181dda982aa072d6",
+    "/home/aiub/kiyas/table2-evidence/p4-local-label-memory-v1/memory-items.jsonl": "f06beefbd503ad68e89f26bc46fe2bb51a1ea32c87632f275118275efe0d31ab",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/plan.json": "814c148fd5486b71e809db775fb5da5998c1942fc437e47d52969bff3c48895c",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/build.py": "4adf714a268d8165e81feeeecfe5690835a64a6bb0b88e6aac1655d83273499b",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/embeddings.npy": "3da5f92e697be3251e0fa99a0c1b4f20b6bf9d6be0db756a9b39055c350f51a4",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/index.json": "f786fa97afd8dd20292f753283117833ca4c8998edba989c475e15c12b54856a",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/calibration.json": "506defccf2ddd67e41e2624322319973ad89f95688fbf3de9cb90388c8bc3196",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/calibration-pairs.npz": "1c232dba462d35d7954d6754316c75020d33e08f34b5230e6e47668a5d12dcc4"
+  },
+  "after_sha256": {
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/manifest.json": "4b577b79e2f8e04424572aa25223a81fa15a8f1f3cb483ef181dda982aa072d6",
+    "/home/aiub/kiyas/table2-evidence/p4-local-label-memory-v1/memory-items.jsonl": "f06beefbd503ad68e89f26bc46fe2bb51a1ea32c87632f275118275efe0d31ab",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/plan.json": "814c148fd5486b71e809db775fb5da5998c1942fc437e47d52969bff3c48895c",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/build.py": "4adf714a268d8165e81feeeecfe5690835a64a6bb0b88e6aac1655d83273499b",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/embeddings.npy": "3da5f92e697be3251e0fa99a0c1b4f20b6bf9d6be0db756a9b39055c350f51a4",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/index.json": "f786fa97afd8dd20292f753283117833ca4c8998edba989c475e15c12b54856a",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/calibration.json": "506defccf2ddd67e41e2624322319973ad89f95688fbf3de9cb90388c8bc3196",
+    "/home/aiub/kiyas/table2-evidence/p4-local-embeddings-v1/calibration-pairs.npz": "1c232dba462d35d7954d6754316c75020d33e08f34b5230e6e47668a5d12dcc4"
+  },
+  "replay": [
+    {
+      "source_vector_index": 0,
+      "candidate_ids": [
+        "p4-review-000c129f847aeb54d97639c9",
+        "p4-review-04bd2995d7dc9e3bb4af34c5",
+        "p4-review-32d7fdcb48d59945734cc142"
+      ],
+      "scores": [
+        1.0,
+        0.9988225698471069,
+        0.9980795979499817
+      ],
+      "context_ids": [],
+      "shadow_preserved": true,
+      "empty_admission_preserves_object": true
+    },
+    {
+      "source_vector_index": 987,
+      "candidate_ids": [
+        "p4-review-7b828873541d48fa51c4fabc",
+        "p4-review-68f9b29edcac6a8fe18bda55",
+        "p4-review-fac959985684f1cecc78631c"
+      ],
+      "scores": [
+        1.0,
+        0.9941884279251099,
+        0.9737660884857178
+      ],
+      "context_ids": [
+        "p4-review-fac959985684f1cecc78631c"
+      ],
+      "shadow_preserved": true,
+      "empty_admission_preserves_object": null
+    },
+    {
+      "source_vector_index": 1973,
+      "candidate_ids": [
+        "p4-review-fff053efb0c5acb61bca2f27",
+        "p4-review-14d42623cebe958150430da4",
+        "p4-review-7f859aa9afd431f37eab0063"
+      ],
+      "scores": [
+        1.0,
+        0.9708098769187927,
+        0.9670783281326294
+      ],
+      "context_ids": [
+        "p4-review-fff053efb0c5acb61bca2f27",
+        "p4-review-7f859aa9afd431f37eab0063"
+      ],
+      "shadow_preserved": true,
+      "empty_admission_preserves_object": null
+    }
+  ],
+  "dispatches": [
+    {
+      "episode_id": "episode",
+      "model_call_index": 1,
+      "stage": "memory_embedding",
+      "component_id": "pc01-label-memory-v1",
+      "maximum_model_calls": 102
+    },
+    {
+      "episode_id": "episode",
+      "model_call_index": 2,
+      "stage": "memory_embedding",
+      "component_id": "pc01-label-memory-v1",
+      "maximum_model_calls": 102
+    },
+    {
+      "episode_id": "episode",
+      "model_call_index": 3,
+      "stage": "memory_embedding",
+      "component_id": "pc01-label-memory-v1",
+      "maximum_model_calls": 102
+    }
+  ]
+}

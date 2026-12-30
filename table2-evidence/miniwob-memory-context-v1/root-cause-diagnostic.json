@@ -1,0 +1,249 @@
+{
+  "scope": "READ_ONLY_DIAGNOSTIC_OF_COMPLETED_REPLICATION_AND_PREPARED_TRAIN_MATERIAL",
+  "no_source_dataset_rows_or_images_opened": true,
+  "material_sha256": "f06beefbd503ad68e89f26bc46fe2bb51a1ea32c87632f275118275efe0d31ab",
+  "memory_count": 1974,
+  "nonempty_recovery_values": 0,
+  "nonempty_reflections": 0,
+  "source_strategy_counts": {
+    "BACKTRACK": 432,
+    "ALTERNATIVE_TARGET": 1456,
+    "RETRY": 86
+  },
+  "calibration": {
+    "method": "leave-source-task-out top1; relevance proxy same source failure_type and recovery_strategy; choose highest F1 threshold, higher threshold wins ties; no evaluation inputs",
+    "samples": 1974,
+    "proxy_positive_count": 1903,
+    "selected": {
+      "threshold": 0.7371385097503662,
+      "f1": 0.9821935483870968,
+      "true_positive": 1903,
+      "false_positive": 69,
+      "false_negative": 0
+    }
+  },
+  "always_admit_proxy_f1": 0.9816868712922363,
+  "calibrated_proxy_f1_gain_over_always_admit": 0.0005066770948605193,
+  "completed_replication_queries": [
+    {
+      "task": "click-checkboxes",
+      "query_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.click-checkboxes:repeat-0:seed-42:incident:1:memory-query:1",
+      "top_candidate": "p4-review-f8a13b214b278923c63eec55",
+      "top_score": 0.8161509037017822,
+      "admitted": false,
+      "exclusions": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "failed_action": "NAVIGATE",
+      "candidate_actions": [
+        {
+          "memory_id": "p4-review-f8a13b214b278923c63eec55",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "NAVIGATE",
+          "strategy": "BACKTRACK"
+        },
+        {
+          "memory_id": "p4-review-f90a626af9fb98dc9df9e313",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        },
+        {
+          "memory_id": "p4-review-bd23fbebc574dd1b298c7004",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        }
+      ]
+    },
+    {
+      "task": "click-link",
+      "query_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.click-link:repeat-0:seed-42:incident:1:memory-query:1",
+      "top_candidate": "p4-review-f8a13b214b278923c63eec55",
+      "top_score": 0.836418092250824,
+      "admitted": false,
+      "exclusions": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "failed_action": "NAVIGATE",
+      "candidate_actions": [
+        {
+          "memory_id": "p4-review-f8a13b214b278923c63eec55",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "NAVIGATE",
+          "strategy": "BACKTRACK"
+        },
+        {
+          "memory_id": "p4-review-20a154faa8c94082f786c1c1",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        },
+        {
+          "memory_id": "p4-review-340611b3b3a49af9e7ca2833",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        }
+      ]
+    },
+    {
+      "task": "click-link",
+      "query_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.click-link:repeat-0:seed-42:incident:1:memory-query:2",
+      "top_candidate": "p4-review-f8a13b214b278923c63eec55",
+      "top_score": 0.836418092250824,
+      "admitted": false,
+      "exclusions": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "failed_action": "NAVIGATE",
+      "candidate_actions": [
+        {
+          "memory_id": "p4-review-f8a13b214b278923c63eec55",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "NAVIGATE",
+          "strategy": "BACKTRACK"
+        },
+        {
+          "memory_id": "p4-review-20a154faa8c94082f786c1c1",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        },
+        {
+          "memory_id": "p4-review-340611b3b3a49af9e7ca2833",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        }
+      ]
+    },
+    {
+      "task": "click-option",
+      "query_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.click-option:repeat-0:seed-42:incident:1:memory-query:1",
+      "top_candidate": "p4-review-f8a13b214b278923c63eec55",
+      "top_score": 0.8136186599731445,
+      "admitted": false,
+      "exclusions": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "failed_action": "NAVIGATE",
+      "candidate_actions": [
+        {
+          "memory_id": "p4-review-f8a13b214b278923c63eec55",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "NAVIGATE",
+          "strategy": "BACKTRACK"
+        },
+        {
+          "memory_id": "p4-review-bd23fbebc574dd1b298c7004",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        },
+        {
+          "memory_id": "p4-review-340611b3b3a49af9e7ca2833",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        }
+      ]
+    },
+    {
+      "task": "enter-password",
+      "query_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.enter-password:repeat-0:seed-42:incident:1:memory-query:1",
+      "top_candidate": "p4-review-f8a13b214b278923c63eec55",
+      "top_score": 0.8718818426132202,
+      "admitted": false,
+      "exclusions": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "failed_action": "NAVIGATE",
+      "candidate_actions": [
+        {
+          "memory_id": "p4-review-f8a13b214b278923c63eec55",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "NAVIGATE",
+          "strategy": "BACKTRACK"
+        },
+        {
+          "memory_id": "p4-review-758fde3d07a87d2cad810a36",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "CLICK",
+          "strategy": "ALTERNATIVE_TARGET"
+        },
+        {
+          "memory_id": "p4-review-bd23fbebc574dd1b298c7004",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        }
+      ]
+    },
+    {
+      "task": "focus-text",
+      "query_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.focus-text:repeat-0:seed-42:incident:1:memory-query:1",
+      "top_candidate": "p4-review-f8a13b214b278923c63eec55",
+      "top_score": 0.8993550539016724,
+      "admitted": false,
+      "exclusions": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "failed_action": "NAVIGATE",
+      "candidate_actions": [
+        {
+          "memory_id": "p4-review-f8a13b214b278923c63eec55",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "NAVIGATE",
+          "strategy": "BACKTRACK"
+        },
+        {
+          "memory_id": "p4-review-4210f1582e586f88a517b991",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "NAVIGATE",
+          "strategy": "ALTERNATIVE_TARGET"
+        },
+        {
+          "memory_id": "p4-review-758fde3d07a87d2cad810a36",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "CLICK",
+          "strategy": "ALTERNATIVE_TARGET"
+        }
+      ]
+    },
+    {
+      "task": "login-user",
+      "query_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.login-user:repeat-0:seed-42:incident:1:memory-query:1",
+      "top_candidate": "p4-review-f8a13b214b278923c63eec55",
+      "top_score": 0.8552026152610779,
+      "admitted": false,
+      "exclusions": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "failed_action": "NAVIGATE",
+      "candidate_actions": [
+        {
+          "memory_id": "p4-review-f8a13b214b278923c63eec55",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "NAVIGATE",
+          "strategy": "BACKTRACK"
+        },
+        {
+          "memory_id": "p4-review-758fde3d07a87d2cad810a36",
+          "failed_action": "NAVIGATE",
+          "recovery_action": "CLICK",
+          "strategy": "ALTERNATIVE_TARGET"
+        },
+        {
+          "memory_id": "p4-review-bd23fbebc574dd1b298c7004",
+          "failed_action": "PRESS_KEY",
+          "recovery_action": "PRESS_KEY",
+          "strategy": "ALTERNATIVE_TARGET"
+        }
+      ]
+    }
+  ],
+  "training_metric_definition": "memory_flag>0 compared to label_memory; not retrieved-action utility",
+  "implementation_finding": "Old live adapter only copies stored strategy. Seven first-ranked BACKTRACK hits excluded by necessary applicability checks; no experience context was supplied to recovery generation.",
+  "remedy_under_test": "Separate fixed-top3 training-experience context mode; original strategy mode remains available; no weight or embedding changes; missing source values remain null"
+}

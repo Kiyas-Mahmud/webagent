@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "scope": "MEMORY_APPLICABILITY_DEVELOPMENT_ONLY",
+  "previous_development_comparisons": [
+    {
+      "task": "click-button",
+      "system": "E0",
+      "reset_unchanged": true,
+      "first_selected_output_unchanged": null
+    },
+    {
+      "task": "click-button",
+      "system": "E1",
+      "reset_unchanged": true,
+      "first_selected_output_unchanged": true
+    },
+    {
+      "task": "click-button",
+      "system": "E2",
+      "reset_unchanged": true,
+      "first_selected_output_unchanged": true
+    },
+    {
+      "task": "click-button",
+      "system": "E3",
+      "reset_unchanged": true,
+      "first_selected_output_unchanged": true
+    },
+    {
+      "task": "enter-text",
+      "system": "E0",
+      "reset_unchanged": true,
+      "first_selected_output_unchanged": null
+    },
+    {
+      "task": "enter-text",
+      "system": "E1",
+      "reset_unchanged": true,
+      "first_selected_output_unchanged": true
+    },
+    {
+      "task": "enter-text",
+      "system": "E2",
+      "reset_unchanged": true,
+      "first_selected_output_unchanged": true
+    },
+    {
+      "task": "enter-text",
+      "system": "E3",
+      "reset_unchanged": true,
+      "first_selected_output_unchanged": true
+    }
+  ],
+  "source_files_verified_and_archived": 160,
+  "prior_final_artifacts_unchanged": 484,
+  "frozen_memory_files_verified": 6,
+  "memory_manifest_sha256": "4b577b79e2f8e04424572aa25223a81fa15a8f1f3cb483ef181dda982aa072d6",
+  "limitations": [
+    "All three live memory queries abstained. E3 success demonstrates preserved E2 recovery, not added memory benefit.",
+    "Full-forward parity is checked on two saved development observations; it is not proof of every possible input or model competence.",
+    "Text entry and E1 remain noncompletions. No claim that every failure is fixed."
+  ]
+}

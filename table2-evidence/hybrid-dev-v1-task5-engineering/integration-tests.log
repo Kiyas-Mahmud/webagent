@@ -1,0 +1,49 @@
+.F
+=================================== FAILURES ===================================
+___________________ test_frozen_h_scope_and_development_only ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-47/test_frozen_h_scope_and_develo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xebf48149f530>
+
+    def test_frozen_h_scope_and_development_only(tmp_path,monkeypatch):
+        from web_agent.eval.table2.hybrid_study import frozen_scope
+        from web_agent.eval.table2 import miniwob_study as study
+>       c=json.loads(CONFIG.read_text());scope=frozen_scope(c)
+                                               ^^^^^^^^^^^^^^^
+
+tests/table2/test_hybrid_runner.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = {'asset_paths': {'checkpoint': '/home/aiub/kiyas/webagent_comparison/outputs/model_comparison/qwen2vl_2b_gold_v2_8_dgx...ons': {'browsergym-core': '0.14.3', 'browsergym-miniwob': '0.14.3', 'playwright': '1.44.0', 'gymnasium': '1.0.0'}, ...}
+
+    def frozen_scope(config):
+        from web_agent.eval.table2.miniwob_study import sha, runtime_protocol
+        from web_agent.runtime.protocol import RuntimeStage
+        path = Path(config['development_scope'])
+        assert sha(path) == config['development_scope_sha256'], 'hybrid scope changed'
+        scope = json.loads(path.read_text())
+        assert config['development_only'] and config['profile'] == scope['profile']
+        assert config['systems'] == list(scope['systems']) == [s.value for s in HybridSystemID]
+        assert config['development_tasks'] == [b['task'] for b in scope['blocks']]
+        assert config['model_seed'] == scope['model_seed'] == 42
+        assert config['development_campaign_id'] == scope['seed_namespace']
+        assert not config['development_revision'].get('executable_action_selection', False)
+        assert config['development_revision']['hybrid_continuation'] is True
+        assert config['development_revision']['selective_memory_context'] is True
+        assert config['store_manifest_sha256'] == scope['memory_manifest_sha256']
+        assert config['memory_material_sha256'] == scope['memory_material_sha256']
+        protocol = runtime_protocol(scope['seed_namespace'], hybrid=True)
+        assert protocol.budgets.to_dict() == scope['budgets']
+        rng = protocol.rng_factory()
+        for block in scope['blocks']:
+            seed = rng.seed_for_key(rng.key(task_id='miniwob.' + block['task'],
+                repeat_id=block['repeat_id'], matched_seed=42, stage=RuntimeStage.RESET, decision_index=0))
+>           assert seed == block['stage_reset_seed'] and seed % 2**32 == block['browser_reset_seed']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/web_agent/eval/table2/hybrid_study.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/table2/test_hybrid_runner.py::test_frozen_h_scope_and_development_only
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 passed in 0.70s

@@ -1,0 +1,50 @@
+{
+  "case": "SCROLL",
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "atomic-diagnostic-61eddd36a148746ad5b66af3",
+    "observation_id": "fixture:obs:4",
+    "action_type": "SCROLL",
+    "action_probabilities": {
+      "CLICK": 0.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 1.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": null,
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "fixture:obs:4"
+    ],
+    "policy_id": "atomic-diagnostic",
+    "policy_version": "hybrid-normal-action-v3",
+    "parameter_hints": {
+      "value": "2",
+      "direction": "2"
+    },
+    "latency_ms": 0.07227300011436455
+  },
+  "original_rejection": "SCROLL direction must be one of ['up', 'down', 'left', 'right']",
+  "status": "REJECTED",
+  "error_type": "HybridParameterResolutionError",
+  "error": "both registered parameter-provider stages rejected; no repair allowed",
+  "fallback_generation": {
+    "raw_response": "{\"status\":\"REJECTED\"}",
+    "generation_metadata": {
+      "available": true,
+      "generated_token_count": 7,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "eos_observed": true,
+      "token_cap_reached": false,
+      "max_new_tokens": 128,
+      "stop_reason": "eos"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.78s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 14.51s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 16.95s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 14.53s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 16.87s/it]
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/table2-evidence/miniwob-memory-context-v1/run.py", line 103, in <module>
+    experience_material=LabelExperienceMaterial('/home/aiub/kiyas/table2-evidence/p4-local-label-memory-v1/memory-items.jsonl',store=store)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/memory/label_experience.py", line 35, in __init__
+    failed_action=ActionType(material['failed_action']),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/enum.py", line 757, in __call__
+    return cls.__new__(cls, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/enum.py", line 1171, in __new__
+    raise ve_exc
+ValueError: 'UNAVAILABLE' is not a valid ActionType

@@ -1,0 +1,85 @@
+{
+  "case": "CLICK",
+  "origin": "SAVED_LIVE_DEVELOPMENT",
+  "variant": "controls_advice",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button ONE\",\n  \"bbox\": [0.2378186285495758, 0.23727189004421234, 0.11190223693847656, 0.04181303083896637],\n  \"value\": null\n}\n```",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 116,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "proposal": {
+    "target": "button ONE",
+    "bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "diagnostic-a37cd6d3b58fb34f6e3a9328",
+    "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.click-button-sequence:repeat-0:seed-42:obs:3",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H1:miniwob.click-button-sequence:repeat-0:seed-42:obs:3"
+    ],
+    "policy_id": "diagnostic",
+    "policy_version": "hybrid-normal-action-v3",
+    "parameter_hints": {
+      "target": "button ONE",
+      "resolved_control_id": "o3:c0"
+    },
+    "latency_ms": 0.28073700013919733
+  },
+  "status": "PARAMETERS_VALID",
+  "parameters": {
+    "target_x": 0.379518,
+    "target_y": 0.420561,
+    "target_bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "target_control_id": "o3:c0",
+    "button": "left",
+    "click_count": 1,
+    "target_stable_identity": {
+      "schema_version": "miniwob-stable-target-v1",
+      "task_id": "miniwob.click-button-sequence",
+      "goal_sha256": "f454e87e4196a009fb86f2220b07c75f4f826147198b1c3728c9f921c1cca8ec",
+      "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.click-button-sequence:repeat-0:seed-42:obs:3",
+      "control_id": "o3:c0",
+      "source_id": "12",
+      "semantic_sha256": "4a8b5c61673ad11b951147a9147e159a6f0e8b2a3d46355b26fbd61c05c8d663"
+    }
+  }
+}

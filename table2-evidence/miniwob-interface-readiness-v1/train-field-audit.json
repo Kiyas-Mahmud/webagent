@@ -1,0 +1,51 @@
+{
+  "scope": "TRAIN_METADATA_FIELD_AUDIT_ONLY_NO_DATASET_REVIEW_OR_IMAGE_ACCESS",
+  "sources": [
+    {
+      "role": "original_gold",
+      "source_sha256": "0522807d74256fa303a20d5b8f3bb1653de44aad187660a655580c708c7ae3de",
+      "training_rows": 23499,
+      "label_keys": [
+        "labels.action_coordinates",
+        "labels.action_target_bbox",
+        "labels.action_target_bbox.height",
+        "labels.action_target_bbox.width",
+        "labels.action_target_bbox.x",
+        "labels.action_target_bbox.y",
+        "labels.action_type",
+        "labels.agent_confidence_before",
+        "labels.failure_type_4",
+        "labels.memory_update_flag",
+        "labels.outcome_label",
+        "labels.recovery_attempted",
+        "labels.recovery_strategy",
+        "labels.recovery_success"
+      ],
+      "nonempty_reflection_value_parameter_fields": {}
+    },
+    {
+      "role": "retry_abort_supplement_v2",
+      "source_sha256": "67ade5e971e8fa2f58ec8a269b1e476ae8cc2349a89eb3e3e0d5e161c47c1098",
+      "training_rows": 608,
+      "label_keys": [
+        "labels.action_coordinates",
+        "labels.action_target_bbox",
+        "labels.action_target_bbox.height",
+        "labels.action_target_bbox.width",
+        "labels.action_target_bbox.x",
+        "labels.action_target_bbox.y",
+        "labels.action_type",
+        "labels.agent_confidence_before",
+        "labels.failure_type_4",
+        "labels.memory_update_flag",
+        "labels.outcome_label",
+        "labels.recovery_attempted",
+        "labels.recovery_strategy",
+        "labels.recovery_success"
+      ],
+      "nonempty_reflection_value_parameter_fields": {}
+    }
+  ],
+  "locked_test_rows_read": 0,
+  "images_opened": 0
+}

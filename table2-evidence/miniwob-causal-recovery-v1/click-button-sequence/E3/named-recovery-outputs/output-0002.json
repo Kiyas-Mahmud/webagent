@@ -1,0 +1,12 @@
+{
+  "interface": "visible-name-action-interface-v2",
+  "task_id": "miniwob.click-button-sequence",
+  "observation_id": "miniwob-label-memory-development-v5:E3:miniwob.click-button-sequence:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "037c87675f13182ff41e7206ac39db9e3725c2441d253e30a63ff32e31606475",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"text\": \"ONE\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.25, 0.691589, 0.120482, 0.186916], \"text\": \"TWO\"}], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.2294718325138092, 0.25171130895614624, 0.11246418952941895, 0.047245919704437256], \"parameters\": {}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "f2da659862bd5121eee385d3e77a0186c4cbe4de4a3688d1f548af3570936cc4",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button ONE\",\n  \"bbox\": null,\n  \"value\": null\n}\n```",
+  "status": "REJECTED",
+  "error": "visible-name-action-interface-v2 is not one strict JSON object"
+}

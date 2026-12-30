@@ -1,0 +1,18 @@
+# Recovery pipeline trace — 2026-09-09
+
+Scope: source inspection of the actual EpisodeRunner, using the already observed unresolved NAVIGATE incident as the concrete example. No new live recovery or matched episode was executed. The proposed E0-only detour was not launched.
+
+1. EpisodeRunner records an unresolved request with Executor.reject_unresolved_request. It preserves the predicted action and empty parameters and charges the request.
+2. It calls observe_after(action) and appends a completed causal-history entry. The small MiniWoB scripts omitted this runtime transition boundary.
+3. E2/E3 build a TransitionInput from the pre-observation, attempted action/execution, and actual post-observation. PC-01 assess_transition predicts failure, diagnosis, needs-recovery, and strategy. These are model predictions, not evaluator success labels.
+4. DecisionCombiner.recovery_trigger can trigger on any non-EXECUTED execution status independently of model failure confidence. E1 recovery is disabled. Trigger formation precedes the sealed terminal call.
+5. The no-memory decision uses the predicted non-NONE strategy; otherwise loop detection chooses BACKTRACK, and other incidents default to RETRY. The actual strategy for this incident has not yet been measured.
+6. E2 skips memory. E3 requires an admitted frozen store, duplicate-audit binding and exact post-failure transition embedding before any memory intervention; these are not supplied by the MiniWoB scripts.
+7. RecoveryController enforces budgets and resolves a concrete plan. RETRY revalidates the failed action: NAVIGATE with no URL cannot become executable by retrying. REPLAN/ALTERNATIVE_TARGET require the registered planner and valid parameters; alternative targets require evidence of a different target. BACKTRACK issues ALT+LEFT. ABORT is not successful recovery. No scripted click may rescue this case.
+8. When a recovery action actually executes, the runner observes its post-state and calls PC-01 assess_recovery on the before/after recovery transition. Model assessment and independent task outcome remain separate.
+
+Source anchors: src/web_agent/runtime/episode.py (normal rejection handling and _run_recovery_incident); runtime/decision.py (recovery_trigger/no_memory_shadow); runtime/recovery/controller.py; runtime/recovery/strategies.py (resolve_strategy); runtime/qwen2vl_pc01.py (assess_transition/assess_recovery). The production runner already constructs a RecoveryController; reuse its planner contract rather than invent a scripted recovery policy.
+
+Smallest next live diagnostic: retain the first predeclared development task click-button, seed42, and connect its real BrowserGym session to the BenchmarkAdapter contract used by EpisodeRunner. Required methods are reset, observe, execute, rejected-action registration, opaque terminal handling and close, with immutable action-bound screenshots. Bind existing checkpoint policy, hybrid provider, observation builder and registered recovery planner. Run matched E1/E2 with identical pre-action inputs and budgets; trace whatever failure/recovery actually occurs, with no selection for successful outcomes. Do not call the existing screenshot-only script a full runner integration.
+
+Outstanding boundary: no MiniWoB BenchmarkAdapter/full-runner integration was found in the scripts. The registered WebArena pilot additionally requires its live source/evaluator/calibration evidence; a small diagnostic cannot bypass or satisfy that gate. MiniWoB E1/E2 is engineering feasibility only, not benchmark replacement. E3 remains blocked on eligible memory. No live recovery benefit is established. Table 2 N/R.

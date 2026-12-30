@@ -1,0 +1,109 @@
+{
+  "scope": "TRAIN_EXPERIENCE_CONTEXT_DEVELOPMENT_ONLY",
+  "episodes": 16,
+  "runtime_errors": 0,
+  "systems": [
+    {
+      "system": "E0",
+      "successes": 1,
+      "episodes": 4,
+      "executed_normal_actions": 1,
+      "executed_recovery_actions": 0,
+      "memory_queries": 0,
+      "memory_context_interventions": 0
+    },
+    {
+      "system": "E1",
+      "successes": 0,
+      "episodes": 4,
+      "executed_normal_actions": 0,
+      "executed_recovery_actions": 0,
+      "memory_queries": 0,
+      "memory_context_interventions": 0
+    },
+    {
+      "system": "E2",
+      "successes": 2,
+      "episodes": 4,
+      "executed_normal_actions": 0,
+      "executed_recovery_actions": 5,
+      "memory_queries": 0,
+      "memory_context_interventions": 0
+    },
+    {
+      "system": "E3",
+      "successes": 2,
+      "episodes": 4,
+      "executed_normal_actions": 0,
+      "executed_recovery_actions": 3,
+      "memory_queries": 5,
+      "memory_context_interventions": 5
+    }
+  ],
+  "E2_minus_E1_percentage_points": 50.0,
+  "E3_minus_E2_percentage_points": 0.0,
+  "verified_E3_generation_context_exposures": 5,
+  "E3_receipts": [
+    {
+      "task": "click-button",
+      "status": "RESOLVED",
+      "context_candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-bd23fbebc574dd1b298c7004",
+        "p4-review-758fde3d07a87d2cad810a36"
+      ],
+      "error": null
+    },
+    {
+      "task": "click-button-sequence",
+      "status": "REJECTED",
+      "context_candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-4210f1582e586f88a517b991",
+        "p4-review-20a154faa8c94082f786c1c1"
+      ],
+      "error": "visible-description-action-interface-v4 is not one strict JSON object"
+    },
+    {
+      "task": "click-button-sequence",
+      "status": "REJECTED",
+      "context_candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-4210f1582e586f88a517b991",
+        "p4-review-20a154faa8c94082f786c1c1"
+      ],
+      "error": "visible-description-action-interface-v4 is not one strict JSON object"
+    },
+    {
+      "task": "click-test",
+      "status": "RESOLVED",
+      "context_candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-758fde3d07a87d2cad810a36",
+        "p4-review-4210f1582e586f88a517b991"
+      ],
+      "error": null
+    },
+    {
+      "task": "enter-text",
+      "status": "RESOLVED",
+      "context_candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-758fde3d07a87d2cad810a36",
+        "p4-review-340611b3b3a49af9e7ca2833"
+      ],
+      "error": null
+    }
+  ],
+  "source_files_unchanged": 163,
+  "plan_sha256": "989fa07604a2891f07d30982922794cd6c15322731c1c0d97d85d8a47a9649f3",
+  "validation_tests_passed": 114,
+  "remaining_failures": [
+    "E1 NAVIGATE without URL",
+    "E2 and E3 submit text form without typing",
+    "E2 repeats ONE; E3 emits two comma-separated action objects, rejected by unchanged single-action contract"
+  ],
+  "interpretation": "Memory context reaches generation and changes raw outputs, but no additional completion benefit was demonstrated. E3 has two format rejections on button-sequence. Do not claim useful memory solely from exposure.",
+  "final_replication_rerun": false,
+  "episode_reruns": 0
+}

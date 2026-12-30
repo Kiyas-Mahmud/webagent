@@ -1,0 +1,18 @@
+Loading registered PC-01 checkpoint
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.96s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 14.88s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 17.29s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01_predict.py", line 20, in <module>
+    decision=runtime.predict_action(RuntimeTaskView(task_id=observation.task_id,goal=observation.goal),observation,random.Random(42))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/runtime/qwen2vl_pc01.py", line 782, in predict_action
+    stream = self.batch.stream(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/runtime/qwen2vl_pc01.py", line 599, in stream
+    images = [_load_image(observation) for observation in observations]
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/runtime/qwen2vl_pc01.py", line 532, in _load_image
+    assert_policy_screenshot_integrity(observation)
+  File "/home/aiub/kiyas/webagent/src/web_agent/runtime/observation.py", line 62, in assert_policy_screenshot_integrity
+    raise CausalBoundaryError("policy screenshot artifact must be read-only")
+web_agent.runtime.observation.CausalBoundaryError: policy screenshot artifact must be read-only

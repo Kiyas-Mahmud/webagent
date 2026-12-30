@@ -1,0 +1,39 @@
+{
+  "task": "enter-text",
+  "system": "E3",
+  "summary": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "EpisodeSummary",
+    "episode_id": "miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42",
+    "protocol_id": "table2-miniwob-label-memory-v1",
+    "system_id": "E3",
+    "task_id": "miniwob.enter-text",
+    "repeat_id": 0,
+    "model_seed": 42,
+    "valid_for_primary": true,
+    "terminal_reason": "opaque_verifier_terminal",
+    "executor_steps": 2,
+    "normal_actions": 1,
+    "recovery_actions": 1,
+    "recovery_attempts": 1,
+    "failure_incidents": 1,
+    "memory_queries": 1,
+    "memory_interventions": 0,
+    "elapsed_seconds": 6.268880251000155,
+    "model_call_count": 6,
+    "reset_already_success": false,
+    "environment_failure": false,
+    "verifier_event_id": "miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42:terminal:4",
+    "verifier_token_sha256": "12193ef40e3ea96bafb8e69a9120630cd6e1b4db8725970ccf88058479eae8bc",
+    "event_log_sha256": "410bd5de123efe31ccef7df8c06df367e2be42eb2e604769e37a4f26ac731202"
+  },
+  "environment_outcomes": [
+    {
+      "reward": 0.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ],
+  "success": false,
+  "evidence_basis": "training-label-memory; revised MiniWoB protocol"
+}

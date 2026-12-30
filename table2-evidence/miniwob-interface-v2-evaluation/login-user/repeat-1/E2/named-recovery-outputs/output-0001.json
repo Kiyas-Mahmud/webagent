@@ -1,0 +1,43 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.login-user",
+  "observation_id": "miniwob-interface-v2-evaluation:E2:miniwob.login-user:repeat-1:seed-42:obs:2",
+  "screenshot_sha256": "0d5d40ab760354258cd2ffe75ab789c7c5f52bb5f4a77d16c1265156a45bd667",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_id\": \"miniwob-interface-v2-evaluation:E2:miniwob.login-user:repeat-1:seed-42:normal-action:1\", \"action_type\": \"NAVIGATE\", \"bbox\": [0.01974622905254364, 0.4456845223903656, 0.2542761564254761, 0.053930580615997314], \"environment_error\": false, \"execution_status\": \"rejected\", \"parameters\": {}, \"state_changed\": false}], \"current_visible_controls\": [{\"accessible_names\": [{\"source\": \"unique_sibling_label\", \"value\": \"Username\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.021084, 0.364486, 0.385542, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}, {\"accessible_names\": [{\"source\": \"unique_sibling_label\", \"value\": \"Password\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"password\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.021084, 0.607477, 0.325301, 0.098131], \"text\": \"\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.006024, 0.775701, 0.260919, 0.14486], \"text\": \"Login\", \"value\": null, \"value_present\": false}], \"last_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.01974622905254364, 0.4456845223903656, 0.2542761564254761, 0.053930580615997314], \"execution_status\": \"rejected\", \"parameters\": {}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"planner_context_sha256\": \"c7391ad486592d56fd3285c072bd083886bed4e79b9003cbb7532fdbd1d1ef09\", \"previous_attempt\": null, \"schema\": \"causal-recovery-input-v2\", \"selected_recovery_strategy\": \"REPLAN\"}\nnext_action_request: {\"current_goal\": \"Enter the username \\\"rex\\\" and the password \\\"r16v5\\\" into the text fields and press login.\", \"instruction\": \"Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Choose among CLICK, TYPE, SELECT, SCROLL, NAVIGATE and PRESS_KEY according to the current control capabilities and goal. Preserve exact supplied values. Do not repeat an action already completed unless the observed state requires it.\", \"previous_generation_rejection\": null, \"schema\": \"causal-next-action-feedback-v2\"}",
+  "input_suffix_sha256": "2e0b4fda77a2c8f2c7eaff399fc219fb2b77c3a9cb3f87591dc89e5bcf33f9ee",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"Login\",\n  \"bbox\": [0.006024, 0.775701, 0.260919, 0.14486],\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Login",
+    "bbox": [
+      0.006024,
+      0.775701,
+      0.260919,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "login",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.006024,
+      0.775701,
+      0.260919,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.775701,
+      0.260919,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

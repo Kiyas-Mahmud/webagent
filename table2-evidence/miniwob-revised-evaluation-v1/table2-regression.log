@@ -1,0 +1,13 @@
+
+==================================== ERRORS ====================================
+__________ ERROR collecting tests/table2/test_deployment_authority.py __________
+ImportError while importing test module '/home/aiub/kiyas/webagent/tests/table2/test_deployment_authority.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/table2/test_deployment_authority.py:17: in <module>
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+E   ModuleNotFoundError: No module named 'cryptography'
+=========================== short test summary info ============================
+ERROR tests/table2/test_deployment_authority.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.80s

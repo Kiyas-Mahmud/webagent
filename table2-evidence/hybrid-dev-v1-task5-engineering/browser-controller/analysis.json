@@ -1,0 +1,126 @@
+{
+  "all_included_episodes_present": true,
+  "valid_paired_blocks": [
+    [
+      "fixture-text",
+      0
+    ],
+    [
+      "fixture-click",
+      0
+    ]
+  ],
+  "excluded_overlap_blocks": [],
+  "excluded_invalid_blocks": [],
+  "runtime_errors": [],
+  "systems": [
+    {
+      "system": "H0",
+      "episodes": 2,
+      "completed": 2,
+      "executor_steps": 8,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 8,
+      "elapsed_seconds": 2.0530328000004374,
+      "executed_normal": 8,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "H1",
+      "episodes": 2,
+      "completed": 2,
+      "executor_steps": 8,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 16,
+      "elapsed_seconds": 2.056876208000176,
+      "executed_normal": 8,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "H2",
+      "episodes": 2,
+      "completed": 2,
+      "executor_steps": 8,
+      "recovery_actions": 4,
+      "recovery_attempts": 4,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 20,
+      "elapsed_seconds": 2.4313478719996056,
+      "executed_normal": 4,
+      "executed_recovery": 4,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "H3",
+      "episodes": 2,
+      "completed": 2,
+      "executor_steps": 8,
+      "recovery_actions": 4,
+      "recovery_attempts": 4,
+      "memory_queries": 4,
+      "memory_interventions": 4,
+      "model_call_count": 24,
+      "elapsed_seconds": 2.5959926239993365,
+      "executed_normal": 4,
+      "executed_recovery": 4,
+      "memory_generation_exposures": 4
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "contrast": "H2 minus H1",
+      "paired_instances": 2,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    },
+    {
+      "contrast": "H3 minus H2",
+      "paired_instances": 2,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    }
+  ],
+  "secondary_contrasts": [
+    {
+      "contrast": "H1 minus H0",
+      "paired_instances": 2,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "role": "secondary",
+      "multiplicity": "not included in the two primary Holm tests"
+    }
+  ],
+  "scope": "SCRIPTED ENGINEERING ONLY; zero model inference",
+  "interval_note": "Stratified paired bootstrap for the fixed families; small or constant samples can produce degenerate intervals."
+}

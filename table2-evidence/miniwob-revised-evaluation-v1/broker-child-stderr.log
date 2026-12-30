@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 99, in <module>
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/process_broker_worker.py", line 395, in serve
+    _verify_imported_broker_sources(config)
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/process_broker_worker.py", line 289, in _verify_imported_broker_sources
+    raise ProcessBrokerProtocolError(
+web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: loaded repository module is outside broker source closure: _distutils_hack

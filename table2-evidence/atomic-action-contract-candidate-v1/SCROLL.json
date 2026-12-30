@@ -1,0 +1,31 @@
+{
+  "case": "SCROLL",
+  "raw_response": "```json\n{\n  \"operation\": \"SCROLL\",\n  \"control\": null,\n  \"argument\": \"2\"\n}\n```",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 28,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "translated": {
+    "action_type": "SCROLL",
+    "target": null,
+    "value": "2",
+    "bbox": null
+  },
+  "proposal": {
+    "target": null,
+    "bbox": null,
+    "value": "2",
+    "action_type": "SCROLL"
+  },
+  "status": "REJECTED",
+  "error_type": "ParameterResolutionError",
+  "error": "SCROLL direction must be one of ['up', 'down', 'left', 'right']"
+}

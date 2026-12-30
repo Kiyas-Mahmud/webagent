@@ -1,0 +1,43 @@
+..F
+=================================== FAILURES ===================================
+______________ test_complete_production_h_runner_and_audit[False] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-49/test_complete_production_h_run0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xe93e813ae060>
+invalid_first = False
+
+    @pytest.mark.parametrize('invalid_first',[False,True])
+    def test_complete_production_h_runner_and_audit(tmp_path,monkeypatch,invalid_first):
+>       plan,rows,audit=engineering_run(tmp_path/'run',monkeypatch,invalid_first=invalid_first)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/table2/test_hybrid_runner.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/table2/test_hybrid_runner.py:128: in engineering_run
+    study.run(root)
+src/web_agent/eval/table2/miniwob_study.py:277: in run
+    causal=CausalRecoveryRuntime(base=bundle.e0.action_predictor.__self__,evidence_dir=folder/'named-recovery-outputs',
+src/web_agent/runtime/causal_recovery_planner.py:97: in __init__
+    super().__init__(**kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <web_agent.runtime.causal_recovery_planner.CausalRecoveryRuntime object at 0xe93e80003e30>
+base = <tests.table2.test_hybrid_runner.ScriptedBase object at 0xe93e81431a00>
+evidence_dir = PosixPath('/tmp/pytest-of-aiub/pytest-49/test_complete_production_h_run0/run/fixture-text/repeat-0/H2/named-recovery-outputs')
+action_prompt = 'Choose one immediate browser action that advances the current user task from the observed state. Work out which requi... URL or key string; CLICK normally has value null. Return one action, not a sequence, explanation or markdown block.\n'
+allow_json_fence = True, allow_role_target = True
+include_control_context = False
+
+    def __init__(self, *, base, evidence_dir, action_prompt=None, allow_json_fence=False, allow_role_target=False, include_control_context=False):
+>       super().__init__(model=base.model, processor=base.processor, torch=base.torch)
+                               ^^^^^^^^^^
+E       AttributeError: 'ScriptedBase' object has no attribute 'model'
+
+src/web_agent/runtime/named_target_policy.py:135: AttributeError
+----------------------------- Captured stdout call -----------------------------
+{"completed": 1, "task": "fixture-text", "repeat": 0, "system": "H0", "success": false, "error": "policy screenshot artifact must be read-only"}
+{"completed": 2, "task": "fixture-text", "repeat": 0, "system": "H1", "success": false, "error": "policy screenshot artifact must be read-only"}
+=========================== short test summary info ============================
+FAILED tests/table2/test_hybrid_runner.py::test_complete_production_h_runner_and_audit[False]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 0.81s

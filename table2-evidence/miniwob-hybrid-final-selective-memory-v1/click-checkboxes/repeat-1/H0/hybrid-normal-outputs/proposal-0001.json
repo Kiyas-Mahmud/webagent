@@ -1,0 +1,407 @@
+{
+  "schema": "hybrid-normal-action-v2",
+  "system": "H0",
+  "episode_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42",
+  "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+  "observation_sha256": "d39be317f1d180b45c9f1827c4b31258f24f6995f916206d4fe68b31eeb66fa1",
+  "observation": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PolicyObservation",
+    "task_id": "miniwob.click-checkboxes",
+    "goal": "Select nothing and click Submit.",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+    "screenshot_sha256": "141a15ed3cb9dd264fa632f0e8b4931d6c5de45ba608c7a72a02d8185b9db497",
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/miniwob-hybrid-final-selective-memory-v1/click-checkboxes/repeat-1/H0/observation-1.png",
+    "width": 498,
+    "height": 321,
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-checkboxes.html",
+    "title": "Click Checkboxes Task",
+    "current_page_state": {
+      "control_interface": "miniwob-observable-controls-v3",
+      "visible_controls": [
+        {
+          "tag": "input",
+          "input_type": "checkbox",
+          "role": "",
+          "source_id": "18",
+          "name": "",
+          "text": "",
+          "accessible_names": [
+            {
+              "value": "Yyh",
+              "source": "associated_label"
+            }
+          ],
+          "value": null,
+          "value_present": true,
+          "target_bbox": [
+            0.018072,
+            0.257009,
+            0.060241,
+            0.060748
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": false,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.048193,
+            0.287383
+          ],
+          "control_id": "o1:c0",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "input",
+          "input_type": "checkbox",
+          "role": "",
+          "source_id": "21",
+          "name": "",
+          "text": "",
+          "accessible_names": [
+            {
+              "value": "d6LP",
+              "source": "associated_label"
+            }
+          ],
+          "value": null,
+          "value_present": true,
+          "target_bbox": [
+            0.018072,
+            0.345794,
+            0.060241,
+            0.060748
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": false,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.048193,
+            0.376168
+          ],
+          "control_id": "o1:c1",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "button",
+          "input_type": "",
+          "role": "",
+          "source_id": "24",
+          "name": "",
+          "text": "Submit",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.006024,
+            0.471963,
+            0.287604,
+            0.14486
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.149826,
+            0.544393
+          ],
+          "control_id": "o1:c2",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "observable_select_controls": [],
+      "recovery_target_evidence": {
+        "schema_version": "oracle-blind-visible-targets-v1",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+        "task_id": "miniwob.click-checkboxes",
+        "task_goal_sha256": "e6fdfb33f849826c95f68204b18c516f5811050d5a237c14f6ab9dfe008c09ca",
+        "registered_visible_targets": [
+          {
+            "semantic_target_sha256": "16d62a9e8d7872eaf8bb750d64f0172f5c7ce2dd496a450fda330b797a2c20a1",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "4f8556a719d16c68932983ec24593dffc8f6c5b95c6deb5f6dee034c64df9ad8",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "608476e2baa5ce5ed9f7abf996b131447f54fb7ab9b52509d8716d90b7b5f91f",
+            "compatible_action_types": [
+              "SCROLL"
+            ]
+          },
+          {
+            "semantic_target_sha256": "fca6ad565e6a11386f2daa9e9db8b2684c72a36c1f43a76e247f37173f5d3fb1",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          }
+        ]
+      },
+      "visible_point_targets": {
+        "schema_version": "visible-point-targets-v1",
+        "task_id": "miniwob.click-checkboxes",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+        "task_goal_sha256": "e6fdfb33f849826c95f68204b18c516f5811050d5a237c14f6ab9dfe008c09ca",
+        "targets": [
+          {
+            "fingerprint": "16d62a9e8d7872eaf8bb750d64f0172f5c7ce2dd496a450fda330b797a2c20a1",
+            "bbox": [
+              0.018072,
+              0.345794,
+              0.060241,
+              0.060748
+            ]
+          },
+          {
+            "fingerprint": "4f8556a719d16c68932983ec24593dffc8f6c5b95c6deb5f6dee034c64df9ad8",
+            "bbox": [
+              0.018072,
+              0.257009,
+              0.060241,
+              0.060748
+            ]
+          },
+          {
+            "fingerprint": "fca6ad565e6a11386f2daa9e9db8b2684c72a36c1f43a76e247f37173f5d3fb1",
+            "bbox": [
+              0.006024,
+              0.471963,
+              0.287604,
+              0.14486
+            ]
+          }
+        ]
+      }
+    },
+    "causal_history": []
+  },
+  "task_sha256": "3082d3fa3c55d3bdac5e4f12fd5412c7b0d6c1dc0c9dc96c786b1b5c903068c2",
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeTaskView",
+    "task_id": "miniwob.click-checkboxes",
+    "goal": "Select nothing and click Submit."
+  },
+  "prompt": "Choose one immediate next browser action toward the user's task using the current screenshot, observed controls and completed actions.\nReturn one JSON object containing exactly four fields: action_type, target, bbox and value. Do not return a plan, an array, multiple objects or explanation.\nThe action_type field must contain one string selected from these six allowed names: CLICK, TYPE, SELECT, SCROLL, NAVIGATE, PRESS_KEY. Never concatenate names or return the list of allowed actions.\nFor CLICK, TYPE or SELECT, identify a current control by its exact control_id or a unique observed name in target, with bbox null. For coordinate-only actions use target null and a normalized [x,y,width,height] bbox. Never reuse historical control IDs or invent a control.\nTYPE supplies the exact text to enter in value. SELECT supplies an observed option in value. SCROLL supplies up or down; NAVIGATE supplies an explicitly permitted URL; PRESS_KEY supplies the key. CLICK normally has value null. Respect each control's supported actions, disabled/read-only state and current contents.\nChoose the next unfinished step. Complete required preparation before submitting a form. Use only the user's instruction and current observation to choose values; preserve required case, spaces and punctuation. Observe the next page after this single action before choosing another action. Use completed actions and rejection details to avoid repeating an unchanged failure.\nWhen trained_advice is present, treat its action probabilities, box and confidence as fallible suggestions. Confidence is not a calibrated chance of task completion. You must still choose an action and target supported by the current page; advice does not supply missing values or authorize an unobserved destination.\n",
+  "prompt_sha256": "54e2104a844e8cb7acf58ee22dd3c1b8b7fd3c3843ec5d9a1168c75bd9faf940",
+  "status": "RESOLVED",
+  "stage": "parsing",
+  "audit_context": {
+    "schema": "table2.hybrid-action-context.v1",
+    "episode_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42",
+    "task_id": "miniwob.click-checkboxes",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+    "screenshot_sha256": "141a15ed3cb9dd264fa632f0e8b4931d6c5de45ba608c7a72a02d8185b9db497",
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-checkboxes.html",
+    "title": "Click Checkboxes Task",
+    "current_controls": [
+      {
+        "tag": "input",
+        "input_type": "checkbox",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Yyh",
+            "source": "associated_label"
+          }
+        ],
+        "value": null,
+        "value_present": true,
+        "target_bbox": [
+          0.018072,
+          0.257009,
+          0.060241,
+          0.060748
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": false,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c0",
+        "supported_actions": [
+          "CLICK"
+        ]
+      },
+      {
+        "tag": "input",
+        "input_type": "checkbox",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "d6LP",
+            "source": "associated_label"
+          }
+        ],
+        "value": null,
+        "value_present": true,
+        "target_bbox": [
+          0.018072,
+          0.345794,
+          0.060241,
+          0.060748
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": false,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c1",
+        "supported_actions": [
+          "CLICK"
+        ]
+      },
+      {
+        "tag": "button",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "Submit",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.006024,
+          0.471963,
+          0.287604,
+          0.14486
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c2",
+        "supported_actions": [
+          "CLICK"
+        ]
+      }
+    ],
+    "completed_actions": [],
+    "last_rejection": null
+  },
+  "input_suffix": "\nhybrid_action_context: {\"completed_actions\": [], \"current_controls\": [{\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"Yyh\"}], \"candidate_options\": [], \"checked\": false, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.257009, 0.060241, 0.060748], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"d6LP\"}], \"candidate_options\": [], \"checked\": false, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.345794, 0.060241, 0.060748], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.006024, 0.471963, 0.287604, 0.14486], \"text\": \"Submit\", \"value\": null, \"value_present\": false}], \"last_rejection\": null, \"schema\": \"hybrid-semantic-action-v2\", \"title\": \"Click Checkboxes Task\", \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-checkboxes.html\"}",
+  "input_suffix_sha256": "9345d4280d6d3397a4d838b12b3f07c0ba61ed68ef2fae5a580d344bfcfbc2b9",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c2\",\n  \"bbox\": [0.006024, 0.471963, 0.287604, 0.14486],\n  \"value\": null\n}",
+  "resolved_proposal": {
+    "target": "o1:c2",
+    "bbox": [
+      0.006024,
+      0.471963,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "target_resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "o1:c2",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c2",
+    "original_bbox": [
+      0.006024,
+      0.471963,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.471963,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "miniwob-h0-normal-1c754a8f68a35c6fff3c5aed",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.006024,
+      0.471963,
+      0.287604,
+      0.14486
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H0:miniwob.click-checkboxes:repeat-1:seed-42:obs:1"
+    ],
+    "policy_id": "miniwob-h0-normal",
+    "policy_version": "hybrid-normal-action-v2",
+    "parameter_hints": {
+      "target": "o1:c2"
+    },
+    "latency_ms": 1166.207674999896
+  }
+}

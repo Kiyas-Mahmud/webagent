@@ -1,0 +1,12 @@
+{
+  "interface": "visible-description-action-interface-v4",
+  "task_id": "miniwob.click-button-sequence",
+  "observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button-sequence:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "037c87675f13182ff41e7206ac39db9e3725c2441d253e30a63ff32e31606475",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"text\": \"ONE\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.25, 0.691589, 0.120482, 0.186916], \"text\": \"TWO\"}], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.2294718325138092, 0.25171130895614624, 0.11246418952941895, 0.047245919704437256], \"parameters\": {}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}\nnext_action_request: {\"current_goal\": \"Click button ONE, then click button TWO.\", \"instruction\": \"Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Use TYPE for entering text, preserving the exact requested text in value. Do not repeat an action already completed unless the observed state requires it.\", \"previous_generation_rejection\": null, \"schema\": \"causal-next-action-feedback-v1\"}",
+  "input_suffix_sha256": "3c83de2eaefa28382ded446c4a460a571f7dd330ace25129af25d1a3407e9341",
+  "raw_response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"button ONE\",\n  \"bbox\": null,\n  \"value\": \"ONE\"\n}\n```",
+  "status": "REJECTED",
+  "error": "model-named target has 0 exact compatible matches"
+}

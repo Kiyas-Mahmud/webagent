@@ -1,0 +1,47 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__ test_runtime_adapter_recursively_retains_no_sealed_capability_or_endpoint ___
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-4/test_runtime_adapter_recursive0')
+
+    def test_runtime_adapter_recursively_retains_no_sealed_capability_or_endpoint(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:414: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 1592.675916793
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+=========================== short test summary info ============================
+FAILED tests/table2/test_process_broker_finalization.py::test_runtime_adapter_recursively_retains_no_sealed_capability_or_endpoint
+1 failed in 0.46s

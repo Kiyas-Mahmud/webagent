@@ -1,0 +1,46 @@
+{
+  "dataset_id": "web-gold-v2.8",
+  "dataset_version": "pc01-train-0522807d-supplement-67ade5e9",
+  "eligible_memory_items_claimed": 0,
+  "evidence_role": "PREPARATION_ONLY_NOT_PROVENANCE",
+  "fatal_error_count": 0,
+  "fatal_errors": [],
+  "independent_verification_records_created": 0,
+  "input_rows": 24107,
+  "local_gate_counts": {
+    "memory_update_flag_false": 9237,
+    "recovery_not_successful": 12805,
+    "requires_independent_review": 2065
+  },
+  "locked_test_rows_read": 0,
+  "provenance_manifest_created": false,
+  "records_sha256": "d666eab4d76c00744af049debcd6f1fe2d721924f814690c1618c62ec8a6a071",
+  "review_queue_rows": 2065,
+  "schema_version": "table2-p4-candidate-audit-v1",
+  "source_rows": {
+    "original_gold": 23499,
+    "retry_abort_supplement_v2": 608
+  },
+  "source_split": "train",
+  "status": "REVIEW_REQUIRED",
+  "suppressed_queue_rows_due_to_fatal_errors": 0,
+  "test_rows_read": 0,
+  "transition_report": {
+    "adjacent_transitions": 5518,
+    "ambiguous_next_sample_ids": [],
+    "ambiguous_next_step": 0,
+    "attempted_recoveries": 6126,
+    "coverage": 1.0,
+    "direct_transitions": 608,
+    "invalid_attempted_label_contract": 0,
+    "invalid_attempted_sample_ids": [],
+    "missing_next_sample_ids": [],
+    "missing_next_step": 0,
+    "nonconsecutive_next_sample_ids": [],
+    "nonconsecutive_next_step": 0,
+    "proper_transitions": 6126,
+    "rows": 24107,
+    "tasks": 18589
+  },
+  "validation_rows_read": 0
+}

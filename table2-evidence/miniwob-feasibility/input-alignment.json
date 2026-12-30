@@ -1,0 +1,182 @@
+{
+  "scope": "SAVED_MINIWOB_INPUT_ALIGNMENT_ONLY",
+  "action_labels": {
+    "CLICK": 0,
+    "TYPE": 1,
+    "SELECT": 2,
+    "SCROLL": 3,
+    "NAVIGATE": 4,
+    "PRESS_KEY": 5
+  },
+  "label_roundtrip": true,
+  "historical_labels": {
+    "available": true,
+    "byte_identical": true
+  },
+  "source_checks": [
+    {
+      "path": "src/web_agent/data/gold_dataloader.py",
+      "matches_export": true
+    },
+    {
+      "path": "src/web_agent/data/gold_dataset.py",
+      "matches_export": true
+    },
+    {
+      "path": "src/web_agent/data/recovery_transitions.py",
+      "matches_export": true
+    },
+    {
+      "path": "src/web_agent/models/encoders/vlm_contract.py",
+      "matches_export": true
+    },
+    {
+      "path": "src/web_agent/train/gold_stages.py",
+      "matches_export": true
+    }
+  ],
+  "inputs": [
+    {
+      "task": "click-button",
+      "image_size": [
+        498,
+        321
+      ],
+      "domain": "",
+      "prompt_equal": true,
+      "tensors": {
+        "input_ids": {
+          "equal": true,
+          "shape": [
+            1,
+            244
+          ],
+          "dtype": "torch.int64"
+        },
+        "attention_mask": {
+          "equal": true,
+          "shape": [
+            1,
+            244
+          ],
+          "dtype": "torch.int64"
+        },
+        "pixel_values": {
+          "equal": true,
+          "shape": [
+            792,
+            1176
+          ],
+          "dtype": "torch.float32"
+        },
+        "image_grid_thw": {
+          "equal": true,
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "torch.int64"
+        },
+        "image_counts": {
+          "equal": true
+        }
+      }
+    },
+    {
+      "task": "enter-text",
+      "image_size": [
+        498,
+        321
+      ],
+      "domain": "",
+      "prompt_equal": true,
+      "tensors": {
+        "input_ids": {
+          "equal": true,
+          "shape": [
+            1,
+            249
+          ],
+          "dtype": "torch.int64"
+        },
+        "attention_mask": {
+          "equal": true,
+          "shape": [
+            1,
+            249
+          ],
+          "dtype": "torch.int64"
+        },
+        "pixel_values": {
+          "equal": true,
+          "shape": [
+            792,
+            1176
+          ],
+          "dtype": "torch.float32"
+        },
+        "image_grid_thw": {
+          "equal": true,
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "torch.int64"
+        },
+        "image_counts": {
+          "equal": true
+        }
+      }
+    },
+    {
+      "task": "click-button-sequence",
+      "image_size": [
+        498,
+        321
+      ],
+      "domain": "",
+      "prompt_equal": true,
+      "tensors": {
+        "input_ids": {
+          "equal": true,
+          "shape": [
+            1,
+            245
+          ],
+          "dtype": "torch.int64"
+        },
+        "attention_mask": {
+          "equal": true,
+          "shape": [
+            1,
+            245
+          ],
+          "dtype": "torch.int64"
+        },
+        "pixel_values": {
+          "equal": true,
+          "shape": [
+            792,
+            1176
+          ],
+          "dtype": "torch.float32"
+        },
+        "image_grid_thw": {
+          "equal": true,
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "torch.int64"
+        },
+        "image_counts": {
+          "equal": true
+        }
+      }
+    }
+  ],
+  "dataset_rows_read": 0,
+  "model_settings_changed": false,
+  "paper_table_status": "N/R",
+  "tensor_prompt_parity_pass": true
+}

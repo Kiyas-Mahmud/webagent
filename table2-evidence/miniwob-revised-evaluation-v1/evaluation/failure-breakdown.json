@@ -1,0 +1,42 @@
+{
+  "E0": {
+    "terminal_reasons": {
+      "policy_error": 6
+    },
+    "recovery_action_types": {},
+    "recovery_rejections": {}
+  },
+  "E1": {
+    "terminal_reasons": {
+      "action_budget_exhausted": 6
+    },
+    "recovery_action_types": {},
+    "recovery_rejections": {}
+  },
+  "E2": {
+    "terminal_reasons": {
+      "recovery_budget_exhausted": 6
+    },
+    "recovery_action_types": {},
+    "recovery_rejections": {
+      "recovery action target is not visibly present in the current observation": 6,
+      "recovery planner failed: ActionParseError; error_sha256=0d570868a167e181acf9411f7b841cffc71aade5c37fa7ee4386609a9caed6f3": 2,
+      "recovery planner failed: ActionParseError; error_sha256=a47ff3fa8737d57321f488f2079da8afad7b6127e023bd37d41392d84de836b9": 2,
+      "recovery planner failed: ActionParseError; error_sha256=ed99ee23764fd5b752fc377b89ffb088d7ec1b3228f1216676214f4cf2921c1c": 2
+    }
+  },
+  "E3": {
+    "terminal_reasons": {
+      "recovery_budget_exhausted": 6
+    },
+    "recovery_action_types": {
+      "PRESS_KEY": 6
+    },
+    "recovery_rejections": {
+      "recovery planner rejected: alternative-target planner did not prove a different semantic target": 3,
+      "recovery planner failed: ActionParseError; error_sha256=0d570868a167e181acf9411f7b841cffc71aade5c37fa7ee4386609a9caed6f3": 1,
+      "recovery planner failed: ActionParseError; error_sha256=a47ff3fa8737d57321f488f2079da8afad7b6127e023bd37d41392d84de836b9": 1,
+      "recovery planner failed: ActionParseError; error_sha256=ed99ee23764fd5b752fc377b89ffb088d7ec1b3228f1216676214f4cf2921c1c": 1
+    }
+  }
+}

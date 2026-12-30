@@ -1,0 +1,43 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-link",
+  "observation_id": "miniwob-interface-v2-evaluation:E0:miniwob.click-link:repeat-4:seed-42:obs:1",
+  "screenshot_sha256": "671b7c1aeb496defd809c33bf02bf2e98dd7f3be99413dc8fea62f31baf020e7",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.245482, 0.242991, 0.117188, 0.051402], \"text\": \"interdum\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.208584, 0.294393, 0.105469, 0.051402], \"text\": \"tristique\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.381071, 0.294393, 0.031815, 0.051402], \"text\": \"ac\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c3\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.206937, 0.345794, 0.133989, 0.051402], \"text\": \"adipiscing\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c4\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.088102, 0.397196, 0.066971, 0.051402], \"text\": \"arcu,\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "4a23ec8ac67163eba00c33225d31da4d51569fb6a4b2509aec27901c1cb74522",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": [0.245482, 0.242991, 0.117188, 0.051402],\n  \"value\": \"ac\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "ac",
+    "bbox": [
+      0.381071,
+      0.294393,
+      0.031815,
+      0.051402
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "ac",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.245482,
+      0.242991,
+      0.117188,
+      0.051402
+    ],
+    "resolved_bbox": [
+      0.381071,
+      0.294393,
+      0.031815,
+      0.051402
+    ],
+    "action_type_preserved": true
+  }
+}

@@ -1,0 +1,83 @@
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+_ test_full_episode_continues_after_text_effect_with_negative_learned_assessment _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-3/test_full_episode_continues_af0')
+
+    def test_full_episode_continues_after_text_effect_with_negative_learned_assessment(tmp_path):
+        from web_agent.benchmarks.base import BenchmarkAdapter,AdapterExecution
+        from web_agent.runtime.contracts import (Observation,ObservationStage,OpaqueTerminalSignal,ExecutionStatus,
+            TaskSpecification,PreActionDecision,TransitionAssessment,RecoveryAssessment,RecoveryStrategy,SystemID,
+            probability_map,canonical_sha256)
+        from web_agent.runtime.episode import EpisodeRunner
+        from web_agent.runtime.executor import Executor
+        from web_agent.runtime.event_log import EpisodeEventLogs
+        from web_agent.runtime.protocol import RuntimeProtocol,switches_for
+        from web_agent.runtime.policy import CallablePolicyAdapter,PolicyKind,SystemPolicy
+        from web_agent.runtime.action_parameters import DeterministicParameterProvider
+        from web_agent.runtime.recovery.controller import RecoveryController,CallableRecoveryActionPlanner
+    
+        class Form(BenchmarkAdapter):
+            benchmark_id='fixture';benchmark_version='v1'
+            def reset(self,task,*,episode_id,seed):
+                self.task=task;self.eid=episode_id;self.i=0;self.value='';self.done=False
+                return self.observe(stage=ObservationStage.RESET)
+            def observe(self,*,stage,prior_action_id=None):
+                self.i+=1;oid=f'{self.eid}:obs:{self.i}'
+                state=observation(self.value,oid=oid).current_page_state
+                return Observation(observation_id=oid,episode_id=self.eid,stage=stage,prior_action_id=prior_action_id,
+                    screenshot_sha256=canonical_sha256({'value':self.value,'done':self.done}),
+                    screenshot_path=None,width=1000,height=600,url='http://fixture/',title='',page_state=state)
+            def execute(self,a):
+                if a.action_type is ActionType.TYPE:self.value=a.parameters['text']
+                else:self.done=True
+                return AdapterExecution(status=ExecutionStatus.EXECUTED,state_changed=True)
+            def terminal_signal(self,task,binding=None):
+                return OpaqueTerminalSignal(event_id=f'term:{self.i}',token_sha256='f'*64,terminate=self.done)
+            def close(self):
+                pass
+        def predict(task,o,rng):
+            return PreActionDecision(decision_id='d:'+o.observation_id,observation_id=o.observation_id,
+                action_type=ActionType.NAVIGATE,action_probabilities=probability_map(tuple(x.value for x in ActionType),'NAVIGATE'),
+                bbox=None,grounding_confidence=1.,confidence_before=1.,input_observation_ids=(o.observation_id,),
+                policy_id='fixture',policy_version='v1',parameter_hints={})
+        def diagnose(task,t,rng):
+            return TransitionAssessment(assessment_id='assessment:'+t.executed_action.action_id,
+                pre_observation_id=t.pre_observation.observation_id,post_observation_id=t.post_observation.observation_id,
+                executed_action_id=t.executed_action.action_id,predicted_failure=True,failure_probability=1.,
+                failure_type='LOOP_DETECTED',failure_type_probabilities={'LOOP_DETECTED':1.},needs_recovery=True,
+                needs_recovery_probability=1.,recovery_strategy=RecoveryStrategy.REPLAN,recovery_probabilities={'REPLAN':1.})
+        def assess(task,t,rng):
+            return RecoveryAssessment(assessment_id='negative:'+t.attempt_id,incident_id=t.incident_id,attempt_id=t.attempt_id,
+                pre_recovery_observation_id=t.pre_recovery_observation.observation_id,
+                post_recovery_observation_id=t.post_recovery_observation.observation_id,
+                recovery_action_ids=tuple(a.action_id for a in t.recovery_actions),
+                predicted_failure_resolved=False,predicted_resolution_probability=0.,predicted_progress=False,predicted_progress_probability=0.)
+        def propose(task,o,d,failed,rng):
+            params={'target_x':.25,'target_y':.25,'target_bbox':[.1,.2,.3,.1]}
+            proposed=(action('CLICK',button='left',click_count=1,**params)
+                      if o.current_page_state['visible_controls'][0]['value'] else action(text='Exact Case',**params))
+            return replace(proposed,
+                action_id=d.decision_id+':proposed',source_decision_id=d.decision_id)
+        protocol=RuntimeProtocol(protocol_id='fixture-progress',campaign_id='fixture-progress',benchmark_id='fixture',benchmark_version='v1',
+            provider_id='deterministic-parameter-provider',provider_version='v1')
+        task=TaskSpecification(task_id='task',goal='Enter text then complete the form',benchmark_id='fixture',benchmark_version='v1',start_state_id='empty')
+        adapter=CallablePolicyAdapter(policy_id='fixture',policy_version='v1',kind=PolicyKind.TRAINED,checkpoint_sha256='a'*64,
+            action_predictor=predict,transition_predictor=diagnose,recovery_predictor=assess)
+        eid='fixture-progress:E2:task:repeat-0:seed-42'
+        runner=EpisodeRunner(protocol=protocol,system_policy=SystemPolicy(adapter,switches_for(SystemID.E2)),
+            provider=DeterministicParameterProvider(),executor=Executor(Form(),budgets=protocol.budgets),
+            recovery_controller=RecoveryController(protocol.budgets,action_planner=CallableRecoveryActionPlanner(
+                planner_id='fixture',planner_version='v1',callback=propose)),observable_progress_continuation=True,
+            event_logs=EpisodeEventLogs(tmp_path,episode_id=eid,include_memory=False))
+        result=runner.run(task,repeat_id=0,model_seed=42)
+>       assert result.terminal_reason.value=='opaque_verifier_terminal'
+E       AssertionError: assert 'recovery_budget_exhausted' == 'opaque_verifier_terminal'
+E         
+E         - opaque_verifier_terminal
+E         + recovery_budget_exhausted
+
+tests/table2/test_development_v3.py:169: AssertionError
+=========================== short test summary info ============================
+FAILED tests/table2/test_development_v3.py::test_full_episode_continues_after_text_effect_with_negative_learned_assessment
+1 failed, 6 passed in 0.79s

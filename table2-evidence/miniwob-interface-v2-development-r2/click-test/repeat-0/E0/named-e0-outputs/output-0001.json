@@ -1,0 +1,38 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-test",
+  "observation_id": "miniwob-label-memory-development-v5:E0:miniwob.click-test:repeat-0:seed-42:obs:1",
+  "screenshot_sha256": "10f255e8fd0daac823b3a50c6c9695d4d7bb898d9a6a48571988141df625b851",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.03012, 0.336449, 0.243976, 0.378505], \"text\": \"Click Me!\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "d24d2ae0f2d553c97f51649c7c50baf22aa2e1cf5ab06ab5068aa836296af730",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": null,\n  \"value\": \"Click Me!\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Click Me!",
+    "bbox": [
+      0.03012,
+      0.336449,
+      0.243976,
+      0.378505
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "click me!",
+    "defaulted_nullable_fields": [],
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.03012,
+      0.336449,
+      0.243976,
+      0.378505
+    ],
+    "action_type_preserved": true
+  }
+}

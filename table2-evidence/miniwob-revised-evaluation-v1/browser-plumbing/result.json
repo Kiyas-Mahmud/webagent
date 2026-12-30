@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "BROWSER_ONLY_ENGINEERING_CHECK_NOT_MODEL_EVALUATION",
+  "action": "click first visible button on click-test",
+  "goal": {
+    "goal": "Click the button."
+  },
+  "before": {
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/miniwob-revised-evaluation-v1/browser-plumbing/before.png",
+    "screenshot_sha256": "42e1e6b43bc051824759cbe5fd71741d1cf77574fe48b04c4451ca1365934d5f",
+    "width": 498,
+    "height": 321,
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-test.html",
+    "title": "Click Test Task"
+  },
+  "after": {
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/miniwob-revised-evaluation-v1/browser-plumbing/after.png",
+    "screenshot_sha256": "3799d0478e70a211087b23f7a63728083db4ddc33d0535a8ec57b20999fb97b1",
+    "width": 498,
+    "height": 321,
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-test.html",
+    "title": "Click Test Task"
+  },
+  "terminal": {
+    "terminate": true
+  },
+  "outcomes": [
+    {
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

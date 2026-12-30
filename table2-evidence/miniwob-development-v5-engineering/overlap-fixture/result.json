@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "evidence_type": "SCRIPTED_BROWSER_FIXTURE",
+  "model_calls": 0,
+  "task": "click-button-sequence",
+  "reset_seed": 5528761065506371935,
+  "goal": "Click button ONE, then click button TWO.",
+  "checks": [
+    {
+      "control_id": "o1:c0",
+      "text": "ONE",
+      "source_id": "12",
+      "target_bbox": [
+        0.271084,
+        0.327103,
+        0.120482,
+        0.186916
+      ],
+      "executed_point": [
+        0.379518,
+        0.420561
+      ],
+      "browser_element_at_executed_point": "12",
+      "previous_geometric_rule": "TARGET_POINT_MATCH_COUNT:2",
+      "resolved_control_id": "o1:c0"
+    },
+    {
+      "control_id": "o1:c1",
+      "text": "TWO",
+      "source_id": "13",
+      "target_bbox": [
+        0.253012,
+        0.280374,
+        0.120482,
+        0.186916
+      ],
+      "executed_point": [
+        0.313253,
+        0.373832
+      ],
+      "browser_element_at_executed_point": "13",
+      "previous_geometric_rule": "TARGET_POINT_MATCH_COUNT:2",
+      "resolved_control_id": "o1:c1"
+    },
+    {
+      "check": "occluded_centre_rejected",
+      "control_id": "o1:c0",
+      "point": [
+        0.331325,
+        0.42056099999999996
+      ],
+      "rejection": "TARGET_POINT_NOT_BROWSER_VERIFIED:o1:c0"
+    },
+    {
+      "check": "executed",
+      "text": "ONE",
+      "control_id": "o2:c0",
+      "executed_point": [
+        0.379518,
+        0.420561
+      ],
+      "outcome": {
+        "reward": 0.0,
+        "raw_reward": 0.0,
+        "terminated": false,
+        "truncated": false
+      }
+    },
+    {
+      "check": "executed",
+      "text": "TWO",
+      "control_id": "o3:c1",
+      "executed_point": [
+        0.313253,
+        0.373832
+      ],
+      "outcome": {
+        "reward": 1.0,
+        "raw_reward": 1.0,
+        "terminated": true,
+        "truncated": false
+      }
+    }
+  ]
+}

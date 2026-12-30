@@ -1,0 +1,43 @@
+{
+  "interface": "visible-description-action-interface-v4",
+  "task_id": "miniwob.enter-password",
+  "observation_id": "miniwob-table2-label-memory-evaluation-v1:E2:miniwob.enter-password:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "307d5a80d82dfc9a48a7ee282806ecd7db334c1693b2d0bb595e79d3104e5b12",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"password\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.021084, 0.364486, 0.325301, 0.098131], \"text\": \"\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"password\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.021084, 0.607477, 0.325301, 0.098131], \"text\": \"\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.027108, 0.775701, 0.287604, 0.14486], \"text\": \"Submit\"}], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.14739465713500977, 0.2242850363254547, 0.13919571042060852, 0.044674575328826904], \"parameters\": {}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "b3ae47641b57656a4afb943584a696dd3eddce0e4d07fdbc05c3aff62429e64c",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"Submit\",\n  \"bbox\": [0.027108, 0.775701, 0.287604, 0.14486],\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Submit",
+    "bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-description-action-interface-v4",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

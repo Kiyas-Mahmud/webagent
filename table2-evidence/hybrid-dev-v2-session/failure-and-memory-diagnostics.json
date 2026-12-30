@@ -1,0 +1,139 @@
+{
+  "normal_rejections": {
+    "hybrid-normal-action-v2 is not one strict JSON object": 59,
+    "model-named target has 0 exact compatible matches; action=CLICK; target='o1:c1'": 58
+  },
+  "recovery_rejections": {
+    "model-named target has 0 exact compatible matches; action=CLICK; target='o5:c2'": 4,
+    "model-named target has 0 exact compatible matches; action=CLICK; target='o3:c2'": 2,
+    "model-named target has 0 exact compatible matches; action=CLICK; target='o1:c1'": 4
+  },
+  "memory_candidate_occurrences": {
+    "p4-review-f8a13b214b278923c63eec55": 5,
+    "p4-review-bd23fbebc574dd1b298c7004": 5,
+    "p4-review-f90a626af9fb98dc9df9e313": 5,
+    "p4-review-aca550b53b88bf16eb45bc29": 1,
+    "p4-review-53e55393d4609b058e4bc038": 1,
+    "p4-review-c3934a4c6d376df1ae4f5da1": 1
+  },
+  "memory_exclusion_occurrences": {
+    "CORRECTIVE_ARGUMENT_UNAVAILABLE": 5,
+    "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION": 7
+  },
+  "memory_queries": [
+    {
+      "candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-bd23fbebc574dd1b298c7004",
+        "p4-review-f90a626af9fb98dc9df9e313"
+      ],
+      "scores": [
+        0.7575467824935913,
+        0.7390474677085876,
+        0.7247726917266846
+      ],
+      "exclusion_reasons": {
+        "p4-review-bd23fbebc574dd1b298c7004": "CORRECTIVE_ARGUMENT_UNAVAILABLE",
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "admitted": false,
+      "context_candidate_ids": [],
+      "task": "click-tab-2"
+    },
+    {
+      "candidate_ids": [
+        "p4-review-aca550b53b88bf16eb45bc29",
+        "p4-review-53e55393d4609b058e4bc038",
+        "p4-review-c3934a4c6d376df1ae4f5da1"
+      ],
+      "scores": [
+        0.7578933835029602,
+        0.750636100769043,
+        0.7294175028800964
+      ],
+      "exclusion_reasons": {
+        "p4-review-53e55393d4609b058e4bc038": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION",
+        "p4-review-aca550b53b88bf16eb45bc29": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "admitted": false,
+      "context_candidate_ids": [],
+      "task": "click-tab-2"
+    },
+    {
+      "candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-bd23fbebc574dd1b298c7004",
+        "p4-review-f90a626af9fb98dc9df9e313"
+      ],
+      "scores": [
+        0.7443684339523315,
+        0.6960915327072144,
+        0.6868699789047241
+      ],
+      "exclusion_reasons": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "admitted": false,
+      "context_candidate_ids": [],
+      "task": "click-tab-2"
+    },
+    {
+      "candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-bd23fbebc574dd1b298c7004",
+        "p4-review-f90a626af9fb98dc9df9e313"
+      ],
+      "scores": [
+        0.7443684339523315,
+        0.6960915327072144,
+        0.6868699789047241
+      ],
+      "exclusion_reasons": {
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION"
+      },
+      "admitted": false,
+      "context_candidate_ids": [],
+      "task": "click-tab-2"
+    },
+    {
+      "candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-f90a626af9fb98dc9df9e313",
+        "p4-review-bd23fbebc574dd1b298c7004"
+      ],
+      "scores": [
+        0.7978606224060059,
+        0.7930779457092285,
+        0.7892951369285583
+      ],
+      "exclusion_reasons": {
+        "p4-review-bd23fbebc574dd1b298c7004": "CORRECTIVE_ARGUMENT_UNAVAILABLE",
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION",
+        "p4-review-f90a626af9fb98dc9df9e313": "CORRECTIVE_ARGUMENT_UNAVAILABLE"
+      },
+      "admitted": false,
+      "context_candidate_ids": [],
+      "task": "click-button-sequence"
+    },
+    {
+      "candidate_ids": [
+        "p4-review-f8a13b214b278923c63eec55",
+        "p4-review-f90a626af9fb98dc9df9e313",
+        "p4-review-bd23fbebc574dd1b298c7004"
+      ],
+      "scores": [
+        0.7978606224060059,
+        0.7930779457092285,
+        0.7892951369285583
+      ],
+      "exclusion_reasons": {
+        "p4-review-bd23fbebc574dd1b298c7004": "CORRECTIVE_ARGUMENT_UNAVAILABLE",
+        "p4-review-f8a13b214b278923c63eec55": "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION",
+        "p4-review-f90a626af9fb98dc9df9e313": "CORRECTIVE_ARGUMENT_UNAVAILABLE"
+      },
+      "admitted": false,
+      "context_candidate_ids": [],
+      "task": "click-button-sequence"
+    }
+  ]
+}

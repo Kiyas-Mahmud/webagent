@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/src/web_agent/runtime/qwen2vl_pc01.py", line 342, in _load_selected_model
+    loaded_processor = load_pinned_local_processor(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_artifacts.py", line 877, in load_pinned_local_processor
+    raise PC01ArtifactError(
+web_agent.eval.table2.pc01_artifacts.PC01ArtifactError: processor snapshot provides no embedded or snapshot-path revision evidence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_pc01_checkpoint_compatibility.py", line 60, in <module>
+    main()
+  File "/home/aiub/kiyas/webagent/scripts/run_pc01_checkpoint_compatibility.py", line 34, in main
+    output = run_pc01_checkpoint_compatibility(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 2206, in run_pc01_checkpoint_compatibility
+    model, processor, loaded_torch, config, loaded_contract = _load_selected_model(
+                                                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/runtime/qwen2vl_pc01.py", line 350, in _load_selected_model
+    raise PC01RuntimeError("cannot reconstruct the exact selected processor") from exc
+web_agent.runtime.qwen2vl_pc01.PC01RuntimeError: cannot reconstruct the exact selected processor

@@ -1,0 +1,40 @@
+{
+  "task": "enter-password",
+  "repeat_id": 1,
+  "system": "E2",
+  "summary": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "EpisodeSummary",
+    "episode_id": "miniwob-interface-v2-evaluation:E2:miniwob.enter-password:repeat-1:seed-42",
+    "protocol_id": "table2-miniwob-label-memory-v2",
+    "system_id": "E2",
+    "task_id": "miniwob.enter-password",
+    "repeat_id": 1,
+    "model_seed": 42,
+    "valid_for_primary": true,
+    "terminal_reason": "opaque_verifier_terminal",
+    "executor_steps": 2,
+    "normal_actions": 1,
+    "recovery_actions": 1,
+    "recovery_attempts": 1,
+    "failure_incidents": 1,
+    "memory_queries": 0,
+    "memory_interventions": 0,
+    "elapsed_seconds": 6.353145229000802,
+    "model_call_count": 5,
+    "reset_already_success": false,
+    "environment_failure": false,
+    "verifier_event_id": "miniwob-interface-v2-evaluation:E2:miniwob.enter-password:repeat-1:seed-42:terminal:4",
+    "verifier_token_sha256": "104c39899a497d12039a4210b25ced6a73e523191fb6db78b2d29d7428c1fd53",
+    "event_log_sha256": "bd26aee079e58e3d89f0260e71b74c38cab827f25654f54644264d1ce435db00"
+  },
+  "environment_outcomes": [
+    {
+      "reward": 0.0,
+      "raw_reward": -1.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ],
+  "success": false
+}

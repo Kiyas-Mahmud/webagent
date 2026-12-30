@@ -1,0 +1,32 @@
+{
+  "task": "enter-password",
+  "repeat_id": 2,
+  "stage_reset_seed": 14456382740121736604,
+  "browser_reset_seed": 1242256796,
+  "task_html_path": "/home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/enter-password.html",
+  "task_html_sha256": "fb9dc861a5bacbeaf60da75736b83ba98f4681f06d1bb6fc09b05f4bd7092f6e",
+  "task_specification": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "TaskSpecification",
+    "task_id": "miniwob.enter-password",
+    "goal": "Enter the password \"wkBXQ\" into both text fields and press submit.",
+    "benchmark_id": "miniwob",
+    "benchmark_version": "0.14.3",
+    "start_state_id": "seeded-reset",
+    "site": "",
+    "start_url": null,
+    "development_partition": false,
+    "destructive_actions_allowed": false,
+    "metadata": {},
+    "runtime_start_state": null
+  },
+  "overlap_audit": {
+    "schema_version": "miniwob.train-overlap.v1",
+    "task_id": "miniwob.enter-password",
+    "goal_sha256": "78fa6067f01e1e1a75343588bc246730f7499ef5c61328665402d9878b7b46c6",
+    "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+    "training_item_count": 1974,
+    "matching_source_tasks": []
+  },
+  "eligibility": "ELIGIBLE"
+}

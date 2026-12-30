@@ -1,0 +1,130 @@
+{
+  "scope": "SCRIPTED_RESOLVER_MAPPER_INTEGRATION_ONLY",
+  "model_used": false,
+  "paper_table_status": "N/R",
+  "task": "miniwob.click-test",
+  "seed": 42,
+  "stage": "complete",
+  "scripted_target_source": "visible button locator",
+  "css_viewport": {
+    "width": 332,
+    "height": 214
+  },
+  "scripted_css_bbox": {
+    "x": 6,
+    "y": 54,
+    "width": 99,
+    "height": 99
+  },
+  "mapping": {
+    "decision": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "PreActionDecision",
+      "decision_id": "scripted-click-integration",
+      "observation_id": "scripted-before",
+      "action_type": "CLICK",
+      "action_probabilities": {
+        "CLICK": 1.0,
+        "TYPE": 0.0,
+        "SELECT": 0.0,
+        "SCROLL": 0.0,
+        "NAVIGATE": 0.0,
+        "PRESS_KEY": 0.0
+      },
+      "bbox": [
+        0.018072289156626505,
+        0.2523364485981308,
+        0.29819277108433734,
+        0.46261682242990654
+      ],
+      "grounding_confidence": 1.0,
+      "confidence_before": 1.0,
+      "input_observation_ids": [
+        "scripted-before"
+      ],
+      "policy_id": "SCRIPTED_VISIBLE_BUTTON_INTEGRATION_ONLY",
+      "policy_version": "v1",
+      "parameter_hints": {},
+      "latency_ms": 0.0
+    },
+    "parameters": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ActionParameters",
+      "provider_id": "deterministic-parameter-provider",
+      "provider_version": "v1",
+      "action_type": "CLICK",
+      "values": {
+        "target_x": 0.16716867469879518,
+        "target_y": 0.4836448598130841,
+        "target_bbox": [
+          0.018072289156626505,
+          0.2523364485981308,
+          0.29819277108433734,
+          0.46261682242990654
+        ],
+        "button": "left",
+        "click_count": 1
+      },
+      "prompt_sha256": "b0d780d79d2476eff0a701829126d35c540bbfabc03a094270180dc6721532da",
+      "resolution_source": "deterministic",
+      "attempted_sources": [
+        "deterministic"
+      ],
+      "decoding_parameters": {},
+      "latency_ms": 0.25026599996635923,
+      "resolution_trace": {
+        "schema_version": "table2.runtime.v1",
+        "record_type": "ParameterResolutionTrace",
+        "provider_id": "deterministic-parameter-provider",
+        "provider_version": "v1",
+        "attempts": [
+          {
+            "schema_version": "table2.runtime.v1",
+            "record_type": "ParameterResolutionAttempt",
+            "source": "deterministic",
+            "status": "RESOLVED",
+            "latency_ms": 0.25026599996635923,
+            "reason": ""
+          }
+        ],
+        "resolved": true,
+        "resolution_source": "deterministic",
+        "latency_ms": 0.25026599996635923,
+        "trace_version": "table2.parameter-resolution-trace.v1"
+      }
+    },
+    "action": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ConcreteAction",
+      "action_id": "scripted-click-1",
+      "source_decision_id": "scripted-click-integration",
+      "action_type": "CLICK",
+      "parameters": {
+        "target_x": 0.16716867469879518,
+        "target_y": 0.4836448598130841,
+        "target_bbox": [
+          0.018072289156626505,
+          0.2523364485981308,
+          0.29819277108433734,
+          0.46261682242990654
+        ],
+        "button": "left",
+        "click_count": 1
+      },
+      "bbox": [
+        0.018072289156626505,
+        0.2523364485981308,
+        0.29819277108433734,
+        0.46261682242990654
+      ],
+      "recovery_attempt_id": null,
+      "destructive": false
+    },
+    "action_code": "viewport = page.viewport_size\nif viewport is None:\n    raise RuntimeError('active page has no viewport')\ntarget_x = viewport['width'] * 0.16716867469879518\ntarget_y = viewport['height'] * 0.4836448598130841\npage.mouse.click(target_x, target_y, button=\"left\", click_count=1)"
+  },
+  "reward": 1.0,
+  "terminated": true,
+  "truncated": false,
+  "action_error": "",
+  "status": "PASS"
+}

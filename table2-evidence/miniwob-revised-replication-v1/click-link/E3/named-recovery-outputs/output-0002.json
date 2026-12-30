@@ -1,0 +1,12 @@
+{
+  "interface": "visible-description-action-interface-v4",
+  "task_id": "miniwob.click-link",
+  "observation_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.click-link:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "5689a546d9ca7f9063a8155461f7b9b4bc0f06b9835d890bd31a67ee46171eba",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.2027728408575058, 0.02501647360622883, 0.07614056766033173, 0.04898092895746231], \"parameters\": {}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "124bd60ba4c9f930581d53bbcc025a99324cbd63794ef7d1ee1b63a6b989a8ff",
+  "raw_response": "{\"action_type\": \"CLICK\", \"target\": \"V elit placerat in ac cras volutpat quis. Consectetur. Ante sed. Tincidunt purus ac feugi\", \"bbox\": [0.2, 0.02, 0.79, 0.04], \"value\": null}",
+  "status": "REJECTED",
+  "error": "model-named target has 0 exact compatible matches"
+}

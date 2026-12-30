@@ -1,0 +1,37 @@
+..F
+=================================== FAILURES ===================================
+______________ test_complete_production_h_runner_and_audit[False] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-48/test_complete_production_h_run0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xe9585fbeb350>
+invalid_first = False
+
+    @pytest.mark.parametrize('invalid_first',[False,True])
+    def test_complete_production_h_runner_and_audit(tmp_path,monkeypatch,invalid_first):
+>       plan,rows,audit=engineering_run(tmp_path/'run',monkeypatch,invalid_first=invalid_first)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/table2/test_hybrid_runner.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/table2/test_hybrid_runner.py:128: in engineering_run
+    study.run(root)
+src/web_agent/eval/table2/miniwob_study.py:261: in run
+    action_predictor=backend.action_predictor if selected else NamedTargetRuntime(base=backend.action_predictor.__self__,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <web_agent.runtime.named_target_policy.NamedTargetRuntime object at 0xe9585e9c6fc0>
+base = <tests.table2.test_hybrid_runner.ScriptedBase object at 0xe9585fc84500>
+evidence_dir = PosixPath('/tmp/pytest-of-aiub/pytest-48/test_complete_production_h_run0/run/fixture-text/repeat-0/H0/named-e0-outputs')
+action_prompt = None, allow_json_fence = True, allow_role_target = True
+include_control_context = True
+
+    def __init__(self, *, base, evidence_dir, action_prompt=None, allow_json_fence=False, allow_role_target=False, include_control_context=False):
+>       super().__init__(model=base.model, processor=base.processor, torch=base.torch)
+                               ^^^^^^^^^^
+E       AttributeError: 'ScriptedBase' object has no attribute 'model'
+
+src/web_agent/runtime/named_target_policy.py:135: AttributeError
+=========================== short test summary info ============================
+FAILED tests/table2/test_hybrid_runner.py::test_complete_production_h_runner_and_audit[False]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 0.76s

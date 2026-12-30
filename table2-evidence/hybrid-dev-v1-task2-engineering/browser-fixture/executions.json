@@ -1,0 +1,279 @@
+[
+  {
+    "action": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ConcreteAction",
+      "action_id": "fixture:a1",
+      "source_decision_id": "miniwob-h1-normal-173bd1adfe18d9c359b73541",
+      "action_type": "TYPE",
+      "parameters": {
+        "target_x": 0.166738,
+        "target_y": 0.04875,
+        "target_bbox": [
+          0.051113,
+          0.0225,
+          0.23125,
+          0.0525
+        ],
+        "target_control_id": "o1:c0",
+        "text": " Exact  Case! "
+      },
+      "bbox": [
+        0.051113,
+        0.0225,
+        0.23125,
+        0.0525
+      ],
+      "recovery_attempt_id": null,
+      "destructive": false
+    },
+    "execution": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ExecutionResult",
+      "action_id": "fixture:a1",
+      "status": "executed",
+      "executor_step": 1,
+      "state_changed": true,
+      "environment_error": false,
+      "error_kind": null,
+      "message": "",
+      "internal_retry_count": 0,
+      "latency_ms": 0.0,
+      "evidence": null
+    },
+    "code": "viewport = page.viewport_size\nif viewport is None:\n    raise RuntimeError('active page has no viewport')\ntarget_x = viewport['width'] * 0.166738\ntarget_y = viewport['height'] * 0.04875\npage.mouse.click(target_x, target_y)\npage.keyboard.press('ControlOrMeta+A')\npage.keyboard.insert_text(\" Exact  Case! \")",
+    "observed_state": {
+      "text": " Exact  Case! ",
+      "selected": "one",
+      "checked": false,
+      "link_focused": false,
+      "scroll_y": 0,
+      "url": "http://hybrid.fixture.local/start"
+    }
+  },
+  {
+    "action": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ConcreteAction",
+      "action_id": "fixture:a2",
+      "source_decision_id": "miniwob-h1-normal-c57c01e87f2dcd3c274546ea",
+      "action_type": "SELECT",
+      "parameters": {
+        "target_x": 0.310488,
+        "target_y": 0.04875,
+        "target_bbox": [
+          0.282363,
+          0.025,
+          0.05625,
+          0.0475
+        ],
+        "target_control_id": "o2:c1",
+        "option": "two",
+        "candidate_options": [
+          "one",
+          "two"
+        ]
+      },
+      "bbox": [
+        0.282363,
+        0.025,
+        0.05625,
+        0.0475
+      ],
+      "recovery_attempt_id": null,
+      "destructive": false
+    },
+    "execution": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ExecutionResult",
+      "action_id": "fixture:a2",
+      "status": "executed",
+      "executor_step": 2,
+      "state_changed": true,
+      "environment_error": false,
+      "error_kind": null,
+      "message": "",
+      "internal_retry_count": 0,
+      "latency_ms": 0.0,
+      "evidence": null
+    },
+    "code": "viewport = page.viewport_size\nif viewport is None:\n    raise RuntimeError('active page has no viewport')\ntarget_x = viewport['width'] * 0.310488\ntarget_y = viewport['height'] * 0.04875\nselected = page.evaluate(\"\"\"([x, y, requested]) => {\n  const element = document.elementFromPoint(x, y);\n  if (!element || element.tagName !== 'SELECT') return false;\n  const requestedText = String(requested);\n  const option = Array.from(element.options).find(item =>\n    item.value === requestedText || String(item.textContent || '').trim() === requestedText\n  );\n  if (!option) return false;\n  element.value = option.value;\n  element.dispatchEvent(new Event('input', {bubbles: true}));\n  element.dispatchEvent(new Event('change', {bubbles: true}));\n  return true;\n}\"\"\", [target_x, target_y, \"two\"])\nif selected is not True:\n    raise RuntimeError('grounded SELECT control/option is unavailable')",
+    "observed_state": {
+      "text": " Exact  Case! ",
+      "selected": "two",
+      "checked": false,
+      "link_focused": false,
+      "scroll_y": 0,
+      "url": "http://hybrid.fixture.local/start"
+    }
+  },
+  {
+    "action": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ConcreteAction",
+      "action_id": "fixture:a3",
+      "source_decision_id": "miniwob-h1-normal-3ce2cf84229ca27a60cb7cd5",
+      "action_type": "CLICK",
+      "parameters": {
+        "target_x": 0.351738,
+        "target_y": 0.04375,
+        "target_bbox": [
+          0.343613,
+          0.0275,
+          0.01625,
+          0.0325
+        ],
+        "target_control_id": "o3:c2",
+        "button": "left",
+        "click_count": 1
+      },
+      "bbox": [
+        0.343613,
+        0.0275,
+        0.01625,
+        0.0325
+      ],
+      "recovery_attempt_id": null,
+      "destructive": false
+    },
+    "execution": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ExecutionResult",
+      "action_id": "fixture:a3",
+      "status": "executed",
+      "executor_step": 3,
+      "state_changed": true,
+      "environment_error": false,
+      "error_kind": null,
+      "message": "",
+      "internal_retry_count": 0,
+      "latency_ms": 0.0,
+      "evidence": null
+    },
+    "code": "viewport = page.viewport_size\nif viewport is None:\n    raise RuntimeError('active page has no viewport')\ntarget_x = viewport['width'] * 0.351738\ntarget_y = viewport['height'] * 0.04375\npage.mouse.click(target_x, target_y, button=\"left\", click_count=1)",
+    "observed_state": {
+      "text": " Exact  Case! ",
+      "selected": "two",
+      "checked": true,
+      "link_focused": false,
+      "scroll_y": 0,
+      "url": "http://hybrid.fixture.local/start"
+    }
+  },
+  {
+    "action": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ConcreteAction",
+      "action_id": "fixture:a4",
+      "source_decision_id": "miniwob-h1-normal-7d4f81bb31bdfab2abe8168d",
+      "action_type": "PRESS_KEY",
+      "parameters": {
+        "key": "TAB"
+      },
+      "bbox": null,
+      "recovery_attempt_id": null,
+      "destructive": false
+    },
+    "execution": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ExecutionResult",
+      "action_id": "fixture:a4",
+      "status": "executed",
+      "executor_step": 4,
+      "state_changed": true,
+      "environment_error": false,
+      "error_kind": null,
+      "message": "",
+      "internal_retry_count": 0,
+      "latency_ms": 0.0,
+      "evidence": null
+    },
+    "code": "page.keyboard.press(\"Tab\")",
+    "observed_state": {
+      "text": " Exact  Case! ",
+      "selected": "two",
+      "checked": true,
+      "link_focused": true,
+      "scroll_y": 0,
+      "url": "http://hybrid.fixture.local/start"
+    }
+  },
+  {
+    "action": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ConcreteAction",
+      "action_id": "fixture:a5",
+      "source_decision_id": "miniwob-h1-normal-7ecc8ea8c8169568543e4b6d",
+      "action_type": "SCROLL",
+      "parameters": {
+        "direction": "down",
+        "amount": 0.75,
+        "container": "viewport"
+      },
+      "bbox": null,
+      "recovery_attempt_id": null,
+      "destructive": false
+    },
+    "execution": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ExecutionResult",
+      "action_id": "fixture:a5",
+      "status": "executed",
+      "executor_step": 5,
+      "state_changed": true,
+      "environment_error": false,
+      "error_kind": null,
+      "message": "",
+      "internal_retry_count": 0,
+      "latency_ms": 0.0,
+      "evidence": null
+    },
+    "code": "viewport = page.viewport_size\nif viewport is None:\n    raise RuntimeError('active page has no viewport')\npage.mouse.wheel(viewport['width'] * 0.0, viewport['height'] * 0.75)",
+    "observed_state": {
+      "text": " Exact  Case! ",
+      "selected": "two",
+      "checked": true,
+      "link_focused": true,
+      "scroll_y": 300,
+      "url": "http://hybrid.fixture.local/start"
+    }
+  },
+  {
+    "action": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ConcreteAction",
+      "action_id": "fixture:a6",
+      "source_decision_id": "miniwob-h1-normal-996aabd4d57d8f14060f222d",
+      "action_type": "NAVIGATE",
+      "parameters": {
+        "url": "http://hybrid.fixture.local/finish"
+      },
+      "bbox": null,
+      "recovery_attempt_id": null,
+      "destructive": false
+    },
+    "execution": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ExecutionResult",
+      "action_id": "fixture:a6",
+      "status": "executed",
+      "executor_step": 6,
+      "state_changed": true,
+      "environment_error": false,
+      "error_kind": null,
+      "message": "",
+      "internal_retry_count": 0,
+      "latency_ms": 0.0,
+      "evidence": null
+    },
+    "code": "page.goto(\"http://hybrid.fixture.local/finish\", wait_until='domcontentloaded')",
+    "observed_state": {
+      "text": "",
+      "selected": "one",
+      "checked": false,
+      "link_focused": false,
+      "scroll_y": 0,
+      "url": "http://hybrid.fixture.local/finish"
+    }
+  }
+]

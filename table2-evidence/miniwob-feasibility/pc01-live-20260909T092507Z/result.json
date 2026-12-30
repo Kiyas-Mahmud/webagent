@@ -1,0 +1,78 @@
+{
+  "scope": "LIVE_SINGLE_ATTEMPT_FEASIBILITY_ONLY",
+  "paper_table_status": "N/R",
+  "task": "miniwob.click-test",
+  "seed": 42,
+  "model_inference_run": true,
+  "action_executed": false,
+  "stage": "parameter_resolution",
+  "prediction": {
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "decision": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "PreActionDecision",
+      "decision_id": "pc01-action-b57e69e30a8785cac13db9d2",
+      "observation_id": "miniwob-pre-0",
+      "action_type": "NAVIGATE",
+      "action_probabilities": {
+        "CLICK": 0.3128668963909149,
+        "TYPE": 0.01932998187839985,
+        "SELECT": 0.019303523004055023,
+        "SCROLL": 0.2980574071407318,
+        "NAVIGATE": 0.32979533076286316,
+        "PRESS_KEY": 0.020646892488002777
+      },
+      "bbox": [
+        0.24280430376529694,
+        0.07568381726741791,
+        0.06627242267131805,
+        0.04336997866630554
+      ],
+      "grounding_confidence": 0.32979533076286316,
+      "confidence_before": 0.19090388715267181,
+      "input_observation_ids": [
+        "miniwob-pre-0"
+      ],
+      "policy_id": "validation-selected-web-agent",
+      "policy_version": "v1",
+      "parameter_hints": {},
+      "latency_ms": 1156.7073090000122
+    },
+    "status": "REJECTED",
+    "reason": "both registered parameter-provider stages rejected; no repair allowed",
+    "resolution_trace": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "ParameterResolutionTrace",
+      "provider_id": "deterministic_then_frozen_base_fallback",
+      "provider_version": "v1",
+      "attempts": [
+        {
+          "schema_version": "table2.runtime.v1",
+          "record_type": "ParameterResolutionAttempt",
+          "source": "deterministic",
+          "status": "REJECTED",
+          "latency_ms": 0.0970910000432923,
+          "reason": "NAVIGATE requires a URL hint"
+        },
+        {
+          "schema_version": "table2.runtime.v1",
+          "record_type": "ParameterResolutionAttempt",
+          "source": "frozen_base_fallback",
+          "status": "REJECTED",
+          "latency_ms": 275.5719049999925,
+          "reason": "frozen base rejected parameter resolution"
+        }
+      ],
+      "resolved": false,
+      "resolution_source": null,
+      "latency_ms": 275.73328500000116,
+      "trace_version": "table2.parameter-resolution-trace.v1"
+    }
+  },
+  "attempted_steps": 1,
+  "status": "ACTION_REJECTED",
+  "rejected_steps": 1,
+  "reward": null,
+  "termination_observed": false,
+  "screenshot_unchanged_after_rejection": false
+}

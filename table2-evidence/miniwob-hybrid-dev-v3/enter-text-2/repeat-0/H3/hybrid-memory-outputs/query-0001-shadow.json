@@ -1,0 +1,37 @@
+{
+  "schema": "hybrid-advisory-memory-v1",
+  "system": "H3",
+  "query": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "MemoryQuery",
+    "query_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1:memory-query:1",
+    "task_id": "miniwob.enter-text-2",
+    "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1",
+    "post_failure_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:obs:3",
+    "failed_action_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:normal-action:1",
+    "diagnosis": "PERCEPTION_ERROR",
+    "duplicate_cluster_ids": [
+      "miniwob-eval-3a117621b59ec6fb4294ea47f4c1ec23841c41adbad327ef9967da20bb2f94cb"
+    ],
+    "post_failure_observation_sha256": "12e30249e015055c95bfe421fe9b2f3bd8f0019adc9744c6895f46b071da548f",
+    "post_action_input_sha256": "af4e14b28fab7d850f3e3b40f139792de729dbf2542600b479c0505278d32def",
+    "processor_contract_sha256": "b3c9f629a3c4ce6ab7bb71b27c7e0b560e3e21c51a19d1235fd4a507ba437797",
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+  },
+  "embedding_request_sha256": "d3f2cce73b3dca97c650eca102d11817c020161111eee1ac111ec1fb3fbcd3f5",
+  "shadow_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RecoveryDecision",
+    "decision_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1:shadow:b80769125e30",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1",
+    "strategy": "BACKTRACK",
+    "trigger_sources": [
+      "policy"
+    ],
+    "diagnosis": "PERCEPTION_ERROR",
+    "planned_action": null,
+    "memory_experiences": []
+  },
+  "shadow_sha256": "7ea9c58aa5dfafd77f38e2d7865ef425eefbc218cbce76bf9793876d24803684"
+}

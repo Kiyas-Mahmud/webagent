@@ -1,0 +1,15 @@
+{
+  "task": "click-button-sequence",
+  "system": "E3",
+  "error": "recovery decision ID was reused with different canonical content",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/aiub/kiyas/table2-evidence/miniwob-feasibility/miniwob_campaign.py\", line 105, in <module>\n    try:r={'task':task_name,'system':system.value,'summary':runner.run(task,repeat_id=0,model_seed=42).to_dict()}\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/runtime/episode.py\", line 783, in run\n    terminal_reason, current, signal = self._run_recovery_incident(\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/runtime/episode.py\", line 1093, in _run_recovery_incident\n    contracts.register_recovery_decision(final_decision)\n  File \"/home/aiub/kiyas/webagent/src/web_agent/runtime/episode.py\", line 130, in register_recovery_decision\n    raise ValueError(\nValueError: recovery decision ID was reused with different canonical content\n",
+  "environment_outcomes": [
+    {
+      "reward": 0.0,
+      "terminated": false,
+      "truncated": false
+    }
+  ],
+  "success": false,
+  "evidence_basis": "training-label-memory; revised MiniWoB protocol"
+}

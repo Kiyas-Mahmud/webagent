@@ -1,0 +1,51 @@
+{
+  "created_utc": "2026-09-13T09:36:29.433124+00:00",
+  "profile": "miniwob-hybrid-dev-v3",
+  "revision_complete": true,
+  "implementation_and_evidence_audit": "PASS",
+  "engineering_tests_passed": 456,
+  "live_development_episodes": 24,
+  "infrastructure_failures": 0,
+  "live_executed_recovery_actions": 10,
+  "live_post_recovery_assessments": 10,
+  "memory_queries": 5,
+  "memory_abstentions": 5,
+  "memory_generation_exposures": 0,
+  "memory_writes": 0,
+  "stored_embeddings_regenerated": 0,
+  "full_memory_context_live_path_verified": false,
+  "model_chosen_preparation_effects": 0,
+  "completion_by_system": {
+    "H0": {
+      "completed": 2,
+      "eligible": 6
+    },
+    "H1": {
+      "completed": 2,
+      "eligible": 6
+    },
+    "H2": {
+      "completed": 2,
+      "eligible": 6
+    },
+    "H3": {
+      "completed": 2,
+      "eligible": 6
+    }
+  },
+  "normal_proposals": 35,
+  "normal_proposals_executed": 35,
+  "normal_proposals_all_click": true,
+  "retraining_performed": false,
+  "decoding_changed": false,
+  "another_final_evaluation_started": false,
+  "new_final_evaluation_protocol_frozen": false,
+  "stronger_agent_or_memory_improvement_claim_ready": false,
+  "positive_performance_required_for_engineering_pass": false,
+  "remaining_limitations": [
+    "No model-chosen TYPE or useful preparation effect in this development run.",
+    "All five memory queries correctly abstained under unchanged strict policy; no memory exposure or benefit demonstrated.",
+    "No new final protocol or matched external-reference comparison is frozen for this revision."
+  ],
+  "readiness_interpretation": "The authorized implementation/development revision is complete and auditable. Its null completion result is reportable; it does not establish the proposed stronger-agent claim."
+}

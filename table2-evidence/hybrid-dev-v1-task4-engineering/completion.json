@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "task": 4,
+  "next_task": 5,
+  "focused_tests_passed": 93,
+  "new_adapter_tests": 19,
+  "frozen_memory_count": 1974,
+  "dimension": 768,
+  "threshold": 0.7371385097503662,
+  "accepted_saved_vector_replay_dispatches": 3,
+  "actual_model_inferences": 0,
+  "new_embeddings": 0,
+  "memory_writes": 0,
+  "live_evaluation_episodes": 0,
+  "final_evaluation_ready": false,
+  "full_h_runner_wiring_pending": true,
+  "memory_files_reverified_unchanged": 8,
+  "pytest_command": ".venv/bin/python -m pytest -q tests/table2/test_hybrid_memory.py tests/table2/test_label_memory_runtime.py tests/table2/test_label_experience_context.py tests/table2/test_causal_recovery_planner.py tests/table2/test_recovery_memory_transition_contract.py tests/table2/test_hybrid_agent.py tests/table2/test_hybrid_continuation.py",
+  "replay_command": "PYTHONPATH=src:. .venv/bin/python scripts/check_hybrid_memory.py /home/aiub/kiyas/table2-evidence/hybrid-dev-v1-task4-engineering/frozen-replay-final"
+}

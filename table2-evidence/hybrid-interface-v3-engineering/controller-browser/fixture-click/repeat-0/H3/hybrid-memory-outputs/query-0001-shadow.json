@@ -1,0 +1,37 @@
+{
+  "schema": "hybrid-advisory-memory-v1",
+  "system": "H3",
+  "query": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "MemoryQuery",
+    "query_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1:memory-query:1",
+    "task_id": "miniwob.fixture-click",
+    "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1",
+    "post_failure_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:2",
+    "failed_action_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:normal-action:1",
+    "diagnosis": "LOOP_DETECTED",
+    "duplicate_cluster_ids": [
+      "miniwob-eval-5a2d6f4d7768c6609a55501793c921a7ae922f8769104c59619594364e9bbf7f"
+    ],
+    "post_failure_observation_sha256": "db5d39112bdfdd452572a8df486b0f21f96e7952c264eb6afac7901cf75aa2d8",
+    "post_action_input_sha256": "44bdd85b5b9cd3136af96444adb17b2315332f0cb7d451e9f5466e78198f2bbc",
+    "processor_contract_sha256": "b3c9f629a3c4ce6ab7bb71b27c7e0b560e3e21c51a19d1235fd4a507ba437797",
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+  },
+  "embedding_request_sha256": "e1e705f1f4db32fdaab227c58a29a19c98bf50298d87328fde59746912860df8",
+  "shadow_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RecoveryDecision",
+    "decision_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1:shadow:1b1828f40586",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1",
+    "strategy": "REPLAN",
+    "trigger_sources": [
+      "policy"
+    ],
+    "diagnosis": "LOOP_DETECTED",
+    "planned_action": null,
+    "memory_experiences": []
+  },
+  "shadow_sha256": "c14ef1d4b9cae2eb8849aa25167f9906afe5a090c93659ce1551ee97001511fc"
+}

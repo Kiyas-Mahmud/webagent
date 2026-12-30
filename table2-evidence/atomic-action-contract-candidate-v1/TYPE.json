@@ -1,0 +1,56 @@
+{
+  "case": "TYPE",
+  "raw_response": "{\n  \"operation\": \"CLICK\",\n  \"control\": \"o3:c1\",\n  \"argument\": null\n}",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 26,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "translated": {
+    "action_type": "CLICK",
+    "target": "o3:c1",
+    "value": null,
+    "bbox": null
+  },
+  "proposal": {
+    "target": "o3:c1",
+    "bbox": [
+      0.03012,
+      0.425234,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "status": "PARAMETERS_VALID",
+  "parameters": {
+    "target_x": 0.173922,
+    "target_y": 0.497664,
+    "target_bbox": [
+      0.03012,
+      0.425234,
+      0.287604,
+      0.14486
+    ],
+    "target_control_id": "o3:c1",
+    "button": "left",
+    "click_count": 1,
+    "target_stable_identity": {
+      "schema_version": "miniwob-stable-target-v1",
+      "task_id": "miniwob.enter-text-2",
+      "goal_sha256": "7bd7dd036ff14d4ead45565ee0d9bb5d184b26ed173538f0b46b6bd936cb8dc2",
+      "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:3",
+      "control_id": "o3:c1",
+      "source_id": "15",
+      "semantic_sha256": "b6cdcec7f8a0aaac72a73a402872b43e2cd74d16844c82f3077d78145693a2ba"
+    }
+  }
+}

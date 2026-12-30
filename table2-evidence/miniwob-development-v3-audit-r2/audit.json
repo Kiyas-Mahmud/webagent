@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "task": "click-button",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "enter-text",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-test",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-button-sequence",
+      "repeat_id": 0,
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "executed_normal": 2,
+    "executed_recovery": 6,
+    "post_recovery_assessments": 6,
+    "observable_effects": 0,
+    "observable_continuations": 0,
+    "memory_generation_exposures": 5,
+    "memory_context_exclusions": 10,
+    "memory_abstentions": 0,
+    "memory_queries": 5
+  },
+  "live_path_verified": true,
+  "failure_stages": {
+    "parameter_resolution": 4
+  },
+  "system_diagnostics": {
+    "E0": {
+      "executed_normal": 2,
+      "executed_recovery": 0
+    },
+    "E1": {
+      "executed_normal": 0,
+      "executed_recovery": 0
+    },
+    "E2": {
+      "executed_normal": 0,
+      "executed_recovery": 3,
+      "observable_continuations": 0,
+      "parameter_resolution": 2
+    },
+    "E3": {
+      "executed_normal": 0,
+      "executed_recovery": 3,
+      "memory_generation_exposures": 5,
+      "observable_continuations": 0,
+      "parameter_resolution": 2
+    }
+  },
+  "memory_candidate_frequency": {
+    "p4-review-758fde3d07a87d2cad810a36": 5
+  },
+  "source_and_assets_verified": true,
+  "context_audit_count": 10,
+  "claim": "Exposure and execution integrity are distinct from improvement.",
+  "audit_revision": {
+    "reason": "Restore hash-verified raw control state before capability replay; no episode reruns.",
+    "producing_plan_sha256": "9e208821eef997534c933a3a9cec773bc898e0352c07eca4ec761e99f041dcfc",
+    "auditor_sources": {
+      "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/miniwob_reporting.py": "d226c88129c199cb83d60147525e06619c16e58b8cec21d08e84fc898c55ea8b",
+      "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/miniwob_study.py": "92d158dd04d4cea78826995e651e29a7779b8cc7dd5a9d27142cdcdb0d9ba7b7"
+    }
+  }
+}

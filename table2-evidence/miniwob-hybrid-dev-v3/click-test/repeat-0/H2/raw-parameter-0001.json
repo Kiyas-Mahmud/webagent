@@ -1,0 +1,20 @@
+{
+  "task_id": "miniwob.click-test",
+  "observation_id": "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42:obs:1",
+  "screenshot_sha256": "10f255e8fd0daac823b3a50c6c9695d4d7bb898d9a6a48571988141df625b851",
+  "prompt_sha256": "7e01eb7727bb3d448457b994944241c4585fb86d596b1d0c801a3be1bae22eeb",
+  "input_suffix": "\nhybrid_action_context: {\"causal_history\": [], \"current_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.03012, 0.336449, 0.243976, 0.378505], \"text\": \"Click Me!\", \"value\": null, \"value_present\": false}], \"proposal_feedback\": null, \"schema\": \"hybrid-semantic-action-v3\", \"title\": \"Click Test Task\", \"trained_advice\": {\"action_class_confidence\": 0.3298793435096741, \"action_probabilities\": {\"CLICK\": 0.31297123432159424, \"NAVIGATE\": 0.3298793435096741, \"PRESS_KEY\": 0.02056949958205223, \"SCROLL\": 0.2980726659297943, \"SELECT\": 0.019242295995354652, \"TYPE\": 0.01926499605178833}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.24889793992042542, 0.08929305523633957, 0.06456810235977173, 0.04225844889879227], \"confidence_before\": 0.19069455564022064}, \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-test.html\"}",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c0\",\n  \"bbox\": [0.24889793992042542, 0.08929305523633957, 0.06456810235977173, 0.04225844889879227],\n  \"value\": null\n}\n```",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 119,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  }
+}

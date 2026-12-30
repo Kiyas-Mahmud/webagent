@@ -1,0 +1,37 @@
+......................F................................................. [ 43%]
+........................................................................ [ 87%]
+.....................                                                    [100%]
+=================================== FAILURES ===================================
+_____ test_recovery_semantics_match_before_memory_and_keep_missing_content _____
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-1/test_recovery_semantics_match_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf202dd0bbd40>
+
+    def test_recovery_semantics_match_before_memory_and_keep_missing_content(tmp_path,monkeypatch):
+        root=tmp_path/'run';_,_,audit=engineering_run(root,monkeypatch,interface_version=2)
+        assert audit['status']=='PASS'
+        for h2 in root.glob('*/repeat-0/H2/named-recovery-outputs/*.json'):
+            h3=h2.parent.parent.parent/'H3/named-recovery-outputs'/h2.name
+            contexts=[]
+            for p in (h2,h3):
+                r=json.loads(p.read_text())
+                context=json.loads(r['input_suffix'].split('\nnext_action_request: ')[0].split(': ',1)[1])
+                for e in context.get('retrieved_training_examples',[]):
+>                   assert e['recovery_action_value'] is None and e['reflection_text'] is None
+                                                                  ^^^^^^^^^^^^^^^^^^^^
+E                   KeyError: 'reflection_text'
+
+tests/table2/test_hybrid_interface_v2.py:151: KeyError
+----------------------------- Captured stdout call -----------------------------
+{"completed": 1, "task": "fixture-text", "repeat": 0, "system": "H0", "success": true, "error": null}
+{"completed": 2, "task": "fixture-text", "repeat": 0, "system": "H1", "success": true, "error": null}
+{"completed": 3, "task": "fixture-text", "repeat": 0, "system": "H2", "success": true, "error": null}
+{"completed": 4, "task": "fixture-text", "repeat": 0, "system": "H3", "success": true, "error": null}
+{"completed": 5, "task": "fixture-click", "repeat": 0, "system": "H0", "success": true, "error": null}
+{"completed": 6, "task": "fixture-click", "repeat": 0, "system": "H1", "success": true, "error": null}
+{"completed": 7, "task": "fixture-click", "repeat": 0, "system": "H2", "success": true, "error": null}
+{"completed": 8, "task": "fixture-click", "repeat": 0, "system": "H3", "success": true, "error": null}
+{"audit": "PASS", "live_path_verified": false, "systems": [{"system": "H0", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 8, "elapsed_seconds": 0.34106934500050556, "executed_normal": 8, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H1", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 16, "elapsed_seconds": 0.41182888299954357, "executed_normal": 8, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H2", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 4, "recovery_attempts": 4, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 20, "elapsed_seconds": 0.697594270000991, "executed_normal": 4, "executed_recovery": 4, "memory_generation_exposures": 0}, {"system": "H3", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 4, "recovery_attempts": 4, "memory_queries": 4, "memory_interventions": 4, "model_call_count": 24, "elapsed_seconds": 1.0568260830004874, "executed_normal": 4, "executed_recovery": 4, "memory_generation_exposures": 4}], "errors": []}
+=========================== short test summary info ============================
+FAILED tests/table2/test_hybrid_interface_v2.py::test_recovery_semantics_match_before_memory_and_keep_missing_content
+1 failed, 164 passed in 45.49s

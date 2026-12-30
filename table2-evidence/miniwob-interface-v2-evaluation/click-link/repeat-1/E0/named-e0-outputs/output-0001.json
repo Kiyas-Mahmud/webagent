@@ -1,0 +1,43 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-link",
+  "observation_id": "miniwob-interface-v2-evaluation:E0:miniwob.click-link:repeat-1:seed-42:obs:1",
+  "screenshot_sha256": "b6273d55ebedacc0f9e78b1668abf68eb8bb492b15fd0c90b0ff3fa86688ff30",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.006024, 0.294393, 0.06363, 0.051402], \"text\": \"vitae\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.195218, 0.345794, 0.160721, 0.051402], \"text\": \"scelerisque.\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.362669, 0.345794, 0.108857, 0.051402], \"text\": \"Aliquam\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c3\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.006024, 0.397196, 0.056947, 0.051402], \"text\": \"orci.\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c4\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.191924, 0.397196, 0.033509, 0.051402], \"text\": \"eu\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c5\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.23381, 0.397196, 0.087067, 0.051402], \"text\": \"lacus,.\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "54a8f59891bb19c743a2b7367ed51ca8605fd12dd93fd133957407fbf796687e",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": [0.191924, 0.397196, 0.087067, 0.051402],\n  \"value\": \"eu\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "eu",
+    "bbox": [
+      0.191924,
+      0.397196,
+      0.033509,
+      0.051402
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "eu",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.191924,
+      0.397196,
+      0.087067,
+      0.051402
+    ],
+    "resolved_bbox": [
+      0.191924,
+      0.397196,
+      0.033509,
+      0.051402
+    ],
+    "action_type_preserved": true
+  }
+}

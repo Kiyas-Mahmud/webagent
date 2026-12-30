@@ -1,0 +1,31 @@
+{
+  "case": "PRESS_KEY",
+  "raw_response": "```json\n{\n  \"operation\": \"NAVIGATE\",\n  \"control\": \"o4:c2\",\n  \"argument\": \"two\"\n}\n```",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 33,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "translated": {
+    "action_type": "NAVIGATE",
+    "target": "o4:c2",
+    "value": "two",
+    "bbox": null
+  },
+  "proposal": {
+    "target": "o4:c2",
+    "bbox": null,
+    "value": "two",
+    "action_type": "NAVIGATE"
+  },
+  "status": "REJECTED",
+  "error_type": "ParameterResolutionError",
+  "error": "NAVIGATE scheme is not permitted: ''"
+}

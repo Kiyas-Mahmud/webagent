@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "task": "click-link",
+      "matched_resets": true,
+      "matched_selected_initial_policy": true,
+      "outcome_logs_consistent": true
+    },
+    {
+      "task": "click-option",
+      "matched_resets": true,
+      "matched_selected_initial_policy": true,
+      "outcome_logs_consistent": true
+    },
+    {
+      "task": "click-checkboxes",
+      "matched_resets": true,
+      "matched_selected_initial_policy": true,
+      "outcome_logs_consistent": true
+    },
+    {
+      "task": "enter-password",
+      "matched_resets": true,
+      "matched_selected_initial_policy": true,
+      "outcome_logs_consistent": true
+    },
+    {
+      "task": "login-user",
+      "matched_resets": true,
+      "matched_selected_initial_policy": true,
+      "outcome_logs_consistent": true
+    },
+    {
+      "task": "focus-text",
+      "matched_resets": true,
+      "matched_selected_initial_policy": true,
+      "outcome_logs_consistent": true
+    }
+  ],
+  "runtime_errors": [],
+  "totals": {
+    "executed_normal_actions": 0,
+    "executed_recovery_actions": 6,
+    "memory_queries": 12,
+    "memory_interventions": 12,
+    "post_recovery_assessments": 6
+  },
+  "limitations": [],
+  "store_manifest_sha256": "4b577b79e2f8e04424572aa25223a81fa15a8f1f3cb483ef181dda982aa072d6",
+  "scope": "REVISED_MINIWOB_TRAIN_LABEL_MEMORY_EVALUATION",
+  "causal_validation": "Runtime canonical foreign-key validation plus replayed logged action/observation bindings; page text redacted in event logs; no claim of raw tensor regeneration from redacted logs"
+}

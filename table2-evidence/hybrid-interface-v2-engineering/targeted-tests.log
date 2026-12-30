@@ -1,0 +1,18 @@
+.F...................................................................    [100%]
+=================================== FAILURES ===================================
+____________ test_repeated_same_observation_ignores_only_provenance ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-0/test_repeated_same_observation0')
+
+    def test_repeated_same_observation_ignores_only_provenance(tmp_path):
+        a,seen=actor(tmp_path,'H2');o=observation(oid='campaign:H2:obs:1')
+        for _ in range(2):a.predict_action(task(o),o,rng=random.Random(42))
+        assert seen[0]['suffix']==seen[1]['suffix']
+        receipts=[json.loads(p.read_text()) for p in sorted(a.evidence_dir.glob('*.json'))]
+>       assert receipts[0]['trained_advice']['source_decision_sha256']!=receipts[1]['trained_advice']['source_decision_sha256']
+E       AssertionError: assert 'ec900244584d16ed966237a27ab4db3d1a1cb68c38edc02c259777bdf4d9d939' != 'ec900244584d16ed966237a27ab4db3d1a1cb68c38edc02c259777bdf4d9d939'
+
+tests/table2/test_hybrid_interface_v2.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/table2/test_hybrid_interface_v2.py::test_repeated_same_observation_ignores_only_provenance
+1 failed, 68 passed in 24.97s

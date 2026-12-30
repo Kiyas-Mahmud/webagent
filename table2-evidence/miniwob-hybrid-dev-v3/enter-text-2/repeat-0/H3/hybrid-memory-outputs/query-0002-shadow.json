@@ -1,0 +1,37 @@
+{
+  "schema": "hybrid-advisory-memory-v1",
+  "system": "H3",
+  "query": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "MemoryQuery",
+    "query_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1:memory-query:2",
+    "task_id": "miniwob.enter-text-2",
+    "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1",
+    "post_failure_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:obs:5",
+    "failed_action_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1:attempt:1:action:1",
+    "diagnosis": "PERCEPTION_ERROR",
+    "duplicate_cluster_ids": [
+      "miniwob-eval-3a117621b59ec6fb4294ea47f4c1ec23841c41adbad327ef9967da20bb2f94cb"
+    ],
+    "post_failure_observation_sha256": "4a8b2d8945435a9f7def3af2ef57c9221ca063fd84de1d5e26de6be281202043",
+    "post_action_input_sha256": "81350b43971baa7cdd26ceeb08d6317d75a5b3763fd0781f975d04d97c37c945",
+    "processor_contract_sha256": "b3c9f629a3c4ce6ab7bb71b27c7e0b560e3e21c51a19d1235fd4a507ba437797",
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+  },
+  "embedding_request_sha256": "fd201a01c02574347800f033058afddd829d3247d075eac6397e75af2868ab3b",
+  "shadow_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RecoveryDecision",
+    "decision_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1:shadow:b80769125e30",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.enter-text-2:repeat-0:seed-42:incident:1",
+    "strategy": "BACKTRACK",
+    "trigger_sources": [
+      "policy"
+    ],
+    "diagnosis": "PERCEPTION_ERROR",
+    "planned_action": null,
+    "memory_experiences": []
+  },
+  "shadow_sha256": "7ea9c58aa5dfafd77f38e2d7865ef425eefbc218cbce76bf9793876d24803684"
+}

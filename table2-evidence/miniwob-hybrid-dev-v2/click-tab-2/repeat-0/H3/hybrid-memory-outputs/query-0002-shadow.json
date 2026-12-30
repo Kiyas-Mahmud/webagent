@@ -1,0 +1,37 @@
+{
+  "schema": "hybrid-advisory-memory-v1",
+  "system": "H3",
+  "query": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "MemoryQuery",
+    "query_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:1:memory-query:2",
+    "task_id": "miniwob.click-tab-2",
+    "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:1",
+    "post_failure_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:obs:5",
+    "failed_action_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:1:attempt:1:action:1",
+    "diagnosis": "PERCEPTION_ERROR",
+    "duplicate_cluster_ids": [
+      "miniwob-eval-fbf90e844fab5995a98c1dcd18fe4887f12cc35253b7aac25c18eec66564272f"
+    ],
+    "post_failure_observation_sha256": "a8a3a4ecd6833487bd904129bc9ad315d06afbf0fcfa92c6c00bdd5936248059",
+    "post_action_input_sha256": "978c00472e4c25392e8677bfd3cd21b04b727721bf978dfc9157510cbffd9893",
+    "processor_contract_sha256": "b3c9f629a3c4ce6ab7bb71b27c7e0b560e3e21c51a19d1235fd4a507ba437797",
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+  },
+  "embedding_request_sha256": "5c0a61296f2e6491d550af0b6dbae0c1891e5c86fef7b474d7724da7df035f47",
+  "shadow_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RecoveryDecision",
+    "decision_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:1:shadow:cf96f99c49af",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:1",
+    "strategy": "REPLAN",
+    "trigger_sources": [
+      "policy"
+    ],
+    "diagnosis": "PERCEPTION_ERROR",
+    "planned_action": null,
+    "memory_experiences": []
+  },
+  "shadow_sha256": "552fb55a7c319496c96c0d69717042f1a554459e9a0ef8d8530f66cf5d442195"
+}

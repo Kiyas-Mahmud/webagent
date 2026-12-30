@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "evidence_type": "SCRIPTED_BROWSER_FIXTURE",
+  "model_calls": 0,
+  "checks": [
+    {
+      "schema": "observable-control-effect-v1",
+      "task_id": "fixture",
+      "action_id": "fixture-action:1",
+      "pre_observation_id": "fixture:obs:1",
+      "post_observation_id": "fixture:obs:2",
+      "observed_effect": false,
+      "effect_kind": null,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "reason": "NO_VERIFIABLE_CONTROL_EFFECT",
+      "novel_effect": false
+    },
+    {
+      "schema": "observable-control-effect-v1",
+      "task_id": "fixture",
+      "action_id": "fixture-action:3",
+      "pre_observation_id": "fixture:obs:3",
+      "post_observation_id": "fixture:obs:4",
+      "observed_effect": true,
+      "effect_kind": "TYPE_VALUE",
+      "before_state_sha256": "29a800359ba864bff61c749debb787594e32c1429284a585bbdf0296a66c5880",
+      "after_state_sha256": "c63011383a7c8641cb5ae2a21e04c418f71b94f8e051857a0106f8eb07fb705f",
+      "reason": "OBSERVED_ACTION_EFFECT",
+      "novel_effect": true
+    },
+    {
+      "schema": "observable-control-effect-v1",
+      "task_id": "fixture",
+      "action_id": "fixture-action:5",
+      "pre_observation_id": "fixture:obs:5",
+      "post_observation_id": "fixture:obs:6",
+      "observed_effect": false,
+      "effect_kind": null,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "reason": "NO_VERIFIABLE_CONTROL_EFFECT",
+      "novel_effect": false
+    },
+    {
+      "schema": "observable-control-effect-v1",
+      "task_id": "fixture",
+      "action_id": "fixture-action:7",
+      "pre_observation_id": "fixture:obs:7",
+      "post_observation_id": "fixture:obs:8",
+      "observed_effect": true,
+      "effect_kind": "SELECT_SELECTED",
+      "before_state_sha256": "774199c22f5195a7e9a6cc66002094cffcd4fbdc5afdbcb228963bf2781b9e21",
+      "after_state_sha256": "1bb2f0ff79cc1c030413d98c60cac41728d6a345dc5ce0cab83b379f89efc85c",
+      "reason": "OBSERVED_ACTION_EFFECT",
+      "novel_effect": true
+    },
+    {
+      "schema": "observable-control-effect-v1",
+      "task_id": "fixture",
+      "action_id": "fixture-action:9",
+      "pre_observation_id": "fixture:obs:9",
+      "post_observation_id": "fixture:obs:10",
+      "observed_effect": true,
+      "effect_kind": "CLICK_CHECKED",
+      "before_state_sha256": "72ebaa67901cbc91be8785478ca1dfbf64ceba58885e2bc54220586c024bad21",
+      "after_state_sha256": "80a1423e40dd9b5d4cc25ea3f30d31e8dc4c59255626cec95cc668ba5a50f510",
+      "reason": "OBSERVED_ACTION_EFFECT",
+      "novel_effect": true
+    },
+    {
+      "schema": "observable-control-effect-v1",
+      "task_id": "fixture",
+      "action_id": "fixture-action:11",
+      "pre_observation_id": "fixture:obs:11",
+      "post_observation_id": "fixture:obs:12",
+      "observed_effect": true,
+      "effect_kind": "CLICK_CHECKED",
+      "before_state_sha256": "80a1423e40dd9b5d4cc25ea3f30d31e8dc4c59255626cec95cc668ba5a50f510",
+      "after_state_sha256": "72ebaa67901cbc91be8785478ca1dfbf64ceba58885e2bc54220586c024bad21",
+      "reason": "OBSERVED_ACTION_EFFECT",
+      "novel_effect": false
+    }
+  ]
+}

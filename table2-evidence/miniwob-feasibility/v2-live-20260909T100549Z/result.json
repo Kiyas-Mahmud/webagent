@@ -1,0 +1,81 @@
+{
+  "scope": "LIVE_EPISODE_RUNNER_DIAGNOSTIC_WITH_FROZEN_BASE_PLANNER",
+  "paper_table_status": "N/R",
+  "reset_seed": 3494711259836871833,
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "TaskSpecification",
+    "task_id": "miniwob.click-button",
+    "goal": "Click on the \"next\" button.",
+    "benchmark_id": "miniwob-development",
+    "benchmark_version": "0.14.3",
+    "start_state_id": "seeded-reset",
+    "site": "",
+    "start_url": null,
+    "development_partition": true,
+    "destructive_actions_allowed": false,
+    "metadata": {},
+    "runtime_start_state": null
+  },
+  "missing": "no E3 memory or registered campaign assurance",
+  "results": [
+    {
+      "system": "E1",
+      "summary": {
+        "schema_version": "table2.runtime.v1",
+        "record_type": "EpisodeSummary",
+        "episode_id": "matched-recovery-20260909T094759Z:E1:miniwob.click-button:repeat-0:seed-42",
+        "protocol_id": "miniwob-recovery-diagnostic",
+        "system_id": "E1",
+        "task_id": "miniwob.click-button",
+        "repeat_id": 0,
+        "model_seed": 42,
+        "valid_for_primary": true,
+        "terminal_reason": "loop",
+        "executor_steps": 3,
+        "normal_actions": 3,
+        "recovery_actions": 0,
+        "recovery_attempts": 0,
+        "failure_incidents": 0,
+        "memory_queries": 0,
+        "memory_interventions": 0,
+        "elapsed_seconds": 4.123208362999776,
+        "model_call_count": 6,
+        "reset_already_success": false,
+        "environment_failure": false,
+        "verifier_event_id": null,
+        "verifier_token_sha256": null,
+        "event_log_sha256": "5029b9feb24fb7cb1b84be91e8e6db6436a24096b17b6f8ff2552c7428937b7f"
+      }
+    },
+    {
+      "system": "E2",
+      "summary": {
+        "schema_version": "table2.runtime.v1",
+        "record_type": "EpisodeSummary",
+        "episode_id": "matched-recovery-20260909T094759Z:E2:miniwob.click-button:repeat-0:seed-42",
+        "protocol_id": "miniwob-recovery-diagnostic",
+        "system_id": "E2",
+        "task_id": "miniwob.click-button",
+        "repeat_id": 0,
+        "model_seed": 42,
+        "valid_for_primary": true,
+        "terminal_reason": "recovery_budget_exhausted",
+        "executor_steps": 1,
+        "normal_actions": 1,
+        "recovery_actions": 0,
+        "recovery_attempts": 2,
+        "failure_incidents": 1,
+        "memory_queries": 0,
+        "memory_interventions": 0,
+        "elapsed_seconds": 4.090388646000065,
+        "model_call_count": 5,
+        "reset_already_success": false,
+        "environment_failure": false,
+        "verifier_event_id": null,
+        "verifier_token_sha256": null,
+        "event_log_sha256": "daabef8393b82d781d814818a03fa9917cf463b530daecbe539cc42e9834ab2a"
+      }
+    }
+  ]
+}

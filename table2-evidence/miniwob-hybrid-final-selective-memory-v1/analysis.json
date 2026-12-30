@@ -1,0 +1,238 @@
+{
+  "all_included_episodes_present": true,
+  "valid_paired_blocks": [
+    [
+      "click-link",
+      0
+    ],
+    [
+      "click-link",
+      1
+    ],
+    [
+      "click-link",
+      2
+    ],
+    [
+      "click-link",
+      3
+    ],
+    [
+      "click-link",
+      4
+    ],
+    [
+      "click-option",
+      0
+    ],
+    [
+      "click-option",
+      1
+    ],
+    [
+      "click-option",
+      2
+    ],
+    [
+      "click-option",
+      3
+    ],
+    [
+      "click-option",
+      4
+    ],
+    [
+      "click-checkboxes",
+      0
+    ],
+    [
+      "click-checkboxes",
+      1
+    ],
+    [
+      "click-checkboxes",
+      2
+    ],
+    [
+      "click-checkboxes",
+      3
+    ],
+    [
+      "click-checkboxes",
+      4
+    ],
+    [
+      "enter-password",
+      0
+    ],
+    [
+      "enter-password",
+      1
+    ],
+    [
+      "enter-password",
+      2
+    ],
+    [
+      "enter-password",
+      3
+    ],
+    [
+      "enter-password",
+      4
+    ],
+    [
+      "login-user",
+      0
+    ],
+    [
+      "login-user",
+      1
+    ],
+    [
+      "login-user",
+      2
+    ],
+    [
+      "login-user",
+      3
+    ],
+    [
+      "login-user",
+      4
+    ],
+    [
+      "focus-text",
+      0
+    ],
+    [
+      "focus-text",
+      1
+    ],
+    [
+      "focus-text",
+      2
+    ],
+    [
+      "focus-text",
+      3
+    ],
+    [
+      "focus-text",
+      4
+    ]
+  ],
+  "excluded_overlap_blocks": [],
+  "excluded_invalid_blocks": [],
+  "runtime_errors": [],
+  "systems": [
+    {
+      "system": "H0",
+      "episodes": 30,
+      "completed": 8,
+      "executor_steps": 62,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 62,
+      "elapsed_seconds": 148.7208951289922,
+      "executed_normal": 31,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "H1",
+      "episodes": 30,
+      "completed": 9,
+      "executor_steps": 118,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 237,
+      "elapsed_seconds": 278.4590958709923,
+      "executed_normal": 27,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "H2",
+      "episodes": 30,
+      "completed": 9,
+      "executor_steps": 118,
+      "recovery_actions": 0,
+      "recovery_attempts": 2,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 267,
+      "elapsed_seconds": 304.7390122720135,
+      "executed_normal": 27,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "H3",
+      "episodes": 30,
+      "completed": 9,
+      "executor_steps": 118,
+      "recovery_actions": 0,
+      "recovery_attempts": 2,
+      "memory_queries": 2,
+      "memory_interventions": 0,
+      "model_call_count": 269,
+      "elapsed_seconds": 304.27638151000065,
+      "executed_normal": 27,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "contrast": "H2 minus H1",
+      "paired_instances": 30,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    },
+    {
+      "contrast": "H3 minus H2",
+      "paired_instances": 30,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    }
+  ],
+  "secondary_contrasts": [
+    {
+      "contrast": "H1 minus H0",
+      "paired_instances": 30,
+      "improved": 1,
+      "worsened": 0,
+      "completion_difference": 0.03333333333333333,
+      "ci95": [
+        0.0,
+        0.1
+      ],
+      "exact_two_sided_p": 1.0,
+      "role": "secondary",
+      "multiplicity": "not included in the two primary Holm tests"
+    }
+  ],
+  "scope": "Effect of the frozen selective-memory pipeline on completion across new resets in six previously observed families, one checkpoint. Zero exposure cannot establish the benefit or harm of delivered corrective advice.",
+  "interval_note": "Stratified paired bootstrap for the fixed families; small or constant samples can produce degenerate intervals."
+}

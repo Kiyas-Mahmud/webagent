@@ -1,0 +1,45 @@
+{
+  "case": 1,
+  "task": "enter-text",
+  "variant": "baseline",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c1\",\n  \"bbox\": [0.18990406394004822, 0.07283972203731537, 0.1545344591140747, 0.044149816036224365],\n  \"value\": null\n}",
+  "matches_historical_raw": true,
+  "generated_tokens": 115,
+  "last_token_is_eos": true,
+  "reached_cap": false,
+  "status": "RESOLVED",
+  "proposal": {
+    "target": "o1:c1",
+    "bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "o1:c1",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c1",
+    "original_bbox": [
+      0.18990406394004822,
+      0.07283972203731537,
+      0.1545344591140747,
+      0.044149816036224365
+    ],
+    "resolved_bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  },
+  "repeats_last_action_type_and_box": false
+}

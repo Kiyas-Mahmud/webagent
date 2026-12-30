@@ -1,0 +1,253 @@
+{
+  "status": "FULL_CREDIT_REPLICATION_COMPLETE",
+  "scope": "POST_DEBUGGING_MINIWOB_FULL_CREDIT_REPLICATION",
+  "episodes": 24,
+  "systems": [
+    {
+      "system": "E0",
+      "episodes": 6,
+      "full_completions": 0,
+      "executed_normal_actions": 1,
+      "executed_recovery_actions": 0,
+      "recovery_generation_rejections": 0,
+      "memory_queries": 0,
+      "memory_context_interventions": 0,
+      "model_calls": 6,
+      "total_episode_seconds": 13.936390028999085
+    },
+    {
+      "system": "E1",
+      "episodes": 6,
+      "full_completions": 0,
+      "executed_normal_actions": 0,
+      "executed_recovery_actions": 0,
+      "recovery_generation_rejections": 0,
+      "memory_queries": 0,
+      "memory_context_interventions": 0,
+      "model_calls": 36,
+      "total_episode_seconds": 19.40334814599737
+    },
+    {
+      "system": "E2",
+      "episodes": 6,
+      "full_completions": 1,
+      "executed_normal_actions": 0,
+      "executed_recovery_actions": 1,
+      "recovery_generation_rejections": 10,
+      "memory_queries": 0,
+      "memory_context_interventions": 0,
+      "model_calls": 30,
+      "total_episode_seconds": 26.465199891999873
+    },
+    {
+      "system": "E3",
+      "episodes": 6,
+      "full_completions": 1,
+      "executed_normal_actions": 0,
+      "executed_recovery_actions": 1,
+      "recovery_generation_rejections": 10,
+      "memory_queries": 11,
+      "memory_context_interventions": 11,
+      "model_calls": 41,
+      "total_episode_seconds": 32.86674360899997
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "contrast": "E2 minus E1",
+      "paired_tasks": 6,
+      "improved": 1,
+      "worsened": 0,
+      "completion_difference": 0.16666666666666666,
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1
+    },
+    {
+      "contrast": "E3 minus E2",
+      "paired_tasks": 6,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1
+    }
+  ],
+  "verified_memory_generation_exposures": 11,
+  "recovery_failures": [
+    {
+      "task": "click-link",
+      "system": "E2",
+      "receipt": "click-link/E2/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"span, text\",\n  \"bbox\": null,\n  \"value\": \"Mauris\"\n}\n```"
+    },
+    {
+      "task": "click-link",
+      "system": "E2",
+      "receipt": "click-link/E2/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"span, text\",\n  \"bbox\": null,\n  \"value\": \"Mauris\"\n}\n```"
+    },
+    {
+      "task": "click-option",
+      "system": "E2",
+      "receipt": "click-option/E2/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"on\",\n  \"bbox\": null,\n  \"value\": \"QEtd6\"\n}\n```"
+    },
+    {
+      "task": "click-option",
+      "system": "E2",
+      "receipt": "click-option/E2/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"on\",\n  \"bbox\": null,\n  \"value\": \"on\"\n}\n```"
+    },
+    {
+      "task": "click-checkboxes",
+      "system": "E2",
+      "receipt": "click-checkboxes/E2/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"on\",\n  \"bbox\": null,\n  \"value\": \"BGRd\"\n}\n```"
+    },
+    {
+      "task": "click-checkboxes",
+      "system": "E2",
+      "receipt": "click-checkboxes/E2/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"SELECT\",\n  \"target\": \"input\",\n  \"bbox\": null,\n  \"value\": \"BGRd\"\n}\n```"
+    },
+    {
+      "task": "enter-password",
+      "system": "E2",
+      "receipt": "enter-password/E2/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"Verify password\",\n  \"bbox\": null,\n  \"value\": \"\"\n}\n```"
+    },
+    {
+      "task": "enter-password",
+      "system": "E2",
+      "receipt": "enter-password/E2/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"Verify password\",\n  \"bbox\": null,\n  \"value\": \"kq3in\"\n}\n```"
+    },
+    {
+      "task": "login-user",
+      "system": "E2",
+      "receipt": "login-user/E2/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 2 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"input\",\n  \"bbox\": \"[0.021084, 0.607477, 0.325301, 0.098131]\",\n  \"value\": \"renda\"\n}\n```"
+    },
+    {
+      "task": "login-user",
+      "system": "E2",
+      "receipt": "login-user/E2/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"input[username]\",\n  \"bbox\": null,\n  \"value\": \"renda\"\n}\n```"
+    },
+    {
+      "task": "click-link",
+      "system": "E3",
+      "receipt": "click-link/E3/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"span\",\n  \"bbox\": [0.186841, 0.344393, 0.056947, 0.051402],\n  \"value\": \"cras\"\n}\n```"
+    },
+    {
+      "task": "click-link",
+      "system": "E3",
+      "receipt": "click-link/E3/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"span\",\n  \"bbox\": [0.186841, 0.344393, 0.056947, 0.051402],\n  \"value\": \"cras\"\n}\n```"
+    },
+    {
+      "task": "click-option",
+      "system": "E3",
+      "receipt": "click-option/E3/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"on\",\n  \"bbox\": null,\n  \"value\": \"on\"\n}\n```"
+    },
+    {
+      "task": "click-option",
+      "system": "E3",
+      "receipt": "click-option/E3/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"on\",\n  \"bbox\": null,\n  \"value\": \"on\"\n}\n```"
+    },
+    {
+      "task": "click-checkboxes",
+      "system": "E3",
+      "receipt": "click-checkboxes/E3/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"on\",\n  \"bbox\": null,\n  \"value\": \"on\"\n}\n```"
+    },
+    {
+      "task": "click-checkboxes",
+      "system": "E3",
+      "receipt": "click-checkboxes/E3/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"on\",\n  \"bbox\": null,\n  \"value\": \"on\"\n}\n```"
+    },
+    {
+      "task": "enter-password",
+      "system": "E3",
+      "receipt": "enter-password/E3/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"Verify password\",\n  \"bbox\": null,\n  \"value\": \"\"\n}\n```"
+    },
+    {
+      "task": "enter-password",
+      "system": "E3",
+      "receipt": "enter-password/E3/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"Verify password\",\n  \"bbox\": null,\n  \"value\": \"Verify password\"\n}\n```"
+    },
+    {
+      "task": "login-user",
+      "system": "E3",
+      "receipt": "login-user/E3/named-recovery-outputs/output-0001.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"Username\",\n  \"bbox\": null,\n  \"value\": \"renda\"\n}\n```"
+    },
+    {
+      "task": "login-user",
+      "system": "E3",
+      "receipt": "login-user/E3/named-recovery-outputs/output-0002.json",
+      "stage": "RECOVERY_TARGET_VALIDATION",
+      "error": "model-named target has 0 exact compatible matches",
+      "response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"Username\",\n  \"bbox\": null,\n  \"value\": \"renda\"\n}\n```"
+    }
+  ],
+  "no_reruns": true,
+  "runtime_errors": [],
+  "excluded_overlap_tasks": [],
+  "excluded_invalid_blocks": [],
+  "plan_sha256": "cbb7ae53c4f26192979b72d47853106fe57d209442698be40091604868c76b9d",
+  "prior_artifacts_verified_unchanged": {
+    "miniwob-revised-evaluation-v1/evaluation": 484,
+    "miniwob-revised-replication-v1": 538,
+    "miniwob-memory-context-v1": 584
+  },
+  "producing_source_files_verified_unchanged": 165,
+  "base_files_verified_unchanged": 14,
+  "frozen_memory_verified_unchanged": true,
+  "checkpoint_verified_unchanged": true,
+  "checked_at": "2026-09-10T08:34:08.537419+00:00"
+}

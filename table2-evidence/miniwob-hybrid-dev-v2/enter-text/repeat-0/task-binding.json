@@ -1,0 +1,34 @@
+{
+  "task": "enter-text",
+  "repeat_id": 0,
+  "stage_reset_seed": 4545800784712440209,
+  "browser_reset_seed": 2692356497,
+  "task_html_path": "/home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/enter-text.html",
+  "task_html_sha256": "cea0bd69c5070d069552879007c935fe6d715a05642127fa465b87f7e4bcaf05",
+  "task_specification": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "TaskSpecification",
+    "task_id": "miniwob.enter-text",
+    "goal": "Enter \"Thaddeus\" into the text field and press Submit.",
+    "benchmark_id": "miniwob",
+    "benchmark_version": "0.14.3",
+    "start_state_id": "seeded-reset",
+    "site": "",
+    "start_url": null,
+    "development_partition": true,
+    "destructive_actions_allowed": false,
+    "metadata": {},
+    "runtime_start_state": null
+  },
+  "overlap_audit": {
+    "schema_version": "miniwob.train-overlap.v1",
+    "task_id": "miniwob.enter-text",
+    "goal_sha256": "1248a45fa2de6f573e45b7ba6f8850152fc916239e76d5fa21a4a07e743324bb",
+    "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+    "training_item_count": 1974,
+    "matching_source_tasks": []
+  },
+  "eligibility": "ELIGIBLE",
+  "initial_screenshot_sha256": "6d1ec3bb39ba0176811826e440a18735a4c6b5acc993e5e6f098f97fd05679a7",
+  "reset_replay_pass": true
+}

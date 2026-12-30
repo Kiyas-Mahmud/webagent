@@ -1,0 +1,10 @@
+{
+  "scope": "TRAIN_LABEL_BACKED_MINIWOB_MEMORY",
+  "embedding": "PC01 post-action memory adapter, original source state_before + state_after + source action; never recovery-future images",
+  "dimension": 768,
+  "normalization": "L2",
+  "retrieval": "cosine top3, stable memory_id ties",
+  "calibration": "leave-source-task-out top1; relevance proxy same source failure_type and recovery_strategy; choose highest F1 threshold, higher threshold wins ties; no evaluation inputs",
+  "created_at": "2026-09-09T10:30:32.909493+00:00",
+  "input_count": 1974
+}

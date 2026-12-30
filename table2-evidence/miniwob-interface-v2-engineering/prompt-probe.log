@@ -1,0 +1,12 @@
+All 1974 memory/index identities verified before model load
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:29<00:29, 29.98s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 14.46s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 16.79s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.22s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 14.58s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 16.92s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"case": 1, "task": "click-button", "old_status": "RESOLVED", "new_status": "RESOLVED", "response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"next\",\n  \"bbox\": null,\n  \"value\": null\n}\n```"}
+{"case": 2, "task": "enter-text", "old_status": "RESOLVED", "new_status": "RESOLVED", "response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button\",\n  \"bbox\": [0.051205, 0.359813, 0.287604, 0.14486],\n  \"value\": \"Submit\"\n}\n```"}
+{"case": 3, "task": "enter-text", "old_status": "RESOLVED", "new_status": "RESOLVED", "response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"Submit\",\n  \"bbox\": [0.051205, 0.359813, 0.287604, 0.14486],\n  \"value\": null\n}\n```"}
+{"case": 4, "task": "click-test", "old_status": "REJECTED", "new_status": "RESOLVED", "response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button\",\n  \"bbox\": null,\n  \"value\": null\n}\n```"}
+{"case": 5, "task": "click-test", "old_status": "REJECTED", "new_status": "RESOLVED", "response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button\",\n  \"bbox\": null,\n  \"value\": null\n}\n```"}
+{"case": 6, "task": "click-button-sequence", "old_status": "RESOLVED", "new_status": "REJECTED", "response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button ONE\",\n  \"bbox\": null,\n  \"value\": null\n},\n```"}
+{"case": 7, "task": "click-button-sequence", "old_status": "REJECTED", "new_status": "RESOLVED", "response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button ONE\",\n  \"bbox\": null,\n  \"value\": null\n}\n```"}

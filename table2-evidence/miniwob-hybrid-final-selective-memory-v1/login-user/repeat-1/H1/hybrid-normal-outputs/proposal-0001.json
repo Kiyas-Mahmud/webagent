@@ -1,0 +1,501 @@
+{
+  "schema": "hybrid-normal-action-v2",
+  "system": "H1",
+  "episode_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42",
+  "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+  "observation_sha256": "fee472bb1062a61cd9dbba307828e784d02e3375eaf9be2b7ca0a09e05fceb68",
+  "observation": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PolicyObservation",
+    "task_id": "miniwob.login-user",
+    "goal": "Enter the username \"lyda\" and the password \"RCG6\" into the text fields and press login.",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+    "screenshot_sha256": "0d5d40ab760354258cd2ffe75ab789c7c5f52bb5f4a77d16c1265156a45bd667",
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/miniwob-hybrid-final-selective-memory-v1/login-user/repeat-1/H1/observation-1.png",
+    "width": 498,
+    "height": 321,
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/login-user.html",
+    "title": "Login User Task",
+    "current_page_state": {
+      "control_interface": "miniwob-observable-controls-v3",
+      "visible_controls": [
+        {
+          "tag": "input",
+          "input_type": "text",
+          "role": "",
+          "source_id": "16",
+          "name": "",
+          "text": "",
+          "accessible_names": [
+            {
+              "value": "Username",
+              "source": "unique_sibling_label"
+            }
+          ],
+          "value": "",
+          "value_present": false,
+          "target_bbox": [
+            0.021084,
+            0.364486,
+            0.385542,
+            0.098131
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.213855,
+            0.413551
+          ],
+          "control_id": "o1:c0",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK",
+            "TYPE"
+          ]
+        },
+        {
+          "tag": "input",
+          "input_type": "password",
+          "role": "",
+          "source_id": "19",
+          "name": "",
+          "text": "",
+          "accessible_names": [
+            {
+              "value": "Password",
+              "source": "unique_sibling_label"
+            }
+          ],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.021084,
+            0.607477,
+            0.325301,
+            0.098131
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.183735,
+            0.656542
+          ],
+          "control_id": "o1:c1",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK",
+            "TYPE"
+          ]
+        },
+        {
+          "tag": "button",
+          "input_type": "",
+          "role": "",
+          "source_id": "20",
+          "name": "",
+          "text": "Login",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.006024,
+            0.775701,
+            0.260919,
+            0.14486
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.136483,
+            0.848131
+          ],
+          "control_id": "o1:c2",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "observable_select_controls": [],
+      "recovery_target_evidence": {
+        "schema_version": "oracle-blind-visible-targets-v1",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+        "task_id": "miniwob.login-user",
+        "task_goal_sha256": "7ad4d6c73994179ed393a07e9a4913998d8108464552fd7e35238f70954b9f13",
+        "registered_visible_targets": [
+          {
+            "semantic_target_sha256": "608476e2baa5ce5ed9f7abf996b131447f54fb7ab9b52509d8716d90b7b5f91f",
+            "compatible_action_types": [
+              "SCROLL"
+            ]
+          },
+          {
+            "semantic_target_sha256": "61556a4667e0b561cb5f3d2835186fa91f739abd370d3b2a77416620ac983162",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "8952fbe90eb09320f4b8a8a864d8c246d269377a8a2ca45ea5abc6c30cc62224",
+            "compatible_action_types": [
+              "CLICK",
+              "TYPE"
+            ]
+          },
+          {
+            "semantic_target_sha256": "9a2787d873ad0734866219d46a8fb1f9f1cc3a12bff1a17c301c98b63855eb53",
+            "compatible_action_types": [
+              "CLICK",
+              "TYPE"
+            ]
+          }
+        ]
+      },
+      "visible_point_targets": {
+        "schema_version": "visible-point-targets-v1",
+        "task_id": "miniwob.login-user",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+        "task_goal_sha256": "7ad4d6c73994179ed393a07e9a4913998d8108464552fd7e35238f70954b9f13",
+        "targets": [
+          {
+            "fingerprint": "61556a4667e0b561cb5f3d2835186fa91f739abd370d3b2a77416620ac983162",
+            "bbox": [
+              0.006024,
+              0.775701,
+              0.260919,
+              0.14486
+            ]
+          },
+          {
+            "fingerprint": "8952fbe90eb09320f4b8a8a864d8c246d269377a8a2ca45ea5abc6c30cc62224",
+            "bbox": [
+              0.021084,
+              0.364486,
+              0.385542,
+              0.098131
+            ]
+          },
+          {
+            "fingerprint": "9a2787d873ad0734866219d46a8fb1f9f1cc3a12bff1a17c301c98b63855eb53",
+            "bbox": [
+              0.021084,
+              0.607477,
+              0.325301,
+              0.098131
+            ]
+          }
+        ]
+      }
+    },
+    "causal_history": []
+  },
+  "task_sha256": "c2b175d20ba506ee009d62a0b6499d608ec7d35fae3f3d05d3b9df7a37fb4429",
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeTaskView",
+    "task_id": "miniwob.login-user",
+    "goal": "Enter the username \"lyda\" and the password \"RCG6\" into the text fields and press login."
+  },
+  "prompt": "Choose one immediate next browser action toward the user's task using the current screenshot, observed controls and completed actions.\nReturn one JSON object containing exactly four fields: action_type, target, bbox and value. Do not return a plan, an array, multiple objects or explanation.\nThe action_type field must contain one string selected from these six allowed names: CLICK, TYPE, SELECT, SCROLL, NAVIGATE, PRESS_KEY. Never concatenate names or return the list of allowed actions.\nFor CLICK, TYPE or SELECT, identify a current control by its exact control_id or a unique observed name in target, with bbox null. For coordinate-only actions use target null and a normalized [x,y,width,height] bbox. Never reuse historical control IDs or invent a control.\nTYPE supplies the exact text to enter in value. SELECT supplies an observed option in value. SCROLL supplies up or down; NAVIGATE supplies an explicitly permitted URL; PRESS_KEY supplies the key. CLICK normally has value null. Respect each control's supported actions, disabled/read-only state and current contents.\nChoose the next unfinished step. Complete required preparation before submitting a form. Use only the user's instruction and current observation to choose values; preserve required case, spaces and punctuation. Observe the next page after this single action before choosing another action. Use completed actions and rejection details to avoid repeating an unchanged failure.\nWhen trained_advice is present, treat its action probabilities, box and confidence as fallible suggestions. Confidence is not a calibrated chance of task completion. You must still choose an action and target supported by the current page; advice does not supply missing values or authorize an unobserved destination.\n",
+  "prompt_sha256": "54e2104a844e8cb7acf58ee22dd3c1b8b7fd3c3843ec5d9a1168c75bd9faf940",
+  "status": "RESOLVED",
+  "stage": "parsing",
+  "trained_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "pc01-action-bb77c293a6665e98c73be76e",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.306031197309494,
+      "TYPE": 0.025786468759179115,
+      "SELECT": 0.025695430114865303,
+      "SCROLL": 0.29470929503440857,
+      "NAVIGATE": 0.3208354711532593,
+      "PRESS_KEY": 0.026942111551761627
+    },
+    "bbox": [
+      0.09628060460090637,
+      0.36396199464797974,
+      0.15578460693359375,
+      0.055579543113708496
+    ],
+    "grounding_confidence": 0.3208354711532593,
+    "confidence_before": 0.21758627891540527,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 268.0446980011766
+  },
+  "trained_advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1"
+    ],
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "source_decision_sha256": "efe9029e5f91a7b5ca8491cd716e69fedde2ff59ea3343a61ff3da77eb8f5146",
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.306031197309494,
+      "TYPE": 0.025786468759179115,
+      "SELECT": 0.025695430114865303,
+      "SCROLL": 0.29470929503440857,
+      "NAVIGATE": 0.3208354711532593,
+      "PRESS_KEY": 0.026942111551761627
+    },
+    "argmax": "NAVIGATE",
+    "bbox": [
+      0.09628060460090637,
+      0.36396199464797974,
+      0.15578460693359375,
+      0.055579543113708496
+    ],
+    "grounding_confidence": 0.3208354711532593,
+    "confidence_before": 0.21758627891540527,
+    "advisory_only": true
+  },
+  "audit_context": {
+    "schema": "table2.hybrid-action-context.v1",
+    "episode_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42",
+    "task_id": "miniwob.login-user",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+    "screenshot_sha256": "0d5d40ab760354258cd2ffe75ab789c7c5f52bb5f4a77d16c1265156a45bd667",
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/login-user.html",
+    "title": "Login User Task",
+    "current_controls": [
+      {
+        "tag": "input",
+        "input_type": "text",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Username",
+            "source": "unique_sibling_label"
+          }
+        ],
+        "value": "",
+        "value_present": false,
+        "target_bbox": [
+          0.021084,
+          0.364486,
+          0.385542,
+          0.098131
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c0",
+        "supported_actions": [
+          "CLICK",
+          "TYPE"
+        ]
+      },
+      {
+        "tag": "input",
+        "input_type": "password",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Password",
+            "source": "unique_sibling_label"
+          }
+        ],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.021084,
+          0.607477,
+          0.325301,
+          0.098131
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c1",
+        "supported_actions": [
+          "CLICK",
+          "TYPE"
+        ]
+      },
+      {
+        "tag": "button",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "Login",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.006024,
+          0.775701,
+          0.260919,
+          0.14486
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c2",
+        "supported_actions": [
+          "CLICK"
+        ]
+      }
+    ],
+    "completed_actions": [],
+    "last_rejection": null,
+    "trained_advice": {
+      "schema": "table2.trained-advice.v1",
+      "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+      "input_observation_ids": [
+        "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1"
+      ],
+      "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+      "source_decision_sha256": "efe9029e5f91a7b5ca8491cd716e69fedde2ff59ea3343a61ff3da77eb8f5146",
+      "policy_id": "validation-selected-web-agent",
+      "policy_version": "v1",
+      "action_probabilities": {
+        "CLICK": 0.306031197309494,
+        "TYPE": 0.025786468759179115,
+        "SELECT": 0.025695430114865303,
+        "SCROLL": 0.29470929503440857,
+        "NAVIGATE": 0.3208354711532593,
+        "PRESS_KEY": 0.026942111551761627
+      },
+      "argmax": "NAVIGATE",
+      "bbox": [
+        0.09628060460090637,
+        0.36396199464797974,
+        0.15578460693359375,
+        0.055579543113708496
+      ],
+      "grounding_confidence": 0.3208354711532593,
+      "confidence_before": 0.21758627891540527,
+      "advisory_only": true
+    }
+  },
+  "input_suffix": "\nhybrid_action_context: {\"completed_actions\": [], \"current_controls\": [{\"accessible_names\": [{\"source\": \"unique_sibling_label\", \"value\": \"Username\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.021084, 0.364486, 0.385542, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}, {\"accessible_names\": [{\"source\": \"unique_sibling_label\", \"value\": \"Password\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"password\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.021084, 0.607477, 0.325301, 0.098131], \"text\": \"\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.006024, 0.775701, 0.260919, 0.14486], \"text\": \"Login\", \"value\": null, \"value_present\": false}], \"last_rejection\": null, \"schema\": \"hybrid-semantic-action-v2\", \"title\": \"Login User Task\", \"trained_advice\": {\"action_probabilities\": {\"CLICK\": 0.306031197309494, \"NAVIGATE\": 0.3208354711532593, \"PRESS_KEY\": 0.026942111551761627, \"SCROLL\": 0.29470929503440857, \"SELECT\": 0.025695430114865303, \"TYPE\": 0.025786468759179115}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.09628060460090637, 0.36396199464797974, 0.15578460693359375, 0.055579543113708496], \"confidence_before\": 0.21758627891540527, \"grounding_confidence\": 0.3208354711532593}, \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/login-user.html\"}",
+  "input_suffix_sha256": "191f4003bb874f0a2a2988e0734d6d4e6d09f9feb51d4a7419eb90a03d0df775",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"Login\",\n  \"bbox\": [0.006024, 0.775701, 0.260919, 0.14486],\n  \"value\": null\n}",
+  "resolved_proposal": {
+    "target": "Login",
+    "bbox": [
+      0.006024,
+      0.775701,
+      0.260919,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "target_resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "login",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c2",
+    "original_bbox": [
+      0.006024,
+      0.775701,
+      0.260919,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.775701,
+      0.260919,
+      0.14486
+    ],
+    "action_type_preserved": true
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "miniwob-h1-normal-3407c029dd0e2414b1d2e4e9",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.006024,
+      0.775701,
+      0.260919,
+      0.14486
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.login-user:repeat-1:seed-42:obs:1"
+    ],
+    "policy_id": "miniwob-h1-normal",
+    "policy_version": "hybrid-normal-action-v2",
+    "parameter_hints": {
+      "target": "Login"
+    },
+    "latency_ms": 1142.475013002695
+  }
+}

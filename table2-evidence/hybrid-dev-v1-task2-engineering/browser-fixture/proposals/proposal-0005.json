@@ -1,0 +1,120 @@
+{
+  "schema": "hybrid-normal-action-v1",
+  "system": "H1",
+  "episode_id": "fixture",
+  "observation_id": "fixture:obs:5",
+  "observation_sha256": "c128792c0bd3f941f4629fedeecef482c4cd0d12972b4b595b856aabd53a3c9c",
+  "task_sha256": "bbddcf112f5f0e374f9d8d06534ba2093f84e8a4d9083658eed7fc29b44d45bd",
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeTaskView",
+    "task_id": "fixture",
+    "goal": "Engineering fixture: scripted actions, not an autonomous task."
+  },
+  "prompt": "Choose one immediate next browser action toward the current user's task, using the current screenshot, current controls and completed action history.\nReturn exactly one bare JSON object with all four fields: {\"action_type\":\"CLICK|TYPE|SELECT|SCROLL|NAVIGATE|PRESS_KEY\",\"target\":null,\"bbox\":null,\"value\":null}. Replace the action_type list with one action. Do not return a plan, multiple objects, Markdown or explanation.\nFor CLICK, TYPE or SELECT, identify a current control by its exact current control_id or a unique observed name in target. Use null for bbox when naming a control. If using coordinates alone, use target null and normalized [x,y,width,height] in bbox. Never reuse historical control IDs or invent controls.\nTYPE supplies the exact text to enter in value. SELECT supplies an observed option in value. SCROLL supplies up or down; NAVIGATE supplies an explicitly permitted URL; PRESS_KEY supplies the key. CLICK normally has value null. Respect each control's supported actions, disabled/read-only state and current contents.\nChoose the next unfinished step. Complete required preparation before submitting a form. Use only the user's instruction and current observation to choose values; preserve required case, spaces and punctuation. Observe the next page after this single action before choosing another action. Use completed actions and rejection details to avoid repeating an unchanged failure.\nWhen trained_advice is present, treat its action probabilities, box and confidence as fallible suggestions. Confidence is not a calibrated chance of task completion. You must still choose an action and target supported by the current page; advice does not supply missing values or authorize an unobserved destination.\n",
+  "prompt_sha256": "79049839c14145b0bb0caf66d0cc79b43030a5db99aaf2285e67afce81eb2a70",
+  "status": "RESOLVED",
+  "stage": "target_resolution",
+  "trained_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "fixture-advice-4",
+    "observation_id": "fixture:obs:5",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 1.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.1,
+      0.1,
+      0.2,
+      0.2
+    ],
+    "grounding_confidence": 0.8,
+    "confidence_before": 0.2,
+    "input_observation_ids": [
+      "fixture:obs:5"
+    ],
+    "policy_id": "fixture-trained",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 0.0
+  },
+  "trained_advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "fixture:obs:5",
+    "input_observation_ids": [
+      "fixture:obs:5"
+    ],
+    "checkpoint_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source_decision_sha256": "ec7b951a31ee235cde8ff3f6a1ca8debc4a07fa74df7a90e572e25caed50716c",
+    "policy_id": "fixture-trained",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 1.0,
+      "PRESS_KEY": 0.0
+    },
+    "argmax": "NAVIGATE",
+    "bbox": [
+      0.1,
+      0.1,
+      0.2,
+      0.2
+    ],
+    "grounding_confidence": 0.8,
+    "confidence_before": 0.2,
+    "advisory_only": true
+  },
+  "input_suffix": "\nhybrid_action_context: {\"completed_actions\": [{\"action_id\": \"fixture:a1\", \"action_type\": \"TYPE\", \"bbox\": [0.051113, 0.0225, 0.23125, 0.0525], \"execution_error_sha256\": null, \"execution_status\": \"executed\", \"parameters\": {\"target_bbox\": [0.051113, 0.0225, 0.23125, 0.0525], \"target_control_id\": \"o1:c0\", \"target_x\": 0.166738, \"target_y\": 0.04875, \"text\": \" Exact  Case! \"}, \"post_observation_id\": \"fixture:obs:2\", \"state_changed\": true}, {\"action_id\": \"fixture:a2\", \"action_type\": \"SELECT\", \"bbox\": [0.282363, 0.025, 0.05625, 0.0475], \"execution_error_sha256\": null, \"execution_status\": \"executed\", \"parameters\": {\"candidate_options\": [\"one\", \"two\"], \"option\": \"two\", \"target_bbox\": [0.282363, 0.025, 0.05625, 0.0475], \"target_control_id\": \"o2:c1\", \"target_x\": 0.310488, \"target_y\": 0.04875}, \"post_observation_id\": \"fixture:obs:3\", \"state_changed\": true}, {\"action_id\": \"fixture:a3\", \"action_type\": \"CLICK\", \"bbox\": [0.343613, 0.0275, 0.01625, 0.0325], \"execution_error_sha256\": null, \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.343613, 0.0275, 0.01625, 0.0325], \"target_control_id\": \"o3:c2\", \"target_x\": 0.351738, \"target_y\": 0.04375}, \"post_observation_id\": \"fixture:obs:4\", \"state_changed\": true}, {\"action_id\": \"fixture:a4\", \"action_type\": \"PRESS_KEY\", \"bbox\": null, \"execution_error_sha256\": null, \"execution_status\": \"executed\", \"parameters\": {\"key\": \"TAB\"}, \"post_observation_id\": \"fixture:obs:5\", \"state_changed\": true}], \"current_controls\": [{\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"Field\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.051113, 0.0225, 0.23125, 0.0525], \"text\": \"\", \"value\": \" Exact  Case! \", \"value_present\": true}, {\"accessible_names\": [], \"candidate_options\": [\"one\", \"two\"], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [\"two\"], \"supported_actions\": [\"CLICK\", \"SELECT\"], \"tag\": \"select\", \"target_bbox\": [0.282363, 0.025, 0.05625, 0.0475], \"text\": \"\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"Choice\"}], \"candidate_options\": [], \"checked\": true, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.343613, 0.0275, 0.01625, 0.0325], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c3\", \"destination\": \"http://hybrid.fixture.local/finish\", \"disabled\": false, \"focused\": true, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"a\", \"target_bbox\": [0.420273, 0.025, 0.05002, 0.0425], \"text\": \"Finish\", \"value\": null, \"value_present\": false}], \"episode_id\": \"fixture\", \"last_rejection\": null, \"observation_id\": \"fixture:obs:5\", \"schema\": \"table2.hybrid-action-context.v1\", \"screenshot_sha256\": \"5c204495fe84fa531d4f580ca3ff18d45d7964e3729be932b66acf598d9418fd\", \"task_id\": \"fixture\", \"title\": \"\", \"trained_advice\": {\"action_probabilities\": {\"CLICK\": 0.0, \"NAVIGATE\": 1.0, \"PRESS_KEY\": 0.0, \"SCROLL\": 0.0, \"SELECT\": 0.0, \"TYPE\": 0.0}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.1, 0.1, 0.2, 0.2], \"checkpoint_sha256\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"confidence_before\": 0.2, \"grounding_confidence\": 0.8, \"input_observation_ids\": [\"fixture:obs:5\"], \"observation_id\": \"fixture:obs:5\", \"policy_id\": \"fixture-trained\", \"policy_version\": \"v1\", \"schema\": \"table2.trained-advice.v1\", \"source_decision_sha256\": \"ec7b951a31ee235cde8ff3f6a1ca8debc4a07fa74df7a90e572e25caed50716c\"}, \"url\": \"http://hybrid.fixture.local/start\"}",
+  "input_suffix_sha256": "63267d2baf562a8c8aa0e9da4f8dbf129fcf15e07f2d3f30349ab10c1b8c7f25",
+  "raw_response": "{\"action_type\": \"SCROLL\", \"target\": null, \"bbox\": null, \"value\": \"down\"}",
+  "resolved_proposal": {
+    "target": null,
+    "bbox": null,
+    "value": "down",
+    "action_type": "SCROLL"
+  },
+  "target_resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "original_box",
+    "defaulted_nullable_fields": []
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "miniwob-h1-normal-7ecc8ea8c8169568543e4b6d",
+    "observation_id": "fixture:obs:5",
+    "action_type": "SCROLL",
+    "action_probabilities": {
+      "CLICK": 0.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 1.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": null,
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "fixture:obs:5"
+    ],
+    "policy_id": "miniwob-h1-normal",
+    "policy_version": "hybrid-normal-action-v1",
+    "parameter_hints": {
+      "value": "down",
+      "direction": "down"
+    },
+    "latency_ms": 0.08697599878360052
+  }
+}

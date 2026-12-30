@@ -1,0 +1,272 @@
+{
+  "allowed_operations": [
+    "audit-candidates",
+    "validate-preparation"
+  ],
+  "argv": [
+    "--repository-root",
+    "/kaggle/working/webagent-table2-p4-source-v1",
+    "--config",
+    "/kaggle/working/webagent-table2-p4-source-v1/configs/eval/table2/kaggle_p4_prepare_only_v1.json",
+    "--input-root",
+    "/kaggle/input",
+    "--output-root",
+    "/kaggle/working/table2-p4-prepare-only-v1",
+    "--source-commit",
+    "178c24ac898f1feb17848ed1fa40fa22b97d053f",
+    "--source-bundle",
+    "/kaggle/input/datasets/kiyasmahmud/table2-p4-source-transport-v1/webagent-table2-p4-source-v1.bundle"
+  ],
+  "attached_mounts": [
+    {
+      "declared_kaggle_dataset_version": 1,
+      "resolved_mount_root": "/kaggle/input/datasets/kiyasmahmud/web-gold-40k",
+      "slug": "kiyasmahmud/web-gold-40k"
+    },
+    {
+      "declared_kaggle_dataset_version": 1,
+      "resolved_mount_root": "/kaggle/input/datasets/kiyasmahmud/gold-40k-retry",
+      "slug": "kiyasmahmud/gold-40k-retry"
+    }
+  ],
+  "config": {
+    "bytes": 1475,
+    "path": "/kaggle/working/webagent-table2-p4-source-v1/configs/eval/table2/kaggle_p4_prepare_only_v1.json",
+    "sha256": "39c683e129ff9274aed60c7e048f309a706250d955e634400bb99288fdd8f11d"
+  },
+  "datasets": [
+    {
+      "data_root_layout": "final_data_set_40k",
+      "declared_kaggle_dataset_version": 1,
+      "kaggle_platform_version_verification": "DECLARED_ONLY_NOT_QUERIED_BY_WRAPPER",
+      "mount_layout": "datasets/kiyasmahmud/web-gold-40k",
+      "resolved_data_root": "/kaggle/input/datasets/kiyasmahmud/web-gold-40k/final_data_set_40k",
+      "resolved_mount_root": "/kaggle/input/datasets/kiyasmahmud/web-gold-40k",
+      "role": "original_gold",
+      "slug": "kiyasmahmud/web-gold-40k",
+      "train_json": "/kaggle/input/datasets/kiyasmahmud/web-gold-40k/final_data_set_40k/split_train.json",
+      "train_json_bytes": 25966507,
+      "train_json_sha256": "0522807d74256fa303a20d5b8f3bb1653de44aad187660a655580c708c7ae3de"
+    },
+    {
+      "data_root_layout": "web_gold_40k_retry_abort_supplement_v2_kaggle",
+      "declared_kaggle_dataset_version": 1,
+      "kaggle_platform_version_verification": "DECLARED_ONLY_NOT_QUERIED_BY_WRAPPER",
+      "mount_layout": "datasets/kiyasmahmud/gold-40k-retry",
+      "resolved_data_root": "/kaggle/input/datasets/kiyasmahmud/gold-40k-retry/web_gold_40k_retry_abort_supplement_v2_kaggle",
+      "resolved_mount_root": "/kaggle/input/datasets/kiyasmahmud/gold-40k-retry",
+      "role": "retry_abort_supplement_v2",
+      "slug": "kiyasmahmud/gold-40k-retry",
+      "train_json": "/kaggle/input/datasets/kiyasmahmud/gold-40k-retry/web_gold_40k_retry_abort_supplement_v2_kaggle/data/supplement_train.json",
+      "train_json_bytes": 711334,
+      "train_json_sha256": "67ade5e971e8fa2f58ec8a269b1e476ae8cc2349a89eb3e3e0d5e161c47c1098"
+    }
+  ],
+  "ended_at_utc": "2026-09-07T18:23:10.554613+00:00",
+  "environment": {
+    "cpu_count": 4,
+    "dependencies": {
+      "numpy": "2.0.2",
+      "pillow": "11.3.0",
+      "web-agent": null
+    },
+    "execution_resource": "CPU_ONLY_NO_MODEL_OR_CHECKPOINT",
+    "gpu_or_checkpoint_loaded_by_wrapper": false,
+    "implementation": "CPython",
+    "platform": "Linux-6.12.90+-x86_64-with-glibc2.35",
+    "python": "3.12.13"
+  },
+  "error": null,
+  "inputs": {
+    "source_authority": {
+      "bytes": 660,
+      "path": "/kaggle/working/webagent-table2-p4-source-v1/configs/eval/table2/p4_source_authority_v1.json",
+      "sha256": "c0870409ac84f46fec581d1e9ea94f3cd66e30716995752b94ea710f99284d34"
+    },
+    "train_json_files": [
+      {
+        "bytes": 25966507,
+        "path": "/kaggle/input/datasets/kiyasmahmud/web-gold-40k/final_data_set_40k/split_train.json",
+        "role": "original_gold",
+        "sha256": "0522807d74256fa303a20d5b8f3bb1653de44aad187660a655580c708c7ae3de"
+      },
+      {
+        "bytes": 711334,
+        "path": "/kaggle/input/datasets/kiyasmahmud/gold-40k-retry/web_gold_40k_retry_abort_supplement_v2_kaggle/data/supplement_train.json",
+        "role": "retry_abort_supplement_v2",
+        "sha256": "67ade5e971e8fa2f58ec8a269b1e476ae8cc2349a89eb3e3e0d5e161c47c1098"
+      }
+    ]
+  },
+  "mode": "P4_PREPARE_ONLY",
+  "outputs": {
+    "allowlist": [
+      "candidate_audit.json",
+      "preparation_manifest.json",
+      "preparation_manifest.sha256",
+      "read_ledger.json",
+      "review_queue.jsonl",
+      "source_authority.json"
+    ],
+    "contains_images": false,
+    "contains_model_or_checkpoint": false,
+    "contains_provenance_manifest": false,
+    "files": {
+      "candidate_audit.json": {
+        "bytes": 1456,
+        "sha256": "521e0181baff4ac67b1e1c42d292cc86ffeac54a3782eb1b0c2afa928330010d"
+      },
+      "preparation_manifest.json": {
+        "bytes": 1493,
+        "sha256": "7557b6b114853a93fc7042baa27a9c42da4dcde01788183c411d06791253b3eb"
+      },
+      "preparation_manifest.sha256": {
+        "bytes": 65,
+        "sha256": "38e163d0c2bf820586d7dd75978f8fbd4169ee816e4e52b9bf559e987fde7b8d"
+      },
+      "read_ledger.json": {
+        "bytes": 1117,
+        "sha256": "3828a11e2eb1f50074ad54119e34d1f31255b8c84806283684dedd8abfbe0a8b"
+      },
+      "review_queue.jsonl": {
+        "bytes": 7696625,
+        "sha256": "4b15ca0fafe2f5acd3a6b8f4c01989edf51b6eed6839474d115fb55e1ff1d18c"
+      },
+      "source_authority.json": {
+        "bytes": 660,
+        "sha256": "c0870409ac84f46fec581d1e9ea94f3cd66e30716995752b94ea710f99284d34"
+      }
+    },
+    "total_bytes": 7701416
+  },
+  "package_status": "REVIEW_REQUIRED",
+  "paper_table_status": "N/R",
+  "receipt_core_sha256": "9d9bf5474b7b0eab44cbd73191f66c6ebc3f07e41928202937c1c9fead82b013",
+  "schema_version": "table2-p4-kaggle-prepare-receipt-v3",
+  "scientific_nonclaims": {
+    "eligible_memory_items_claimed": 0,
+    "independent_review_performed": false,
+    "joint_duplicate_audit_performed": false,
+    "memory_store_built": false,
+    "provenance_manifest_created": false,
+    "table2_value_created": false
+  },
+  "scientific_role": "PREPARATION_ONLY_NOT_PROVENANCE_OR_MEMORY_STORE",
+  "source": {
+    "executed_source_files": [
+      {
+        "relative_path": "kaggle/table2_p4_prepare_only/run.py",
+        "sha256": "a4595c6b196d011aac6eb130ad148a6f93ab7a26be696e842b7f28c08660fe2d"
+      },
+      {
+        "relative_path": "scripts/run_table2_p4_kaggle_prepare_only.py",
+        "sha256": "628ca9fecc3c584a4bcff70fe7c7b30bbbeceb3a7cbade9edac9ee7da8897a29"
+      },
+      {
+        "relative_path": "src/web_agent/__init__.py",
+        "sha256": "00fa03f384d7a3600725a0cb544487d6007efc40f049e75056f0375eb435ce31"
+      },
+      {
+        "relative_path": "src/web_agent/data/__init__.py",
+        "sha256": "41b2005564adce34a64371d8d4f95ad353179e2133e5ad10767546e3650936ad"
+      },
+      {
+        "relative_path": "src/web_agent/data/recovery_transitions.py",
+        "sha256": "e0145a9b81eb9d23a61d2560454d7e4b33d884ac0ee5188d259e0fe7198182db"
+      },
+      {
+        "relative_path": "src/web_agent/memory/__init__.py",
+        "sha256": "02aabf804908c339c1985f7fa46fc5edc1020d578d970d477305c4a4eec636db"
+      },
+      {
+        "relative_path": "src/web_agent/memory/builder.py",
+        "sha256": "de5a5f61f3782a8f387f997f9b169a0ab33cf22745d58d4069caa7912f07b9a8"
+      },
+      {
+        "relative_path": "src/web_agent/memory/calibration_builder.py",
+        "sha256": "f8db537e72dd51a670723c6d9d7f6dbdd15202680242b76ddfb4555e6ebb61c3"
+      },
+      {
+        "relative_path": "src/web_agent/memory/eligibility.py",
+        "sha256": "c6e05161ad8a40641db288178e1acad8ecb629c46798138e28418f3bad3fe743"
+      },
+      {
+        "relative_path": "src/web_agent/memory/frozen_store.py",
+        "sha256": "3ff04b0b75135e30245297238ef2653ab9f97d1887c67da4ffe838a1f208a1e7"
+      },
+      {
+        "relative_path": "src/web_agent/memory/index.py",
+        "sha256": "e1a9c61e925e4364f4fc0e3912553f223df948545200fb2514b4c0979c6b015f"
+      },
+      {
+        "relative_path": "src/web_agent/memory/kaggle_prepare_only.py",
+        "sha256": "b97345c793a177dc33cfffc4f0f723654dd50e4e24b0a808df26e96cbabe02d2"
+      },
+      {
+        "relative_path": "src/web_agent/memory/manifest.py",
+        "sha256": "168962af74d4950e910a48fab880f647c3a2fe2b69ace78af1f186bddab24a7a"
+      },
+      {
+        "relative_path": "src/web_agent/memory/preparation.py",
+        "sha256": "8302e48bba6b7f84ac63647203de694aea460b644702fd01af5a36e84152f8d1"
+      },
+      {
+        "relative_path": "src/web_agent/memory/verification.py",
+        "sha256": "925bd842e9484f1635283466d02a712cefe89446eb66c0fcf8d2ee729a1c4e1e"
+      },
+      {
+        "relative_path": "src/web_agent/runtime/__init__.py",
+        "sha256": "e39581f22981e7263091bdeb300c7cdf94550ade76605fcf1357fdf95e9d06ac"
+      },
+      {
+        "relative_path": "src/web_agent/runtime/contracts.py",
+        "sha256": "567c98a8189413557a836073ad4d3b212019302b756ac397d63a9d3abeebb8f2"
+      },
+      {
+        "relative_path": "src/web_agent/runtime/duplicate_audit.py",
+        "sha256": "04c30d1d75ec6eb2ab6f8f86fed3cf12c0219be00e0c108ac4e3338036ce3a52"
+      },
+      {
+        "relative_path": "src/web_agent/runtime/model_calls.py",
+        "sha256": "5a94d3de4e5a6f086fac13f8bc908edc9d232ebdf2dfe183b2fafdc4f5a8dfa7"
+      },
+      {
+        "relative_path": "src/web_agent/runtime/protocol.py",
+        "sha256": "add52a0fe1bda0c058f64fe099740b5ad336f8caa45c6ff04adaedee58d79be0"
+      }
+    ],
+    "executed_source_set_sha256": "e6ba781876f40787ae456bd7dfdb18427ec3e5d672a0243eb8c1480712a46f31",
+    "repository_clean": true,
+    "repository_git_head": "178c24ac898f1feb17848ed1fa40fa22b97d053f",
+    "repository_root": "/kaggle/working/webagent-table2-p4-source-v1",
+    "source_commit_supplied": "178c24ac898f1feb17848ed1fa40fa22b97d053f",
+    "source_commit_verification": "MATCHED_CLEAN_REPOSITORY_GIT_HEAD_AND_EXECUTED_SOURCE_SET",
+    "source_transport": {
+      "bundle_head": "178c24ac898f1feb17848ed1fa40fa22b97d053f",
+      "bytes": 3792647,
+      "evidence_role": "GIT_BUNDLE_TRANSPORT_NOT_SCIENTIFIC_SOURCE_AUTHORITY",
+      "format": "git_bundle",
+      "path": "/kaggle/input/datasets/kiyasmahmud/table2-p4-source-transport-v1/webagent-table2-p4-source-v1.bundle",
+      "repository_authentication": "MATCHED_CLEAN_REPOSITORY_GIT_HEAD_AND_EXECUTED_SOURCE_SET",
+      "scientific_source_authority": false,
+      "sha256": "a413ba7fbc333f0d3cb3eb96ca6e4ab8565218d34984fcf912bb32a294212ab1"
+    }
+  },
+  "stage_status": {
+    "audit-candidates": "REVIEW_REQUIRED",
+    "joint-duplicate-audit": "FORBIDDEN_NOT_RUN",
+    "memory-store-build": "FORBIDDEN_NOT_RUN",
+    "provenance-authoring": "FORBIDDEN_NOT_RUN",
+    "validate-preparation": "PASS"
+  },
+  "started_at_utc": "2026-09-07T18:21:54.808565+00:00",
+  "status": "REVIEW_REQUIRED",
+  "zero_read_claims": {
+    "claim_limit": "Records only explicit application inputs; it is not a kernel, filesystem, operating-system, or Kaggle-platform access audit.",
+    "locked_test_rows_read": 0,
+    "scope": "APPLICATION_LEVEL_EXPLICIT_INPUTS_ONLY_NOT_OS_OR_PLATFORM_AUDIT",
+    "source_split": "train",
+    "test_rows_read": 0,
+    "validation_rows_read": 0
+  }
+}

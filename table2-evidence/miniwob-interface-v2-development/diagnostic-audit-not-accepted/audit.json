@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "task": "click-button",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "enter-text",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-test",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-button-sequence",
+      "repeat_id": 0,
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "executed_normal": 2,
+    "executed_recovery": 6,
+    "post_recovery_assessments": 6,
+    "memory_generation_exposures": 6,
+    "memory_queries": 6
+  },
+  "live_path_verified": true,
+  "failure_stages": {
+    "target_resolution": 1,
+    "parameter_resolution": 4
+  },
+  "system_diagnostics": {
+    "E0": {
+      "executed_normal": 2,
+      "executed_recovery": 0
+    },
+    "E1": {
+      "executed_normal": 0,
+      "executed_recovery": 0
+    },
+    "E2": {
+      "executed_normal": 0,
+      "executed_recovery": 3,
+      "parameter_resolution": 2
+    },
+    "E3": {
+      "executed_normal": 0,
+      "executed_recovery": 3,
+      "memory_generation_exposures": 6,
+      "target_resolution": 1,
+      "parameter_resolution": 2
+    }
+  },
+  "memory_candidate_frequency": {
+    "p4-review-f8a13b214b278923c63eec55": 6,
+    "p4-review-758fde3d07a87d2cad810a36": 6,
+    "p4-review-340611b3b3a49af9e7ca2833": 1,
+    "p4-review-a4309cd798cd7358f2e9da1b": 2,
+    "p4-review-4210f1582e586f88a517b991": 3
+  },
+  "source_and_assets_verified": true,
+  "context_audit_count": 11,
+  "claim": "Exposure and execution integrity are distinct from improvement."
+}

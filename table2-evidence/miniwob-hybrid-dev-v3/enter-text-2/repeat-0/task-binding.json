@@ -1,0 +1,34 @@
+{
+  "task": "enter-text-2",
+  "repeat_id": 0,
+  "stage_reset_seed": 11811208649925229144,
+  "browser_reset_seed": 1255176792,
+  "task_html_path": "/home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/enter-text-2.html",
+  "task_html_sha256": "eb1ba64e22267689c82f10561e4a8e839c0ad134266f2f95efcc939f4e01e4fc",
+  "task_specification": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "TaskSpecification",
+    "task_id": "miniwob.enter-text-2",
+    "goal": "Type \"ashlea\" in all upper case letters in the text input and press Submit.",
+    "benchmark_id": "miniwob",
+    "benchmark_version": "0.14.3",
+    "start_state_id": "seeded-reset",
+    "site": "",
+    "start_url": null,
+    "development_partition": true,
+    "destructive_actions_allowed": false,
+    "metadata": {},
+    "runtime_start_state": null
+  },
+  "overlap_audit": {
+    "schema_version": "miniwob.train-overlap.v1",
+    "task_id": "miniwob.enter-text-2",
+    "goal_sha256": "3a117621b59ec6fb4294ea47f4c1ec23841c41adbad327ef9967da20bb2f94cb",
+    "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+    "training_item_count": 1974,
+    "matching_source_tasks": []
+  },
+  "eligibility": "ELIGIBLE",
+  "initial_screenshot_sha256": "ce5aa3ef993aeb586b3f7c51a2ee37d27476e608d94af7a3458fb82c9bfea995",
+  "reset_replay_pass": true
+}

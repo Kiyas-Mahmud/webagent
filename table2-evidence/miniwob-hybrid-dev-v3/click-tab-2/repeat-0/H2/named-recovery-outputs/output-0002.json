@@ -1,0 +1,478 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-tab-2",
+  "observation_id": "miniwob-label-memory-development-v5:H2:miniwob.click-tab-2:repeat-0:seed-42:obs:5",
+  "screenshot_sha256": "1948ceadf150c93e9c0ee45dd85cc780009b02128cda3ce701a060b971a8460c",
+  "prompt_sha256": "ff5580d73914c19a5464e7904c5baaa5b81df1758ad9ebb6c313c513e4f583fe",
+  "input_suffix": "\ncausal_recovery_context: {\"causal_history\": [{\"issued_arguments\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.021084, 0.271028, 0.120576, 0.107477], \"target_control_id\": \"o1:c0\", \"target_x\": 0.081372, \"target_y\": 0.324766}, \"issued_box\": [0.021084, 0.271028, 0.120576, 0.107477], \"issued_kind\": \"CLICK\", \"observed_result\": {\"environment_error\": false, \"execution_status\": \"executed\", \"state_changed\": false}}, {\"issued_arguments\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.021084, 0.271028, 0.120576, 0.107477], \"target_control_id\": \"o3:c0\", \"target_x\": 0.081372, \"target_y\": 0.324766}, \"issued_box\": [0.021084, 0.271028, 0.120576, 0.107477], \"issued_kind\": \"CLICK\", \"observed_result\": {\"environment_error\": false, \"execution_status\": \"executed\", \"state_changed\": false}}], \"current_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": true, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"presentation\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"a\", \"target_bbox\": [0.021084, 0.271028, 0.120576, 0.107477], \"text\": \"Tab #1\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"presentation\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"a\", \"target_bbox\": [0.153614, 0.271028, 0.120576, 0.107477], \"text\": \"Tab #2\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"presentation\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"a\", \"target_bbox\": [0.286145, 0.271028, 0.120576, 0.107477], \"text\": \"Tab #3\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c3\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.224727, 0.485981, 0.105469, 0.051402], \"text\": \"Porttitor\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c4\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.209573, 0.537383, 0.095444, 0.051402], \"text\": \"ornare.\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c5\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.134271, 0.588785, 0.08542, 0.051402], \"text\": \"Lorem\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c6\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.318524, 0.588785, 0.083773, 0.051402], \"text\": \"neque\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c7\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.204584, 0.640187, 0.067018, 0.051402], \"text\": \"dolor\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c8\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.228021, 0.691589, 0.023485, 0.051402], \"text\": \"in\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c9\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.259883, 0.691589, 0.107163, 0.051402], \"text\": \"placerat\", \"value\": null, \"value_present\": false}], \"last_attempt\": {\"issued_arguments\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.021084, 0.271028, 0.120576, 0.107477], \"target_control_id\": \"o3:c0\", \"target_x\": 0.081372, \"target_y\": 0.324766}, \"issued_box\": [0.021084, 0.271028, 0.120576, 0.107477], \"issued_kind\": \"CLICK\", \"observed_result\": {\"execution_status\": \"executed\"}}, \"observed_failure_diagnosis\": \"PERCEPTION_ERROR\", \"proposal_feedback\": {\"code\": \"PREDICTED_RECOVERY_NOT_RESOLVED\", \"detail\": \"The browser action executed; the learned assessment did not predict recovery or progress.\", \"stage\": \"recovery_assessment\"}, \"schema\": \"hybrid-semantic-recovery-v3\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "3f83444cc1fbc5235449c46784ef85f6a38cd4bf3c73108d5dda0bbab625cfed",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o5:c0\",\n  \"bbox\": [0.021084, 0.271028, 0.120576, 0.107477],\n  \"value\": null\n}",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 71,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "hybrid_interface_version": 3,
+  "audit_context": {
+    "context": {
+      "schema": "causal-recovery-input-v2",
+      "selected_recovery_strategy": "REPLAN",
+      "observed_failure_diagnosis": "PERCEPTION_ERROR",
+      "completed_actions": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:H2:miniwob.click-tab-2:repeat-0:seed-42:normal-action:1",
+          "action_type": "CLICK",
+          "bbox": [
+            0.021084,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "parameters": {
+            "target_x": 0.081372,
+            "target_y": 0.324766,
+            "target_bbox": [
+              0.021084,
+              0.271028,
+              0.120576,
+              0.107477
+            ],
+            "target_control_id": "o1:c0",
+            "button": "left",
+            "click_count": 1,
+            "target_stable_identity": {
+              "schema_version": "miniwob-stable-target-v1",
+              "task_id": "miniwob.click-tab-2",
+              "goal_sha256": "9cff4cb9c4410b773882f737448c3182df610d69dac36a195651a1f734116481",
+              "observation_id": "miniwob-label-memory-development-v5:H2:miniwob.click-tab-2:repeat-0:seed-42:obs:1",
+              "control_id": "o1:c0",
+              "source_id": "19",
+              "semantic_sha256": "d9be4ce70767201ea222d40990e66b862b7c5ce0b1518aa8482f2be5cf61e332"
+            }
+          },
+          "execution_status": "executed",
+          "state_changed": false,
+          "environment_error": false
+        },
+        {
+          "action_id": "miniwob-label-memory-development-v5:H2:miniwob.click-tab-2:repeat-0:seed-42:incident:1:attempt:1:action:1",
+          "action_type": "CLICK",
+          "bbox": [
+            0.021084,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "parameters": {
+            "target_x": 0.081372,
+            "target_y": 0.324766,
+            "target_bbox": [
+              0.021084,
+              0.271028,
+              0.120576,
+              0.107477
+            ],
+            "target_control_id": "o3:c0",
+            "button": "left",
+            "click_count": 1,
+            "target_stable_identity": {
+              "schema_version": "miniwob-stable-target-v1",
+              "task_id": "miniwob.click-tab-2",
+              "goal_sha256": "9cff4cb9c4410b773882f737448c3182df610d69dac36a195651a1f734116481",
+              "observation_id": "miniwob-label-memory-development-v5:H2:miniwob.click-tab-2:repeat-0:seed-42:obs:3",
+              "control_id": "o3:c0",
+              "source_id": "19",
+              "semantic_sha256": "8ccf232a40b77ea7be1a34e69db80e12763458b99ecba1a3f0ec32a267e9ab7b"
+            }
+          },
+          "execution_status": "executed",
+          "state_changed": false,
+          "environment_error": false
+        }
+      ],
+      "current_visible_controls": [
+        {
+          "tag": "a",
+          "input_type": "",
+          "role": "presentation",
+          "name": "",
+          "text": "Tab #1",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.021084,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": true,
+          "control_id": "o5:c0",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "a",
+          "input_type": "",
+          "role": "presentation",
+          "name": "",
+          "text": "Tab #2",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.153614,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c1",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "a",
+          "input_type": "",
+          "role": "presentation",
+          "name": "",
+          "text": "Tab #3",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.286145,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c2",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "Porttitor",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.224727,
+            0.485981,
+            0.105469,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "ornare.",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.209573,
+            0.537383,
+            0.095444,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c4",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "Lorem",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.134271,
+            0.588785,
+            0.08542,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c5",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "neque",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.318524,
+            0.588785,
+            0.083773,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c6",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "dolor",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.204584,
+            0.640187,
+            0.067018,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c7",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "in",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.228021,
+            0.691589,
+            0.023485,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c8",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "placerat",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.259883,
+            0.691589,
+            0.107163,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c9",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "planner_context_sha256": "11b72d31b4bc8378d462943c5cac29513cf4238d2345c8b82acfba7f00edac37",
+      "previous_attempt": {
+        "attempt_id": "miniwob-label-memory-development-v5:H2:miniwob.click-tab-2:repeat-0:seed-42:incident:1:attempt:1",
+        "stage": "recovery_assessment",
+        "code": "PREDICTED_RECOVERY_NOT_RESOLVED",
+        "detail": "The browser action executed; the learned assessment did not predict recovery or progress."
+      },
+      "last_action": {
+        "action_type": "CLICK",
+        "bbox": [
+          0.021084,
+          0.271028,
+          0.120576,
+          0.107477
+        ],
+        "parameters": {
+          "target_x": 0.081372,
+          "target_y": 0.324766,
+          "target_bbox": [
+            0.021084,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "target_control_id": "o3:c0",
+          "button": "left",
+          "click_count": 1,
+          "target_stable_identity": {
+            "schema_version": "miniwob-stable-target-v1",
+            "task_id": "miniwob.click-tab-2",
+            "goal_sha256": "9cff4cb9c4410b773882f737448c3182df610d69dac36a195651a1f734116481",
+            "observation_id": "miniwob-label-memory-development-v5:H2:miniwob.click-tab-2:repeat-0:seed-42:obs:3",
+            "control_id": "o3:c0",
+            "source_id": "19",
+            "semantic_sha256": "8ccf232a40b77ea7be1a34e69db80e12763458b99ecba1a3f0ec32a267e9ab7b"
+          }
+        },
+        "execution_status": "executed"
+      }
+    }
+  },
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "o5:c0",
+    "bbox": [
+      0.021084,
+      0.271028,
+      0.120576,
+      0.107477
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_current_control_id",
+    "name_source": "target",
+    "normalized_name": "o5:c0",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o5:c0",
+    "original_bbox": [
+      0.021084,
+      0.271028,
+      0.120576,
+      0.107477
+    ],
+    "resolved_bbox": [
+      0.021084,
+      0.271028,
+      0.120576,
+      0.107477
+    ],
+    "action_type_preserved": true,
+    "hybrid_interface_version": 3
+  }
+}

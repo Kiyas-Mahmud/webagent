@@ -1,0 +1,34 @@
+{
+  "task": "click-tab-2",
+  "repeat_id": 0,
+  "stage_reset_seed": 8576059175965234463,
+  "browser_reset_seed": 4095939871,
+  "task_html_path": "/home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-tab-2.html",
+  "task_html_sha256": "ef8e2e6c354889fb5269f4d25517331c696b15bc798a42d11f7678301d4f4399",
+  "task_specification": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "TaskSpecification",
+    "task_id": "miniwob.click-tab-2",
+    "goal": "Switch between the tabs to find and click on the link \"nibh\".",
+    "benchmark_id": "miniwob",
+    "benchmark_version": "0.14.3",
+    "start_state_id": "seeded-reset",
+    "site": "",
+    "start_url": null,
+    "development_partition": true,
+    "destructive_actions_allowed": false,
+    "metadata": {},
+    "runtime_start_state": null
+  },
+  "overlap_audit": {
+    "schema_version": "miniwob.train-overlap.v1",
+    "task_id": "miniwob.click-tab-2",
+    "goal_sha256": "fbf90e844fab5995a98c1dcd18fe4887f12cc35253b7aac25c18eec66564272f",
+    "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+    "training_item_count": 1974,
+    "matching_source_tasks": []
+  },
+  "eligibility": "ELIGIBLE",
+  "initial_screenshot_sha256": "1948ceadf150c93e9c0ee45dd85cc780009b02128cda3ce701a060b971a8460c",
+  "reset_replay_pass": true
+}

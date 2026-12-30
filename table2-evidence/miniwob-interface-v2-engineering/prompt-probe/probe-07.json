@@ -1,0 +1,48 @@
+{
+  "task": "click-button-sequence",
+  "source": "/home/aiub/kiyas/table2-evidence/miniwob-completion-development-v1/click-button-sequence/E2/named-recovery-outputs/output-0002.json",
+  "source_sha256": "054307d7e433a94e1a0f8ff6fb8cee43ad218c245f949de0dc19c2577d703dc3",
+  "original": {
+    "interface": "visible-pointer-description-action-interface-v5",
+    "task_id": "miniwob.click-button-sequence",
+    "observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button-sequence:repeat-0:seed-42:obs:4",
+    "screenshot_sha256": "2630cdb1d696f5a673e8fecd472caf11f5c304abf2cfbc0ed01724f6a9b6089e",
+    "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+    "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}, {\"action_type\": \"CLICK\", \"environment_error\": false, \"execution_status\": \"executed\", \"state_changed\": true}], \"current_visible_controls\": [{\"candidate_options\": [], \"clickable\": true, \"destination\": \"\", \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"text\": \"ONE\"}, {\"candidate_options\": [], \"clickable\": true, \"destination\": \"\", \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.25, 0.691589, 0.120482, 0.186916], \"text\": \"TWO\"}], \"failed_action\": {\"action_type\": \"CLICK\", \"bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"target_x\": 0.14759, \"target_y\": 0.327103}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}\nnext_action_request: {\"current_goal\": \"Click button ONE, then click button TWO.\", \"instruction\": \"Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Use TYPE for entering text, preserving the exact requested text in value. Do not repeat an action already completed unless the observed state requires it.\", \"previous_generation_rejection\": null, \"schema\": \"causal-next-action-feedback-v1\"}",
+    "input_suffix_sha256": "d33d4d27c0210f231e7635f050bd1a1c9ab531add1ac866c24ba4c93e5124aad",
+    "raw_response": "```json\n{\n  \"action_type\": \"TYPE\",\n  \"target\": \"button ONE\",\n  \"bbox\": null,\n  \"value\": \"\"\n}\n```",
+    "status": "REJECTED",
+    "error": "model-named target has 0 exact compatible matches"
+  },
+  "changed_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}, {\"action_type\": \"CLICK\", \"environment_error\": false, \"execution_status\": \"executed\", \"state_changed\": true}], \"current_visible_controls\": [{\"candidate_options\": [], \"clickable\": true, \"destination\": \"\", \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"text\": \"ONE\"}, {\"candidate_options\": [], \"clickable\": true, \"destination\": \"\", \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.25, 0.691589, 0.120482, 0.186916], \"text\": \"TWO\"}], \"failed_action\": {\"action_type\": \"CLICK\", \"bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"target_x\": 0.14759, \"target_y\": 0.327103}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}\nnext_action_request: {\"current_goal\": \"Click button ONE, then click button TWO.\", \"instruction\": \"Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Do not repeat an action already completed unless the observed state requires it.\", \"previous_generation_rejection\": null, \"schema\": \"causal-next-action-feedback-v1\"}",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button ONE\",\n  \"bbox\": null,\n  \"value\": null\n}\n```",
+  "diagnostic_only": true,
+  "resolved": {
+    "target": "button ONE",
+    "bbox": [
+      0.087349,
+      0.233645,
+      0.120482,
+      0.186916
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-pointer-description-action-interface-v5",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "button one",
+    "defaulted_nullable_fields": [],
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.087349,
+      0.233645,
+      0.120482,
+      0.186916
+    ],
+    "action_type_preserved": true
+  },
+  "status": "RESOLVED"
+}

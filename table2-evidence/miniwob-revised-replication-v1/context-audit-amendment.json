@@ -1,0 +1,14 @@
+{
+  "stage": "post_execution_context_audit",
+  "original_status": "FAILED",
+  "original_auditor_sha256": "10b581d944cb347bf8f09b45ffa74772176f50567375c46576dff08cda3536b6",
+  "failed_assertion": "context['completed_actions'] and context['current_visible_controls']",
+  "cause": "click-link has an empty observed control list; all four recovery calls copied that empty list faithfully. Frozen discovery excludes its custom span.alink elements.",
+  "correction": "Independently compare controls, causal history, latest failed action and screenshot binding against logged observations, including an empty list. Preserve discovery failure as a task noncompletion.",
+  "corrected_auditor_sha256": "437d33d1316a7b95aac8d1c65d591bdcfe6442a9d76c58eec99ec0c08a48f467",
+  "episode_reruns": 0,
+  "producing_source_changed": false,
+  "scoring_changed": false,
+  "recorded_at": "2026-09-10T06:52:25.944914+00:00",
+  "redaction_handling": "Compare raw context strings with their logged SHA-256 commitments; do not require redacted strings to appear in plaintext. Length, structure and non-redacted values must still match."
+}

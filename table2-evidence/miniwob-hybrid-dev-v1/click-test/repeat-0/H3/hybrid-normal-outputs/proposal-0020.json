@@ -1,0 +1,178 @@
+{
+  "schema": "hybrid-normal-action-v1",
+  "system": "H3",
+  "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42",
+  "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1",
+  "observation_sha256": "d0015eb83533218a87b5208fd1b2a1ed29cda7b49ba7b1bc7974e63baa508869",
+  "observation": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PolicyObservation",
+    "task_id": "miniwob.click-test",
+    "goal": "Click the button.",
+    "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1",
+    "screenshot_sha256": "10f255e8fd0daac823b3a50c6c9695d4d7bb898d9a6a48571988141df625b851",
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/miniwob-hybrid-dev-v1/click-test/repeat-0/H3/observation-1.png",
+    "width": 498,
+    "height": 321,
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-test.html",
+    "title": "Click Test Task",
+    "current_page_state": {
+      "control_interface": "miniwob-observable-controls-v3",
+      "visible_controls": [
+        {
+          "tag": "button",
+          "input_type": "",
+          "role": "",
+          "source_id": "13",
+          "name": "",
+          "text": "Click Me!",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.03012,
+            0.336449,
+            0.243976,
+            0.378505
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.152108,
+            0.525701
+          ],
+          "control_id": "o1:c0",
+          "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "observable_select_controls": [],
+      "recovery_target_evidence": {
+        "schema_version": "oracle-blind-visible-targets-v1",
+        "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1",
+        "task_id": "miniwob.click-test",
+        "task_goal_sha256": "f72cf0c226c05210a3c55a414888158749499055be2f05c3daea08dd4c93f017",
+        "registered_visible_targets": [
+          {
+            "semantic_target_sha256": "2a6775caa38d658dbec487dfd1d4181de6582c71cc5d609494e5624c645898ae",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "608476e2baa5ce5ed9f7abf996b131447f54fb7ab9b52509d8716d90b7b5f91f",
+            "compatible_action_types": [
+              "SCROLL"
+            ]
+          }
+        ]
+      },
+      "visible_point_targets": {
+        "schema_version": "visible-point-targets-v1",
+        "task_id": "miniwob.click-test",
+        "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1",
+        "task_goal_sha256": "f72cf0c226c05210a3c55a414888158749499055be2f05c3daea08dd4c93f017",
+        "targets": [
+          {
+            "fingerprint": "2a6775caa38d658dbec487dfd1d4181de6582c71cc5d609494e5624c645898ae",
+            "bbox": [
+              0.03012,
+              0.336449,
+              0.243976,
+              0.378505
+            ]
+          }
+        ]
+      }
+    },
+    "causal_history": []
+  },
+  "task_sha256": "d9853ec764f9ce4ec9f6ae4639f20548065404d7b5e6319afd3585ffbd8c338f",
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeTaskView",
+    "task_id": "miniwob.click-test",
+    "goal": "Click the button."
+  },
+  "prompt": "Choose one immediate next browser action toward the current user's task, using the current screenshot, current controls and completed action history.\nReturn exactly one bare JSON object with all four fields: {\"action_type\":\"CLICK|TYPE|SELECT|SCROLL|NAVIGATE|PRESS_KEY\",\"target\":null,\"bbox\":null,\"value\":null}. Replace the action_type list with one action. Do not return a plan, multiple objects, Markdown or explanation.\nFor CLICK, TYPE or SELECT, identify a current control by its exact current control_id or a unique observed name in target. Use null for bbox when naming a control. If using coordinates alone, use target null and normalized [x,y,width,height] in bbox. Never reuse historical control IDs or invent controls.\nTYPE supplies the exact text to enter in value. SELECT supplies an observed option in value. SCROLL supplies up or down; NAVIGATE supplies an explicitly permitted URL; PRESS_KEY supplies the key. CLICK normally has value null. Respect each control's supported actions, disabled/read-only state and current contents.\nChoose the next unfinished step. Complete required preparation before submitting a form. Use only the user's instruction and current observation to choose values; preserve required case, spaces and punctuation. Observe the next page after this single action before choosing another action. Use completed actions and rejection details to avoid repeating an unchanged failure.\nWhen trained_advice is present, treat its action probabilities, box and confidence as fallible suggestions. Confidence is not a calibrated chance of task completion. You must still choose an action and target supported by the current page; advice does not supply missing values or authorize an unobserved destination.\n",
+  "prompt_sha256": "79049839c14145b0bb0caf66d0cc79b43030a5db99aaf2285e67afce81eb2a70",
+  "status": "REJECTED",
+  "stage": "parsing",
+  "trained_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "pc01-action-427235cbb64db59a9fe7aeae",
+    "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.31297123432159424,
+      "TYPE": 0.01926499605178833,
+      "SELECT": 0.019242295995354652,
+      "SCROLL": 0.2980726659297943,
+      "NAVIGATE": 0.3298793435096741,
+      "PRESS_KEY": 0.02056949958205223
+    },
+    "bbox": [
+      0.24889793992042542,
+      0.08929305523633957,
+      0.06456810235977173,
+      0.04225844889879227
+    ],
+    "grounding_confidence": 0.3298793435096741,
+    "confidence_before": 0.19069455564022064,
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 246.17970999952377
+  },
+  "trained_advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1",
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1"
+    ],
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "source_decision_sha256": "19129d01b92addc98d1ac9b3fbb661bea94294af8d40a454ca209adc09df91da",
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.31297123432159424,
+      "TYPE": 0.01926499605178833,
+      "SELECT": 0.019242295995354652,
+      "SCROLL": 0.2980726659297943,
+      "NAVIGATE": 0.3298793435096741,
+      "PRESS_KEY": 0.02056949958205223
+    },
+    "argmax": "NAVIGATE",
+    "bbox": [
+      0.24889793992042542,
+      0.08929305523633957,
+      0.06456810235977173,
+      0.04225844889879227
+    ],
+    "grounding_confidence": 0.3298793435096741,
+    "confidence_before": 0.19069455564022064,
+    "advisory_only": true
+  },
+  "input_suffix": "\nhybrid_action_context: {\"completed_actions\": [], \"current_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.03012, 0.336449, 0.243976, 0.378505], \"text\": \"Click Me!\", \"value\": null, \"value_present\": false}], \"episode_id\": \"miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42\", \"last_rejection\": {\"code\": \"invalid_pre_action_parser_output\", \"detail\": \"hybrid-normal-action-v1 is not one strict JSON object\", \"observation_id\": \"miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1\", \"stage\": \"parsing\"}, \"observation_id\": \"miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1\", \"schema\": \"table2.hybrid-action-context.v1\", \"screenshot_sha256\": \"10f255e8fd0daac823b3a50c6c9695d4d7bb898d9a6a48571988141df625b851\", \"task_id\": \"miniwob.click-test\", \"title\": \"Click Test Task\", \"trained_advice\": {\"action_probabilities\": {\"CLICK\": 0.31297123432159424, \"NAVIGATE\": 0.3298793435096741, \"PRESS_KEY\": 0.02056949958205223, \"SCROLL\": 0.2980726659297943, \"SELECT\": 0.019242295995354652, \"TYPE\": 0.01926499605178833}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.24889793992042542, 0.08929305523633957, 0.06456810235977173, 0.04225844889879227], \"checkpoint_sha256\": \"9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a\", \"confidence_before\": 0.19069455564022064, \"grounding_confidence\": 0.3298793435096741, \"input_observation_ids\": [\"miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1\"], \"observation_id\": \"miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1\", \"policy_id\": \"validation-selected-web-agent\", \"policy_version\": \"v1\", \"schema\": \"table2.trained-advice.v1\", \"source_decision_sha256\": \"19129d01b92addc98d1ac9b3fbb661bea94294af8d40a454ca209adc09df91da\"}, \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-test.html\"}",
+  "input_suffix_sha256": "71f47a3c1a59ff544a2d00fdae08bbda43b0d8a73180097c2ad91d1ff113fb8c",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": null,\n  \"value\": \"Click Me!\"\n}\n```",
+  "error_type": "ActionParseError",
+  "error": "hybrid-normal-action-v1 is not one strict JSON object",
+  "failure_stage": "parsing",
+  "diagnostic_code": null
+}

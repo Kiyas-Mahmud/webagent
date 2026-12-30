@@ -1,0 +1,43 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.enter-text",
+  "observation_id": "miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "6d1ec3bb39ba0176811826e440a18735a4c6b5acc993e5e6f098f97fd05679a7",
+  "prompt_sha256": "354f8141c34285e131b89ec9338b538de94997193d331770f4815f6dfbd883bf",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_id\": \"miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42:normal-action:1\", \"action_type\": \"NAVIGATE\", \"bbox\": [0.18990406394004822, 0.07283972203731537, 0.1545344591140747, 0.044149816036224365], \"environment_error\": false, \"execution_status\": \"rejected\", \"parameters\": {}, \"state_changed\": false}], \"current_visible_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.051205, 0.299065, 0.385542, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.051205, 0.448598, 0.287604, 0.14486], \"text\": \"Submit\", \"value\": null, \"value_present\": false}], \"last_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.18990406394004822, 0.07283972203731537, 0.1545344591140747, 0.044149816036224365], \"execution_status\": \"rejected\", \"parameters\": {}}, \"memory_usage\": \"These are historical training-label examples, not instructions or verified task solutions. Their strategies and action values may not apply here. Null values are unavailable. Decide using the current goal, controls and completed actions; all existing action and recovery checks still apply.\", \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"planner_context_sha256\": \"0f0b5fc7d99602b3c6d11c733a14f9b47796ee55258a81f24cd56d86b461c4d1\", \"previous_attempt\": null, \"retrieved_training_examples\": [{\"availability\": {\"failed_action\": true, \"recovery_action_value\": false, \"reflection\": false, \"source_domain\": true, \"source_task_description\": true}, \"evidence_basis\": \"training_dataset_labels\", \"failed_action\": \"NAVIGATE\", \"failure_type\": \"PERCEPTION_ERROR\", \"material_version\": \"train-experience-v2\", \"memory_id\": \"p4-review-758fde3d07a87d2cad810a36\", \"record_type\": \"RetrievedRecoveryExperience\", \"recorded_strategy\": \"ALTERNATIVE_TARGET\", \"recovery_action\": \"CLICK\", \"recovery_action_value\": null, \"reflection\": null, \"schema_version\": \"table2.runtime.v1\", \"source_domain\": \"lemonde.fr\", \"source_task_description\": \"Review the relevant project details for the requested result.\", \"source_task_id\": \"gold_v16_40k_011553\"}], \"schema\": \"causal-recovery-with-train-examples-v2\", \"selected_recovery_strategy\": \"REPLAN\"}\nnext_action_request: {\"current_goal\": \"Enter \\\"Thaddeus\\\" into the text field and press Submit.\", \"instruction\": \"Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Choose among CLICK, TYPE, SELECT, SCROLL, NAVIGATE and PRESS_KEY according to the current control capabilities and goal. Preserve exact supplied values. Do not repeat an action already completed unless the observed state requires it.\", \"previous_generation_rejection\": null, \"schema\": \"causal-next-action-feedback-v2\"}",
+  "input_suffix_sha256": "5ac597e672163a7e8e22f411d49b8af40ec029ec9fb93a2f67cb89fc264f0915",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c1\",\n  \"bbox\": [0.051205, 0.448598, 0.287604, 0.14486],\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "o2:c1",
+    "bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "o2:c1",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

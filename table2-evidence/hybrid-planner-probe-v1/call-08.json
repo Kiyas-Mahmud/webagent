@@ -1,0 +1,45 @@
+{
+  "case": 8,
+  "task": "click-tab-2",
+  "variant": "history_text",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"Tab #3\",\n  \"bbox\": [0.286145, 0.271028, 0.120576, 0.107477],\n  \"value\": null\n}",
+  "matches_historical_raw": false,
+  "generated_tokens": 70,
+  "last_token_is_eos": true,
+  "reached_cap": false,
+  "status": "RESOLVED",
+  "proposal": {
+    "target": "Tab #3",
+    "bbox": [
+      0.286145,
+      0.271028,
+      0.120576,
+      0.107477
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "tab #3",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o7:c2",
+    "original_bbox": [
+      0.286145,
+      0.271028,
+      0.120576,
+      0.107477
+    ],
+    "resolved_bbox": [
+      0.286145,
+      0.271028,
+      0.120576,
+      0.107477
+    ],
+    "action_type_preserved": true
+  },
+  "repeats_last_action_type_and_box": true
+}

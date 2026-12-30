@@ -1,0 +1,62 @@
+{
+  "schema": "table2.hybrid-final-study-completion.v1",
+  "created_utc": "2026-09-13T08:31:48.250118+00:00",
+  "status": "COMPLETE",
+  "audit": "PASS",
+  "profile": "miniwob-hybrid-final-selective-memory-v1",
+  "plan_sha256": "d6e6cd5ca376ed3f9ed9d94dea0dc103a52ec504c92f9d7e7ad79dd5069da585",
+  "audit_sha256": "4fc7905496fdf5d786be755d3d0be7c8787e9c6a5ab082d008f702c1fc919dbb",
+  "analysis_sha256": "14e1ba35be52bc6a5ad1324f1de06094d609ff4711b4f0a28799cd7a34165ed6",
+  "episodes": 120,
+  "eligible_pairs": 30,
+  "missing_episodes": 0,
+  "infrastructure_errors": 0,
+  "exclusions": 0,
+  "completed": {
+    "H0": 8,
+    "H1": 9,
+    "H2": 9,
+    "H3": 9
+  },
+  "primary_contrasts": [
+    {
+      "contrast": "H2 minus H1",
+      "paired_instances": 30,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    },
+    {
+      "contrast": "H3 minus H2",
+      "paired_instances": 30,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    }
+  ],
+  "memory_queries": 2,
+  "memory_abstentions": 2,
+  "memory_generation_exposures": 0,
+  "recovery_proposals": 4,
+  "executed_recoveries": 0,
+  "post_recovery_assessments": 0,
+  "memory_writes": 0,
+  "embedding_regeneration": 0,
+  "full_memory_live_path_verified": false,
+  "positive_increment_demonstrated": false,
+  "conclusion": "Completed evaluation; neither primary recovery nor selective-memory completion improvement demonstrated. No unchanged rerun required."
+}

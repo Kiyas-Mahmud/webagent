@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_pc01_checkpoint_compatibility.py", line 60, in <module>
+    main()
+  File "/home/aiub/kiyas/webagent/scripts/run_pc01_checkpoint_compatibility.py", line 34, in main
+    output = run_pc01_checkpoint_compatibility(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 2143, in run_pc01_checkpoint_compatibility
+    torch, host = _require_registered_dgx_cuda()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 797, in _require_registered_dgx_cuda
+    _exact_mapping(actual, exact, label="DGX CUDA runtime")
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 288, in _exact_mapping
+    raise PC01CheckpointCompatibilityError(
+web_agent.eval.table2.pc01_checkpoint_compatibility.PC01CheckpointCompatibilityError: DGX CUDA runtime.cuda_device_total_memory_bytes differs: expected 130662936576, got 130662940672

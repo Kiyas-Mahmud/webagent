@@ -1,0 +1,46 @@
+{
+  "schema_version": "table2.miniwob.protocol.draft.v1",
+  "status": "TASK_ALLOCATION_AND_ANALYSIS_FIXED_BEFORE_MODEL_EVALUATION_RUNTIME_BINDING_PENDING",
+  "benchmark": "BrowserGym + MiniWoB",
+  "source_commit": "7fd85d71a4b60325c6585396ec4f48377d049838",
+  "development_tasks_excluded": [
+    "click-test",
+    "click-button",
+    "enter-text",
+    "click-button-sequence"
+  ],
+  "evaluation_task_families": [
+    "click-link",
+    "click-option",
+    "click-checkboxes",
+    "enter-password",
+    "login-user",
+    "focus-text"
+  ],
+  "environment_seed": 42,
+  "matched_model_seed": 42,
+  "systems": [
+    "E0",
+    "E1",
+    "E2",
+    "E3"
+  ],
+  "episodes": 24,
+  "max_executor_steps": 30,
+  "max_recovery_attempts_per_incident": 2,
+  "max_recovery_attempts_per_episode": 4,
+  "max_model_calls": 102,
+  "episode_timeout_seconds": 600,
+  "success": "MiniWoB task terminates with positive environment reward; rejection/budget exhaustion is not success",
+  "primary_contrasts": [
+    "E2-E1 completion difference",
+    "E3-E2 completion difference"
+  ],
+  "analysis": "report all per-task paired outcomes; exact two-sided sign/McNemar test on discordant binary completion pairs; Holm adjustment across two primary contrasts; descriptive differences with n=6 explicitly stated",
+  "memory_evidence": "source training labels only; not independent final-task verification",
+  "overlap_rule": "exclude source task IDs matching eval; exact normalized goal or cross-site goal word-trigram Jaccard >=0.8 against prepared training memory; overlapping final block excluded without substitution",
+  "no_outcome_tuning": true,
+  "created_at": "2026-09-09T10:31:59.119734+00:00",
+  "paper_table_status": "N/R until complete execution and audit",
+  "seed_derivation": "stage-keyed reset seed with matched_seed42, reduced modulo 2**32 for MiniWoB; environment_seed is the seed input, not the derived reset value"
+}

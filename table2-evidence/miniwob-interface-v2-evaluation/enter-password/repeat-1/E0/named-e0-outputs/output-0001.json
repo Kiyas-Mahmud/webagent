@@ -1,0 +1,43 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.enter-password",
+  "observation_id": "miniwob-interface-v2-evaluation:E0:miniwob.enter-password:repeat-1:seed-42:obs:1",
+  "screenshot_sha256": "307d5a80d82dfc9a48a7ee282806ecd7db334c1693b2d0bb595e79d3104e5b12",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [{\"source\": \"unique_sibling_label\", \"value\": \"Password\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"password\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.021084, 0.364486, 0.325301, 0.098131], \"text\": \"\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [{\"source\": \"unique_sibling_label\", \"value\": \"Verify password\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"password\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.021084, 0.607477, 0.325301, 0.098131], \"text\": \"\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.027108, 0.775701, 0.287604, 0.14486], \"text\": \"Submit\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "fff80499f33d7f4474049e9a339db9d7a914124eaf2f52f1a871b6b337e6cfee",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": [0.027108, 0.775701, 0.287604, 0.14486],\n  \"value\": \"Submit\"\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Submit",
+    "bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

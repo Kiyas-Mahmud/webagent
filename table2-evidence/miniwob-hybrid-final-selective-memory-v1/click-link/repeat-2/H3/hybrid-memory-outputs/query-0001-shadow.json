@@ -1,0 +1,38 @@
+{
+  "schema": "hybrid-advisory-memory-v1",
+  "system": "H3",
+  "query": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "MemoryQuery",
+    "query_id": "miniwob-hybrid-final-selective-memory-v1:H3:miniwob.click-link:repeat-2:seed-42:incident:1:memory-query:1",
+    "task_id": "miniwob.click-link",
+    "episode_id": "miniwob-hybrid-final-selective-memory-v1:H3:miniwob.click-link:repeat-2:seed-42",
+    "incident_id": "miniwob-hybrid-final-selective-memory-v1:H3:miniwob.click-link:repeat-2:seed-42:incident:1",
+    "post_failure_observation_id": "miniwob-hybrid-final-selective-memory-v1:H3:miniwob.click-link:repeat-2:seed-42:obs:2",
+    "failed_action_id": "miniwob-hybrid-final-selective-memory-v1:H3:miniwob.click-link:repeat-2:seed-42:normal-action:1",
+    "diagnosis": "PERCEPTION_ERROR;parameter_resolution_rejected",
+    "duplicate_cluster_ids": [
+      "miniwob-eval-0fe3a53ff10cba5f22619cdc531113bcc1b8c81aa0fdb17095e409058216e221"
+    ],
+    "post_failure_observation_sha256": "a2969788e403085fee5ce74f3c88d2c275f6818584a7657b913007711f25acea",
+    "post_action_input_sha256": "e83628ec830e503a56b7cce088f38a62b9143f1392166b08be0cfbd4e1742e87",
+    "processor_contract_sha256": "b3c9f629a3c4ce6ab7bb71b27c7e0b560e3e21c51a19d1235fd4a507ba437797",
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+  },
+  "embedding_request_sha256": "1fb9787d6784d8362a2d6d54b854f70a9612a329d7a99ce68f7c161813d80b25",
+  "shadow_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RecoveryDecision",
+    "decision_id": "miniwob-hybrid-final-selective-memory-v1:H3:miniwob.click-link:repeat-2:seed-42:incident:1:shadow:1fa39ff05d09",
+    "incident_id": "miniwob-hybrid-final-selective-memory-v1:H3:miniwob.click-link:repeat-2:seed-42:incident:1",
+    "strategy": "REPLAN",
+    "trigger_sources": [
+      "policy",
+      "executor"
+    ],
+    "diagnosis": "PERCEPTION_ERROR;parameter_resolution_rejected",
+    "planned_action": null,
+    "memory_experiences": []
+  },
+  "shadow_sha256": "40f6b03077a240ea2d982655d0ce7be068afa1a88fb12bd1b3ce4194858defea"
+}

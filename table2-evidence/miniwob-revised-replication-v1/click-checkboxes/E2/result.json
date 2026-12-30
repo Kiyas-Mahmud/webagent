@@ -1,0 +1,39 @@
+{
+  "task": "click-checkboxes",
+  "system": "E2",
+  "summary": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "EpisodeSummary",
+    "episode_id": "miniwob-table2-label-memory-evaluation-v1:E2:miniwob.click-checkboxes:repeat-0:seed-42",
+    "protocol_id": "table2-miniwob-label-memory-v1",
+    "system_id": "E2",
+    "task_id": "miniwob.click-checkboxes",
+    "repeat_id": 0,
+    "model_seed": 42,
+    "valid_for_primary": true,
+    "terminal_reason": "opaque_verifier_terminal",
+    "executor_steps": 2,
+    "normal_actions": 1,
+    "recovery_actions": 1,
+    "recovery_attempts": 1,
+    "failure_incidents": 1,
+    "memory_queries": 0,
+    "memory_interventions": 0,
+    "elapsed_seconds": 5.804130717000589,
+    "model_call_count": 5,
+    "reset_already_success": false,
+    "environment_failure": false,
+    "verifier_event_id": "miniwob-table2-label-memory-evaluation-v1:E2:miniwob.click-checkboxes:repeat-0:seed-42:terminal:4",
+    "verifier_token_sha256": "049ecbb02f2489972aa21fda8a82add26346b334377dccdb3be16251c7e6829a",
+    "event_log_sha256": "13d87a3e8edc843df21208a766a7dec0989ec5464b036124f02dd79491df843a"
+  },
+  "environment_outcomes": [
+    {
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ],
+  "success": true,
+  "evidence_basis": "training-label-memory; revised MiniWoB protocol"
+}

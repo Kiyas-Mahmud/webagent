@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "task": "click-button",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "enter-text",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-test",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-button-sequence",
+      "repeat_id": 0,
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "executed_normal": 4,
+    "executed_recovery": 10,
+    "post_recovery_assessments": 10,
+    "observable_effects": 0,
+    "observable_continuations": 0,
+    "memory_context_exclusions": 18,
+    "memory_abstentions": 6,
+    "memory_queries": 6
+  },
+  "live_path_verified": false,
+  "failure_stages": {
+    "target_resolution": 2
+  },
+  "system_diagnostics": {
+    "E0": {
+      "executed_normal": 4,
+      "executed_recovery": 0
+    },
+    "E1": {
+      "executed_normal": 0,
+      "executed_recovery": 0
+    },
+    "E2": {
+      "executed_normal": 0,
+      "executed_recovery": 5,
+      "observable_continuations": 0,
+      "target_resolution": 1
+    },
+    "E3": {
+      "executed_normal": 0,
+      "executed_recovery": 5,
+      "observable_continuations": 0,
+      "target_resolution": 1
+    }
+  },
+  "memory_candidate_frequency": {},
+  "source_and_assets_verified": true,
+  "context_audit_count": 8,
+  "claim": "Exposure and execution integrity are distinct from improvement."
+}

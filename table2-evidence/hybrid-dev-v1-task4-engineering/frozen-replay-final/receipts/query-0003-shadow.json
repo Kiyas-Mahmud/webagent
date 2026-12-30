@@ -1,0 +1,37 @@
+{
+  "schema": "hybrid-advisory-memory-v1",
+  "system": "H3",
+  "query": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "MemoryQuery",
+    "query_id": "query-3",
+    "task_id": "task",
+    "episode_id": "episode",
+    "incident_id": "incident",
+    "post_failure_observation_id": "episode:obs:4",
+    "failed_action_id": "failed-3",
+    "diagnosis": "parameter_resolution_rejected",
+    "duplicate_cluster_ids": [
+      "fixture-development"
+    ],
+    "post_failure_observation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "post_action_input_sha256": "c6cfdf9470300f318f30ba6fb0ab9c3d0884f2c82e3e09dee745bd8657d0ac4a",
+    "processor_contract_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+  },
+  "embedding_request_sha256": "b58a5b2d73560a4b6899c2cb7b7001a7d95aabb66426df74b330588db30fb209",
+  "shadow_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RecoveryDecision",
+    "decision_id": "shadow",
+    "incident_id": "incident",
+    "strategy": "REPLAN",
+    "trigger_sources": [
+      "executor"
+    ],
+    "diagnosis": "parameter_resolution_rejected",
+    "planned_action": null,
+    "memory_experiences": []
+  },
+  "shadow_sha256": "81efa588e3eaf7bbd23124b75ed34350fce40ef5b80196532bec35b58c6af150"
+}

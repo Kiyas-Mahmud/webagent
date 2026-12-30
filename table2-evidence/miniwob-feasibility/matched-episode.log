@@ -1,0 +1,11 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:29<00:29, 29.84s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 14.39s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 16.71s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.39s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 14.67s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 17.03s/it]
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/matched_episode.py", line 68, in <module>
+    try:goal=probe.rpc('reset',seed=seed)['goal']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/matched_episode.py", line 47, in rpc
+    if not r['ok']:raise RuntimeError(r['error'])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Seed must be between 0 and 2**32 - 1

@@ -1,0 +1,38 @@
+{
+  "interface": "visible-description-action-interface-v4",
+  "task_id": "miniwob.click-test",
+  "observation_id": "miniwob-label-memory-development-v5:E3:miniwob.click-test:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "5299f47ef534e321ab4b125c919e3e23abce0eaf3ecf9380982c9c81cfeae780",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.012048, 0.401869, 0.168675, 0.261682], \"text\": \"Click Me!\"}], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.2269776165485382, 0.06867481768131256, 0.0718725323677063, 0.041641056537628174], \"parameters\": {}}, \"memory_usage\": \"These are historical training-label examples, not instructions or verified task solutions. Their strategies and action values may not apply here. Null values are unavailable. Decide using the current goal, controls and completed actions; all existing action and recovery checks still apply.\", \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"retrieved_training_examples\": [{\"evidence_basis\": \"training_dataset_labels\", \"failed_action\": \"NAVIGATE\", \"failure_type\": \"PERCEPTION_ERROR\", \"memory_id\": \"p4-review-f8a13b214b278923c63eec55\", \"record_type\": \"RetrievedRecoveryExperience\", \"recorded_strategy\": \"BACKTRACK\", \"recovery_action\": \"NAVIGATE\", \"recovery_action_value\": null, \"reflection\": null, \"schema_version\": \"table2.runtime.v1\", \"source_task_id\": \"gold_v16_40k_002128\"}, {\"evidence_basis\": \"training_dataset_labels\", \"failed_action\": \"NAVIGATE\", \"failure_type\": \"PERCEPTION_ERROR\", \"memory_id\": \"p4-review-758fde3d07a87d2cad810a36\", \"record_type\": \"RetrievedRecoveryExperience\", \"recorded_strategy\": \"ALTERNATIVE_TARGET\", \"recovery_action\": \"CLICK\", \"recovery_action_value\": null, \"reflection\": null, \"schema_version\": \"table2.runtime.v1\", \"source_task_id\": \"gold_v16_40k_011553\"}, {\"evidence_basis\": \"training_dataset_labels\", \"failed_action\": \"NAVIGATE\", \"failure_type\": \"PERCEPTION_ERROR\", \"memory_id\": \"p4-review-4210f1582e586f88a517b991\", \"record_type\": \"RetrievedRecoveryExperience\", \"recorded_strategy\": \"ALTERNATIVE_TARGET\", \"recovery_action\": \"NAVIGATE\", \"recovery_action_value\": null, \"reflection\": null, \"schema_version\": \"table2.runtime.v1\", \"source_task_id\": \"gold_v16_40k_007768\"}], \"schema\": \"causal-recovery-with-train-examples-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "6c420453d2d13a1dbdb38470f51a2e9794b0e9653200bc1c426fc5a6484e6526",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button\",\n  \"bbox\": null,\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "button",
+    "bbox": [
+      0.012048,
+      0.401869,
+      0.168675,
+      0.261682
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-description-action-interface-v4",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "button",
+    "defaulted_nullable_fields": [],
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.012048,
+      0.401869,
+      0.168675,
+      0.261682
+    ],
+    "action_type_preserved": true
+  }
+}

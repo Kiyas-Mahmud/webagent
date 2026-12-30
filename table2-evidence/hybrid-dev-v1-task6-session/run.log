@@ -1,0 +1,29 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:29<00:29, 29.86s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 14.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 16.75s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 14.65s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 17.01s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"completed": 1, "task": "click-button", "repeat": 0, "system": "H0", "success": false, "error": null}
+{"completed": 2, "task": "click-button", "repeat": 0, "system": "H1", "success": false, "error": null}
+{"completed": 3, "task": "click-button", "repeat": 0, "system": "H2", "success": false, "error": null}
+{"completed": 4, "task": "click-button", "repeat": 0, "system": "H3", "success": false, "error": null}
+{"completed": 5, "task": "enter-text", "repeat": 0, "system": "H0", "success": false, "error": null}
+{"completed": 6, "task": "enter-text", "repeat": 0, "system": "H1", "success": false, "error": null}
+{"completed": 7, "task": "enter-text", "repeat": 0, "system": "H2", "success": false, "error": null}
+{"completed": 8, "task": "enter-text", "repeat": 0, "system": "H3", "success": false, "error": null}
+{"completed": 9, "task": "click-test", "repeat": 0, "system": "H0", "success": true, "error": null}
+{"completed": 10, "task": "click-test", "repeat": 0, "system": "H1", "success": true, "error": null}
+{"completed": 11, "task": "click-test", "repeat": 0, "system": "H2", "success": true, "error": null}
+{"completed": 12, "task": "click-test", "repeat": 0, "system": "H3", "success": false, "error": null}
+{"completed": 13, "task": "click-button-sequence", "repeat": 0, "system": "H0", "success": false, "error": null}
+{"completed": 14, "task": "click-button-sequence", "repeat": 0, "system": "H1", "success": false, "error": null}
+{"completed": 15, "task": "click-button-sequence", "repeat": 0, "system": "H2", "success": false, "error": null}
+{"completed": 16, "task": "click-button-sequence", "repeat": 0, "system": "H3", "success": false, "error": null}
+{"completed": 17, "task": "enter-text-2", "repeat": 0, "system": "H0", "success": false, "error": null}
+{"completed": 18, "task": "enter-text-2", "repeat": 0, "system": "H1", "success": false, "error": null}
+{"completed": 19, "task": "enter-text-2", "repeat": 0, "system": "H2", "success": false, "error": null}
+{"completed": 20, "task": "enter-text-2", "repeat": 0, "system": "H3", "success": false, "error": null}
+{"completed": 21, "task": "click-tab-2", "repeat": 0, "system": "H0", "success": false, "error": null}
+{"completed": 22, "task": "click-tab-2", "repeat": 0, "system": "H1", "success": false, "error": null}
+{"completed": 23, "task": "click-tab-2", "repeat": 0, "system": "H2", "success": false, "error": null}
+{"completed": 24, "task": "click-tab-2", "repeat": 0, "system": "H3", "success": false, "error": null}
+{"audit": "PASS", "live_path_verified": false, "systems": [{"system": "H0", "episodes": 6, "completed": 1, "executor_steps": 151, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 151, "elapsed_seconds": 142.02487885399887, "executed_normal": 1, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H1", "episodes": 6, "completed": 1, "executor_steps": 133, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 266, "elapsed_seconds": 150.61004736800078, "executed_normal": 2, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H2", "episodes": 6, "completed": 1, "executor_steps": 127, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 256, "elapsed_seconds": 146.0092739419997, "executed_normal": 2, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H3", "episodes": 6, "completed": 0, "executor_steps": 151, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 303, "elapsed_seconds": 167.90031467600147, "executed_normal": 1, "executed_recovery": 0, "memory_generation_exposures": 0}], "errors": []}

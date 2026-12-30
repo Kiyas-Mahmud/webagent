@@ -1,0 +1,42 @@
+Loading registered frozen models for parameter resolver
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.03s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 14.51s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 16.84s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.11s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 14.41s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 16.77s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+  "scope": "SAVED_CAUSAL_OBSERVATION_PARAMETER_FEASIBILITY_ONLY",
+  "source": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01-action-20260909T091847Z",
+  "selected_action": "NAVIGATE",
+  "browser_action_executed": false,
+  "paper_table_status": "N/R",
+  "status": "REJECTED",
+  "error": "both registered parameter-provider stages rejected; no repair allowed",
+  "trace": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "ParameterResolutionTrace",
+    "provider_id": "deterministic_then_frozen_base_fallback",
+    "provider_version": "v1",
+    "attempts": [
+      {
+        "schema_version": "table2.runtime.v1",
+        "record_type": "ParameterResolutionAttempt",
+        "source": "deterministic",
+        "status": "REJECTED",
+        "latency_ms": 0.03660799995941488,
+        "reason": "NAVIGATE requires a URL hint"
+      },
+      {
+        "schema_version": "table2.runtime.v1",
+        "record_type": "ParameterResolutionAttempt",
+        "source": "frozen_base_fallback",
+        "status": "REJECTED",
+        "latency_ms": 1205.9849720000102,
+        "reason": "frozen base rejected parameter resolution"
+      }
+    ],
+    "resolved": false,
+    "resolution_source": null,
+    "latency_ms": 1206.0807000000295,
+    "trace_version": "table2.parameter-resolution-trace.v1"
+  }
+}

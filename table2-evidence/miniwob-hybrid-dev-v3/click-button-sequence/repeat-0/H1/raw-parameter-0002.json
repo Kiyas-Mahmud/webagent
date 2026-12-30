@@ -1,0 +1,20 @@
+{
+  "task_id": "miniwob.click-button-sequence",
+  "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.click-button-sequence:repeat-0:seed-42:obs:3",
+  "screenshot_sha256": "345e93c54c1671ad03942aa918edf0bf8f763c02749308c593a8af9bc53bfe50",
+  "prompt_sha256": "7e01eb7727bb3d448457b994944241c4585fb86d596b1d0c801a3be1bae22eeb",
+  "input_suffix": "\nhybrid_action_context: {\"causal_history\": [{\"issued_arguments\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"target_control_id\": \"o1:c1\", \"target_x\": 0.313253, \"target_y\": 0.373832}, \"issued_box\": [0.253012, 0.280374, 0.120482, 0.186916], \"issued_kind\": \"CLICK\", \"observed_result\": {\"execution_status\": \"executed\", \"state_changed\": true}}], \"current_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o3:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.271084, 0.327103, 0.120482, 0.186916], \"text\": \"ONE\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o3:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": true, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"text\": \"TWO\", \"value\": null, \"value_present\": false}], \"proposal_feedback\": null, \"schema\": \"hybrid-semantic-action-v3\", \"title\": \"Click Button Sqeuence Task\", \"trained_advice\": {\"action_class_confidence\": 0.3271167576313019, \"action_probabilities\": {\"CLICK\": 0.3098742961883545, \"NAVIGATE\": 0.3271167576313019, \"PRESS_KEY\": 0.022677214816212654, \"SCROLL\": 0.29691457748413086, \"SELECT\": 0.02176710031926632, \"TYPE\": 0.02164999395608902}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.2378186285495758, 0.23727189004421234, 0.11190223693847656, 0.04181303083896637], \"confidence_before\": 0.20021209120750427}, \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-button-sequence.html\"}",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o3:c1\",\n  \"bbox\": [0.253012, 0.280374, 0.120482, 0.186916],\n  \"value\": null\n}\n```",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 75,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  }
+}

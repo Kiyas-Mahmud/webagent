@@ -1,0 +1,40 @@
+{
+  "case": 2,
+  "task": "enter-text",
+  "variant": "contract_last",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c0\",\n  \"bbox\": null,\n  \"value\": null\n}",
+  "matches_historical_raw": false,
+  "generated_tokens": 33,
+  "last_token_is_eos": true,
+  "reached_cap": false,
+  "status": "RESOLVED",
+  "proposal": {
+    "target": "o1:c0",
+    "bbox": [
+      0.051205,
+      0.299065,
+      0.385542,
+      0.098131
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "o1:c0",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c0",
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.051205,
+      0.299065,
+      0.385542,
+      0.098131
+    ],
+    "action_type_preserved": true
+  },
+  "repeats_last_action_type_and_box": false
+}

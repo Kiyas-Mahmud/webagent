@@ -1,0 +1,116 @@
+{
+  "plan": {
+    "scope": "REACTIVE_SCREENSHOT_FEASIBILITY_ONLY",
+    "tasks": [
+      "click-button",
+      "enter-text",
+      "click-button-sequence"
+    ],
+    "environment_seed": 42,
+    "max_attempts_per_task": 3,
+    "model": "PC-01 epoch6 seed42 unchanged",
+    "rejections_consume_attempts": true,
+    "recovery_enabled": false,
+    "memory_enabled": false,
+    "paper_table_status": "N/R",
+    "selection_fixed_before_execution": true
+  },
+  "results": [
+    {
+      "task": "click-button",
+      "attempts": [
+        {
+          "step": 1,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/click-button/prediction-1.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        },
+        {
+          "step": 2,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/click-button/prediction-2.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        },
+        {
+          "step": 3,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/click-button/prediction-3.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        }
+      ],
+      "completion_observed": false,
+      "stop_reason": "attempt_budget",
+      "goal": "Click on the \"Submit\" button."
+    },
+    {
+      "task": "enter-text",
+      "attempts": [
+        {
+          "step": 1,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/enter-text/prediction-1.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        },
+        {
+          "step": 2,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/enter-text/prediction-2.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        },
+        {
+          "step": 3,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/enter-text/prediction-3.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        }
+      ],
+      "completion_observed": false,
+      "stop_reason": "attempt_budget",
+      "goal": "Enter \"Ashlea\" into the text field and press Submit."
+    },
+    {
+      "task": "click-button-sequence",
+      "attempts": [
+        {
+          "step": 1,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/click-button-sequence/prediction-1.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        },
+        {
+          "step": 2,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/click-button-sequence/prediction-2.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        },
+        {
+          "step": 3,
+          "prediction": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/small-set-20260909T093153Z/click-button-sequence/prediction-3.json",
+          "status": "REJECTED",
+          "action_type": "NAVIGATE",
+          "browser_step_called": false,
+          "reward": null
+        }
+      ],
+      "completion_observed": false,
+      "stop_reason": "attempt_budget",
+      "goal": "Click button ONE, then click button TWO."
+    }
+  ]
+}

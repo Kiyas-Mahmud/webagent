@@ -1,0 +1,43 @@
+{
+  "interface": "visible-name-action-interface-v3",
+  "task_id": "miniwob.click-button",
+  "observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "57ca7bfa7cf4132ef1d94ba0d3b56ddd47cca7bbf1551547720f6150278c5134",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"text\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.006024, 0.242991, 0.358434, 0.098131], \"text\": \"\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"text\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.006024, 0.392523, 0.207831, 0.098131], \"text\": \"\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"text\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.006024, 0.542056, 0.472892, 0.098131], \"text\": \"\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.006024, 0.640187, 0.124106, 0.098131], \"text\": \"next\"}], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.14300543069839478, 0.42984017729759216, 0.10918021202087402, 0.051453232765197754], \"parameters\": {}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "0970aed8b674888214fe08b7bdc0cef984247c07519c829a11f8f1550134b005",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"next\",\n  \"bbox\": [0.14300543069839478, 0.42984017729759216, 0.10918021202087402, 0.051453232765197754],\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "next",
+    "bbox": [
+      0.006024,
+      0.640187,
+      0.124106,
+      0.098131
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-name-action-interface-v3",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "next",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.14300543069839478,
+      0.42984017729759216,
+      0.10918021202087402,
+      0.051453232765197754
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.640187,
+      0.124106,
+      0.098131
+    ],
+    "action_type_preserved": true
+  }
+}

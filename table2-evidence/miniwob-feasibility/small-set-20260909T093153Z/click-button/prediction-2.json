@@ -1,0 +1,63 @@
+{
+  "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "pc01-action-c77e202361249519b167154e",
+    "observation_id": "click-button-2",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.2958580255508423,
+      "TYPE": 0.03651376813650131,
+      "SELECT": 0.03192435950040817,
+      "SCROLL": 0.2881394028663635,
+      "NAVIGATE": 0.3114696145057678,
+      "PRESS_KEY": 0.036094874143600464
+    },
+    "bbox": [
+      0.3044326603412628,
+      0.2674589455127716,
+      0.1388426423072815,
+      0.041964828968048096
+    ],
+    "grounding_confidence": 0.3114696145057678,
+    "confidence_before": 0.18581527471542358,
+    "input_observation_ids": [
+      "click-button-2"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 241.81069199994454
+  },
+  "status": "REJECTED",
+  "reason": "both registered parameter-provider stages rejected; no repair allowed",
+  "resolution_trace": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "ParameterResolutionTrace",
+    "provider_id": "deterministic_then_frozen_base_fallback",
+    "provider_version": "v1",
+    "attempts": [
+      {
+        "schema_version": "table2.runtime.v1",
+        "record_type": "ParameterResolutionAttempt",
+        "source": "deterministic",
+        "status": "REJECTED",
+        "latency_ms": 0.10700799998630828,
+        "reason": "NAVIGATE requires a URL hint"
+      },
+      {
+        "schema_version": "table2.runtime.v1",
+        "record_type": "ParameterResolutionAttempt",
+        "source": "frozen_base_fallback",
+        "status": "REJECTED",
+        "latency_ms": 238.96358599995438,
+        "reason": "frozen base rejected parameter resolution"
+      }
+    ],
+    "resolved": false,
+    "resolution_source": null,
+    "latency_ms": 239.11891400007335,
+    "trace_version": "table2.parameter-resolution-trace.v1"
+  }
+}

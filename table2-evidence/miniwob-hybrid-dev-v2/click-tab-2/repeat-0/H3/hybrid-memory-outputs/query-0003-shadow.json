@@ -1,0 +1,37 @@
+{
+  "schema": "hybrid-advisory-memory-v1",
+  "system": "H3",
+  "query": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "MemoryQuery",
+    "query_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:2:memory-query:1",
+    "task_id": "miniwob.click-tab-2",
+    "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:2",
+    "post_failure_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:obs:7",
+    "failed_action_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:normal-action:2",
+    "diagnosis": "LOOP_DETECTED",
+    "duplicate_cluster_ids": [
+      "miniwob-eval-fbf90e844fab5995a98c1dcd18fe4887f12cc35253b7aac25c18eec66564272f"
+    ],
+    "post_failure_observation_sha256": "31bdf212290cf07b9639cbf4f8f1e99131590f887f28069cd892575ec155984f",
+    "post_action_input_sha256": "1e8ea8dff15b08353b1478b527f9467dd1f63efa6a3c2a235cfb1261d1a2d268",
+    "processor_contract_sha256": "b3c9f629a3c4ce6ab7bb71b27c7e0b560e3e21c51a19d1235fd4a507ba437797",
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+  },
+  "embedding_request_sha256": "c32fa097f6c4d57c2a41183ccee06374cdb87b6d86a3d9bd957ae2d9f982ad9e",
+  "shadow_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RecoveryDecision",
+    "decision_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:2:shadow:1b1828f40586",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:2",
+    "strategy": "REPLAN",
+    "trigger_sources": [
+      "policy"
+    ],
+    "diagnosis": "LOOP_DETECTED",
+    "planned_action": null,
+    "memory_experiences": []
+  },
+  "shadow_sha256": "24816fe4fc13724dd4ce6659878da93de98ca0cdd8fd26597d2308c33577acfc"
+}

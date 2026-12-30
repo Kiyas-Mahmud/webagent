@@ -1,0 +1,43 @@
+{
+  "interface": "visible-description-action-interface-v4",
+  "task_id": "miniwob.click-button-sequence",
+  "observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button-sequence:repeat-0:seed-42:obs:4",
+  "screenshot_sha256": "2630cdb1d696f5a673e8fecd472caf11f5c304abf2cfbc0ed01724f6a9b6089e",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}, {\"action_type\": \"CLICK\", \"environment_error\": false, \"execution_status\": \"executed\", \"state_changed\": true}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"text\": \"ONE\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.25, 0.691589, 0.120482, 0.186916], \"text\": \"TWO\"}], \"failed_action\": {\"action_type\": \"CLICK\", \"bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.087349, 0.233645, 0.120482, 0.186916], \"target_x\": 0.14759, \"target_y\": 0.327103}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "e00a105bedca015c0308f4cafe3b192a7679c52527635f17dc83c7560de1ef2b",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"button ONE\",\n  \"bbox\": [0.087349, 0.233645, 0.120482, 0.186916],\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "button ONE",
+    "bbox": [
+      0.087349,
+      0.233645,
+      0.120482,
+      0.186916
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-description-action-interface-v4",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "button one",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.087349,
+      0.233645,
+      0.120482,
+      0.186916
+    ],
+    "resolved_bbox": [
+      0.087349,
+      0.233645,
+      0.120482,
+      0.186916
+    ],
+    "action_type_preserved": true
+  }
+}

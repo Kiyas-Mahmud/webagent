@@ -1,0 +1,33 @@
+..F
+=================================== FAILURES ===================================
+______________ test_complete_production_h_runner_and_audit[False] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-54/test_complete_production_h_run0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xfbaa7a69b410>
+invalid_first = False
+
+    @pytest.mark.parametrize('invalid_first',[False,True])
+    def test_complete_production_h_runner_and_audit(tmp_path,monkeypatch,invalid_first):
+        plan,rows,audit=engineering_run(tmp_path/'run',monkeypatch,invalid_first=invalid_first)
+>       assert audit['status']=='PASS',audit['errors']
+E       AssertionError: [{'task': 'fixture-text', 'repeat_id': 0, 'error': "'<=' not supported between instances of 'float' and 'dict'", 'exception': 'TypeError', ...}]
+E       assert 'FAIL' == 'PASS'
+E         
+E         - PASS
+E         + FAIL
+
+tests/table2/test_hybrid_runner.py:157: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"completed": 1, "task": "fixture-text", "repeat": 0, "system": "H0", "success": true, "error": null}
+{"completed": 2, "task": "fixture-text", "repeat": 0, "system": "H1", "success": true, "error": null}
+{"completed": 3, "task": "fixture-text", "repeat": 0, "system": "H2", "success": true, "error": null}
+{"completed": 4, "task": "fixture-text", "repeat": 0, "system": "H3", "success": true, "error": null}
+{"completed": 5, "task": "fixture-click", "repeat": 0, "system": "H0", "success": true, "error": null}
+{"completed": 6, "task": "fixture-click", "repeat": 0, "system": "H1", "success": true, "error": null}
+{"completed": 7, "task": "fixture-click", "repeat": 0, "system": "H2", "success": true, "error": null}
+{"completed": 8, "task": "fixture-click", "repeat": 0, "system": "H3", "success": true, "error": null}
+{"audit": "FAIL", "live_path_verified": false, "systems": [{"system": "H0", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 8, "elapsed_seconds": 0.41054001599877665, "executed_normal": 8, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H1", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 16, "elapsed_seconds": 0.4345948160007538, "executed_normal": 8, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H2", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 4, "recovery_attempts": 4, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 20, "elapsed_seconds": 0.7191168000008474, "executed_normal": 4, "executed_recovery": 4, "memory_generation_exposures": 0}, {"system": "H3", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 4, "recovery_attempts": 4, "memory_queries": 4, "memory_interventions": 4, "model_call_count": 24, "elapsed_seconds": 1.0910411839995504, "executed_normal": 2, "executed_recovery": 2, "memory_generation_exposures": 2}], "errors": [{"task": "fixture-text", "repeat_id": 0, "error": "'<=' not supported between instances of 'float' and 'dict'", "exception": "TypeError", "traceback": "Traceback (most recent call last):\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/table2/miniwob_reporting.py\", line 270, in audit_and_report\n    d=check_episode(row,sub,binding)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/table2/miniwob_reporting.py\", line 203, in check_episode\n    expected=register_novel_effect(observable_step_effect(ConcreteAction.from_dict(action),\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/runtime/observable_progress.py\", line 19, in observable_step_effect\n    before = validate_control_action(action.action_type.value, action.parameters, action.bbox, pre,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/benchmarks/miniwob_controls.py\", line 224, in validate_control_action\n    if c['target_bbox'][0]<=x<=c['target_bbox'][0]+c['target_bbox'][2]\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'dict'\n"}]}
+=========================== short test summary info ============================
+FAILED tests/table2/test_hybrid_runner.py::test_complete_production_h_runner_and_audit[False]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 3.84s

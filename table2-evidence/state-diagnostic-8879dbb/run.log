@@ -1,0 +1,4292 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:33<00:33, 33.05s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:36<00:00, 15.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:36<00:00, 18.23s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Captured selected model state 1 {'sha256': 'eb5daaa74e15a1e4c626a061ab9d58fe324e0f00bda4d5a9790a81879957a75d', 'tensor_count': 2823, 'total_tensor_bytes': 2990977941}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:29<00:29, 29.18s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:32<00:00, 14.03s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:32<00:00, 16.31s/it]
+Captured selected model state 2 {'sha256': '25f572f6315d44152bd6c295ea02a4ee41fdba15484e78d5202b9cc4e38bbfd8', 'tensor_count': 2823, 'total_tensor_bytes': 2990112661}
+{
+  "status": "FAIL",
+  "error": "selected model state changed during inference-only compatibility checks",
+  "changed": {
+    "encoder.model.base_model.model.model.language_model.layers.0.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "4e38364161d1792854ba05a94c1add68f751d41a3aa906ca7465593131df5ac7"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "2e3bcc26893d09a1e025b290b74ea724d7b4834bb3dee1e172f8a3af0e2e90c6"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.0.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "055fafc528d8b1da4db274d10a5c35c37178384d2d6980687ac335e589107af0"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "6b84ce0c71241f32887ef734911c9802a7c1ccb284ea80ecec51d4b686a423c7"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.0.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "04b6b9b68a94676d7091f33f362de1f89cffb2f6ee891f0c349379231c297f9a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "a901c1f8536f00fe28a494ad5109394d4b003e219bf8b306d56bd3a3df67af06"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.1.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "899b2ca41ca26b4b74fdcad8cda9abb8f58c210d00b6771744dd892a3a64cacb"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "5acaa15ba61ce22d4ea4702a765fd8e7002fdf580868ed50f7db101cc6cafb2a"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.1.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "a8177511267642540c6a0d6a234149381a1c5bd9569332407822f0c03479212d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "68ad88a578e12f139514dd4bc8a396a22049c3f4e07a81f1ee770d3bbd33823b"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.1.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "d199c065fc8e2fe167444cea99653150fd40b501324aa523bc14d50d29cb4f06"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "579c7bcb7592b204b9f6e09c5b701a5ad5afb852dd59b4c3ee47eeda7f484f22"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.10.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "99fc5311bf4d6a83dd45e07fc63bf8564a49282472bd5fbf6a5e3092f7d7136f"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "8a45148026fbe2f584953c7898f7dbfc1f5da0aea8841863e63c808bfbdf98e2"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.10.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "9317ed1f3b4d69d2b041731c87613359d7b463fa20fdfb0983e932ce9593374b"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "61cd073e9c679b9abf26e1f85987554bd239c44727c92c234485fbb27fe97f08"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.10.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "2aff060d9173db8f15e4f2fba995ec36debc7a3cef9b3a0efa479565cb65eaf2"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "8bb9c85db4bc9d7be2fea106bc4dc68fda1930bc811aaec21fffe30b204fb972"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.11.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "a5140b8774c22d38bda3b7c5cbd9246bc1d539bbd7b6e0342c1368980b818e07"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "4d50c480160d2cbbdc18573b6dfbf5751465f3e6cbd510a40c93e4aafc659dfa"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.11.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "8b13d5cb8408a00fb5020269c2db48235d326bd7d182ecbac33ad42df31bf14c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "968af6a19d8a575f684eef133e4b4afc6e159d6c92a148399093d4413a0e443c"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.11.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "0a771c9760fb482b0373fa8f110a4ae41c45d3fbd79fbcb78a970275f2a8c974"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "e2e5e49363ab59c4f51e78682d49025a9fa5dc6b205627a99cb72a93b0b205d8"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.12.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "48f1829695d90ba86ef0814122090e2dfacc7143e7e7575133e26d187c752e27"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "450c4c9c1bad50306e6aae496179bf83ce10bcbf585c468ea4a9959d509eaf83"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.12.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "f94aabc5ee2706f3b8e42bdf7fe03fa4a62a96fa2362903494903bbd282a9605"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "31f118cb298cb1154b74b687bb66e56e2eb7e5bb3c59dceea53801c9235812a6"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.12.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "5f39b0cac0d379b0ec9bf051ee30b5a03091d06a3b95ec38fb4602141971b189"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "4ba9743f6ac081c1366532a4bf3759565894a62fd3eea3b4b551fc49a7f83d65"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.13.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "1ab46d59b42319541aa7fdc8ed310dab775640392cdb72c2a8300217ca47460f"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "21fa3feacf4a592bfcd1c11a760da6396792371050459980b9005c69420b2a30"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.13.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "9db1eed0fe00e9f7d1ff04ad3bb5ee204e4da78f236883864241e3045c23caf9"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "66bdf3ac7372f9cfb49541a80291588b7176f384344b2015ce5b8490b03a9a74"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.13.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "1df3d7e39d6d80194d6c1820a265c6608f8a260f31afbbdd251e642974ae3770"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "f12623bd08a127ab033b3cb7781b367c0ca1c270ddfa4cb6b624300f42bb18f2"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.14.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "11a0309d5cdc9c18a23535ee7c44972788a9ed58637284be37999459fa27977c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "ffb0f439be9788a86e4704229cf61c2c9bed2d250e0d510287db982d5c35eeff"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.14.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "afb2fbea77b4ad1394b71119258e601fa592e716d45be46c6b0ce25bf89e493e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "76972484c750ce0e76f73487a7ef82def88dbe6e645d1008c348f3332bfde049"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.14.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "91e46abb77f72d5e9e8097bcc61c0436141df2f3f6553ce97918ce33f602c95a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "f1f0d00b62ccfe3ae843d676346380f8b4eff79a1cd7017d9efb3a4534d9561a"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.15.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "af86d5ab049f370e4583d2df8e2e70b1a411456053ce834c779dfdea2f7ae212"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "e825b82e04b8bd26273fb8c6fe24fc5ca38b98a7ce666d4a922e4c6e00114fa6"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.15.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "2869a09c05bf18a6b6fe3de6b3884f53f3b0de0e7044580e200d0bfbeecf8141"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "b9681d5bb0610d7d3b7ac8166f608d7fdcb370b55ff43871a806e45eaeb12c15"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.15.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "25fe0fec22d5eb9651e2a655e98c86c1875c119199b9c91e7afd14c026d897c1"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "8ce49cb044288ebfb8d30b56ec187d9e0cf400a53a69f500c4b4f07cba008766"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.16.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "9c642141058a559e587465198e2655a46c5df05e14ae7413abe27e63c94fd288"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "327f081d2d775b35873427a54fd0d76476e976624dc1355011e95ba9984a570c"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.16.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "c30069349de57198cc39fa8a2439439a651b8b6f5e2f9263eb8d559087f4fc8f"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "fbe93cebd30f17625d0dbdc865f506fc11b543d689022306dd12a6f0adcd51fa"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.16.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "5f2193359f7cce54cf9209dc686e922e571594ce808cb99cdf46e3f7521cc53d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "3e374a237cc4659e9d61858dd875cd9e0dfc9e1a6e9e86294a43f53b2e352acf"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.17.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "7691940d359bb656c361d155ee0dc513c63cd3ca23047b90250b444bb47812aa"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "dc50d58af17584c0091cc92faa8a5af0114e890102b160eb97b090dbb7e06c88"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.17.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "a525b792a08ad16c17c579c67e55cc913723e9ff2361531ef4745b1ff098f77b"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "32cb5107b802f04b208278bfa1ee9e8b1dd8f051a42fbdb18ab0414d863f88ce"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.17.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "c62f543749d46ef49d17cbb2f4058330ba5a04a0a22b4dfc666d8e514d7a5351"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "244197074b827b2d1d821b101b8277b425c36a1c5e4ae7b918f4f9fa1fc081fb"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.18.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "52b4fbb268155f7779cf76f077a3f3673e0632c6fd03defbcbee5f46e487c482"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "d9ebb69b9ddadb223a06df9630eef9f9929f8dc8646873035bd2b21b07ecdf61"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.18.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "f4b91800cd25d8a41a5021451fafa1f2cc5598148c1db44799af34ff7e81abb7"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "1da35f51108db5c40f25344058dc3f409cda3ec2ead6e7729c44f0eca4df6e89"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.18.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "5e29e35012f40fe3d155db9eb967f6e6d421a473857272d698824526591422c9"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "bdfd6d691ccc37fcfcf73ed14e8a11aebe8cb3016ca914c0436c49ee6b1eb04e"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.19.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "ae08ec140c24e14ce1af981c045bd919f266f74fc19d9ff266b03da1e55de793"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "8ceaa8943991848e34e3a46caaaafca710cbffe8c3ff3910882107cb95b48ec9"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.19.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "cf89fc00e6cf14a189618b398192448964d3626b36743ffa2c27c2f04438cb64"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "7f6575912df07c1b240812b1bfab89d785a517bb65e28fcf7a53f5cdb3e73d38"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.19.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "bc1b306edf698276a585730740e0964e408c10a4cfbafd7023233126b20ffbaa"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "76b10042e7dcfdd429a1c3dfad38e2cea3a59c35f1f3219ccae56aedbf4a7f7f"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.2.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "6b4453edeffdfeb9772d311aad9c2de6527563c94e54a468fa8a96230b935585"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "bc135f4991fab2ed61308df8fc9b17256b6b5abfc2825ef934b28cdfb04376cc"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.2.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "5accd34c80d6ae7b2d3c3ce5b651e13799193eb7aa869207df93df80866b7d91"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "fa773f77c452c74b6224abf1013e441ced77a70f086b3ad6dd4ba1b8149194c7"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.2.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "a830b544c97f2d931bc0cde982c8cec0db9a4ce6c4e7ce6fd3000348f32e7272"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "bdc82ac0f35bb3ec06eb7113066dbd1bc373d4de35b8e6bec8795bad96893afd"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.20.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "4800091b2ffd1fd1433ae4208efb30ed22cc1527d419c6e139bd6b426c822285"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "934b5ae8319358fcb40454773caa29ae36610b9fe63bc4781c578509b63b87f5"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.20.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "b4d667d5812750815d764255796d789456810604471a514f592034c43333da5c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "5bcad296f0e61dfd3f7163ead98cf62975e5e4c01f86d674f041d1a1d0f4a5d3"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.20.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "cc5b06d0ba3c298b53d76303745d98793bea0effea6f5375789819037b25d99e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "44bcfa74f3df93c50604b4ca39b1ee05b32b2ce45bde332837c48d2fc9a7327b"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.21.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "2336bbf9bd5af8fac54a7ae056954708a7d19681c5c4e99ea76890e92f7192af"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "829d5153cbb00544125fd373c4124c8b4db27419e16d492103f5a756f36ef134"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.21.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "ef96092a7096ae16cbb61185cb4cc94def30524c10af7eb6e9e58bf9645c0ac8"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "7938af42e2f8de89d7e91ea4c47b9cbab4328aebc62a10f9d3f853d7019388e3"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.21.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "36b871c1c30a6aeb84846bca2f4852b9ec7c48353e3e6ffda4b6b396be1e6b36"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "f6329d056a7973fa9103e2367191638ca2d426fd68cf7b43da4476409d180922"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.22.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "e9630406a4f98389d4af53c6c2f7b4e7a1ddda5391f02b9b4609a566bf5b356f"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "db29da9ec1f61e6a6947f8b5a417345e503d96a3ed71118da586382fe6cb18b3"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.22.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "a193a7595be0c3002e651746295659f6965a73a142c1f0124eb44b5feb584496"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "b120cf02400c8815d6ca9761c7d25b25d55d96b24bef1796e2d3b7e62b391915"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.22.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "1a6fe6a480f7648d06357afc370986909a8a0ffc715bb5a7518495d4992debb8"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "9d0b6830d1605fbc7b7d466771da3cf84f9f1b1ea5d6d164e9ac788b48975145"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.23.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "2e8838ce9d21d8caad52fcb7dfd9ec182372426a6b9e04a6e5227e8b80966dd6"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "35bd188fb1633e1c10572873e37832b7d6d99946fd157c8306d8cb65ecc6d257"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.23.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "fa9c029b9359ea4fbaa1b4e2144b9fc7c5447b192892d22d992916ff5b3c0548"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "b5c5122ef48cf58ef74b1781aff7a753cad355bdf37210309b59b6b3b7941ae1"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.23.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "c7abc6f528ffced12b6e97555531f8d9293859bb78fb035707d81c52ec6bbadb"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "4a31722e4fb769f41e1b061a5156192f0f5e974cabcafcd627085ea531324200"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.24.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "935d43c5669899fea2fec98a21c974994020232d20e12dd9f94c86e452fff65d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "12a219aa4a202a6d5a2a3161d005aacb8a2903bcab467d5b5259ba5ec59cdbaa"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.24.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "d8dd1953221a518bf9d8087a86c9c277c7b641744b2fdcc9d9e25b905a99573a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "c3c20db99e49404d5f826593bf71bb951f5a4272a00a67f563536802968a132e"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.24.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "db4e55ac6120daa76ef44c824c53e0fe1267ab12f8fae4c02b90b50128c0e4f0"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "a890e1a1f850ca84945b4ee34a665e5669c3cb204c6b294f7a0358c59ea4511d"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.25.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "35a011fef1f4faeae1dd8b492ebc168fe8374c75f163281c9ee5f1faa86b6da8"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "bcd7cc19554374df8e02dbf76c2c280e7269ad96ae0a8be8ddabab0d40dbdc41"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.25.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "f310e35bd7a8cb9501133d965d0610eebb4ea223fadc7714fef3fbbfe2ffaa21"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "edcb3dfebd38bbb145d358cb9c33d1044e4006663dc3a90ca8df64908b3bde6f"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.25.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "5361ffb35ce488285ad1eeabf90ef9a7317509bf6d348e9dd2da4e3c97fa287b"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "ed2ad3e813d3f58e3ae550be5a7a1e644709b8f1889562e213d7df826f7ef362"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.26.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "7cd8d2e21b9dfffae0aa12dd44e32c003afb9d9726b51d4489799e4964670f18"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "4015c98210b7e19b7cb4e7351f61d13f2774510d33375de7fcd6f1472762f06b"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.26.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "cc456daead608fcc796f3ffe8a749aeff814e289260a07dc283e6dacb8f7e454"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "28a46b314f97af4b435eb2318b7cb2f8941c1c860d537029a3743ef88fe1cd71"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.26.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "19aadd363f6d4853df867bb317e7c2b2a1f31222c7c51fdba896963910a38d8d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "600c4012f89f11d88589334f79d730c63bbc66fcf9182a19aded5239db048b21"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.27.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "09c96c43afef2f5afdfd9e2f37bcde99c1b29bc46e973b26b6fe66deeec7407d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "6b969f3cd64f21cd561d4cf689828c02998c64eab0b4c853c8fcee148e2bcba3"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.27.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "f1a325aaecb451f591663c0743312c4315d7e774446e3b24581d8989540652c9"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "44a29fa8aeabf663e9ae1a7d24861753bd83dbc3dbf9c8c39271623126db2c47"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.27.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "bf8f504bfbf573a72dd533e85af6c31d645d543cf834905c1162e764a59dc2a8"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "189196cd62c68406c3a685ad2d6261fa9999a6e74aaa897e9f6b1994c1db9662"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.3.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "91c667659698ec89da3699a04755d66732bc9a66d731a34968955650b9543407"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "035a72d4b700b266f6663ed88b8734a987ade6f0d7f14019b4eb8db3c3147d06"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.3.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "ba53a8f402aa3befc5022f2df731598af9ec6311ceb2aa8162d1e1c66ff7ca24"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "5b015e187e3e443ff9e6d379412a4b9d8ca1685ba9209bc28415382d7005d519"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.3.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "d784bc8acb8c92e56135696e80ef619a3f94a1142f28239423f14ddbcfa071d4"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "bb365dc6e9ad9138ad0453ebf28a0424ef987a005f3ca1ec3c3b8de6d1c5caaf"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.4.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "51eb3d2a853b83bceb1ab48196200cd71ce2c2a60bfbca1c6ebc4889c14f1a53"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "dd85a24b921c7a88a5316da387fd2f901de4ddccf9b63a926ee49b6d47344762"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.4.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "f9b7c7927eed04d9cf179a64575e02448486e8cd590003acc40b58a6a62e9baf"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "1163eb8d5805d115e2ed0afb78f10f278e40addc4c6149235132a656e4e6e8d3"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.4.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "89145c92ba33420ff90b0fcee6f7b7654997cedaf0e3141ec8147a97e150838b"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "ab031abaf3b7e90b73dc7cd8a57e0cf74e390720c6f0a34f594a44831ce25a63"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.5.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "f8a3cb72ba027a28c970bc00f5bac327cf20553c6dedde28c6d7f8fdd8ea6e86"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "22a95ba3f709ffea17dd3bbe2d05f88ae29078d3a1db448982020fb98cdb3030"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.5.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "fb8dbc46220e2216b5ce3e3ae4c4b594cdfa9a9ee35238fc3611bc078fdda822"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "adca5eaad053014529c27b606b3c560726b300f7f3f4749e51e6efd0d46b4c9d"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.5.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "9119c36b815ea5478e62ef709bf0773bdf709cb520d2e75f6a190520b9bcf37a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "433f187de20509c2a48bfa8ee9d6d5dc24402c58114da56be59283b19058d9f0"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.6.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "65ce4c2904c9455a9b934568ed922196c2435579bc99bf649857c99f1b6548cc"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "d3fbb3f81a8739796da1ae9a66ac9161e69140118752d20bccfbef35c09bf9d1"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.6.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "bc9ee562390755d663815f48bd5de6f6a0b22fb17af8f80116cc8cbc0d67c568"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "ebe6bc81ce4cb7713d3e25189b95d87b2a14bcf8a32e72b6304965828ed0ba2b"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.6.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "f2a5477a1a30f2c7a8eb5305b759e6b7a1059edcf742c9eb37a8408aeb5bed68"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "5b3b891c2f906c7211e4a4b87b64fa0d204a6bf4fa0e6d64dff8041fd0494668"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.7.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "75a6718710a4d85e0304d8848fd15cb7cb3850310be15b849626f84bcd28721a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "123208016d83c7b487cf05ac2b3c59b5de41df44be2cab72549d24cf7aeb8522"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.7.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "a468bc1b27fa0ce49b4e9060725c880dd6281f132279928592791d5fbd8bfd5c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "03075e4e6f55cbc6a5f3569bf21f53faa3a79d60512aad005b697a834a6bc7d4"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.7.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "e1090a5210bab4d8a1fe6bbe6bfa4e8711fe4b126a93595ba8d392a5272d9009"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "0f1b125f953542e3cc6ff432cc0a9cea462dd42efd51395141937d10c2a009eb"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.8.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "c1b136c40e8eaa38474001125a9d486c5732d427eaa285d4a83300c378f61ac7"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "2831907e2f1c6a7cc840b6311565052ebf39bded3cb8db1087d8b8666700d4b8"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.8.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "37b5e257c635db68a2fd00ba43d61b6bc1876a39c3f8bc122e8690814947b889"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "1080de146eb44ea87538edbd915dd6e2f16780bdb387448c124fed30779aada4"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.8.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "194e125688f19f96a4fa97433a5b572b4c18909b61c9a492e5f8f0bf69d1b2f5"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "dba46eb477e30adce6ab9b02cbca05b4110b3696f16d13d8b3b58d8561fd2197"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.9.self_attn.k_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.k_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "e4d086c6acdd66852fac0268b0ec86c5edeb0444d909b0728d8ddc4b2606f613"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.k_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "92096fe015f4fde10b83efbf567a4b3034e65144d71126ff13e74a7f07f076de"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.9.self_attn.q_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.q_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "02e9e17dc92c3bd7d815097ff415f8d9328dbd23b1758a43840b0dba2b1ace59"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.q_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "09ff87b7b2a6b1b97c644d4bbc344b788234a5e0ade4675222f91d60f6b1fb03"
+      }
+    },
+    "encoder.model.base_model.model.model.language_model.layers.9.self_attn.v_proj.base_layer.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.v_proj.base_layer.bias",
+        "dtype": "float32",
+        "shape": [
+          256
+        ],
+        "num_bytes": 1024,
+        "sha256": "b2c74c3f0496cef06e80286601cac67fc5709c06e18a179f7c04f8743c44b943"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.v_proj.base_layer.bias",
+        "dtype": "float16",
+        "shape": [
+          256
+        ],
+        "num_bytes": 512,
+        "sha256": "b34bce9a896218d9d953663a35d3a93536a288f0d85a48d4cb93ae5dfbfd2bd3"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.0.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.0.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "3349c698065726caf85657c9fd33a47474dbf8996648843588ec84aa310b6458"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.0.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "9661f1cce825134bb86f98ac163a1a588340569a005feb031aa9e9cb4a887037"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.0.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.0.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "549f5f4395c32306db34f4197f57a522efa620314e020aaac732a8e5ef97cfc1"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.0.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "846a6c177c390bf768fe655f7b3f8c21b58e92b1d8e32f06146276cea2ecefdf"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.0.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.0.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "6d30b674c3c11f7e867c13888348a10a5438812a897802bc0ee65a54767633a2"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.0.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "6a0b2d5634ca43053215e7bdd4686406b73ade3faadd08699dbccd1ff39468f5"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.0.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.0.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "538efc2bff4d8a140d1cdd58c103dd065570888eef162cd206210f0b6e278af2"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.0.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "4635377d357b636079d089c8fd28c45c9d59c77a6e5de93132ed6e39183a2bea"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.1.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.1.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "412d4bbf03cdbffe4bf3e624c14e62665558105dc8c092ec596f02ea3889fd53"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.1.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "b850fd5a2920b2bfe95f0e53e02e6ad5e1dda56358389c25a8579d522317c528"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.1.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.1.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "3960a7d14e61517f5e4e98f0826b0a755cde57172ee69f61026c04e522ce4ac5"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.1.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "0a675a943e8734115cccd9a9556dd8146563af42e9ab75e1e427015b507df886"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.1.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.1.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "15f8a0df78e02ae5d519274c295be057c7e57ab7511e0173b4fde59efb206a87"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.1.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "8c80bb572c3d8e0ed392994419077688db7d520afd7124c4031fc83079addcbd"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.1.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.1.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "d6a8feaadfc66ba9ab9aeb3ac60a805a771f6264a82220f5eda9c7be5b0e4699"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.1.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "efc66877488acd9633da8c7e7708b046c5f6315fb5b0991e054f23fe8184b9b0"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.10.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.10.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "fffad6b4fe88fd5cba5a0a189c6cccd47880c01d153240a9a578bcf28cf6c5ff"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.10.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "642f2c74e12f549b19b1ce6ebccdca3e074cf384b89aa6500bff0d00e89bcebc"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.10.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.10.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "1b29ac1beaa3143ff6dc4a16e6f71913b5dad9c5716f5b908b865bc8d1b4d00c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.10.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "cc19b7e9605139f1d6ed51d9c63dcf7d86aa096cd6c8131eb6e070e8f2863b0c"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.10.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.10.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "fad44ff427c726b95cc9aad00ed011f0c34902ab09672aec7cd35a387df9d53d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.10.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "824146a39c9f519e781f2515df454416f3c7d62c4d56073657c7b7b8cadfe103"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.10.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.10.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "b73b5f2cdce6b73d28231e8033f31e4dc717780354024d88954f357bc2fbf824"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.10.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "cc53ffc89f8a772b6fcfbfd69646032afdd42b5e832767cc3c237ef2a49a14e4"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.11.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.11.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "5489b9310e2a708eafb8bfbfb9f5fac5e7e020aa1dd21559f42a8f6fb106301f"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.11.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "51659de8a7f4bd5a0335a26ce8f8b84738969fa52f17e33003f0c9795f5dcc95"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.11.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.11.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "8e140ea10d57937a5250f4eed3cfbbb5c19f12ba2d9fcbe5c6223e296ecf9a89"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.11.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "2e67a024bc7c907d0ce277d7c0dc77effc71f8ce1c57bbd706ae1904df9385a4"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.11.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.11.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "4c54ac0debc5c72e1bcfe0ce58372b06467cbb0e15c6ea85657d374b368c9878"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.11.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "d605a8fa64bc980aeab1b721ad5a4af8b09aa8631f564b6004e1ac971e0a2bf2"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.11.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.11.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "5c9fbf66cb44bf75adaf51cc848a848f81561a2c676a985e4a560913aa5dc8fc"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.11.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "d9282b3ae1219dcb5563b25b839c61bc46c1f88b4616c78072ee762e840ad9f3"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.12.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.12.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "a92c4cacbacf91849ddd3efa0d7659275f9875c27409a1444df81038b1eeb374"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.12.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "565e93f5775141ae46e098292de1334ab0b30eef05ed119983affc0a886e99e7"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.12.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.12.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "84533642a5b952c481bfeeb379d82ff3c1c2093035e35d75120d5f7e0b6d08e0"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.12.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "fd038f6309a3c98c35d198a65bf0ac887b3b79e8abc45913fe7881beb5ec2a4a"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.12.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.12.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "93c23b63318209eb297b0ddd8f4324cb0457495a0171a0b8f7884a1656b262c6"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.12.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "c9d1325cf52786d8ab9d53b03e83df93d620913f72e7fbe756d73800a8a6534e"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.12.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.12.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "a5ced90add690d4a21f837901ce2ceb688042428b86cf6af3b693599a22bf532"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.12.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "7f702210e08db4d02ba058bfa5b87d4936724554164a593b7e87376f3a9fe51a"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.13.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.13.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "9a3118b7bdcc95cecad59eecdd76fa8bcf604720f9072dedfd618eb18dcc3d4c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.13.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "a6ba2101dd06b340f550ee60e0313ab3f18be5e19f537f0057db3d6005681803"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.13.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.13.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "96aaf994db342b57755139e1c5835dcbb87955b8e961ad1dbb339ca74eea2e8c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.13.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "fa2a4813a24d1c5f63937178da7d7da45f4bebb638838446523b844d0783d207"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.13.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.13.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "9cac95328474d5b3bdf4bad8d5f0914c452be5ef47bc8d66a9368c2a652430bf"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.13.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "04b4003ead37d69b527b8742e791eed738dfc113b12608c00387c6ba4cde7a3a"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.13.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.13.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "416d20c6d3585fe44e87134a02a9eac40298ed29754ba4225d1596f578951de2"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.13.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "3b33c222b824cdddfd71b258b6d32798874c13fb49a6a3be8d528b1007985d18"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.14.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.14.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "4f692c2d661ec77b436b0b945f5a0908499f23dae05eaa529e89211450e5478a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.14.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "2833a4394cd811e8a888c875db491ca6b7b5dc4379b4afa1a4bea58c77f1dac5"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.14.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.14.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "c8adb8eface610f8ecc6c8abc2364ec6b5f2f000ebd41b5bf905caca7c0423e1"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.14.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "d374c8141edf5c52ade5b3cc6c96f17b02a36c103497da4749c79bf0471bc0da"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.14.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.14.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "ffa8aa014c4ccafd68155e86b0f1bdb5e97043c16e390ea8fbf0cf2f68854596"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.14.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "6072200d5f02055f4391b9e9647a2b49784d04aece7daed0f03b2b93ab4151be"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.14.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.14.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "82c786715b9f84d147606ad5489bae761bf9a350ed54531f9ad06c3c1e6c293d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.14.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "8a2cfe00101c45a3235d3f40a92637472ac7a1eea732fc5e3ef1955e3051ce97"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.15.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.15.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "435bbc2ed93b4f6db9d08b11f5e2d540f16a8a02ba0467779435bc1cc965631d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.15.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "f7eea3d6ba558b470b9a8c03534bf1ba922dacf8ffbc57f4401416ccbdf0e358"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.15.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.15.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "0797fc55814135ee301f06f58d6faa4c02880c5c8b5722b2f95776eded091ef4"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.15.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "e4f7e449ed2d167af2e74810d02faeb43edbd19bc8831302f25d7d0ff466fcea"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.15.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.15.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "f2cdc1ed7d728ffa0237e168b7c27465ed5706266267610ec78510a46156a58d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.15.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "3de05d7b7ef09f700c4105fcbd1b7ad1ce6f39b0a5052c653995e03b8c3c737e"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.15.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.15.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "37d36da30e50a5a3253542e0fefdf719f1447082a725ee4e963420f0ea9ca142"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.15.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "331e2d9872348fe4431abc11b88c7428b4dd5b5a4b64df8fec45ba166c4af29d"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.16.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.16.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "56dcd62657b2e09343ad6b1bb54a68e2d04de0265b35236c0397991f7c03ae9a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.16.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "eeca10e871b98af9cabb99a4e3f1dfa54833d77d84c7bed88df0817aa53d0b0e"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.16.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.16.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "72e58a83cc24431e59832c2a4b61c77dbe64f36a81b4c3f9a7c750667c1a8912"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.16.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "09d29f274ed0e085dcb4f27915682eeb8858acd7962b8ffd9be4530c9d2bfc8b"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.16.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.16.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "22848ca15571e93b3c2ca370ace1f67ae60c9246d687c50e527b5af03a549c0e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.16.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "c083c5f4b70e0c25434cfb061b3bdfb318bdff1201560705bf814614bc7abb20"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.16.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.16.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "c11f4a5b3b30e390a4190f9b7b62dced018241cbfdf528fb6906d95a23c39893"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.16.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "a316e3cd7b8719c06d6e5cfab373bf06375d7e099d6cb751b2007942e8baaf06"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.17.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.17.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "f58a48f395fe18fc1ff5cecb01962456af4b1db0cec359b69b955542f6e57cc8"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.17.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "b6e557eaa8d4c4023f915b885f2b91c50993ea0e8aa97a62c89689ad25485244"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.17.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.17.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "3d78d0f6f8b01f9d8ca1c0792ceac189e9e0c14aabac41345fbf800405a9f4f8"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.17.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "aa632a1c81b5ec6891614ceb25805f828382d99cd475d79edefc398eb0f7e14e"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.17.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.17.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "e918bcc7074f77748098224f6b2229000cf835cfca47f010b9f983e4b4741be3"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.17.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "734f95b92b21f1e81ddc2b1e81bbd92c4dd97fd917ba4ea76df8e91b2cb63c22"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.17.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.17.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "182bd3768bf19cd00ce04f10d8fb157cfa7395f59e7df959dd6ebfd53ba63322"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.17.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "6169c775c5e144a7f52023abba4d3595709770f97258fed2d4b3b6ffe618ffb0"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.18.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.18.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "a3511d46ee5301f127916cd5781ec07684f48f9dd9dc467863676d970bb531ee"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.18.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "827ad90a8dd79b43c74526ea7bfeb0b42036181bec06762cd8f03937256da417"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.18.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.18.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "3503845b62051e80a38a8e202038445e084322dc612ead4a6536d2f9acc27be7"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.18.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "ece14b233e0523f7097e1eea7e8ab3dddb2de87498ddd7a6aa3e9dedcc0eba33"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.18.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.18.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "e9da2941bc4e038e970600a0c1db99fdfeacbdd01903bd45e7e6e9dfb46145bc"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.18.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "47b0acfc21b8d98f21cdbae83e2dd974769148942b291579bcef31fefc69d8c1"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.18.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.18.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "70aad3a9227fe90908adfda925f160313a943ee58cf38774e39f0eceef5bd515"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.18.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "e0891f37137d51ad4bee85f9a1dfa6009fa654fb2fb13453add53dcdae894244"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.19.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.19.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "ce58d81e98e185f1e59b7b2619a560e065c6a90073daea3449a6b9fdde496273"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.19.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "ed4aea1b256aaf5be978ec087756228924ae19b899d979b3c1f1555324c36b95"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.19.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.19.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "8bf6552b46e72b9d2041501b3214fc96de19803a0ff669422c4d51f74cea1ea3"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.19.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "038220c0ee5a655489e7197a813230c261d41f2de6ad596ad12f635570e60a82"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.19.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.19.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "0c6789529717b90456837bee68f0fad838a9c70e561f566642c6b86b058f2aaa"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.19.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "33863f607b708c9ad994c4d5395661e4c4410431d9b835a463ebab8f884548e7"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.19.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.19.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "c7a551144d1832207fe61919742f945e22c665e90c417a92c121cd1a9920ad0d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.19.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "c827cb36958bb71682a00f31ccd214256e88f54f50288520284ce4100b49a484"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.2.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.2.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "505f880f7ed67a18d67c03292c1cf6ff636b40e67a3c1ef15a087886552361be"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.2.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "84247bec5832528024b4c459a1b93d20175e35590d645fe560d7b2eb32539194"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.2.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.2.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "b618b2675773cf00f7890e20b58e23970d8ead9e8bc025453218844e6a3a8ce6"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.2.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "8fb17b299777f531cd39554e3ec014d6989b16988061b884a40c9314e8197e29"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.2.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.2.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "edbe24e40b1e9e4867dcbd6b0a92350e6b6e4f4cf11e7b537243d889bc7d15a0"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.2.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "9d002da09e32e1613190ee2553779a4b9fb257cbc9269faa0e706b21aa4984af"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.2.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.2.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "4902c679d609c400c7e92bbb7554233ce0bf632bd2b99ad335ae77ba6b253629"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.2.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "157664ea178186e338b640e8211953e4204c9acac8484fcce2d5e803e1a4e412"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.20.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.20.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "f5c667d8c8c23ece3f304b48fd5f0a0518dd71871bb7a5dbb3cb3cca4790e2d3"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.20.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "06a4add8a553dda6dcc22303a5120e77745d34e2421ba427b5159354e4b0d081"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.20.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.20.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "83c7e83888ea70c66ff014e23b1a5eb3545a0b06950620c375eb04431731a33c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.20.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "28d0a7f158a55a6f43c22b3441db2bb0dca894a03eeefda1e74ef4a8b99f9bc1"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.20.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.20.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "c97da76cafd1ea248dab13bea502c4be575e49985b11c2ce8fa42cf823c350e7"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.20.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "e6d47f5eb41c72cc9c16c6eef72ed8ea35620d511b3c3a61fe028ad282740179"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.20.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.20.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "2135c7b4a955be4acc8e3727baf1b67a1ca6a93426b856d31104168f377b30fa"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.20.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "e5034e484af590e4e1d1a266033241da33dd2b831f68b9c0a67d41b8dfd13011"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.21.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.21.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "97e14a2268ee14f628cd6f95a5868a6fe8e6519429afc3825caa580a079df06e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.21.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "73fc7654f2b331d59a753b4c3aa756af53078025fcb24fb717be83ae4130c0c3"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.21.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.21.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "a7b03afb671d92ec5a515fb4b5bbaf2221ae693e67aa121fd8da819d8d3af8fa"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.21.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "ab254a88ad48fd8b834d05c9771ab03539fc2d060728213d3ffccca9711218b8"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.21.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.21.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "e972062cfd970a2a356200153e3ff1985f58282cda0dbbd93f9a0391149f5b26"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.21.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "a7311fa654e2d97c0f727e76334755c48694c1609db139a43d0110b28f5ceea9"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.21.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.21.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "efd957c965cc93555552fbfd5dc281d6ad408567e036342d5e9ad0f284514655"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.21.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "21bf28a4a74c89e668b4a0b3104bb3e319cd74278958caebd110e1a4b964878d"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.22.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.22.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "d3f3198c5daec44889777968dcc53af6eaa6a482b6e394ab838ece7c6dd4e41e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.22.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "7e8fdfd74d2b2158a6f0537b2e1153f1f6c9f3a2c58a264d828b36a7809f3e16"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.22.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.22.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "21b09cf335037cc546004d98087e4aa9fff06df122f05009888a94687c0fd783"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.22.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "35c489b96d00a9549fbea31db6e8a800d2fb0e41b44049c0a4d42dd15ac0fcb3"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.22.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.22.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "d0bf74835252af7b735beb54aaf9dc69182f30aefa7ba11cd0e0d67080ee5f35"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.22.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "4d26ac1306e85b8a49fbb81c2b32e805b4f8c4911195eaa88a799b68e9f04b04"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.22.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.22.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "d4d9371690c3bd192582833c1b717cf4edeb16325a688baff1edbe5be1f4ab71"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.22.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "8455c35f58ac749b8cecd315567c6ca55cc964eeaac200c2aa165bdaac54c261"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.23.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.23.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "66a88f96e46b24d7d949ffced7f314ffa8ff67cf3a25262e06741cb1b718f443"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.23.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "04de0932dfce13cf8ca6152f56ec74a5f74422525592461fd28f03ad518b8ab5"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.23.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.23.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "2ef592b98a1d3735a0d0933c90a28964daf7a62ea9797d18f8130cde2df03b31"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.23.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "8590374a643e92484625d8c58e9abea7f30635bf2d3eafb51d7e9920c0ded9fa"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.23.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.23.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "170c33da5c6eda1ebe1622f047b79c032b7a1c25bc6423ab5b9ebbc13ad9d066"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.23.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "b6550c4bab31927bd2359fb37f24a3b0da3617519b1180d6f15d37f5d417abe1"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.23.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.23.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "dc8d283e2f7964d9deb31d47173f952c7e82497653ba94493667b8059febd6d5"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.23.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "98a60b300dc391340c83d356b8c8b70284016ffa535706dc2ff5fc7cdcbf5dd1"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.24.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.24.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "28358a29f9dee9cf869ef729fc4916efea8f3c7fddeb7b1dbf7e8c0df883b3e5"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.24.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "5b82c2ef61c1b685b72e03a889b15a3040acace44a6e959edf2ea8e6d6c6a8dc"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.24.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.24.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "75ac50e910651e3fb2355065b5064bf80267a658e1a2337104adb988e32a22ae"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.24.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "02f3e781f3b50dfbf0d9f562f2dd838546914a0ea0e8b69eeaeac8e9c3337ea1"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.24.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.24.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "cc1216fd1c83cf6a1c839e5016a30d6ea98d865d92fab6d510b4d5ff006282c0"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.24.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "0093825fe4bc63b9c284fc2a097516ef85cf6d9b329149277bda2270854a9c65"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.24.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.24.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "b85a55bd1a295fa7474a5c38991510f981625694e35d7c91f290f15b6e4b86ae"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.24.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "e087d7c12e484702b1cc3cc6906ae2f4d983ac0fc0849604b5cb37653443047a"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.25.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.25.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "b3519b92ae4ec484f7070c040768af09621d05b11e829f4ffe25795ee9f3463e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.25.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "9b27ec57e50fd2633bdc376e1eac4e0685694f97e9891e26641fbd2931c71138"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.25.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.25.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "e96982ced76b7b3c6165ba391fe3f18f05ca62d5a505f11c3aa9ea470444244b"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.25.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "afd2d69746b094e9f0f92ad90ee844fa3b2891b72db295b309f1db0c73407886"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.25.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.25.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "05528dc27a5232034966128176b7f8b698630630c2695a3d06e5fe6adc5ae67e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.25.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "cd5118921fdadcddfa91b2c869c90c496a85fb3f3c209348c2fdca59679bf107"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.25.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.25.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "5d470e8d81e595c0bc1317bc9d9770c398dcb06c9420bbeb43d640dee8abd18e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.25.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "02d6ec10e0bb8a8b58a78e6319229f3b4b357e8927a8b216bce813deef523724"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.26.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.26.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "c73e1cab1262fb6872f61698fb64b2cb5accc5d10b4137faa5b0f6f1a08eb32c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.26.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "b78c6bfb4654c7aeefc70ddad5f3fa7529558c64ee30f8a17974b3b597813e23"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.26.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.26.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "b99447c815753e289b018e395fd6da71a8c8ff55f643e4e367fe26ca55faba0a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.26.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "8d553f20da376bb37e76d1e6fb81cecefa89a9a0af1ca5e81473e2b2e2a3a1d1"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.26.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.26.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "4b5a1c8277f8ef2b4444ad5c1cb8076b2880d731203e701d4c143dfbec752e91"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.26.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "91913812a6dcf656cbd6bbab6e8d776fa7716ec82b1d8d50f89aecb09afacd25"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.26.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.26.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "aa709de682d4a11ca393f0a176197d56ddceba9478e453a2e6ab523ece33f21d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.26.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "b37d45cd7c2804b74a6772811deeb5eec6d721c1a1b9475d2ff3a19f8c678bea"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.27.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.27.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "8763ccaf453133eb2421887f4a3816c274ca216e4c2981792b1965a4ef889df0"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.27.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "10d7dc6aaaf2d74a652982b49506305f55bd8e577c4eea9e593cf719388dc172"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.27.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.27.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "0b981d663fb577d0a8b1ce148843c7059e1939ae54db4bc1d1ed82f4492611e7"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.27.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "7456e0dfbc24f6c1326591a466cad276e7278b71d2d7b68418dcab8f88d4ce13"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.27.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.27.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "04f22108168aeb8376910b529ee42df27b527495794988e1dd6c9ca86c22a944"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.27.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "a5575a89d75c6107886c98f872916e8a0eb82eb91bfc509c3fef018fad1f2672"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.27.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.27.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "fe46faad23306dd8fb98c65c73f445445ccb9b42c3cbac3897d5b84b3da95482"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.27.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "57d94f3226b0bca96894111badc4b8bea4c14f86b01bc2f7f45e18f56bcc433c"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.28.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.28.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "5a64d634275c12b430c835a16ef32c3ac49ed6b4ac9a996af7535009da0a709e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.28.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "6821f3a076e04f45694b0b539030c38b89c95b139d9dbea703b47dd238c04a99"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.28.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.28.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "44b98cab2456084e435fd6cbc58b7a547353b2999e8e86eae3cacbc02f297af4"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.28.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "c8a59a9a8ed88a89e5d06084349eb0d5e523794eeb251398cae1bc88fff2be86"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.28.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.28.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "8bdd29c06110a9a8cec145a54ffe4bae8d83eb2a75bcc0ebd7b87ddaa2c5f414"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.28.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "0f0fa619cfdaa6216a75c11b96859163038bd62746e0c280d2205d449524e1b9"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.28.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.28.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "04b6f3b608fdce5187949567f3671d15302de3ca2f7d75f26a91b2d7e718dceb"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.28.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "d4bf00a6d2667a0b41c3e2672b69370306d0beea6ce835904c3704421a7659ff"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.29.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.29.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "4dcea13ed6cfe742b8e4f43ea835b888816aa5df6cfff07d780c2c9490b96a28"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.29.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "6b905de15aa68ade81507fc9ff1a3553663dcfcbea67ad4ad506c8409e81acd5"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.29.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.29.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "e7d5a8e498e24f3af82a8470a814a5c7015d9e02a4e0ef316951e3ab698f2131"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.29.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "f71b917c5e7194a30c1546d74bd8f4e5673de3dcfa25a229de81fa7b307934ac"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.29.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.29.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "fad7555dcb2c56fce1a28c7732ce94da5dcccfadce73a2fbb183f7a0e50061b9"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.29.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "27d5ac5672652457c148aa95e19900c4bd48cfe2c6309ff1d53458b9abffb899"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.29.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.29.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "e977e46ddfa5f3e0afb4ec29d3bce4559a07494398335cc6a230fb9fb764e359"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.29.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "03425a29fe64e507941a66cef3bef9be7936e556741d72299973f68b0f943a1d"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.3.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.3.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "c9eb17b1a85d4f2e39c1bd4c6894ce9b1d270b8d3399c690275b56ee371165d0"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.3.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "79222a1d9cfd60f930bcdbd3bb81c60efba3870ced51f8b762a4c6f9ed8c9679"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.3.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.3.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "a61d61e13c7f35268cd2830736f7038f6122932b1831e5a6b8c8ffa80ed0ac26"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.3.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "bb439fc8ac01886fa4d21e0d544a256fcb0da271c75b91320cd07394496a2c2a"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.3.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.3.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "51cce3a5a0c5a7e97c86c9780e7617ced36f8d6d7f960abefbb7cacecdcefbd3"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.3.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "a0e071e3f9867d6496369e48ad2dc8095172d162938e0dbf0100a9d131188879"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.3.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.3.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "2fff92b3b5a36b7f0f7534f44d8a2bf06e5a81db8bce391f836362d939414052"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.3.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "f3f05c7783a102807ec50164588c1e8abef500f1305b90f6afa64be15bf9b156"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.30.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.30.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "5070f693ee5d3c8a94d616195a32dfe471723c6998414d3e67cb2804c6225537"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.30.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "af48137e1514fefcb8200c93a518e5175fe8a8c31d4f377cc3d7b4f1360e9e52"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.30.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.30.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "bd5028f1c1334213851ef9af0202692a7ca6425a855c41f9e2bc977b2c3723ac"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.30.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "e14d216bd5c7adeb6ff417c8d227e44b4da82d75bf054c27107d2d059935326e"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.30.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.30.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "114966d20a676735003aad00ef841ad584cea3a32a2d7f578d6d6dca0dba7404"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.30.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "dc54e852436770577169cc706330e47c07e9b21361b556fddcd62ad466405dbc"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.30.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.30.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "5e3d1b9407aa9be03cc9816ba27c22a9aa564ed1caf4f7cab7225707a3ac39c6"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.30.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "e23b7623048f50e400ab081194a846012a112e0980ddd7bbad0abe3cb48db11a"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.31.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.31.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "3e0be8efcc0b7c872200330095392523283ab5e32b21ea4d95693a869e920997"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.31.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "694b1fa2b3c161e0f0b58987438ce15d389b3f5bea9de6e55ab8917574efe7d4"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.31.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.31.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "99d7b02a763b3447f99c8bee636fca662483d70891a496057de3d228f00f76f9"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.31.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "934570b74b4e4d1e755ed66d9d53ba339e191b338407e8e6662d3af4d0cb0bb8"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.31.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.31.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "d73864f6ed61b7a6a993f69c1b49885939d77225de2a69b6ecb6776489b27e1d"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.31.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "093d476200e90146fac43c297a3c7fec5bdee5b274d1b0e37c2ef50a92b85272"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.31.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.31.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "ec3b92947a753671ba9aef0692a19037c18ad63b20c713879e963f7db0634b91"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.31.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "fdcdb31fdb78140cd8b0ea996f4d9a72f48b2e3650ca29911084183bff0443a7"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.4.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.4.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "dac5a6635cb5bcd4c18d41597dd1e8766e144ea7140446ebeab1791236864987"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.4.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "5c2960e2187c181078e924306c63202fe339b7df152831bd489999ce7f2a5e42"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.4.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.4.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "489edf8f3aa844788b682d49acf9f52eaf64ce2983d5a076afa00777d222a4b1"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.4.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "97ff4d5e834aaaab440f8249c287777af1a6d9e5892be411ccecaf04f87a5339"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.4.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.4.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "24787fe4667cf7ff896902cbb7eca54f4f01eb2c8ee7ad2542b2d2dac5fcdb54"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.4.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "3ad90af6706d5da69b8d622e792163dd5f10a858dfffbb8a18563c1c1eca6e63"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.4.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.4.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "7c144bb1795cd4372a2f9dd883bdf77e9f3c8cf7be2d5dc1edaff785db223573"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.4.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "25c2d366f80855707645b4b7d97c96c8cf6ac03375d2cf9f481981a79e7f1576"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.5.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.5.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "ad052a28ac34534f713fadb44479b6e102346a199eb2c76c8a1c0010f2bf373b"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.5.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "ad7630b21468e7e418e9769456692e958b59d5c44e74d4c952103d9ef6051349"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.5.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.5.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "a8902b5859e06b2cecaf19fe6838d9155c3a7f8da00f02b90b590590127b9815"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.5.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "15804252fc6bf651ba00459c5ff3b99cc400e8bbb1e18313df4d70a52231bd12"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.5.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.5.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "653c16c4b951cf2352d61033cf48a0f7b958751f1e55a2defc55d2a7df327d34"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.5.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "0d4786ee03ac5418f7f3353ef621fa854a8b3a65b94f016f31f7375dc2fd3e56"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.5.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.5.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "2c75fb4664556423e7cc9482fd6d8aac3b9aa7a9c2ea7222284386f641ba57e3"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.5.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "b5114f5c9d52c4fed8d6b4e65910e088b238c74efc50a987b548b5d3adc971a2"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.6.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.6.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "ec76375a535d38c381af8c5d732213243b4698f1249524dd5077f809c4a8ab64"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.6.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "28b25dcf0db16dfefa525d00cc9ce2337f809fc6b3dbbb0fbbce7500d64e1df4"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.6.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.6.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "1bffd94f54a37c26ba696e826f2d457d306fa4749fa60c4b13b4d407f59010ad"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.6.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "73f343a764362f2c69ebe5b318447bd024c339baa9d7cedb83eff54ce52956fd"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.6.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.6.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "acee50a5c1f5ded16a24d24e2885c77e53f5ed9282466434c698d898dd86d303"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.6.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "ca93f41f947e9f2dc95fd119077b00a0f66a3bd3d9dfc0ec4283c570cc8f81eb"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.6.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.6.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "6dbeb52442403512aedc78d7cae4db97ddbe341a6cc00f837f52593d1ff7250e"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.6.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "67afbb368e6d6a65817d92a796b087b0be91d2a7d3583a611852c0fcb0817ef3"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.7.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.7.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "a8604c6221df6de3cc6c6e678344d4ee726c7dab52933ef29637eda0bb0f2a03"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.7.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "be84897c6d74a3955a87fb7b77b20487666307c25fc75a8a3b5ae726308c1938"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.7.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.7.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "685afd52fd100b0306c4fb72ca87367bb6336f86a91ffe578ccdc5fd4f92df61"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.7.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "483291f9831667b5d72f5c40ee5444728a0528938bd11f5dcc1f93dce7286235"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.7.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.7.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "8bb77071216eee99fe8d53267a1b0d101715639abc66d742a6929a885c45c6fb"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.7.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "be1bdb74ec52b5b675dadb93958ab4883ea256dbd20d823f029edb86082954e6"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.7.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.7.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "d39d65693af068ccd8885a947646b8cf6de4d510c0cc89ddd6cc5c2faedafb06"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.7.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "d5c967f8c842d8648593c74889b56751594225acc1699e3201f191c61e93d6aa"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.8.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.8.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "46d1f2796f4b90fa74999d4a51ecde0fcb29b5e84692034c00a2e5dab39c1843"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.8.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "6ed393c5a4c60e4059654ae812b0c3a6bd2261a16b11c1bc8750dd6d4da5e256"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.8.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.8.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "7a897a213a22e634be468e25487d4260ce3c7d21673f97ee57941f17424cb3f5"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.8.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "1c8a52047015a03eee88e76cce415f5840cde99a1569744d71658565096d4f0a"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.8.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.8.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "391c65309410721c6192bf7b3e18ec45363aa7e0583edc6bbaf7944f8df72a59"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.8.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "268c4ba730366ef66fe304f5162234ba9655225ceb2d58497a5c16a9cd4b075e"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.8.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.8.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "561526edf84b57621b7f22a499f8c7ed81540fe0e55e535bb228996e6701ac9a"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.8.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "1d3a330618e85d8e09ecb93bcd5bc92805f42eecf2461f2baa5f6cf259e895d0"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.9.attn.proj.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.9.attn.proj.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "1168169bb4feab2f2fe8588064a93ef4b7102b23067fc4a10bb7ef0b88bee210"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.9.attn.proj.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "7390b14b837c08c4f5a38330bab44da0bf76c4c5b2768152afc78c59e55e9d43"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.9.attn.qkv.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.9.attn.qkv.bias",
+        "dtype": "float32",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 15360,
+        "sha256": "29e8dab7a349a6bce6ba34ee19047f3f2fb0c558021997a1c1dbd1bd75067e95"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.9.attn.qkv.bias",
+        "dtype": "float16",
+        "shape": [
+          3840
+        ],
+        "num_bytes": 7680,
+        "sha256": "91251a00e4bf0f0118570e9b0839b7c272b74c00d856ebe84ab3ec0f3c88da69"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.9.mlp.fc1.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.9.mlp.fc1.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "f2880e43d7164df75d4f759162489bc92fbc920399079297bf9ce4a0942dc91c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.9.mlp.fc1.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "27499aa59762b51592c6ee519488242e81adb6633772979020c18f0b3d97ecd9"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.blocks.9.mlp.fc2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.9.mlp.fc2.bias",
+        "dtype": "float32",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 5120,
+        "sha256": "ff4249c7de8f7aec16c2c7febf0a4ca1e2d573764781bad74754020aa6d5bd37"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.blocks.9.mlp.fc2.bias",
+        "dtype": "float16",
+        "shape": [
+          1280
+        ],
+        "num_bytes": 2560,
+        "sha256": "17edece906dcc974156ebaf96b5dea0a033bd461b365c0f2cc37b20ebffcb38d"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.merger.mlp.0.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.merger.mlp.0.bias",
+        "dtype": "float32",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 20480,
+        "sha256": "913005344452f64c2de43531bf1cce770673f5d2ff4bd6716998bddc4a62056c"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.merger.mlp.0.bias",
+        "dtype": "float16",
+        "shape": [
+          5120
+        ],
+        "num_bytes": 10240,
+        "sha256": "55fbad1bea9c1c7dd74c14cdafe8ade173514d182d498a8ee25079a6d8a3e8b0"
+      }
+    },
+    "encoder.model.base_model.model.model.visual.merger.mlp.2.bias": {
+      "before": {
+        "key": "encoder.model.base_model.model.model.visual.merger.mlp.2.bias",
+        "dtype": "float32",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 6144,
+        "sha256": "af408dd53c1e1063603c917de1227def66bc4ebd8174563c6fbfb4d7a441ff84"
+      },
+      "after": {
+        "key": "encoder.model.base_model.model.model.visual.merger.mlp.2.bias",
+        "dtype": "float16",
+        "shape": [
+          1536
+        ],
+        "num_bytes": 3072,
+        "sha256": "877ae82533aac63ebf0d5ebaed1a88629955f7de23fd61340d96e6b2a4f3a0d5"
+      }
+    }
+  },
+  "unchanged_count": 2609
+}

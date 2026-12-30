@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 797, in _require_registered_dgx_cuda
+    _exact_mapping(actual, exact, label="DGX CUDA runtime")
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 288, in _exact_mapping
+    raise PC01CheckpointCompatibilityError(
+web_agent.eval.table2.pc01_checkpoint_compatibility.PC01CheckpointCompatibilityError: DGX CUDA runtime.cuda_device_total_memory_bytes differs: expected 130662936576, got 130662940672

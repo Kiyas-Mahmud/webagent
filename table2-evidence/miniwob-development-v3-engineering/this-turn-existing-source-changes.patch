@@ -1,0 +1,336 @@
+--- before/src/web_agent/runtime/episode.py
++++ after/src/web_agent/runtime/episode.py
+@@ -179,6 +179,7 @@
+         event_logs: EpisodeEventLogs | None = None,
+         before_environment_reset: Callable[[], PreBrowserSetupEvidence] | None = None,
+         defer_contract_validation_receipt: bool = False,
++        observable_progress_continuation: bool = False,
+     ) -> None:
+         self.protocol = protocol
+         self.system_policy = system_policy
+@@ -192,6 +193,10 @@
+         self.duplicate_audit_registry = duplicate_audit_registry
+         self.event_logs = event_logs
+         self.before_environment_reset = before_environment_reset
++        if type(observable_progress_continuation) is not bool:
++            raise TypeError('observable progress mode must be bool')
++        self.observable_progress_continuation = observable_progress_continuation
++        self._observable_progress_seen = set()
+         if type(defer_contract_validation_receipt) is not bool:
+             raise TypeError("receipt deferral flag must be an exact boolean")
+         self.defer_contract_validation_receipt = defer_contract_validation_receipt
+@@ -384,6 +389,7 @@
+         final_signal: OpaqueTerminalSignal | None = None
+         current: Observation | None = None
+         self.loop_guard.reset()
++        self._observable_progress_seen.clear()
+         if self.recovery_controller:
+             self.recovery_controller.reset()
+         try:
+@@ -1402,6 +1408,21 @@
+             # Opaque evaluation occurs only after trigger, shadow, memory, plan,
+             # and concrete actions are fixed/executed.  Each action receipt was
+             # already written immediately after its causal observation.
++            step_progress = False
++            if self.observable_progress_continuation:
++                from web_agent.runtime.observable_progress import observable_step_effect, register_novel_effect
++                effect = register_novel_effect(observable_step_effect(
++                    executed_recovery_actions[-1],
++                    recovery_transition.pre_recovery_observation,
++                    recovery_transition.post_recovery_observation,
++                ), self._observable_progress_seen)
++                step_progress = effect['novel_effect']
++                self._log('recoveries', 'observable_step_progress', {
++                    **effect, 'attempt_id': plan.attempt_id,
++                    'learned_assessment_id': recovery_assessment.assessment_id,
++                    'continuation_allowed': step_progress and not (
++                        recovery_terminal_signal is not None and recovery_terminal_signal.terminate),
++                })
+             if (
+                 recovery_terminal_signal is not None
+                 and recovery_terminal_signal.terminate
+@@ -1414,6 +1435,7 @@
+             if (
+                 recovery_assessment.predicted_failure_resolved
+                 or recovery_assessment.predicted_progress
++                or step_progress
+             ):
+                 return TerminalReason.CLOSED, recovery_post, None
+             if (
+--- before/src/web_agent/memory/label_runtime.py
++++ after/src/web_agent/memory/label_runtime.py
+@@ -38,11 +38,14 @@
+ class LabelBackedMemoryAdapter:
+     requires_causal_embedding_request = True
+     evaluation_mode = False  # legacy campaign attestation is not this study's evidence basis
+-    def __init__(self, *, store, runtime, transitions, excluded_tasks=(), require_strategy_applicability=False, recovery_context_material=None):
++    def __init__(self, *, store, runtime, transitions, excluded_tasks=(), require_strategy_applicability=False, recovery_context_material=None, selective_context=False):
+         if require_strategy_applicability and recovery_context_material is not None:
+             raise MemoryBoundaryError('strategy override and experience context are separate experiment modes')
+         self.store=store; self.runtime=runtime; self.transitions=transitions
+         self.recovery_context_material = recovery_context_material
++        if selective_context and recovery_context_material is None:
++            raise MemoryBoundaryError('selective context requires bound experience material')
++        self.selective_context = selective_context
+         if (recovery_context_material is not None
+                 and recovery_context_material.sha256 != store.memory_input_sha256):
+             raise MemoryBoundaryError('experience material/store mismatch')
+@@ -54,6 +57,9 @@
+             self.reader.reader_id += ':' + APPLICABILITY_VERSION
+         if recovery_context_material is not None:
+             self.reader.reader_id += ':' + recovery_context_material.projection_version
++        if selective_context:
++            from web_agent.memory.context_applicability import VERSION
++            self.reader.reader_id += ':' + VERSION
+         self.calls=0
+     def assert_model_seed(self, seed):
+         if seed != 42: raise MemoryBoundaryError('memory checkpoint seed mismatch')
+@@ -96,6 +102,17 @@
+             # No task-outcome ranking, fallback search or strategy override.
+             experiences = tuple(self.recovery_context_material.for_hit(hit)
+                                 for hit in hits if hit.admitted)
++            if self.selective_context:
++                from web_agent.memory.context_applicability import context_exclusion
++                eligible = []
++                for item in experiences:
++                    reason = context_exclusion(item.to_dict(), transition.to_dict())
++                    if reason:
++                        exclusions[item.memory_id] = reason
++                    else:
++                        eligible.append(item)
++                experiences = tuple(eligible)
++                admitted = next((h for h in hits if h.admitted and h.memory_id not in exclusions), None)
+             context_ids = tuple(item.memory_id for item in experiences)
+             final = (replace(shadow_decision,
+                              decision_id=f'{shadow_decision.decision_id}:memory-context:{query.query_id}',
+--- before/src/web_agent/eval/table2/miniwob_study.py
++++ after/src/web_agent/eval/table2/miniwob_study.py
+@@ -14,6 +14,7 @@
+ CONFIG=ROOT/'configs/eval/table2/miniwob_interface_v2.json'
+ PROMPT=ROOT/'configs/eval/table2/miniwob_recovery_prompt_v2.txt'
+ ENGINEERING=Path('/home/aiub/kiyas/table2-evidence/miniwob-interface-v2-engineering')
++EXTRA_SOURCES=[]
+ 
+ 
+ def sha(path):
+@@ -32,7 +33,7 @@
+ 
+ def sources():
+     paths=list((ROOT/'src').rglob('*.py')) + [CONFIG,PROMPT,
+-        ROOT/'scripts/run_table2_miniwob.py',ROOT/'scripts/check_miniwob_interface_v2.py']
++        ROOT/'scripts/run_table2_miniwob.py',ROOT/'scripts/check_miniwob_interface_v2.py'] + EXTRA_SOURCES
+     return {str(p):sha(p) for p in sorted(paths)}
+ 
+ 
+@@ -90,6 +91,8 @@
+ def prepare(out,phase,development=None):
+     from web_agent.runtime.protocol import RuntimeStage
+     config=json.loads(CONFIG.read_text()); hashes=sources()
++    if config.get('development_only') and phase!='development':
++        raise ValueError('this profile authorizes development only, not final evaluation')
+     bindings=verify_assets(config)
+     engineering=json.loads((ENGINEERING/'engineering-checks.json').read_text())
+     assert engineering['status']=='PASS'
+@@ -113,11 +116,12 @@
+             seed=rng.seed_for_key(rng.key(task_id='miniwob.'+task,repeat_id=repeat,matched_seed=42,stage=RuntimeStage.RESET,decision_index=0))
+             blocks.append({'task':task,'repeat_id':repeat,'stage_reset_seed':seed,'browser_reset_seed':seed%(2**32)})
+     assert len({(b['task'],b['browser_reset_seed']) for b in blocks})==len(blocks)
+-    plan={'profile':'miniwob-interface-v2','phase':phase,'config':config,'blocks':blocks,
++    plan={'profile':config.get('profile','miniwob-interface-v2'),'phase':phase,'config':config,'blocks':blocks,
++          'recovery_prompt_path':str(PROMPT),
+           'systems':config['systems'],'episodes_planned':len(blocks)*4,'runtime_protocol':protocol.to_dict(),
+           'source_sha256':hashes,'asset_sha256':bindings,'prerequisite':prerequisite,
+           'scoring':'terminated and not truncated and raw_reward == 1.0','positive_result_required':False,
+-          'scope':'Prespecified resets within six previously observed families; seed-42 checkpoint; train-label memory',
++          'scope':f'Prespecified resets within {len(tasks)} previously observed families; seed-42 checkpoint; train-label memory',
+           'analysis':{'unit':'task-reset pair','contrasts':[['E1','E2'],['E2','E3']],
+                       'paired_test':'exact two-sided discordant-pair binomial','multiplicity':'Holm, two contrasts, alpha .05',
+                       'interval':'paired bootstrap within fixed task families','confidence':.95,'samples':10000,'seed':20250831},
+@@ -135,14 +139,19 @@
+     print(json.dumps({'status':'FROZEN','phase':phase,'episodes':plan['episodes_planned'],'output':str(out)}))
+ 
+ 
+-def verify_plan(out):
++def verify_plan(out, *, audit_revision=False):
+     assert sha(out/'plan.json')==(out/'plan.sha256').read_text().strip(),'frozen plan changed'
+     plan=json.loads((out/'plan.json').read_text())
+     prerequisite=plan['prerequisite']
+     assert sha(prerequisite['engineering_checks'])==prerequisite['engineering_sha256'],'engineering receipt changed'
+     if 'development' in prerequisite:
+         assert sha(Path(prerequisite['development'])/'audit.json')==prerequisite['development_audit_sha256'],'development receipt changed'
+-    for path,h in {**plan['source_sha256'],**plan['asset_sha256']}.items(): assert sha(path)==h,('frozen file changed',path)
++    audit_files={ROOT/'src/web_agent/eval/table2/miniwob_reporting.py',Path(__file__).resolve()}
++    for path,h in {**plan['source_sha256'],**plan['asset_sha256']}.items():
++        checked=Path(path)
++        if audit_revision and checked in audit_files:
++            checked=out/'source-snapshot'/checked.relative_to(ROOT)
++        assert sha(checked)==h,('frozen file changed',path)
+     assert verify_assets(plan['config'])==plan['asset_sha256']
+     assert runtime_protocol(plan['runtime_protocol']['campaign_id']).to_dict()==plan['runtime_protocol']
+     return plan
+@@ -150,6 +159,9 @@
+ 
+ def run(out):
+     plan=verify_plan(out); config=plan['config']
++    revision=config.get('development_revision',{})
++    if config.get('development_only') and plan['phase']!='development':
++        raise ValueError('this profile authorizes development only, not final evaluation')
+     active=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,process_name','--format=csv,noheader,nounits'],text=True).splitlines()
+     active=[r for r in active if r.strip() and r.partition(',')[2].strip()!='/usr/libexec/gnome-remote-desktop-daemon']
+     if active: raise RuntimeError('Other GPU work is active; preserved: '+repr(active))
+@@ -228,11 +240,12 @@
+                 checkpoint_sha256=manifest['checkpoint_sha256'] if selected else None,action_predictor=action_predictor,
+                 transition_predictor=bundle.selected.transition_predictor if selected else None,
+                 recovery_predictor=bundle.selected.recovery_predictor if selected else None)
+-            memory=LabelBackedMemoryAdapter(store=store,runtime=bundle.selected.action_predictor.__self__,transitions={},recovery_context_material=material) if system is SystemID.E3 else None
++            memory=LabelBackedMemoryAdapter(store=store,runtime=bundle.selected.action_predictor.__self__,transitions={},recovery_context_material=material,
++                selective_context=revision.get('selective_memory_context',False)) if system is SystemID.E3 else None
+             controller=None
+             if system in {SystemID.E2,SystemID.E3}:
+                 causal=CausalRecoveryRuntime(base=bundle.e0.action_predictor.__self__,evidence_dir=folder/'named-recovery-outputs',
+-                    action_prompt=PROMPT.read_text(),allow_json_fence=True,allow_role_target=True,use_step_request_feedback=True,neutral_instruction=True)
++                    action_prompt=Path(plan.get('recovery_prompt_path',PROMPT)).read_text(),allow_json_fence=True,allow_role_target=True,use_step_request_feedback=True,neutral_instruction=True)
+                 def propose(task,observation,decision,failed_action,rng,*,planner_context=None):
+                     proposed=causal.predict_recovery(task,observation,decision,failed_action,rng,planner_context=planner_context)
+                     try: parameters=provider.resolve(task,observation,proposed,rng=rng)
+@@ -242,12 +255,14 @@
+                         raise
+                     return concretize(action_id=decision.decision_id+':proposal',decision=proposed,parameters=parameters)
+                 controller=RecoveryController(protocol.budgets,action_planner=CallableRecoveryActionPlanner(
+-                    planner_id='frozen-qwen-control-interface-v2',planner_version='v2',callback=propose,accepts_context=True))
++                    planner_id='frozen-qwen-control-interface-v3' if revision else 'frozen-qwen-control-interface-v2',
++                    planner_version='v3' if revision else 'v2',callback=propose,accepts_context=True))
+             logs=EpisodeEventLogs(folder/'runtime',episode_id=eid,include_memory=system is SystemID.E3)
+             runner=EpisodeRunner(protocol=protocol,system_policy=SystemPolicy(policy,switches_for(system)),provider=provider,
+                 executor=Executor(adapter,budgets=protocol.budgets),recovery_controller=controller,memory_adapter=memory,
+                 duplicate_audit_registry=overlap if memory else None,observation_builder=ObservationBuilder(processor_contract=backend.processor_contract),
+-                training_processor_contract=backend.processor_contract,event_logs=logs)
++                training_processor_contract=backend.processor_contract,event_logs=logs,
++                observable_progress_continuation=revision.get('observable_progress_continuation',False))
+             row={'task':task_name,'repeat_id':repeat,'system':system.value}
+             try: row['summary']=runner.run(task,repeat_id=repeat,model_seed=42).to_dict()
+             except Exception as exc: row.update(error=str(exc),traceback=traceback.format_exc())
+--- before/src/web_agent/eval/table2/miniwob_reporting.py
++++ after/src/web_agent/eval/table2/miniwob_reporting.py
+@@ -77,7 +77,7 @@
+     return [json.loads(l) for l in path.read_text().splitlines()] if path.exists() else []
+ 
+ 
+-def audit_and_report(out):
++def audit_and_report(out, *, report_dir=None):
+     import numpy as np
+     from web_agent.eval.table2.miniwob_study import verify_plan,sha,write_json
+     from web_agent.benchmarks.miniwob_support import full_completion
+@@ -89,7 +89,12 @@
+     from web_agent.runtime.event_log import verify_event_log
+     from web_agent.memory.label_backed_store import LabelBackedMemoryStore
+     from web_agent.memory.label_experience import LabelExperienceMaterial
+-    out=Path(out);plan=verify_plan(out);rows=json.loads((out/'results.json').read_text())
++    out=Path(out)
++    plan=verify_plan(out,audit_revision=report_dir is not None)
++    report_dir=Path(report_dir) if report_dir is not None else out
++    if report_dir != out: report_dir.mkdir(parents=True,exist_ok=False)
++    rows=json.loads((out/'results.json').read_text())
++    revision=plan['config'].get('development_revision',{})
+     store=LabelBackedMemoryStore(plan['config']['asset_paths']['memory'])
+     material=LabelExperienceMaterial(plan['config']['memory_material'],store=store,include_source_context=True)
+     checks=[];errors=[];contexts=[];failure_stages=Counter();candidate_counts=Counter()
+@@ -123,7 +128,10 @@
+         requests=[x for x in plans if x['final_decision']['strategy'] in {'REPLAN','ALTERNATIVE_TARGET'}]
+         receipts=[json.loads(p.read_text()) for p in sorted((folder/'named-recovery-outputs').glob('output-*.json'))]
+         assert len(receipts)==len(requests),'unlogged recovery generation'
++        raw_by_attempt={p['plan']['attempt_id']:r for p,r in zip(requests,receipts)}
+         for item,receipt in zip(requests,receipts):
++            if 'recovery_prompt_path' in plan:
++                assert receipt['prompt_sha256']==sha(plan['recovery_prompt_path'])
+             assert sha(Path(folder/f"observation-{receipt['observation_id'].rsplit(':',1)[1]}.png"))==receipt['screenshot_sha256']
+             assert hashlib.sha256(receipt['input_suffix'].encode()).hexdigest()==receipt['input_suffix_sha256']
+             before,separator,after=receipt['input_suffix'].partition('\nnext_action_request: ');assert separator
+@@ -160,6 +168,38 @@
+                 totals['memory_generation_exposures']+=1
+                 system_diagnostics[system]['memory_generation_exposures']+=1
+             contexts.append({'task':row['task'],'repeat_id':row['repeat_id'],'system':system,'observation_id':receipt['observation_id'],'status':'PASS'})
++        progress=[e['payload'] for e in rec_events if e['event_type']=='observable_step_progress']
++        if revision.get('observable_progress_continuation'):
++            from web_agent.runtime.observable_progress import observable_step_effect,register_novel_effect
++            from web_agent.runtime.contracts import ConcreteAction
++            assert len(progress)==assessment_count
++            seen=set()
++            assessments={e['payload']['attempt']['attempt_id']:e['payload']['predicted_assessment']
++                for e in rec_events if e['event_type']=='recovery_attempt' and 'predicted_assessment' in e['payload']}
++            terminals={e['payload']['receipt_binding']['action_id']:e['payload']['terminate']
++                for e in events(folder,'terminal_signals.jsonl') if e['event_type']=='after_recovery_action'}
++            def load_view(oid):
++                o=json.loads((folder/f"observation-{oid.rsplit(':',1)[1]}.json").read_text())
++                return PolicyObservation(task_id=binding['task_specification']['task_id'],goal=binding['task_specification']['goal'],
++                    observation_id=o['observation_id'],screenshot_sha256=o['screenshot_sha256'],screenshot_path=o['screenshot_path'],
++                    width=o['width'],height=o['height'],url=o['url'],title=o['title'],current_page_state=o['page_state'])
++            for record in progress:
++                assert record['learned_assessment_id']==assessments[record['attempt_id']]['assessment_id']
++                action=dict(action_records[record['action_id']]['action']);parameters=dict(action['parameters'])
++                if action['action_type'] in {'TYPE','SELECT'}:
++                    key='text' if action['action_type']=='TYPE' else 'option'
++                    raw=raw_by_attempt[record['attempt_id']]['resolved']['value']
++                    assert log_matches(raw,parameters[key]);parameters[key]=raw
++                action['parameters']=parameters
++                expected=register_novel_effect(observable_step_effect(ConcreteAction.from_dict(action),
++                    load_view(record['pre_observation_id']),load_view(record['post_observation_id'])),seen)
++                assert log_matches(expected,{k:record[k] for k in expected})
++                assert record['continuation_allowed']==(expected['novel_effect'] and not terminals[record['action_id']])
++                totals['observable_effects']+=int(expected['observed_effect'])
++                totals['observable_continuations']+=int(record['continuation_allowed'])
++                system_diagnostics[system]['observable_continuations']+=int(record['continuation_allowed'])
++        else:
++            assert not progress
+         queries=[e['payload'] for e in events(folder,'memory_queries.jsonl') if e['event_type']=='post_failure_query']
+         if system!='E3': assert not queries and summary['memory_queries']==summary['memory_interventions']==0
+         else:
+@@ -171,6 +211,23 @@
+                 assert r['candidate_ids']==[h.memory_id for h in hits]
+                 np.testing.assert_allclose(r['scores'],[h.similarity for h in hits],atol=1e-6,rtol=0)
+                 expected=[material.for_hit(h).to_dict() for h in hits if h.admitted]
++                if revision.get('selective_memory_context'):
++                    from web_agent.memory.context_applicability import context_exclusion
++                    transition=dict(q['embedding_request']['post_action_input'])
++                    post=dict(transition['post_observation'])
++                    raw_state=load_view(post['observation_id']).current_page_state
++                    assert log_matches(raw_state,post['current_page_state'])
++                    post['current_page_state']=raw_state
++                    transition['post_observation']=post
++                    excluded={e['memory_id']:reason for e in expected
++                              if (reason:=context_exclusion(e,transition))}
++                    assert r['exclusion_reasons']==excluded
++                    expected=[e for e in expected if e['memory_id'] not in excluded]
++                    assert r['admitted_candidate_id']==(expected[0]['memory_id'] if expected else None)
++                    assert r['admitted']==bool(expected)
++                    if not expected: assert q['final_decision']==q['shadow_decision']
++                    totals['memory_context_exclusions']+=len(excluded)
++                    totals['memory_abstentions']+=int(not expected)
+                 assert q['final_decision']['memory_experiences']==expected
+                 assert r['context_candidate_ids']==[e['memory_id'] for e in expected]
+                 assert r['memory_material_sha256']==material.sha256 and r['store_manifest_sha256']==store.manifest_sha256
+@@ -216,9 +273,13 @@
+         'failure_stages':dict(failure_stages),'system_diagnostics':{s:dict(v) for s,v in system_diagnostics.items()},
+         'memory_candidate_frequency':dict(candidate_counts),'source_and_assets_verified':True,
+         'context_audit_count':len(contexts),'claim':'Exposure and execution integrity are distinct from improvement.'}
+-    write_json(out/'audit.json',audit);write_json(out/'context-audit.json',{'status':audit['status'],'checks':contexts})
+-    write_json(out/'analysis.json',analysis)
+-    with (out/'table2.csv').open('w') as f:
++    if report_dir != out:
++        audit['audit_revision']={'reason':'Restore hash-verified raw control state before capability replay; no episode reruns.',
++            'producing_plan_sha256':sha(out/'plan.json'),
++            'auditor_sources':{str(p):sha(p) for p in [Path(__file__),Path(__file__).with_name('miniwob_study.py')]}}
++    write_json(report_dir/'audit.json',audit);write_json(report_dir/'context-audit.json',{'status':audit['status'],'checks':contexts})
++    write_json(report_dir/'analysis.json',analysis)
++    with (report_dir/'table2.csv').open('w') as f:
+         writer=csv.DictWriter(f,fieldnames=list(analysis['systems'][0]));writer.writeheader();writer.writerows(analysis['systems'])
+     lines=[f"# MiniWoB {plan['phase']} — {audit['status']}", '',plan['scope'],'',
+         '| System | Completed / eligible | Executed normal | Executed recovery | Memory queries | Context exposure |',
+@@ -235,6 +296,6 @@
+         'Engineering/context audit PASS does not establish a completion benefit. E0 and E1 use different action-generation interfaces.',
+         'P2/P3 remain shared capabilities; the paired contrasts do not independently estimate all four pillar effects.',
+         analysis['interval_note'],'']
+-    (out/'REPORT.md').write_text('\n'.join(lines))
++    (report_dir/'REPORT.md').write_text('\n'.join(lines))
+     print(json.dumps({'audit':audit['status'],'live_path_verified':audit['live_path_verified'],'systems':analysis['systems'],'errors':errors}),flush=True)
+     return audit

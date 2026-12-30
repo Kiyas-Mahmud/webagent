@@ -1,0 +1,42 @@
+{
+  "interface": "visible-name-action-interface-v2",
+  "task_id": "miniwob.click-button",
+  "observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "57ca7bfa7cf4132ef1d94ba0d3b56ddd47cca7bbf1551547720f6150278c5134",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "raw_response": "{\"action_type\": \"CLICK\", \"target\": \"next\", \"bbox\": [0.1, 0.5, 0.2, 0.55]}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "next",
+    "bbox": [
+      0.006024,
+      0.640187,
+      0.124106,
+      0.098131
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-name-action-interface-v2",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "next",
+    "defaulted_nullable_fields": [
+      "value"
+    ],
+    "original_bbox": [
+      0.1,
+      0.5,
+      0.2,
+      0.55
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.640187,
+      0.124106,
+      0.098131
+    ],
+    "action_type_preserved": true
+  }
+}

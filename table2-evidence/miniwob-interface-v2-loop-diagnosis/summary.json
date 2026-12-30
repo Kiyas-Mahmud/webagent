@@ -1,0 +1,122 @@
+{
+  "scope": "Post-hoc loop diagnosis; no new evaluation or changed policy",
+  "systems": {
+    "E0": {
+      "episodes": 30,
+      "completed": 6,
+      "terminal_reasons": {
+        "policy_error": 7,
+        "opaque_verifier_terminal": 23
+      },
+      "maximum_executor_requests": 1,
+      "maximum_model_calls": 1,
+      "maximum_episode_seconds": 3.6369655420021445,
+      "generated_action_types": {
+        "CLICK": 27,
+        "missing_action_type": 3
+      },
+      "assessment_flags": {},
+      "completed_episodes_with_negative_assessments": 0,
+      "first_policy_probabilities": {}
+    },
+    "E1": {
+      "episodes": 30,
+      "completed": 0,
+      "terminal_reasons": {
+        "loop": 30
+      },
+      "maximum_executor_requests": 3,
+      "maximum_model_calls": 6,
+      "maximum_episode_seconds": 4.0106272179982625,
+      "generated_action_types": {},
+      "assessment_flags": {},
+      "completed_episodes_with_negative_assessments": 0,
+      "first_policy_probabilities": {
+        "CLICK": {
+          "min": 0.2905501127243042,
+          "mean": 0.3060825437307358,
+          "max": 0.31531843543052673
+        },
+        "NAVIGATE": {
+          "min": 0.3011825382709503,
+          "mean": 0.3212695101896922,
+          "max": 0.33208900690078735
+        },
+        "PRESS_KEY": {
+          "min": 0.018792154267430305,
+          "mean": 0.026754769993325076,
+          "max": 0.042306527495384216
+        },
+        "SCROLL": {
+          "min": 0.28294065594673157,
+          "mean": 0.29430606762568157,
+          "max": 0.29885414242744446
+        },
+        "SELECT": {
+          "min": 0.017456762492656708,
+          "mean": 0.02550475255896648,
+          "max": 0.04022299870848656
+        },
+        "TYPE": {
+          "min": 0.017489423975348473,
+          "mean": 0.02608235248674949,
+          "max": 0.04534784331917763
+        }
+      }
+    },
+    "E2": {
+      "episodes": 30,
+      "completed": 6,
+      "terminal_reasons": {
+        "recovery_budget_exhausted": 8,
+        "opaque_verifier_terminal": 22
+      },
+      "maximum_executor_requests": 3,
+      "maximum_model_calls": 5,
+      "maximum_episode_seconds": 7.487209186001564,
+      "generated_action_types": {
+        "CLICK": 30,
+        "SELECT": 4
+      },
+      "assessment_flags": {
+        "resolved=False,progress=False": 26
+      },
+      "completed_episodes_with_negative_assessments": 6,
+      "first_policy_probabilities": {}
+    },
+    "E3": {
+      "episodes": 30,
+      "completed": 6,
+      "terminal_reasons": {
+        "recovery_budget_exhausted": 11,
+        "opaque_verifier_terminal": 19
+      },
+      "maximum_executor_requests": 3,
+      "maximum_model_calls": 9,
+      "maximum_episode_seconds": 11.09712722599943,
+      "generated_action_types": {
+        "CLICK": 32,
+        "SELECT": 10
+      },
+      "assessment_flags": {
+        "resolved=False,progress=False": 28
+      },
+      "completed_episodes_with_negative_assessments": 6,
+      "first_policy_probabilities": {}
+    }
+  },
+  "frozen_budgets": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeBudgets",
+    "max_executor_steps": 30,
+    "max_recovery_attempts_per_incident": 2,
+    "max_recovery_attempts_per_episode": 4,
+    "max_model_calls_per_episode": 102,
+    "episode_timeout_seconds": 600.0
+  },
+  "evaluation_episodes": 120,
+  "runtime_errors": 0,
+  "new_model_calls": 0,
+  "new_browser_episodes": 0,
+  "memory_writes": 0
+}

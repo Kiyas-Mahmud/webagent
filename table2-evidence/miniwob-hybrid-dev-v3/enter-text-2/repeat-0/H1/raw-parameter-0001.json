@@ -1,0 +1,20 @@
+{
+  "task_id": "miniwob.enter-text-2",
+  "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:1",
+  "screenshot_sha256": "ce5aa3ef993aeb586b3f7c51a2ee37d27476e608d94af7a3458fb82c9bfea995",
+  "prompt_sha256": "7e01eb7727bb3d448457b994944241c4585fb86d596b1d0c801a3be1bae22eeb",
+  "input_suffix": "\nhybrid_action_context: {\"causal_history\": [], \"current_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.03012, 0.32243, 0.385542, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.03012, 0.425234, 0.287604, 0.14486], \"text\": \"Submit\", \"value\": null, \"value_present\": false}], \"proposal_feedback\": null, \"schema\": \"hybrid-semantic-action-v3\", \"title\": \"Enter Text Task\", \"trained_advice\": {\"action_class_confidence\": 0.5535550713539124, \"action_probabilities\": {\"CLICK\": 0.04653250426054001, \"NAVIGATE\": 0.041251372545957565, \"PRESS_KEY\": 0.5535550713539124, \"SCROLL\": 0.045453354716300964, \"SELECT\": 0.030176185071468353, \"TYPE\": 0.2830315828323364}, \"advisory_only\": true, \"argmax\": \"PRESS_KEY\", \"bbox\": [0.2631991505622864, 0.06663496792316437, 0.13054168224334717, 0.04267123341560364], \"confidence_before\": 0.21455302834510803}, \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/enter-text-2.html\"}",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c0\",\n  \"bbox\": [0.03012, 0.32243, 0.385542, 0.098131],\n  \"value\": null\n}",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 69,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  }
+}

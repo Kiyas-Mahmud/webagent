@@ -1,0 +1,256 @@
+{
+  "systems": {
+    "H0": {
+      "episodes": 30,
+      "completed": 8,
+      "normal_proposals": 62,
+      "normal_resolved": 31,
+      "executed_action_types": {
+        "CLICK": 31
+      },
+      "normal_rejections": {
+        "target_resolution:TARGET_NOT_UNIQUELY_COMPATIBLE": 30,
+        "parsing:ActionParseError": 1
+      },
+      "recovery_rejections": {},
+      "terminal_reasons": {
+        "opaque_verifier_terminal": 28,
+        "action_budget_exhausted": 1,
+        "loop": 1
+      },
+      "learned_assessments": 0,
+      "negative_learned_assessments": 0,
+      "continued_after_exhaustion": 0,
+      "memory_queries": 0,
+      "memory_generation_exposures": 0,
+      "context_admissions": 0,
+      "empty_memory_fallbacks": 0,
+      "no_query_episodes": 30
+    },
+    "H1": {
+      "episodes": 30,
+      "completed": 9,
+      "normal_proposals": 118,
+      "normal_resolved": 28,
+      "executed_action_types": {
+        "CLICK": 27
+      },
+      "normal_rejections": {
+        "target_resolution:TARGET_NOT_UNIQUELY_COMPATIBLE": 30,
+        "parsing:ActionParseError": 60
+      },
+      "recovery_rejections": {},
+      "terminal_reasons": {
+        "opaque_verifier_terminal": 27,
+        "action_budget_exhausted": 3
+      },
+      "learned_assessments": 0,
+      "negative_learned_assessments": 0,
+      "continued_after_exhaustion": 0,
+      "memory_queries": 0,
+      "memory_generation_exposures": 0,
+      "context_admissions": 0,
+      "empty_memory_fallbacks": 0,
+      "no_query_episodes": 30
+    },
+    "H2": {
+      "episodes": 30,
+      "completed": 9,
+      "normal_proposals": 118,
+      "normal_resolved": 28,
+      "executed_action_types": {
+        "CLICK": 27
+      },
+      "normal_rejections": {
+        "target_resolution:TARGET_NOT_UNIQUELY_COMPATIBLE": 30,
+        "parsing:ActionParseError": 60
+      },
+      "recovery_rejections": {
+        "model_parse:ActionParseError": 2
+      },
+      "terminal_reasons": {
+        "opaque_verifier_terminal": 27,
+        "action_budget_exhausted": 3
+      },
+      "learned_assessments": 0,
+      "negative_learned_assessments": 0,
+      "continued_after_exhaustion": 1,
+      "memory_queries": 0,
+      "memory_generation_exposures": 0,
+      "context_admissions": 0,
+      "empty_memory_fallbacks": 0,
+      "no_query_episodes": 30
+    },
+    "H3": {
+      "episodes": 30,
+      "completed": 9,
+      "normal_proposals": 118,
+      "normal_resolved": 28,
+      "executed_action_types": {
+        "CLICK": 27
+      },
+      "normal_rejections": {
+        "target_resolution:TARGET_NOT_UNIQUELY_COMPATIBLE": 30,
+        "parsing:ActionParseError": 60
+      },
+      "recovery_rejections": {
+        "model_parse:ActionParseError": 2
+      },
+      "terminal_reasons": {
+        "opaque_verifier_terminal": 27,
+        "action_budget_exhausted": 3
+      },
+      "learned_assessments": 0,
+      "negative_learned_assessments": 0,
+      "continued_after_exhaustion": 1,
+      "memory_queries": 2,
+      "memory_generation_exposures": 0,
+      "context_admissions": 0,
+      "empty_memory_fallbacks": 2,
+      "no_query_episodes": 29
+    }
+  },
+  "families": [
+    {
+      "task": "click-link",
+      "H0": {
+        "completed": 2,
+        "episodes": 5
+      },
+      "H1": {
+        "completed": 3,
+        "episodes": 5
+      },
+      "H2": {
+        "completed": 3,
+        "episodes": 5
+      },
+      "H3": {
+        "completed": 3,
+        "episodes": 5
+      }
+    },
+    {
+      "task": "click-option",
+      "H0": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H1": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H2": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H3": {
+        "completed": 0,
+        "episodes": 5
+      }
+    },
+    {
+      "task": "click-checkboxes",
+      "H0": {
+        "completed": 1,
+        "episodes": 5
+      },
+      "H1": {
+        "completed": 1,
+        "episodes": 5
+      },
+      "H2": {
+        "completed": 1,
+        "episodes": 5
+      },
+      "H3": {
+        "completed": 1,
+        "episodes": 5
+      }
+    },
+    {
+      "task": "enter-password",
+      "H0": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H1": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H2": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H3": {
+        "completed": 0,
+        "episodes": 5
+      }
+    },
+    {
+      "task": "login-user",
+      "H0": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H1": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H2": {
+        "completed": 0,
+        "episodes": 5
+      },
+      "H3": {
+        "completed": 0,
+        "episodes": 5
+      }
+    },
+    {
+      "task": "focus-text",
+      "H0": {
+        "completed": 5,
+        "episodes": 5
+      },
+      "H1": {
+        "completed": 5,
+        "episodes": 5
+      },
+      "H2": {
+        "completed": 5,
+        "episodes": 5
+      },
+      "H3": {
+        "completed": 5,
+        "episodes": 5
+      }
+    }
+  ],
+  "memory": {
+    "queries": 2,
+    "candidate_occurrences": {
+      "p4-review-bd23fbebc574dd1b298c7004": 2,
+      "p4-review-f90a626af9fb98dc9df9e313": 2,
+      "p4-review-f8a13b214b278923c63eec55": 2
+    },
+    "applicability_exclusion_reasons": {
+      "CORRECTIVE_ARGUMENT_UNAVAILABLE": 4,
+      "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION": 2
+    },
+    "admission_threshold": 0.7371385097503662,
+    "candidate_scores": [
+      [
+        0.8007475137710571,
+        0.7894485592842102,
+        0.7889946699142456
+      ],
+      [
+        0.8007475137710571,
+        0.7894485592842102,
+        0.7889946699142456
+      ]
+    ]
+  },
+  "paired_generation_records": 120,
+  "equal_generation_records": 120
+}

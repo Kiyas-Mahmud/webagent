@@ -1,0 +1,39 @@
+...................F                                                     [100%]
+=================================== FAILURES ===================================
+__________ test_episode_reset_clears_incident_registry_only_at_reset ___________
+
+tmp_path = PosixPath('/home/aiub/kiyas/table2-evidence/hybrid-dev-v1-task3-engineering/controller-fixtures-final/test_episode_reset_clears_inci0')
+
+    def test_episode_reset_clears_incident_registry_only_at_reset(tmp_path):
+>       result,_,_,_=run_fixture(tmp_path,terminal_at=None,rerun=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/table2/test_hybrid_continuation.py:226: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/table2/test_hybrid_continuation.py:102: in run_fixture
+    result=runner.run(task,repeat_id=0,model_seed=42)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/runtime/episode.py:433: in run
+    current = self.executor.reset(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <web_agent.runtime.executor.Executor object at 0xfc9b97d94410>
+task = TaskSpecification(task_id='task', goal='Scripted controller engineering fixture', benchmark_id='fixture', benchmark_ve..., start_url=None, development_partition=True, destructive_actions_allowed=False, metadata={}, runtime_start_state=None)
+episode_id = 'hybrid-controller-fixture:E2:task:repeat-0:seed-42'
+seed = 4245663706059535425
+
+    def reset(
+        self,
+        task: TaskSpecification,
+        *,
+        episode_id: str,
+        seed: int,
+    ) -> Observation:
+        if self._closed:
+>           raise RuntimeError("executor is closed")
+E           RuntimeError: executor is closed
+
+src/web_agent/runtime/executor.py:138: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/table2/test_hybrid_continuation.py::test_episode_reset_clears_incident_registry_only_at_reset
+1 failed, 19 passed in 16.68s

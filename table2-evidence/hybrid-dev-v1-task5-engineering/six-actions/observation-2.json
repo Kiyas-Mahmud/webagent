@@ -1,0 +1,219 @@
+{
+  "schema_version": "table2.runtime.v1",
+  "record_type": "PolicyObservation",
+  "task_id": "fixture",
+  "goal": "Engineering fixture: scripted actions, not an autonomous task.",
+  "observation_id": "fixture:obs:2",
+  "screenshot_sha256": "cd46aed98ed82e9d27b37d295130d1227378a6687115758669adc9ea73725f8a",
+  "screenshot_path": "/home/aiub/kiyas/table2-evidence/hybrid-dev-v1-task5-engineering/six-actions/observation-2.png",
+  "width": 800,
+  "height": 400,
+  "url": "http://hybrid.fixture.local/start",
+  "title": "",
+  "current_page_state": {
+    "control_interface": "miniwob-observable-controls-v3",
+    "visible_controls": [
+      {
+        "tag": "input",
+        "input_type": "",
+        "role": "",
+        "source_id": "field",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Field",
+            "source": "associated_label"
+          }
+        ],
+        "value": " Exact  Case! ",
+        "value_present": true,
+        "target_bbox": [
+          0.051113,
+          0.0225,
+          0.23125,
+          0.0525
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": true,
+        "hit_point": [
+          0.166738,
+          0.04875
+        ],
+        "control_id": "o2:c0",
+        "observation_id": "fixture:obs:2",
+        "control_interface": "miniwob-observable-controls-v3",
+        "supported_actions": [
+          "CLICK",
+          "TYPE"
+        ]
+      },
+      {
+        "tag": "select",
+        "input_type": "",
+        "role": "",
+        "source_id": "select",
+        "name": "",
+        "text": "",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.282363,
+          0.025,
+          0.05625,
+          0.0475
+        ],
+        "candidate_options": [
+          "one",
+          "two"
+        ],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [
+          "one"
+        ],
+        "focused": false,
+        "hit_point": [
+          0.310488,
+          0.04875
+        ],
+        "control_id": "o2:c1",
+        "observation_id": "fixture:obs:2",
+        "control_interface": "miniwob-observable-controls-v3",
+        "supported_actions": [
+          "CLICK",
+          "SELECT"
+        ]
+      },
+      {
+        "tag": "input",
+        "input_type": "checkbox",
+        "role": "",
+        "source_id": "choice",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Choice",
+            "source": "associated_label"
+          }
+        ],
+        "value": null,
+        "value_present": true,
+        "target_bbox": [
+          0.343613,
+          0.0275,
+          0.01625,
+          0.0325
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": false,
+        "selected": [],
+        "focused": false,
+        "hit_point": [
+          0.351738,
+          0.04375
+        ],
+        "control_id": "o2:c2",
+        "observation_id": "fixture:obs:2",
+        "control_interface": "miniwob-observable-controls-v3",
+        "supported_actions": [
+          "CLICK"
+        ]
+      },
+      {
+        "tag": "a",
+        "input_type": "",
+        "role": "",
+        "source_id": "finish",
+        "name": "",
+        "text": "Finish",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.420273,
+          0.025,
+          0.05002,
+          0.0425
+        ],
+        "candidate_options": [],
+        "destination": "http://hybrid.fixture.local/finish",
+        "clickable": true,
+        "link_like": true,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "hit_point": [
+          0.445283,
+          0.04625
+        ],
+        "control_id": "o2:c3",
+        "observation_id": "fixture:obs:2",
+        "control_interface": "miniwob-observable-controls-v3",
+        "supported_actions": [
+          "CLICK"
+        ]
+      }
+    ],
+    "observable_select_controls": [
+      {
+        "target_bbox": [
+          0.282363,
+          0.025,
+          0.05625,
+          0.0475
+        ],
+        "candidate_options": [
+          "one",
+          "two"
+        ]
+      }
+    ],
+    "allowed_navigation_urls": [
+      "http://hybrid.fixture.local/finish"
+    ]
+  },
+  "causal_history": [
+    {
+      "schema_version": "table2.causal-history.v1",
+      "record_type": "CausalHistoryEntry",
+      "history_index": 1,
+      "action_id": "fixture:a1",
+      "action_type": "TYPE",
+      "action_target_fingerprint": "6f64615d9435fed70470bde35e1ba687659725c3f5f41f356d4a5b1de3a817a2",
+      "execution_status": "executed",
+      "executor_step": 1,
+      "state_changed": true,
+      "environment_error": false,
+      "execution_error_sha256": null,
+      "post_observation_id": "fixture:obs:2",
+      "post_observation_sha256": "630f1cebcc494b3bbf853b16d62b2d1ba0d39e746ca63cf93168748ff2eed5d6",
+      "post_screenshot_sha256": "cd46aed98ed82e9d27b37d295130d1227378a6687115758669adc9ea73725f8a",
+      "recovery_attempt_id": null
+    }
+  ]
+}

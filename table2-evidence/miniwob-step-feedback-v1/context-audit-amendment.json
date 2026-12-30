@@ -1,0 +1,7 @@
+{
+  "stage": "POST_EXECUTION_CONTEXT_AUDIT",
+  "original_failure": "auditor handled redacted strings only; newly executed TYPE action also redacts numeric parameters",
+  "correction": "Verify scalar redaction hashes using str(value), exactly as event_log._redact_scalar does. Numeric and string tampering checks retained.",
+  "episodes_rerun": 0,
+  "producing_sources_changed": false
+}

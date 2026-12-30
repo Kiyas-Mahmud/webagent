@@ -1,0 +1,53 @@
+{
+  "task": "enter-text",
+  "stage": "baseline_action",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c1\",\n  \"bbox\": [0.18990406394004822, 0.07283972203731537, 0.1545344591140747, 0.044149816036224365],\n  \"value\": null\n}",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 115,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "status": "RESOLVED",
+  "proposal": {
+    "target": "o1:c1",
+    "bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_current_control_id",
+    "name_source": "target",
+    "normalized_name": "o1:c1",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c1",
+    "original_bbox": [
+      0.18990406394004822,
+      0.07283972203731537,
+      0.1545344591140747,
+      0.044149816036224365
+    ],
+    "resolved_bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true,
+    "hybrid_interface_version": 3
+  },
+  "matches_historical_raw": true
+}

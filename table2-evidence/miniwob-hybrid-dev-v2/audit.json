@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "task": "click-button",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "enter-text",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-test",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-button-sequence",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "enter-text-2",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-tab-2",
+      "repeat_id": 0,
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "executed_normal": 31,
+    "executed_recovery": 2,
+    "post_recovery_assessments": 2,
+    "memory_context_exclusions": 12,
+    "memory_abstentions": 6,
+    "memory_queries": 6,
+    "observable_effects": 0,
+    "observable_continuations": 0
+  },
+  "live_path_verified": false,
+  "failure_stages": {
+    "target_resolution": 10
+  },
+  "system_diagnostics": {
+    "H0": {
+      "executed_normal": 7,
+      "executed_recovery": 0
+    },
+    "H1": {
+      "executed_normal": 8,
+      "executed_recovery": 0
+    },
+    "H2": {
+      "executed_normal": 8,
+      "executed_recovery": 1,
+      "target_resolution": 5,
+      "observable_continuations": 0
+    },
+    "H3": {
+      "executed_normal": 8,
+      "executed_recovery": 1,
+      "target_resolution": 5,
+      "observable_continuations": 0
+    }
+  },
+  "memory_candidate_frequency": {},
+  "source_and_assets_verified": true,
+  "context_audit_count": 12,
+  "claim": "Exposure and execution integrity are distinct from improvement."
+}

@@ -1,0 +1,16 @@
+{
+  "task": "miniwob.click-button",
+  "systems": [
+    "E1",
+    "E2"
+  ],
+  "matched_seed": 42,
+  "reset_seed": "registered stage-derived, shared between E1/E2",
+  "executor_steps": 30,
+  "recovery_attempts_per_incident": 2,
+  "recovery_attempts_per_episode": 4,
+  "episode_seconds": 600,
+  "scope": "engineering diagnostic; missing replan/alternative-target planner explicitly unresolved",
+  "paper_table_status": "N/R",
+  "miniwob_seed_mapping": "stage_seed modulo 2**32, identically for both systems"
+}

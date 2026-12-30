@@ -1,0 +1,43 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-button",
+  "observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "9d393f052c8046ed676fc628f4d83dd9a3b854fdca1e01200d114135e328e869",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_id\": \"miniwob-label-memory-development-v5:E2:miniwob.click-button:repeat-0:seed-42:normal-action:1\", \"action_type\": \"NAVIGATE\", \"bbox\": [0.5117170810699463, 0.10840554535388947, 0.11930787563323975, 0.05260983109474182], \"environment_error\": false, \"execution_status\": \"rejected\", \"parameters\": {}, \"state_changed\": false}], \"current_visible_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.006024, 0.242991, 0.173193, 0.098131], \"text\": \"Cancel\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.006024, 0.443925, 0.099539, 0.098131], \"text\": \"No\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.105563, 0.443925, 0.23494, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o2:c3\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.006024, 0.542056, 0.283133, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}], \"last_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.5117170810699463, 0.10840554535388947, 0.11930787563323975, 0.05260983109474182], \"execution_status\": \"rejected\", \"parameters\": {}}, \"observed_failure_diagnosis\": \"PERCEPTION_ERROR;parameter_resolution_rejected\", \"planner_context_sha256\": \"8aa7a0dcec78ada481613ea73d9bf39bf57b859932a55462eb41c9722b8d0c13\", \"previous_attempt\": null, \"schema\": \"causal-recovery-input-v2\", \"selected_recovery_strategy\": \"REPLAN\"}\nnext_action_request: {\"current_goal\": \"Click on the \\\"Cancel\\\" button.\", \"instruction\": \"Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Choose among CLICK, TYPE, SELECT, SCROLL, NAVIGATE and PRESS_KEY according to the current control capabilities and goal. Preserve exact supplied values. Do not repeat an action already completed unless the observed state requires it.\", \"previous_generation_rejection\": null, \"schema\": \"causal-next-action-feedback-v2\"}",
+  "input_suffix_sha256": "805bd7de0fed102996b54a91f302827b7a1a44cd3f38a4cd37b2465b3c229ea1",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c1\",\n  \"bbox\": [0.006024, 0.242991, 0.173193, 0.098131],\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "o2:c1",
+    "bbox": [
+      0.006024,
+      0.443925,
+      0.099539,
+      0.098131
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "o2:c1",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.006024,
+      0.242991,
+      0.173193,
+      0.098131
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.443925,
+      0.099539,
+      0.098131
+    ],
+    "action_type_preserved": true
+  }
+}

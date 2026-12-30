@@ -1,0 +1,28 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.focus-text",
+  "observation_id": "miniwob-interface-v2-evaluation:E0:miniwob.focus-text:repeat-2:seed-42:obs:1",
+  "screenshot_sha256": "4d7bc59137797dd98fe8169a122b0b52ed48efe3f2693225f0f53ffb11104128",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.012048, 0.757009, 0.385542, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "743cad7b8fa81ae3c7dd6ea2f18ca8e6fa7ca7bcc33ff34b8a1612fc6edda545",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": [0.012048, 0.757009, 0.385542, 0.098131],\n  \"value\": \"\"\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": null,
+    "bbox": [
+      0.012048,
+      0.757009,
+      0.385542,
+      0.098131
+    ],
+    "value": "",
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "single_json_fence",
+    "resolution": "original_box",
+    "defaulted_nullable_fields": []
+  }
+}

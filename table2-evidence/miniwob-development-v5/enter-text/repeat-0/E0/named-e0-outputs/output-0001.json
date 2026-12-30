@@ -1,0 +1,39 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.enter-text",
+  "observation_id": "miniwob-label-memory-development-v5:E0:miniwob.enter-text:repeat-0:seed-42:obs:1",
+  "screenshot_sha256": "6d1ec3bb39ba0176811826e440a18735a4c6b5acc993e5e6f098f97fd05679a7",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.051205, 0.299065, 0.385542, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.051205, 0.448598, 0.287604, 0.14486], \"text\": \"Submit\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "2c7b0762129dd8d7dcb15671241a76e4b5d7161fc3e44229b22e03e035fcf37b",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": null,\n  \"value\": \"Submit\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Submit",
+    "bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c1",
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.051205,
+      0.448598,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

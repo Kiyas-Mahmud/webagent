@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 705, in _validate_pc01_export_bundle
+    source_attestation = _repository_attestation(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 444, in _repository_attestation
+    raise PC01CheckpointCompatibilityError(
+web_agent.eval.table2.pc01_checkpoint_compatibility.PC01CheckpointCompatibilityError: runtime source repository is dirty; commit all gate/runtime changes first

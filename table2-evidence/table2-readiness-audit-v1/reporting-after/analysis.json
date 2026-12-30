@@ -1,0 +1,128 @@
+{
+  "scope": "SYNTHETIC_INVALID_BLOCK_REPORTING_TEST",
+  "memory_evidence_basis": "training dataset labels, not independent final-task verification",
+  "results": [
+    {
+      "task": "valid",
+      "system": "E0",
+      "success": true,
+      "summary": {
+        "valid_for_primary": true,
+        "environment_failure": false,
+        "recovery_actions": 0,
+        "memory_queries": 0,
+        "memory_interventions": 0
+      }
+    },
+    {
+      "task": "valid",
+      "system": "E1",
+      "success": true,
+      "summary": {
+        "valid_for_primary": true,
+        "environment_failure": false,
+        "recovery_actions": 0,
+        "memory_queries": 0,
+        "memory_interventions": 0
+      }
+    },
+    {
+      "task": "valid",
+      "system": "E2",
+      "success": true,
+      "summary": {
+        "valid_for_primary": true,
+        "environment_failure": false,
+        "recovery_actions": 0,
+        "memory_queries": 0,
+        "memory_interventions": 0
+      }
+    },
+    {
+      "task": "valid",
+      "system": "E3",
+      "success": true,
+      "summary": {
+        "valid_for_primary": true,
+        "environment_failure": false,
+        "recovery_actions": 0,
+        "memory_queries": 0,
+        "memory_interventions": 0
+      }
+    },
+    {
+      "task": "invalid",
+      "system": "E0",
+      "success": true,
+      "summary": {
+        "valid_for_primary": true,
+        "environment_failure": false,
+        "recovery_actions": 0,
+        "memory_queries": 0,
+        "memory_interventions": 0
+      }
+    },
+    {
+      "task": "invalid",
+      "system": "E1",
+      "success": true,
+      "summary": {
+        "valid_for_primary": true,
+        "environment_failure": false,
+        "recovery_actions": 0,
+        "memory_queries": 0,
+        "memory_interventions": 0
+      }
+    },
+    {
+      "task": "invalid",
+      "system": "E2",
+      "success": true,
+      "summary": {
+        "valid_for_primary": true,
+        "environment_failure": false,
+        "recovery_actions": 0,
+        "memory_queries": 0,
+        "memory_interventions": 0
+      }
+    },
+    {
+      "task": "invalid",
+      "system": "E3",
+      "error": "synthetic environment failure",
+      "success": false
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "contrast": "E2 minus E1",
+      "paired_tasks": 1,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1
+    },
+    {
+      "contrast": "E3 minus E2",
+      "paired_tasks": 1,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1
+    }
+  ],
+  "excluded_overlap_tasks": [],
+  "excluded_invalid_blocks": [
+    "invalid"
+  ],
+  "all_included_episodes_present": true,
+  "runtime_errors": [
+    {
+      "task": "invalid",
+      "system": "E3",
+      "error": "synthetic environment failure"
+    }
+  ]
+}

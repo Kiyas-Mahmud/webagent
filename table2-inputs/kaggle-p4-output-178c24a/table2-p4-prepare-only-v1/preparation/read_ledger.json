@@ -1,0 +1,29 @@
+{
+  "candidate_state_artifact_references": 4130,
+  "candidate_state_artifact_unique_hashes": 3018,
+  "candidate_state_artifacts_sha256": "9139b0a3dcb4c2ea15f79da7d37c942c5a441cb48be1deea5247d11d43c6446e",
+  "locked_test_rows_read": 0,
+  "reader_contract": "Only explicit split_train.json and optional supplement_train.json plus state artifacts referenced by their local candidates are read.",
+  "schema_version": "table2-p4-read-ledger-v1",
+  "source_authority_sha256": "c0870409ac84f46fec581d1e9ea94f3cd66e30716995752b94ea710f99284d34",
+  "source_split": "train",
+  "test_rows_read": 0,
+  "train_json_files": [
+    {
+      "bytes": 25966507,
+      "file_name": "split_train.json",
+      "records": 23499,
+      "role": "original_gold",
+      "sha256": "0522807d74256fa303a20d5b8f3bb1653de44aad187660a655580c708c7ae3de"
+    },
+    {
+      "bytes": 711334,
+      "file_name": "supplement_train.json",
+      "records": 608,
+      "role": "retry_abort_supplement_v2",
+      "sha256": "67ade5e971e8fa2f58ec8a269b1e476ae8cc2349a89eb3e3e0d5e161c47c1098"
+    }
+  ],
+  "train_rows_read": 24107,
+  "validation_rows_read": 0
+}

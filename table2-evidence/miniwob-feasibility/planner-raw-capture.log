@@ -1,0 +1,32 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:31<00:31, 31.21s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 15.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 17.44s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:29<00:29, 29.12s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:32<00:00, 14.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:32<00:00, 16.28s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+RAW RESPONSE: '{\n  "action_type": "CLICK",\n  "target": {\n    "bbox": [\n      197, 375, 227, 404\n    ]\n  },\n  "value": "Next"\n}'
+{
+  "scope": "SAVED_CAUSAL_INPUT_RAW_PLANNER_DIAGNOSTIC",
+  "source": "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/planned-recovery-20260909T095159Z/E2/runtime/transitions.jsonl",
+  "screenshot_sha256": "7bff57249df3b6589b7516ccc3578cc255721e28d4c150326a93c4509d92a0ff",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "raw_response_sha256": "ac179564759b9ec328d3cb37a6ba7bc568ceac17bba358cf29adb96b11ccd7e2",
+  "decoding": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 128
+  },
+  "browser_action_executed": false,
+  "paper_table_status": "N/R",
+  "status": "REJECTED",
+  "error_type": "ActionParseError",
+  "error": "E0 action output has missing or additional keys",
+  "actual_keys": [
+    "action_type",
+    "target",
+    "value"
+  ],
+  "missing_keys": [
+    "bbox"
+  ],
+  "extra_keys": []
+}

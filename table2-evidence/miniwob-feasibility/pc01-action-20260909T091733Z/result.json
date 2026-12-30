@@ -1,0 +1,12 @@
+{
+  "scope": "ONE_MODEL_ACTION_FEASIBILITY_ONLY",
+  "paper_table_status": "N/R",
+  "task": "miniwob.click-test",
+  "seed": 42,
+  "model_inference_run": false,
+  "action_executed": false,
+  "stage": "checkpoint_loading_and_prediction",
+  "status": "FAILED",
+  "error": "Command '['/home/aiub/kiyas/webagent/.venv/bin/python', '/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01_predict.py', '/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01-action-20260909T091733Z/request.json', '/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01-action-20260909T091733Z/prediction.json']' returned non-zero exit status 1.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01_browser_action.py\", line 21, in <module>\n    subprocess.run(['/home/aiub/kiyas/webagent/.venv/bin/python',str(Path(__file__).parent/'pc01_predict.py'),str(out/'request.json'),str(out/'prediction.json')],env=worker_env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=600)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/home/aiub/kiyas/webagent/.venv/bin/python', '/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01_predict.py', '/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01-action-20260909T091733Z/request.json', '/home/aiub/kiyas/table2-evidence/miniwob-feasibility/pc01-action-20260909T091733Z/prediction.json']' returned non-zero exit status 1.\n"
+}

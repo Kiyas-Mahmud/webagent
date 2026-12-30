@@ -1,0 +1,11 @@
+# Frozen recovery planner — live diagnostic
+
+Implemented frozen_recovery_planner.py beside the diagnostic scripts and bound it to the existing RecoveryController. On REPLAN/ALTERNATIVE_TARGET invocation, the unadapted pinned Qwen base proposes one action using the existing E0 prompt/parser and current causal observation. The existing hybrid provider resolves its parameters; concretize and controller checks validate the result. PC-01 still determines failure diagnosis and high-level recovery strategy. The planner is a newly declared development binding, not a previously registered campaign component. No model, prompt, decoding, or installed-package changes.
+
+The fresh E1/E2 diagnostic retained the previous runtime RNG namespace, reset seed mapping and registered budgets; result directories are distinct. Episode IDs consequently repeat across these separate development runs and must not be merged into one campaign. Initial screenshots and first pre-action outputs match between E1/E2.
+
+E1: three unresolved NAVIGATE requests, then loop termination. E2: one unresolved request, PC-01 diagnosis and REPLAN choice, then two actual planner model calls. Both failed strict JSON schema parsing before parameter resolution or browser dispatch. The recorded exception hash matches exactly ActionParseError with message: E0 action output has missing or additional keys. The raw generated text was not captured, so which keys differed is not known. No text repair, retries outside controller budgets, or manual target substitution.
+
+No recovery action executed; post-recovery assessment was not reached. This is no longer a missing-planner failure, but it does not establish executed recovery or a recovery benefit. P4 remains absent. Generic EpisodeSummary valid_for_primary is internal accounting and does not establish eligibility: this engineering package is explicitly ineligible for paper/pilot scoring. Table 2 N/R.
+
+Next bounded investigation: capture the planner raw response on the same saved causal input without changing its prompt, parser or model, then identify the exact schema mismatch. Any proposed prompt/protocol change must be reviewed as a new planner version before new evaluation; do not silently relax validation or label this failed attempt a success.

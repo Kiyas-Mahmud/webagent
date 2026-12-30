@@ -1,0 +1,39 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-button-sequence",
+  "observation_id": "miniwob-label-memory-development-v5:E0:miniwob.click-button-sequence:repeat-0:seed-42:obs:1",
+  "screenshot_sha256": "37817c26f1c1f8ac10b968125ad27d5d70e9f9c7f0db776c8466afecd542b3b5",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.271084, 0.327103, 0.120482, 0.186916], \"text\": \"ONE\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"text\": \"TWO\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "2fa390b69a53ad95f43e5a21421774171e263beedf09fa84b8a6e1c963e04ae0",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": null,\n  \"value\": \"ONE\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "ONE",
+    "bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "one",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c0",
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "action_type_preserved": true
+  }
+}

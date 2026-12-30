@@ -1,0 +1,21 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.98s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 14.84s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 17.26s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:30<00:30, 30.89s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 14.90s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:34<00:00, 17.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"completed": 1, "task": "click-button", "repeat": 0, "system": "E0", "success": false, "error": null}
+{"completed": 2, "task": "click-button", "repeat": 0, "system": "E1", "success": false, "error": null}
+{"completed": 3, "task": "click-button", "repeat": 0, "system": "E2", "success": false, "error": null}
+{"completed": 4, "task": "click-button", "repeat": 0, "system": "E3", "success": false, "error": null}
+{"completed": 5, "task": "enter-text", "repeat": 0, "system": "E0", "success": false, "error": null}
+{"completed": 6, "task": "enter-text", "repeat": 0, "system": "E1", "success": false, "error": null}
+{"completed": 7, "task": "enter-text", "repeat": 0, "system": "E2", "success": false, "error": null}
+{"completed": 8, "task": "enter-text", "repeat": 0, "system": "E3", "success": false, "error": null}
+{"completed": 9, "task": "click-test", "repeat": 0, "system": "E0", "success": true, "error": null}
+{"completed": 10, "task": "click-test", "repeat": 0, "system": "E1", "success": false, "error": null}
+{"completed": 11, "task": "click-test", "repeat": 0, "system": "E2", "success": true, "error": null}
+{"completed": 12, "task": "click-test", "repeat": 0, "system": "E3", "success": true, "error": null}
+{"completed": 13, "task": "click-button-sequence", "repeat": 0, "system": "E0", "success": false, "error": null}
+{"completed": 14, "task": "click-button-sequence", "repeat": 0, "system": "E1", "success": false, "error": null}
+{"completed": 15, "task": "click-button-sequence", "repeat": 0, "system": "E2", "success": false, "error": null}
+{"completed": 16, "task": "click-button-sequence", "repeat": 0, "system": "E3", "success": false, "error": null}
+{"audit": "PASS", "live_path_verified": true, "systems": [{"system": "E0", "episodes": 4, "completed": 1, "executor_steps": 6, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 9, "elapsed_seconds": 12.868050508001033, "executed_normal": 2, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "E1", "episodes": 4, "completed": 0, "executor_steps": 12, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 24, "elapsed_seconds": 13.748469360994932, "executed_normal": 0, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "E2", "episodes": 4, "completed": 1, "executor_steps": 7, "recovery_actions": 3, "recovery_attempts": 5, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 22, "elapsed_seconds": 22.769722460001503, "executed_normal": 0, "executed_recovery": 3, "memory_generation_exposures": 0}, {"system": "E3", "episodes": 4, "completed": 1, "executor_steps": 7, "recovery_actions": 3, "recovery_attempts": 6, "memory_queries": 6, "memory_interventions": 6, "model_call_count": 29, "elapsed_seconds": 26.41094924400022, "executed_normal": 0, "executed_recovery": 3, "memory_generation_exposures": 6}], "errors": []}

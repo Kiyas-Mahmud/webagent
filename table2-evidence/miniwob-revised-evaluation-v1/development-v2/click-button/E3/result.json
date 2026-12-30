@@ -1,0 +1,33 @@
+{
+  "task": "click-button",
+  "system": "E3",
+  "summary": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "EpisodeSummary",
+    "episode_id": "miniwob-label-memory-development-v2:E3:miniwob.click-button:repeat-0:seed-42",
+    "protocol_id": "table2-miniwob-label-memory-v1",
+    "system_id": "E3",
+    "task_id": "miniwob.click-button",
+    "repeat_id": 0,
+    "model_seed": 42,
+    "valid_for_primary": true,
+    "terminal_reason": "recovery_budget_exhausted",
+    "executor_steps": 1,
+    "normal_actions": 1,
+    "recovery_actions": 0,
+    "recovery_attempts": 2,
+    "failure_incidents": 1,
+    "memory_queries": 2,
+    "memory_interventions": 2,
+    "elapsed_seconds": 5.1484136210000315,
+    "model_call_count": 7,
+    "reset_already_success": false,
+    "environment_failure": false,
+    "verifier_event_id": null,
+    "verifier_token_sha256": null,
+    "event_log_sha256": "b2a58ad0c6002da1899c3d90a1a02a9f57242f71b01254950edeb2569a7c5afb"
+  },
+  "environment_outcomes": [],
+  "success": false,
+  "evidence_basis": "training-label-memory; revised MiniWoB protocol"
+}

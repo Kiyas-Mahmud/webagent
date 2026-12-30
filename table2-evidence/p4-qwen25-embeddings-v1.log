@@ -1,0 +1,80 @@
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [01:01<04:05, 61.32s/it]Loading checkpoint shards:  40%|████      | 2/5 [02:30<03:53, 77.93s/it]Loading checkpoint shards:  60%|██████    | 3/5 [03:12<02:02, 61.28s/it]Loading checkpoint shards:  80%|████████  | 4/5 [03:52<00:53, 53.08s/it]Loading checkpoint shards: 100%|██████████| 5/5 [03:59<00:00, 36.45s/it]Loading checkpoint shards: 100%|██████████| 5/5 [03:59<00:00, 47.96s/it]
+trainable params: 47,589,376 || all params: 8,339,756,032 || trainable%: 0.5706
+{"completed": 1, "total": 1974, "elapsed_seconds": 2}
+{"completed": 51, "total": 1974, "elapsed_seconds": 41}
+{"completed": 101, "total": 1974, "elapsed_seconds": 80}
+{"completed": 151, "total": 1974, "elapsed_seconds": 119}
+{"completed": 201, "total": 1974, "elapsed_seconds": 158}
+{"completed": 251, "total": 1974, "elapsed_seconds": 197}
+{"completed": 301, "total": 1974, "elapsed_seconds": 237}
+{"completed": 351, "total": 1974, "elapsed_seconds": 276}
+{"completed": 401, "total": 1974, "elapsed_seconds": 315}
+{"completed": 451, "total": 1974, "elapsed_seconds": 354}
+{"completed": 501, "total": 1974, "elapsed_seconds": 394}
+{"completed": 551, "total": 1974, "elapsed_seconds": 433}
+{"completed": 601, "total": 1974, "elapsed_seconds": 472}
+{"completed": 651, "total": 1974, "elapsed_seconds": 512}
+{"completed": 701, "total": 1974, "elapsed_seconds": 551}
+{"completed": 751, "total": 1974, "elapsed_seconds": 590}
+{"completed": 801, "total": 1974, "elapsed_seconds": 630}
+{"completed": 851, "total": 1974, "elapsed_seconds": 669}
+{"completed": 901, "total": 1974, "elapsed_seconds": 708}
+{"completed": 951, "total": 1974, "elapsed_seconds": 747}
+{"completed": 1001, "total": 1974, "elapsed_seconds": 787}
+{"completed": 1051, "total": 1974, "elapsed_seconds": 827}
+{"completed": 1101, "total": 1974, "elapsed_seconds": 866}
+{"completed": 1151, "total": 1974, "elapsed_seconds": 906}
+{"completed": 1201, "total": 1974, "elapsed_seconds": 945}
+{"completed": 1251, "total": 1974, "elapsed_seconds": 984}
+{"completed": 1301, "total": 1974, "elapsed_seconds": 1024}
+{"completed": 1351, "total": 1974, "elapsed_seconds": 1063}
+{"completed": 1401, "total": 1974, "elapsed_seconds": 1102}
+{"completed": 1451, "total": 1974, "elapsed_seconds": 1142}
+{"completed": 1501, "total": 1974, "elapsed_seconds": 1181}
+{"completed": 1551, "total": 1974, "elapsed_seconds": 1221}
+{"completed": 1601, "total": 1974, "elapsed_seconds": 1260}
+{"completed": 1651, "total": 1974, "elapsed_seconds": 1299}
+{"completed": 1701, "total": 1974, "elapsed_seconds": 1339}
+{"completed": 1751, "total": 1974, "elapsed_seconds": 1378}
+{"completed": 1801, "total": 1974, "elapsed_seconds": 1418}
+{"completed": 1851, "total": 1974, "elapsed_seconds": 1457}
+{"completed": 1901, "total": 1974, "elapsed_seconds": 1496}
+{"completed": 1951, "total": 1974, "elapsed_seconds": 1536}
+{"completed": 1974, "total": 1974, "elapsed_seconds": 1554}
+{
+  "status": "QWEN25_EMBEDDINGS_AND_TRAIN_ONLY_CALIBRATION_COMPLETE",
+  "count": 1974,
+  "dimension": 768,
+  "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+  "memory_input_sha256": "f06beefbd503ad68e89f26bc46fe2bb51a1ea32c87632f275118275efe0d31ab",
+  "calibration": {
+    "method": "leave-source-task-out top1; relevant = same strategy and same recovery action type; max F1, higher threshold wins ties; training items only",
+    "proxy_positive_count": 1675,
+    "selected": {
+      "threshold": 0.8390758037567139,
+      "f1": 0.918266593527153,
+      "true_positive": 1674,
+      "false_positive": 297,
+      "false_negative": 1
+    },
+    "historical_proxy_reference": {
+      "positive_count": 1843,
+      "selected": {
+        "threshold": 0.7281467318534851,
+        "f1": 0.9656798532879225,
+        "true_positive": 1843,
+        "false_positive": 131,
+        "false_negative": 0
+      }
+    }
+  },
+  "admission_threshold": 0.8390758037567139,
+  "store_probability_mean": 0.6781408227980137,
+  "script_sha256": "7b4cc03c8f7f66b05ef316d6927ec36c441e664feae258d8701d7b680863f0b6",
+  "files": {
+    "embeddings.npy": "6595f49915b69680cc5c5b52b3e3e5da618d7da544a3af66705769e272c778b4",
+    "index.json": "87ff8118364d7ee580f9c57dc2f69c99dd838dafb3b99079d63ed74b9fa2686b",
+    "calibration-pairs.npz": "342f302c1fc22978a9fbf0ca171e1bccee154e3aa1584235197fc64d54763594"
+  }
+}

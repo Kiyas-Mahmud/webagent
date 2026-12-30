@@ -1,0 +1,86 @@
+{
+  "case": "TYPE",
+  "origin": "SAVED_LIVE_DEVELOPMENT",
+  "variant": "controls_advice_history",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o3:c1\",\n  \"bbox\": [0.03012, 0.425234, 0.287604, 0.14486],\n  \"value\": null\n}",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 69,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "matches_historical_raw": true,
+  "proposal": {
+    "target": "o3:c1",
+    "bbox": [
+      0.03012,
+      0.425234,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "diagnostic-b8105c1ef28055bc78f7ed8c",
+    "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:3",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.03012,
+      0.425234,
+      0.287604,
+      0.14486
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:3"
+    ],
+    "policy_id": "diagnostic",
+    "policy_version": "hybrid-normal-action-v3",
+    "parameter_hints": {
+      "target": "o3:c1",
+      "resolved_control_id": "o3:c1"
+    },
+    "latency_ms": 0.20347300232970156
+  },
+  "status": "PARAMETERS_VALID",
+  "parameters": {
+    "target_x": 0.173922,
+    "target_y": 0.497664,
+    "target_bbox": [
+      0.03012,
+      0.425234,
+      0.287604,
+      0.14486
+    ],
+    "target_control_id": "o3:c1",
+    "button": "left",
+    "click_count": 1,
+    "target_stable_identity": {
+      "schema_version": "miniwob-stable-target-v1",
+      "task_id": "miniwob.enter-text-2",
+      "goal_sha256": "7bd7dd036ff14d4ead45565ee0d9bb5d184b26ed173538f0b46b6bd936cb8dc2",
+      "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:3",
+      "control_id": "o3:c1",
+      "source_id": "15",
+      "semantic_sha256": "b6cdcec7f8a0aaac72a73a402872b43e2cd74d16844c82f3077d78145693a2ba"
+    }
+  }
+}

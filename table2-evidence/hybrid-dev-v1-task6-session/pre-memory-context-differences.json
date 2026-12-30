@@ -1,0 +1,59 @@
+{
+  "task": "click-test",
+  "attempt": 1,
+  "prompt_equal": true,
+  "screenshot_equal": true,
+  "context_differences": [
+    {
+      "path": ".episode_id",
+      "H2": "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42",
+      "H3": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42"
+    },
+    {
+      "path": ".observation_id",
+      "H2": "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42:obs:1",
+      "H3": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1"
+    },
+    {
+      "path": ".trained_advice.input_observation_ids[0]",
+      "H2": "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42:obs:1",
+      "H3": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1"
+    },
+    {
+      "path": ".trained_advice.observation_id",
+      "H2": "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42:obs:1",
+      "H3": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1"
+    },
+    {
+      "path": ".trained_advice.source_decision_sha256",
+      "H2": "5656debd4bd54fff7132b656d9d31b9a20c230eaec438555978502dd3a65bcf8",
+      "H3": "e7776772d97792875c5a4f8cb4fabe9be2aaa8f8e1eaf3c897becd08c723c82c"
+    }
+  ],
+  "trained_decision_differences": [
+    {
+      "field": "decision_id",
+      "H2": "pc01-action-7ab9be949772f81a73cba543",
+      "H3": "pc01-action-427235cbb64db59a9fe7aeae"
+    },
+    {
+      "field": "observation_id",
+      "H2": "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42:obs:1",
+      "H3": "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1"
+    },
+    {
+      "field": "input_observation_ids",
+      "H2": [
+        "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42:obs:1"
+      ],
+      "H3": [
+        "miniwob-label-memory-development-v5:H3:miniwob.click-test:repeat-0:seed-42:obs:1"
+      ]
+    },
+    {
+      "field": "latency_ms",
+      "H2": 244.45989400010149,
+      "H3": 241.7892200001006
+    }
+  ]
+}

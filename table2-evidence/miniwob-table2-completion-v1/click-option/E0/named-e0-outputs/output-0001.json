@@ -1,0 +1,38 @@
+{
+  "interface": "visible-pointer-description-action-interface-v5",
+  "task_id": "miniwob.click-option",
+  "observation_id": "miniwob-table2-label-memory-evaluation-v1:E0:miniwob.click-option:repeat-0:seed-42:obs:1",
+  "screenshot_sha256": "09e8a3056b75c0ff99693749dc63faf7e3a5d28745ff14261fe5d7dcf7f4a23f",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "",
+  "input_suffix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": null,\n  \"value\": \"Submit\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Submit",
+    "bbox": [
+      0.006024,
+      0.546729,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-pointer-description-action-interface-v5",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.006024,
+      0.546729,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

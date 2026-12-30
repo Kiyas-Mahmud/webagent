@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "BROWSER_ONLY_SYNTHETIC_GEOMETRY_REGRESSION_NOT_MODEL_EVALUATION",
+  "legacy_exact_box_rejected": true,
+  "corrected_point_validation_accepted": true,
+  "action": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "ConcreteAction",
+    "action_id": "geometry-test",
+    "source_decision_id": "synthetic",
+    "action_type": "CLICK",
+    "parameters": {
+      "target_x": 0.1671685,
+      "target_y": 0.48364450000000003,
+      "target_bbox": [
+        0.0478913,
+        0.2985977,
+        0.2385544,
+        0.3700936
+      ],
+      "button": "left",
+      "click_count": 1
+    },
+    "bbox": [
+      0.0478913,
+      0.2985977,
+      0.2385544,
+      0.3700936
+    ],
+    "recovery_attempt_id": null,
+    "destructive": false
+  },
+  "dom_bbox": [
+    0.018072,
+    0.252336,
+    0.298193,
+    0.462617
+  ],
+  "outcomes": [
+    {
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "image": "mediagis/nominatim:4.2",
+    "platforms": [
+      {
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "digest": "sha256:d8b7f3b7b03549b1f0716b10cbf0148e48a0768e1bb9f4c4a180262dd2a20e3d"
+      },
+      {
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux"
+        },
+        "digest": "sha256:41a16d5ab751cabdf585704039af7c5f13bab8f7ddd098113308c70307c44b02"
+      },
+      {
+        "platform": {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        "digest": "sha256:6fd64d292d15b0f442e2406f6bb40ed6cdc71f463aaf67665be3db7925e6442a"
+      },
+      {
+        "platform": {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        "digest": "sha256:2c877923c76b12cb55c6a0f63cf673e0aa1cfed3ab5cb43dfb8178e5cfc227b7"
+      }
+    ]
+  },
+  {
+    "image": "ghcr.io/project-osrm/osrm-backend:v5.27.1",
+    "platforms": [
+      {
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "digest": "sha256:b1ca5d72da456e82f81b8732a095c2357b00710099efa844040d1eb40b4b5386"
+      },
+      {
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux"
+        },
+        "digest": "sha256:a7aa5be8246d3fc1e09c79ef1a15cd16a10f88bee0eeaee1e2e2b39287795853"
+      }
+    ]
+  },
+  {
+    "image": "overv/openstreetmap-tile-server:latest",
+    "platforms": [
+      {
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "digest": "sha256:8685e981fd97616995a61ecde194077942e29238ff5a5ef3ee742e6c70d5d7c3"
+      },
+      {
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux"
+        },
+        "digest": "sha256:17b6f8464cf49bf8f47a0fc874b1f1269527c33eaf5f119c4f4e0854df1a834f"
+      }
+    ]
+  },
+  {
+    "image": "ghcr.io/kiwix/kiwix-serve:3.3.0",
+    "platforms": [
+      {
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "digest": "sha256:aa34c07de00da49e4fb6709195a579b35fba18e0ba81b731c2442307dda3328b"
+      },
+      {
+        "platform": {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v7"
+        },
+        "digest": "sha256:13c9413ad07e24f496852094c9422c8fdced4075d1d812d66ca25666c605c1a0"
+      },
+      {
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux"
+        },
+        "digest": "sha256:5d61e8c8a84958137354c190fc289f66b31b76c6858f5454fc4142a2ea78670f"
+      }
+    ]
+  }
+]

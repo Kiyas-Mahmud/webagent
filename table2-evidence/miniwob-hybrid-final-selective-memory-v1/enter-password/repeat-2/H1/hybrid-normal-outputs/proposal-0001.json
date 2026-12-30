@@ -1,0 +1,501 @@
+{
+  "schema": "hybrid-normal-action-v2",
+  "system": "H1",
+  "episode_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42",
+  "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+  "observation_sha256": "f928f3b82089d9d5296bfcd25dd95799233c77fb6da272d58b5844aff45cc647",
+  "observation": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PolicyObservation",
+    "task_id": "miniwob.enter-password",
+    "goal": "Enter the password \"wkBXQ\" into both text fields and press submit.",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+    "screenshot_sha256": "307d5a80d82dfc9a48a7ee282806ecd7db334c1693b2d0bb595e79d3104e5b12",
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/miniwob-hybrid-final-selective-memory-v1/enter-password/repeat-2/H1/observation-1.png",
+    "width": 498,
+    "height": 321,
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/enter-password.html",
+    "title": "Enter Password Task",
+    "current_page_state": {
+      "control_interface": "miniwob-observable-controls-v3",
+      "visible_controls": [
+        {
+          "tag": "input",
+          "input_type": "password",
+          "role": "",
+          "source_id": "16",
+          "name": "",
+          "text": "",
+          "accessible_names": [
+            {
+              "value": "Password",
+              "source": "unique_sibling_label"
+            }
+          ],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.021084,
+            0.364486,
+            0.325301,
+            0.098131
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.183735,
+            0.413551
+          ],
+          "control_id": "o1:c0",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK",
+            "TYPE"
+          ]
+        },
+        {
+          "tag": "input",
+          "input_type": "password",
+          "role": "",
+          "source_id": "19",
+          "name": "",
+          "text": "",
+          "accessible_names": [
+            {
+              "value": "Verify password",
+              "source": "unique_sibling_label"
+            }
+          ],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.021084,
+            0.607477,
+            0.325301,
+            0.098131
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.183735,
+            0.656542
+          ],
+          "control_id": "o1:c1",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK",
+            "TYPE"
+          ]
+        },
+        {
+          "tag": "button",
+          "input_type": "",
+          "role": "",
+          "source_id": "20",
+          "name": "",
+          "text": "Submit",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.027108,
+            0.775701,
+            0.287604,
+            0.14486
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.17091,
+            0.848131
+          ],
+          "control_id": "o1:c2",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "observable_select_controls": [],
+      "recovery_target_evidence": {
+        "schema_version": "oracle-blind-visible-targets-v1",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+        "task_id": "miniwob.enter-password",
+        "task_goal_sha256": "89d6729430ddc43e52bca875e93633c85cd90b98d1df23399cc260b842b618ce",
+        "registered_visible_targets": [
+          {
+            "semantic_target_sha256": "0c83a62e743649261f15539513b9b204b22de9e6528055f5b789588822b2e277",
+            "compatible_action_types": [
+              "CLICK",
+              "TYPE"
+            ]
+          },
+          {
+            "semantic_target_sha256": "608476e2baa5ce5ed9f7abf996b131447f54fb7ab9b52509d8716d90b7b5f91f",
+            "compatible_action_types": [
+              "SCROLL"
+            ]
+          },
+          {
+            "semantic_target_sha256": "79eaf6cbe26ae0375bea7ebecc48f7b22b0f3d11a0b7b887a4cb6308eef0fe45",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "9a2787d873ad0734866219d46a8fb1f9f1cc3a12bff1a17c301c98b63855eb53",
+            "compatible_action_types": [
+              "CLICK",
+              "TYPE"
+            ]
+          }
+        ]
+      },
+      "visible_point_targets": {
+        "schema_version": "visible-point-targets-v1",
+        "task_id": "miniwob.enter-password",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+        "task_goal_sha256": "89d6729430ddc43e52bca875e93633c85cd90b98d1df23399cc260b842b618ce",
+        "targets": [
+          {
+            "fingerprint": "0c83a62e743649261f15539513b9b204b22de9e6528055f5b789588822b2e277",
+            "bbox": [
+              0.021084,
+              0.364486,
+              0.325301,
+              0.098131
+            ]
+          },
+          {
+            "fingerprint": "79eaf6cbe26ae0375bea7ebecc48f7b22b0f3d11a0b7b887a4cb6308eef0fe45",
+            "bbox": [
+              0.027108,
+              0.775701,
+              0.287604,
+              0.14486
+            ]
+          },
+          {
+            "fingerprint": "9a2787d873ad0734866219d46a8fb1f9f1cc3a12bff1a17c301c98b63855eb53",
+            "bbox": [
+              0.021084,
+              0.607477,
+              0.325301,
+              0.098131
+            ]
+          }
+        ]
+      }
+    },
+    "causal_history": []
+  },
+  "task_sha256": "4580809cab91b7935bc88140f92a9cecca63c4896cd2e5c44adc177fb0310fff",
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeTaskView",
+    "task_id": "miniwob.enter-password",
+    "goal": "Enter the password \"wkBXQ\" into both text fields and press submit."
+  },
+  "prompt": "Choose one immediate next browser action toward the user's task using the current screenshot, observed controls and completed actions.\nReturn one JSON object containing exactly four fields: action_type, target, bbox and value. Do not return a plan, an array, multiple objects or explanation.\nThe action_type field must contain one string selected from these six allowed names: CLICK, TYPE, SELECT, SCROLL, NAVIGATE, PRESS_KEY. Never concatenate names or return the list of allowed actions.\nFor CLICK, TYPE or SELECT, identify a current control by its exact control_id or a unique observed name in target, with bbox null. For coordinate-only actions use target null and a normalized [x,y,width,height] bbox. Never reuse historical control IDs or invent a control.\nTYPE supplies the exact text to enter in value. SELECT supplies an observed option in value. SCROLL supplies up or down; NAVIGATE supplies an explicitly permitted URL; PRESS_KEY supplies the key. CLICK normally has value null. Respect each control's supported actions, disabled/read-only state and current contents.\nChoose the next unfinished step. Complete required preparation before submitting a form. Use only the user's instruction and current observation to choose values; preserve required case, spaces and punctuation. Observe the next page after this single action before choosing another action. Use completed actions and rejection details to avoid repeating an unchanged failure.\nWhen trained_advice is present, treat its action probabilities, box and confidence as fallible suggestions. Confidence is not a calibrated chance of task completion. You must still choose an action and target supported by the current page; advice does not supply missing values or authorize an unobserved destination.\n",
+  "prompt_sha256": "54e2104a844e8cb7acf58ee22dd3c1b8b7fd3c3843ec5d9a1168c75bd9faf940",
+  "status": "RESOLVED",
+  "stage": "parsing",
+  "trained_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "pc01-action-270d5ff567843adda7d0b607",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.28111532330513,
+      "TYPE": 0.04292575269937515,
+      "SELECT": 0.047325946390628815,
+      "SCROLL": 0.2754289507865906,
+      "NAVIGATE": 0.2891225516796112,
+      "PRESS_KEY": 0.06408150494098663
+    },
+    "bbox": [
+      0.16509513556957245,
+      0.1663317084312439,
+      0.1126832515001297,
+      0.0416184663772583
+    ],
+    "grounding_confidence": 0.2891225516796112,
+    "confidence_before": 0.2097172737121582,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 245.5517050002527
+  },
+  "trained_advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1"
+    ],
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "source_decision_sha256": "087891f931f9eae8c14ca1e629a2d21bc24f1b3c9de6e441aa96bd0e29e4612c",
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.28111532330513,
+      "TYPE": 0.04292575269937515,
+      "SELECT": 0.047325946390628815,
+      "SCROLL": 0.2754289507865906,
+      "NAVIGATE": 0.2891225516796112,
+      "PRESS_KEY": 0.06408150494098663
+    },
+    "argmax": "NAVIGATE",
+    "bbox": [
+      0.16509513556957245,
+      0.1663317084312439,
+      0.1126832515001297,
+      0.0416184663772583
+    ],
+    "grounding_confidence": 0.2891225516796112,
+    "confidence_before": 0.2097172737121582,
+    "advisory_only": true
+  },
+  "audit_context": {
+    "schema": "table2.hybrid-action-context.v1",
+    "episode_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42",
+    "task_id": "miniwob.enter-password",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+    "screenshot_sha256": "307d5a80d82dfc9a48a7ee282806ecd7db334c1693b2d0bb595e79d3104e5b12",
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/enter-password.html",
+    "title": "Enter Password Task",
+    "current_controls": [
+      {
+        "tag": "input",
+        "input_type": "password",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Password",
+            "source": "unique_sibling_label"
+          }
+        ],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.021084,
+          0.364486,
+          0.325301,
+          0.098131
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c0",
+        "supported_actions": [
+          "CLICK",
+          "TYPE"
+        ]
+      },
+      {
+        "tag": "input",
+        "input_type": "password",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Verify password",
+            "source": "unique_sibling_label"
+          }
+        ],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.021084,
+          0.607477,
+          0.325301,
+          0.098131
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c1",
+        "supported_actions": [
+          "CLICK",
+          "TYPE"
+        ]
+      },
+      {
+        "tag": "button",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "Submit",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.027108,
+          0.775701,
+          0.287604,
+          0.14486
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c2",
+        "supported_actions": [
+          "CLICK"
+        ]
+      }
+    ],
+    "completed_actions": [],
+    "last_rejection": null,
+    "trained_advice": {
+      "schema": "table2.trained-advice.v1",
+      "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+      "input_observation_ids": [
+        "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1"
+      ],
+      "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+      "source_decision_sha256": "087891f931f9eae8c14ca1e629a2d21bc24f1b3c9de6e441aa96bd0e29e4612c",
+      "policy_id": "validation-selected-web-agent",
+      "policy_version": "v1",
+      "action_probabilities": {
+        "CLICK": 0.28111532330513,
+        "TYPE": 0.04292575269937515,
+        "SELECT": 0.047325946390628815,
+        "SCROLL": 0.2754289507865906,
+        "NAVIGATE": 0.2891225516796112,
+        "PRESS_KEY": 0.06408150494098663
+      },
+      "argmax": "NAVIGATE",
+      "bbox": [
+        0.16509513556957245,
+        0.1663317084312439,
+        0.1126832515001297,
+        0.0416184663772583
+      ],
+      "grounding_confidence": 0.2891225516796112,
+      "confidence_before": 0.2097172737121582,
+      "advisory_only": true
+    }
+  },
+  "input_suffix": "\nhybrid_action_context: {\"completed_actions\": [], \"current_controls\": [{\"accessible_names\": [{\"source\": \"unique_sibling_label\", \"value\": \"Password\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"password\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.021084, 0.364486, 0.325301, 0.098131], \"text\": \"\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [{\"source\": \"unique_sibling_label\", \"value\": \"Verify password\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"password\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.021084, 0.607477, 0.325301, 0.098131], \"text\": \"\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.027108, 0.775701, 0.287604, 0.14486], \"text\": \"Submit\", \"value\": null, \"value_present\": false}], \"last_rejection\": null, \"schema\": \"hybrid-semantic-action-v2\", \"title\": \"Enter Password Task\", \"trained_advice\": {\"action_probabilities\": {\"CLICK\": 0.28111532330513, \"NAVIGATE\": 0.2891225516796112, \"PRESS_KEY\": 0.06408150494098663, \"SCROLL\": 0.2754289507865906, \"SELECT\": 0.047325946390628815, \"TYPE\": 0.04292575269937515}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.16509513556957245, 0.1663317084312439, 0.1126832515001297, 0.0416184663772583], \"confidence_before\": 0.2097172737121582, \"grounding_confidence\": 0.2891225516796112}, \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/enter-password.html\"}",
+  "input_suffix_sha256": "d952c0f1c2b1279b4088e34bebedc19c288f8cc2a51d804b1dea77e5e277dd2b",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"Submit\",\n  \"bbox\": [0.16509513556957245, 0.775701, 0.287604, 0.14486],\n  \"value\": null\n}",
+  "resolved_proposal": {
+    "target": "Submit",
+    "bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "target_resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c2",
+    "original_bbox": [
+      0.16509513556957245,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "miniwob-h1-normal-28595743b3dab6e103556a42",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.027108,
+      0.775701,
+      0.287604,
+      0.14486
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.enter-password:repeat-2:seed-42:obs:1"
+    ],
+    "policy_id": "miniwob-h1-normal",
+    "policy_version": "hybrid-normal-action-v2",
+    "parameter_hints": {
+      "target": "Submit"
+    },
+    "latency_ms": 1299.5386200018402
+  }
+}

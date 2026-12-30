@@ -1,0 +1,3193 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+................F....FFFFFFFFFFFFFFFFFFFFFFFF............F......F..F.... [ 68%]
+.....FFF....FFFFFF.........FFFFFF..FFFFFFFFFFFFFFFFFFF.F................ [ 73%]
+..........................FF............................................ [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+.......................................................                  [100%]
+=================================== FAILURES ===================================
+__ test_runtime_adapter_recursively_retains_no_sealed_capability_or_endpoint ___
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_runtime_adapter_recursive0')
+
+    def test_runtime_adapter_recursively_retains_no_sealed_capability_or_endpoint(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:414: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3702.73769904
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_finalization_is_separate_single_use_capability_and_browser_survives_close _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_finalization_is_separate_0')
+
+    def test_finalization_is_separate_single_use_capability_and_browser_survives_close(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:559: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3703.042539632
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_finalization_atomically_ends_runtime_when_timeout_skips_runtime_close[timeout] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_finalization_atomically_e0')
+reason = <TerminalReason.TIMEOUT: 'timeout'>
+
+    @pytest.mark.parametrize("reason", [TerminalReason.TIMEOUT, TerminalReason.ABORT])
+    def test_finalization_atomically_ends_runtime_when_timeout_skips_runtime_close(
+        tmp_path: Path,
+        reason: TerminalReason,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:669: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3703.30958416
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_finalization_atomically_ends_runtime_when_timeout_skips_runtime_close[abort] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_finalization_atomically_e1')
+reason = <TerminalReason.ABORT: 'abort'>
+
+    @pytest.mark.parametrize("reason", [TerminalReason.TIMEOUT, TerminalReason.ABORT])
+    def test_finalization_atomically_ends_runtime_when_timeout_skips_runtime_close(
+        tmp_path: Path,
+        reason: TerminalReason,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:669: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3703.535295504
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_____ test_finalization_rejects_reset_observation_without_terminal_receipt _____
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_finalization_rejects_rese0')
+
+    def test_finalization_rejects_reset_observation_without_terminal_receipt(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:697: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3703.757431696
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_finalization_rejects_executed_action_without_observation_or_terminal ___
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_finalization_rejects_exec0')
+
+    def test_finalization_rejects_executed_action_without_observation_or_terminal(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:719: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3703.973354944
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_finalizer_exception_writes_no_evidence_and_control_cleanup_still_reaps __
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_finalizer_exception_write0')
+
+    def test_finalizer_exception_writes_no_evidence_and_control_cleanup_still_reaps(
+        tmp_path: Path,
+    ) -> None:
+        task = _task(goal="fixture finalizer-error")
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:753: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3704.215113696
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_transition_callback_failures_preserve_prefix_and_block_finalization[fixture transition no write-0] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_transition_callback_failu0')
+goal = 'fixture transition no write', expected_records = 0
+
+    @pytest.mark.parametrize(
+        "goal,expected_records",
+        [
+            ("fixture transition no write", 0),
+            ("fixture transition double write", 2),
+            ("fixture transition write then raise", 1),
+            ("fixture transition forged signal", 1),
+        ],
+    )
+    def test_transition_callback_failures_preserve_prefix_and_block_finalization(
+        tmp_path: Path,
+        goal: str,
+        expected_records: int,
+    ) -> None:
+        task = _task(goal=goal)
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:787: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3704.437052992
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_transition_callback_failures_preserve_prefix_and_block_finalization[fixture transition double write-2] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_transition_callback_failu1')
+goal = 'fixture transition double write', expected_records = 2
+
+    @pytest.mark.parametrize(
+        "goal,expected_records",
+        [
+            ("fixture transition no write", 0),
+            ("fixture transition double write", 2),
+            ("fixture transition write then raise", 1),
+            ("fixture transition forged signal", 1),
+        ],
+    )
+    def test_transition_callback_failures_preserve_prefix_and_block_finalization(
+        tmp_path: Path,
+        goal: str,
+        expected_records: int,
+    ) -> None:
+        task = _task(goal=goal)
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:787: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3704.655820784
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_transition_callback_failures_preserve_prefix_and_block_finalization[fixture transition write then raise-1] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_transition_callback_failu2')
+goal = 'fixture transition write then raise', expected_records = 1
+
+    @pytest.mark.parametrize(
+        "goal,expected_records",
+        [
+            ("fixture transition no write", 0),
+            ("fixture transition double write", 2),
+            ("fixture transition write then raise", 1),
+            ("fixture transition forged signal", 1),
+        ],
+    )
+    def test_transition_callback_failures_preserve_prefix_and_block_finalization(
+        tmp_path: Path,
+        goal: str,
+        expected_records: int,
+    ) -> None:
+        task = _task(goal=goal)
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:787: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3704.878175744
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_transition_callback_failures_preserve_prefix_and_block_finalization[fixture transition forged signal-1] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_transition_callback_failu3')
+goal = 'fixture transition forged signal', expected_records = 1
+
+    @pytest.mark.parametrize(
+        "goal,expected_records",
+        [
+            ("fixture transition no write", 0),
+            ("fixture transition double write", 2),
+            ("fixture transition write then raise", 1),
+            ("fixture transition forged signal", 1),
+        ],
+    )
+    def test_transition_callback_failures_preserve_prefix_and_block_finalization(
+        tmp_path: Path,
+        goal: str,
+        expected_records: int,
+    ) -> None:
+        task = _task(goal=goal)
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:787: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3705.119517728
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_final_callback_failures_preserve_prefix_and_cleanup[fixture finalizer no write-1] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_final_callback_failures_p0')
+goal = 'fixture finalizer no write', expected_records = 1
+
+    @pytest.mark.parametrize(
+        "goal,expected_records",
+        [
+            ("fixture finalizer no write", 1),
+            ("fixture finalizer double write", 2),
+            ("fixture finalizer write then raise", 2),
+            ("fixture finalizer forged signal", 2),
+        ],
+    )
+    def test_final_callback_failures_preserve_prefix_and_cleanup(
+        tmp_path: Path,
+        goal: str,
+        expected_records: int,
+    ) -> None:
+        task = _task(goal=goal)
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:829: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3705.355676912
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_final_callback_failures_preserve_prefix_and_cleanup[fixture finalizer double write-2] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_final_callback_failures_p1')
+goal = 'fixture finalizer double write', expected_records = 2
+
+    @pytest.mark.parametrize(
+        "goal,expected_records",
+        [
+            ("fixture finalizer no write", 1),
+            ("fixture finalizer double write", 2),
+            ("fixture finalizer write then raise", 2),
+            ("fixture finalizer forged signal", 2),
+        ],
+    )
+    def test_final_callback_failures_preserve_prefix_and_cleanup(
+        tmp_path: Path,
+        goal: str,
+        expected_records: int,
+    ) -> None:
+        task = _task(goal=goal)
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:829: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3705.584984896
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_final_callback_failures_preserve_prefix_and_cleanup[fixture finalizer write then raise-2] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_final_callback_failures_p2')
+goal = 'fixture finalizer write then raise', expected_records = 2
+
+    @pytest.mark.parametrize(
+        "goal,expected_records",
+        [
+            ("fixture finalizer no write", 1),
+            ("fixture finalizer double write", 2),
+            ("fixture finalizer write then raise", 2),
+            ("fixture finalizer forged signal", 2),
+        ],
+    )
+    def test_final_callback_failures_preserve_prefix_and_cleanup(
+        tmp_path: Path,
+        goal: str,
+        expected_records: int,
+    ) -> None:
+        task = _task(goal=goal)
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:829: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3705.809881536
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_final_callback_failures_preserve_prefix_and_cleanup[fixture finalizer forged signal-2] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_final_callback_failures_p3')
+goal = 'fixture finalizer forged signal', expected_records = 2
+
+    @pytest.mark.parametrize(
+        "goal,expected_records",
+        [
+            ("fixture finalizer no write", 1),
+            ("fixture finalizer double write", 2),
+            ("fixture finalizer write then raise", 2),
+            ("fixture finalizer forged signal", 2),
+        ],
+    )
+    def test_final_callback_failures_preserve_prefix_and_cleanup(
+        tmp_path: Path,
+        goal: str,
+        expected_records: int,
+    ) -> None:
+        task = _task(goal=goal)
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:829: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3706.033132576
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_runtime_summary_identity_is_bound_before_child_finalizer[episode_id-another-episode] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_runtime_summary_identity_0')
+field = 'episode_id', value = 'another-episode'
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        (
+            ("episode_id", "another-episode"),
+            ("task_id", "another-task"),
+            ("system_id", SystemID.E1),
+            ("repeat_id", 1),
+            ("model_seed", 43),
+        ),
+    )
+    def test_runtime_summary_identity_is_bound_before_child_finalizer(
+        tmp_path: Path,
+        field: str,
+        value: object,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:872: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3706.280394208
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_runtime_summary_identity_is_bound_before_child_finalizer[task_id-another-task] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_runtime_summary_identity_1')
+field = 'task_id', value = 'another-task'
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        (
+            ("episode_id", "another-episode"),
+            ("task_id", "another-task"),
+            ("system_id", SystemID.E1),
+            ("repeat_id", 1),
+            ("model_seed", 43),
+        ),
+    )
+    def test_runtime_summary_identity_is_bound_before_child_finalizer(
+        tmp_path: Path,
+        field: str,
+        value: object,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:872: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3706.517567184
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_runtime_summary_identity_is_bound_before_child_finalizer[system_id-E1] __
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_runtime_summary_identity_2')
+field = 'system_id', value = <SystemID.E1: 'E1'>
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        (
+            ("episode_id", "another-episode"),
+            ("task_id", "another-task"),
+            ("system_id", SystemID.E1),
+            ("repeat_id", 1),
+            ("model_seed", 43),
+        ),
+    )
+    def test_runtime_summary_identity_is_bound_before_child_finalizer(
+        tmp_path: Path,
+        field: str,
+        value: object,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:872: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3706.770306816
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_runtime_summary_identity_is_bound_before_child_finalizer[repeat_id-1] __
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_runtime_summary_identity_3')
+field = 'repeat_id', value = 1
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        (
+            ("episode_id", "another-episode"),
+            ("task_id", "another-task"),
+            ("system_id", SystemID.E1),
+            ("repeat_id", 1),
+            ("model_seed", 43),
+        ),
+    )
+    def test_runtime_summary_identity_is_bound_before_child_finalizer(
+        tmp_path: Path,
+        field: str,
+        value: object,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:872: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3707.102997568
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_runtime_summary_identity_is_bound_before_child_finalizer[model_seed-43] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_runtime_summary_identity_4')
+field = 'model_seed', value = 43
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        (
+            ("episode_id", "another-episode"),
+            ("task_id", "another-task"),
+            ("system_id", SystemID.E1),
+            ("repeat_id", 1),
+            ("model_seed", 43),
+        ),
+    )
+    def test_runtime_summary_identity_is_bound_before_child_finalizer(
+        tmp_path: Path,
+        field: str,
+        value: object,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:872: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3707.345137872
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+___ test_backend_sealed_reads_reject_replaced_ancestor_before_final_callback ___
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_backend_sealed_reads_reje0')
+
+    def test_backend_sealed_reads_reject_replaced_ancestor_before_final_callback(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        broker, _runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:897: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3707.601598544
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_production_runner_finalizes_then_cleans_process_binding[opaque_verifier_terminal-True] _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_production_runner_finaliz0')
+reason = <TerminalReason.OPAQUE_VERIFIER_TERMINAL: 'opaque_verifier_terminal'>
+execute_action = True
+
+    @pytest.mark.parametrize(
+        "reason,execute_action",
+        [
+            (TerminalReason.OPAQUE_VERIFIER_TERMINAL, True),
+            (TerminalReason.TIMEOUT, False),
+            (TerminalReason.ABORT, False),
+        ],
+    )
+    def test_production_runner_finalizes_then_cleans_process_binding(
+        tmp_path: Path,
+        reason: TerminalReason,
+        execute_action: bool,
+    ) -> None:
+        task = _task()
+        broker, runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:937: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3707.81960232
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_production_runner_finalizes_then_cleans_process_binding[timeout-False] __
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_production_runner_finaliz1')
+reason = <TerminalReason.TIMEOUT: 'timeout'>, execute_action = False
+
+    @pytest.mark.parametrize(
+        "reason,execute_action",
+        [
+            (TerminalReason.OPAQUE_VERIFIER_TERMINAL, True),
+            (TerminalReason.TIMEOUT, False),
+            (TerminalReason.ABORT, False),
+        ],
+    )
+    def test_production_runner_finalizes_then_cleans_process_binding(
+        tmp_path: Path,
+        reason: TerminalReason,
+        execute_action: bool,
+    ) -> None:
+        task = _task()
+        broker, runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:937: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3708.07964536
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_production_runner_finalizes_then_cleans_process_binding[abort-False] ___
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_production_runner_finaliz2')
+reason = <TerminalReason.ABORT: 'abort'>, execute_action = False
+
+    @pytest.mark.parametrize(
+        "reason,execute_action",
+        [
+            (TerminalReason.OPAQUE_VERIFIER_TERMINAL, True),
+            (TerminalReason.TIMEOUT, False),
+            (TerminalReason.ABORT, False),
+        ],
+    )
+    def test_production_runner_finalizes_then_cleans_process_binding(
+        tmp_path: Path,
+        reason: TerminalReason,
+        execute_action: bool,
+    ) -> None:
+        task = _task()
+        broker, runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:937: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3708.325610752
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_______ test_production_runner_finalizer_error_aborts_and_reaps_process ________
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_production_runner_finaliz3')
+
+    def test_production_runner_finalizer_error_aborts_and_reaps_process(
+        tmp_path: Path,
+    ) -> None:
+        task = _task(goal="fixture finalizer-error")
+        broker, runtime_dir, sink, _target = _broker(tmp_path, task)
+>       broker.start()
+
+tests/table2/test_process_broker_finalization.py:1046: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3708.564822944
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_local_measured_replay_forbids_injected_timeout_and_binds_calibration ___
+
+    def test_local_measured_replay_forbids_injected_timeout_and_binds_calibration() -> None:
+        evidence = _evidence()
+        with pytest.raises(SchemaError, match="forbids caller-injected"):
+            ProcessIsolatedBroker(
+                repository_root=ROOT,
+                backend_entrypoint=FIXTURE_BACKEND_ENTRYPOINT,
+                backend_source_relative_path=FIXTURE_BACKEND_SOURCE,
+                sealed_backend_config={
+                    "schema_version": "table2-process-broker-fixture-backend-v1"
+                },
+                execution_scope=PROCESS_BROKER_MEASURED_REPLAY_SCOPE,
+                timeout_calibration_evidence=evidence,
+                runtime_timeout_seconds=1.0,
+            )
+    
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=FIXTURE_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=FIXTURE_BACKEND_SOURCE,
+            sealed_backend_config={
+                "schema_version": "table2-process-broker-fixture-backend-v1"
+            },
+            execution_scope=PROCESS_BROKER_MEASURED_REPLAY_SCOPE,
+            timeout_calibration_evidence=evidence,
+        )
+>       with broker:
+
+tests/table2/test_process_broker_timeout_calibration.py:521: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3700.384268528
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_____ test_immutable_expected_authority_bundle_cross_checks_typed_receipts _____
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_immutable_expected_author0')
+
+    def test_immutable_expected_authority_bundle_cross_checks_typed_receipts(
+        tmp_path: Path,
+    ) -> None:
+        authority, evidence = _authority_artifacts(tmp_path / "valid")
+        assert Path(authority.calibration_artifact_path).stat().st_size < (
+            MAX_TIMEOUT_AUTHORITY_ARTIFACT_BYTES
+        )
+        assert load_authority_bound_timeout_calibration(authority) == evidence
+        assert authority.to_dict()["production_dispatch_authorized"] is False
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=FIXTURE_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=FIXTURE_BACKEND_SOURCE,
+            sealed_backend_config={
+                "schema_version": "table2-process-broker-fixture-backend-v1"
+            },
+            execution_scope=PROCESS_BROKER_MEASURED_REPLAY_SCOPE,
+            timeout_calibration_artifact_path=authority.calibration_artifact_path,
+            timeout_calibration_expected_authority=authority,
+        )
+>       with broker:
+
+tests/table2/test_process_broker_timeout_calibration.py:1037: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3701.43016064
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_____ test_pilot_evaluation_accepts_exact_bundle_while_final_stays_closed ______
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_pilot_evaluation_accepts_0')
+
+    def test_pilot_evaluation_accepts_exact_bundle_while_final_stays_closed(
+        tmp_path: Path,
+    ) -> None:
+        authority, _ = _authority_artifacts(tmp_path / "authority")
+        finalizing_config = _pilot_finalizing_backend_config(tmp_path)
+        pilot = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_BACKEND_SOURCE,),
+            sealed_backend_config=finalizing_config,
+            execution_scope=PROCESS_BROKER_PILOT_EVALUATION_SCOPE,
+            timeout_calibration_artifact_path=authority.calibration_artifact_path,
+            timeout_calibration_expected_authority=authority,
+            require_sealed_finalization=True,
+        )
+>       with pilot:
+
+tests/table2/test_process_broker_timeout_calibration.py:1121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3702.021268688
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_real_backend_entrypoint_runs_environment_adapter_through_strict_broker __
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_real_backend_entrypoint_r0')
+
+    def test_real_backend_entrypoint_runs_environment_adapter_through_strict_broker(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        fixture_module = "web_agent.eval.table2.process_broker_fixture_backend"
+        preexisting_fixture = sys.modules.get(fixture_module)
+        if preexisting_fixture is None:
+            sys.modules.pop(fixture_module, None)
+    
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(task, runtime_dir),
+        )
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3711.951388688
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_process_backed_executor_registers_safety_rejection_without_browser_step _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_process_backed_executor_r0')
+
+    def test_process_backed_executor_registers_safety_rejection_without_browser_step(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(task, runtime_dir),
+        )
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3712.174944064
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_episode_runner_process_backed_parameter_rejection_is_observed_and_bound _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_episode_runner_process_ba0')
+
+    def test_episode_runner_process_backed_parameter_rejection_is_observed_and_bound(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(task, runtime_dir),
+        )
+    
+        def unresolved_type(_task, observation, _rng):
+            return PreActionDecision(
+                decision_id=f"decision:{observation.observation_id}",
+                observation_id=observation.observation_id,
+                action_type=ActionType.TYPE,
+                action_probabilities=probability_map(
+                    tuple(item.value for item in ActionType),
+                    ActionType.TYPE.value,
+                ),
+                bbox=(0.1, 0.1, 0.2, 0.2),
+                grounding_confidence=1.0,
+                confidence_before=1.0,
+                input_observation_ids=(observation.observation_id,),
+                policy_id="rejected-parameter-policy",
+                policy_version="v1",
+                # Missing text intentionally forces the registered local
+                # parameter-resolution rejection.
+                parameter_hints={},
+            )
+    
+        policy = SystemPolicy(
+            CallablePolicyAdapter(
+                policy_id="rejected-parameter-policy",
+                policy_version="v1",
+                kind=PolicyKind.TRAINED,
+                checkpoint_sha256="a" * 64,
+                action_predictor=unresolved_type,
+            ),
+            switches_for(SystemID.E1),
+        )
+        protocol = RuntimeProtocol(
+            protocol_id="table2-rejected-parameter-test-v1",
+            # This fixture namespace has a reset-stage seed inside the broker's
+            # registered signed-64-bit transport range.
+            campaign_id="fixture-smoke",
+            provider_id="deterministic-parameter-provider",
+            provider_version="v1",
+            benchmark_id="webarena",
+            benchmark_version=task.benchmark_version,
+        )
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:306: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3712.401339392
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_____ test_reset_binds_complete_oracle_blind_task_record_across_processes ______
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_reset_binds_complete_orac0')
+
+    def test_reset_binds_complete_oracle_blind_task_record_across_processes(
+        tmp_path: Path,
+    ) -> None:
+        configured_task = _task()
+        runtime_task = replace(
+            configured_task,
+            goal="a different runtime-visible goal",
+            metadata={
+                **configured_task.metadata,
+                "source_content_sha256": "c" * 64,
+            },
+        )
+        assert runtime_task.record_sha256 != configured_task.record_sha256
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(configured_task, runtime_dir),
+        )
+    
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:490: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3712.864728448
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_registered_infrastructure_invalid_round_trips_sanitized_and_poisoned ___
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_registered_infrastructure1')
+
+    def test_registered_infrastructure_invalid_round_trips_sanitized_and_poisoned(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(task, runtime_dir),
+        )
+    
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:517: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3713.081758256
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_____ test_cross_operation_infrastructure_claim_is_rejected_not_authorized _____
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_cross_operation_infrastru0')
+
+    def test_cross_operation_infrastructure_claim_is_rejected_not_authorized(
+        tmp_path: Path,
+    ) -> None:
+        task = replace(
+            _task(),
+            goal="fixture forged terminal infrastructure operation",
+        )
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(task, runtime_dir),
+        )
+    
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3713.296961536
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+____ test_cross_action_infrastructure_execution_is_rejected_not_authorized _____
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_cross_action_infrastructu0')
+
+    def test_cross_action_infrastructure_execution_is_rejected_not_authorized(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(task, runtime_dir),
+        )
+    
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:631: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3713.526418368
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+____ test_environment_error_observation_round_trips_through_real_broker_ipc ____
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_environment_error_observa0')
+
+    def test_environment_error_observation_round_trips_through_real_broker_ipc(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(task, runtime_dir),
+        )
+    
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:672: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3713.765089968
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_incomplete_episode_close_defers_to_control_cleanup_without_masking_error _
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_incomplete_episode_close_0')
+
+    def test_incomplete_episode_close_defers_to_control_cleanup_without_masking_error(
+        tmp_path: Path,
+    ) -> None:
+        task = _task()
+        runtime_dir = tmp_path / "episode"
+        runtime_dir.mkdir()
+        broker = ProcessIsolatedBroker(
+            repository_root=ROOT,
+            backend_entrypoint=PROCESS_BROKER_WEBARENA_BACKEND_ENTRYPOINT,
+            backend_source_relative_path=PROCESS_BROKER_WEBARENA_BACKEND_SOURCE,
+            backend_dependency_source_relative_paths=(FIXTURE_FACTORY_SOURCE,),
+            sealed_backend_config=_backend_config(task, runtime_dir),
+        )
+    
+>       with broker:
+
+tests/table2/test_process_broker_webarena_backend.py:719: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3713.999802832
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_process_broker_has_distinct_processes_exact_outer_envelopes_and_cleanup _
+
+    def test_process_broker_has_distinct_processes_exact_outer_envelopes_and_cleanup() -> None:
+        backend_module = "web_agent.eval.table2.process_broker_fixture_backend"
+        evaluator_module = "web_agent.eval.table2.webarena_page_state_evaluator"
+        preexisting_evaluator_module = sys.modules.get(evaluator_module)
+        sys.modules.pop(backend_module, None)
+        sys.modules.pop("web_agent.eval.table2.process_broker_worker", None)
+        broker = _broker()
+>       with broker:
+
+tests/table2/test_process_isolated_broker.py:375: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3714.309499728
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_process_broker_transports_root_confined_content_addressed_screenshots __
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_process_broker_transports0')
+
+    def test_process_broker_transports_root_confined_content_addressed_screenshots(
+        tmp_path: Path,
+    ) -> None:
+        screenshot_root = tmp_path / "screenshots"
+        screenshot_root.mkdir()
+        broker = _broker(
+            policy_screenshot_root=screenshot_root,
+            backend_screenshot_root=screenshot_root,
+        )
+>       with broker:
+
+tests/table2/test_process_isolated_broker.py:473: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3714.528865008
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+____ test_child_exec_environment_is_exact_allowlisted_and_uses_private_home ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xebdf642c1010>
+
+    def test_child_exec_environment_is_exact_allowlisted_and_uses_private_home(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        monkeypatch.setenv("OPENAI_API_KEY", "must-not-cross-exec")
+        monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "must-not-cross-exec")
+        monkeypatch.setenv("WA_GITLAB", "https://must-not-cross-exec.invalid")
+        broker = _broker()
+        temporary_root = broker._temp_root
+        child_environment = dict(broker._child_environment)
+        assert set(child_environment).issubset(
+            set(PROCESS_BROKER_CHILD_ENVIRONMENT_INHERITED_ALLOWLIST)
+            | set(PROCESS_BROKER_CHILD_ENVIRONMENT_FIXED_NAMES)
+        )
+        assert not {
+            "OPENAI_API_KEY",
+            "AWS_SECRET_ACCESS_KEY",
+            "WA_GITLAB",
+        }.intersection(child_environment)
+        assert Path(child_environment["HOME"]).parent == temporary_root
+        assert Path(child_environment["XDG_CACHE_HOME"]).parent == temporary_root
+        assert child_environment["HOME"] != os.environ.get("HOME")
+>       with broker:
+
+tests/table2/test_process_isolated_broker.py:524: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3714.769570704
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_control_abort_propagates_child_owned_cleanup_result_and_is_idempotent __
+
+    def test_control_abort_propagates_child_owned_cleanup_result_and_is_idempotent() -> None:
+        broker = _broker()
+>       broker.start()
+
+tests/table2/test_process_isolated_broker.py:536: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3715.013339216
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_untracked_authenticated_exchange_prevents_transcript_cleanup_receipt ___
+
+    def test_untracked_authenticated_exchange_prevents_transcript_cleanup_receipt() -> None:
+        broker = _broker()
+>       broker.start()
+
+tests/table2/test_process_isolated_broker.py:551: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3715.236104832
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_____ test_process_broker_rejects_screenshot_from_another_registered_root ______
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-27/test_process_broker_rejects_sc0')
+
+    def test_process_broker_rejects_screenshot_from_another_registered_root(
+        tmp_path: Path,
+    ) -> None:
+        policy_root = tmp_path / "policy" / "screenshots"
+        backend_root = tmp_path / "backend" / "screenshots"
+        policy_root.mkdir(parents=True)
+        backend_root.mkdir(parents=True)
+>       with _broker(
+            policy_screenshot_root=policy_root,
+            backend_screenshot_root=backend_root,
+        ) as broker:
+
+tests/table2/test_process_isolated_broker.py:584: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3715.46982888
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_______ test_runtime_cannot_request_evaluator_operation_or_send_raw_page _______
+
+    def test_runtime_cannot_request_evaluator_operation_or_send_raw_page() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:683: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3715.710867472
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+___ test_runtime_rejects_sensitive_aliases_before_consuming_sequence[score] ____
+
+alias = 'score'
+
+    @pytest.mark.parametrize(
+        "alias", ["score", "success", "judgment", "oracle", "reward", "evaluator"]
+    )
+    def test_runtime_rejects_sensitive_aliases_before_consuming_sequence(alias: str) -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:703: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3715.929955584
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_runtime_rejects_sensitive_aliases_before_consuming_sequence[success] ___
+
+alias = 'success'
+
+    @pytest.mark.parametrize(
+        "alias", ["score", "success", "judgment", "oracle", "reward", "evaluator"]
+    )
+    def test_runtime_rejects_sensitive_aliases_before_consuming_sequence(alias: str) -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:703: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3716.16200544
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__ test_runtime_rejects_sensitive_aliases_before_consuming_sequence[judgment] __
+
+alias = 'judgment'
+
+    @pytest.mark.parametrize(
+        "alias", ["score", "success", "judgment", "oracle", "reward", "evaluator"]
+    )
+    def test_runtime_rejects_sensitive_aliases_before_consuming_sequence(alias: str) -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:703: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3716.391740784
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+___ test_runtime_rejects_sensitive_aliases_before_consuming_sequence[oracle] ___
+
+alias = 'oracle'
+
+    @pytest.mark.parametrize(
+        "alias", ["score", "success", "judgment", "oracle", "reward", "evaluator"]
+    )
+    def test_runtime_rejects_sensitive_aliases_before_consuming_sequence(alias: str) -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:703: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3716.616895024
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+___ test_runtime_rejects_sensitive_aliases_before_consuming_sequence[reward] ___
+
+alias = 'reward'
+
+    @pytest.mark.parametrize(
+        "alias", ["score", "success", "judgment", "oracle", "reward", "evaluator"]
+    )
+    def test_runtime_rejects_sensitive_aliases_before_consuming_sequence(alias: str) -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:703: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3716.861061056
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_ test_runtime_rejects_sensitive_aliases_before_consuming_sequence[evaluator] __
+
+alias = 'evaluator'
+
+    @pytest.mark.parametrize(
+        "alias", ["score", "success", "judgment", "oracle", "reward", "evaluator"]
+    )
+    def test_runtime_rejects_sensitive_aliases_before_consuming_sequence(alias: str) -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:703: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3717.105460528
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_______ test_server_rejects_extra_request_field_without_sequence_desync ________
+
+    def test_server_rejects_extra_request_field_without_sequence_desync() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:721: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3717.330204624
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__________ test_server_rejects_authenticated_key_from_wrong_peer_pid ___________
+
+    @pytest.mark.skipif(
+        not hasattr(socket, "SO_PEERCRED"), reason="requires Linux peer credentials"
+    )
+    def test_server_rejects_authenticated_key_from_wrong_peer_pid() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:757: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3717.54661528
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+________ test_server_rejects_sensitive_result_and_fails_session_closed _________
+
+    def test_server_rejects_sensitive_result_and_fails_session_closed() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:809: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3717.771301536
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_________ test_broker_binds_one_episode_task_and_pending_action_state __________
+
+    def test_broker_binds_one_episode_task_and_pending_action_state() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:837: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3717.988570032
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_______ test_runtime_close_rejects_missing_after_reset_terminal_receipt ________
+
+    def test_runtime_close_rejects_missing_after_reset_terminal_receipt() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:885: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3718.207077328
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+__________ test_runtime_close_rejects_pending_post_action_observation __________
+
+    def test_runtime_close_rejects_pending_post_action_observation() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:908: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3718.452400928
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+______ test_runtime_close_accepts_receipt_complete_nonterminal_local_stop ______
+
+    def test_runtime_close_accepts_receipt_complete_nonterminal_local_stop() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:929: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3718.694847728
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+____ test_terminal_receipt_must_match_causal_observation_and_cannot_repeat _____
+
+    def test_terminal_receipt_must_match_causal_observation_and_cannot_repeat() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:938: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3718.920785184
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_______ test_runtime_client_deep_snapshots_action_and_observation_state ________
+
+    def test_runtime_client_deep_snapshots_action_and_observation_state() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:975: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3719.165038672
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+________ test_worker_independently_rejects_wrong_terminal_receipt_hash _________
+
+    def test_worker_independently_rejects_wrong_terminal_receipt_hash() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:1016: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3719.400804448
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+___________ test_broker_requires_recovery_stage_for_recovery_action ____________
+
+    def test_broker_requires_recovery_stage_for_recovery_action() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:1045: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3719.74385984
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_________ test_worker_rejects_cross_identity_even_via_private_request __________
+
+    def test_worker_rejects_cross_identity_even_via_private_request() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:1071: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3719.973007296
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_______ test_worker_rejects_unregistered_import_loaded_during_operation ________
+
+    def test_worker_rejects_unregistered_import_loaded_during_operation() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:1110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3720.413908112
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+_____ test_server_rejects_authenticated_evaluator_name_on_runtime_channel ______
+
+    def test_server_rejects_authenticated_evaluator_name_on_runtime_channel() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:2090: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3721.145569424
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+________ test_server_rejects_wrong_authentication_and_replayed_message _________
+
+    def test_server_rejects_wrong_authentication_and_replayed_message() -> None:
+>       with _broker() as broker:
+
+tests/table2/test_process_isolated_broker.py:2120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/web_agent/eval/table2/process_broker.py:1257: in __enter__
+    self.start()
+src/web_agent/eval/table2/process_broker.py:1357: in start
+    return self._start_with_deadline(startup_deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/web_agent/eval/table2/process_broker.py:1482: in _start_with_deadline
+    readiness_envelope = receive_frame(
+src/web_agent/eval/table2/process_broker_protocol.py:1985: in receive_frame
+    header = _read_exact(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+connection = <socket.socket [closed] fd=-1, family=1, type=1, proto=0>, size = 4
+deadline_monotonic = 3721.372747904
+
+    def _read_exact(
+        connection: socket.socket,
+        size: int,
+        *,
+        deadline_monotonic: float | None = None,
+    ) -> bytes:
+        chunks: list[bytes] = []
+        remaining = size
+        while remaining:
+            if deadline_monotonic is not None:
+                set_socket_timeout_to_deadline(connection, deadline_monotonic)
+            chunk = connection.recv(remaining)
+            if not chunk:
+>               raise ProcessBrokerProtocolError("process-broker connection closed early")
+E               web_agent.eval.table2.process_broker_protocol.ProcessBrokerProtocolError: process-broker connection closed early
+
+src/web_agent/eval/table2/process_broker_protocol.py:1974: ProcessBrokerProtocolError
+=========================== short test summary info ============================
+FAILED tests/table2/test_process_broker_finalization.py::test_runtime_adapter_recursively_retains_no_sealed_capability_or_endpoint
+FAILED tests/table2/test_process_broker_finalization.py::test_finalization_is_separate_single_use_capability_and_browser_survives_close
+FAILED tests/table2/test_process_broker_finalization.py::test_finalization_atomically_ends_runtime_when_timeout_skips_runtime_close[timeout]
+FAILED tests/table2/test_process_broker_finalization.py::test_finalization_atomically_ends_runtime_when_timeout_skips_runtime_close[abort]
+FAILED tests/table2/test_process_broker_finalization.py::test_finalization_rejects_reset_observation_without_terminal_receipt
+FAILED tests/table2/test_process_broker_finalization.py::test_finalization_rejects_executed_action_without_observation_or_terminal
+FAILED tests/table2/test_process_broker_finalization.py::test_finalizer_exception_writes_no_evidence_and_control_cleanup_still_reaps
+FAILED tests/table2/test_process_broker_finalization.py::test_transition_callback_failures_preserve_prefix_and_block_finalization[fixture transition no write-0]
+FAILED tests/table2/test_process_broker_finalization.py::test_transition_callback_failures_preserve_prefix_and_block_finalization[fixture transition double write-2]
+FAILED tests/table2/test_process_broker_finalization.py::test_transition_callback_failures_preserve_prefix_and_block_finalization[fixture transition write then raise-1]
+FAILED tests/table2/test_process_broker_finalization.py::test_transition_callback_failures_preserve_prefix_and_block_finalization[fixture transition forged signal-1]
+FAILED tests/table2/test_process_broker_finalization.py::test_final_callback_failures_preserve_prefix_and_cleanup[fixture finalizer no write-1]
+FAILED tests/table2/test_process_broker_finalization.py::test_final_callback_failures_preserve_prefix_and_cleanup[fixture finalizer double write-2]
+FAILED tests/table2/test_process_broker_finalization.py::test_final_callback_failures_preserve_prefix_and_cleanup[fixture finalizer write then raise-2]
+FAILED tests/table2/test_process_broker_finalization.py::test_final_callback_failures_preserve_prefix_and_cleanup[fixture finalizer forged signal-2]
+FAILED tests/table2/test_process_broker_finalization.py::test_runtime_summary_identity_is_bound_before_child_finalizer[episode_id-another-episode]
+FAILED tests/table2/test_process_broker_finalization.py::test_runtime_summary_identity_is_bound_before_child_finalizer[task_id-another-task]
+FAILED tests/table2/test_process_broker_finalization.py::test_runtime_summary_identity_is_bound_before_child_finalizer[system_id-E1]
+FAILED tests/table2/test_process_broker_finalization.py::test_runtime_summary_identity_is_bound_before_child_finalizer[repeat_id-1]
+FAILED tests/table2/test_process_broker_finalization.py::test_runtime_summary_identity_is_bound_before_child_finalizer[model_seed-43]
+FAILED tests/table2/test_process_broker_finalization.py::test_backend_sealed_reads_reject_replaced_ancestor_before_final_callback
+FAILED tests/table2/test_process_broker_finalization.py::test_production_runner_finalizes_then_cleans_process_binding[opaque_verifier_terminal-True]
+FAILED tests/table2/test_process_broker_finalization.py::test_production_runner_finalizes_then_cleans_process_binding[timeout-False]
+FAILED tests/table2/test_process_broker_finalization.py::test_production_runner_finalizes_then_cleans_process_binding[abort-False]
+FAILED tests/table2/test_process_broker_finalization.py::test_production_runner_finalizer_error_aborts_and_reaps_process
+FAILED tests/table2/test_process_broker_timeout_calibration.py::test_local_measured_replay_forbids_injected_timeout_and_binds_calibration
+FAILED tests/table2/test_process_broker_timeout_calibration.py::test_immutable_expected_authority_bundle_cross_checks_typed_receipts
+FAILED tests/table2/test_process_broker_timeout_calibration.py::test_pilot_evaluation_accepts_exact_bundle_while_final_stays_closed
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_real_backend_entrypoint_runs_environment_adapter_through_strict_broker
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_process_backed_executor_registers_safety_rejection_without_browser_step
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_episode_runner_process_backed_parameter_rejection_is_observed_and_bound
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_reset_binds_complete_oracle_blind_task_record_across_processes
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_registered_infrastructure_invalid_round_trips_sanitized_and_poisoned
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_cross_operation_infrastructure_claim_is_rejected_not_authorized
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_cross_action_infrastructure_execution_is_rejected_not_authorized
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_environment_error_observation_round_trips_through_real_broker_ipc
+FAILED tests/table2/test_process_broker_webarena_backend.py::test_incomplete_episode_close_defers_to_control_cleanup_without_masking_error
+FAILED tests/table2/test_process_isolated_broker.py::test_process_broker_has_distinct_processes_exact_outer_envelopes_and_cleanup
+FAILED tests/table2/test_process_isolated_broker.py::test_process_broker_transports_root_confined_content_addressed_screenshots
+FAILED tests/table2/test_process_isolated_broker.py::test_child_exec_environment_is_exact_allowlisted_and_uses_private_home
+FAILED tests/table2/test_process_isolated_broker.py::test_control_abort_propagates_child_owned_cleanup_result_and_is_idempotent
+FAILED tests/table2/test_process_isolated_broker.py::test_untracked_authenticated_exchange_prevents_transcript_cleanup_receipt
+FAILED tests/table2/test_process_isolated_broker.py::test_process_broker_rejects_screenshot_from_another_registered_root
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_cannot_request_evaluator_operation_or_send_raw_page
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_rejects_sensitive_aliases_before_consuming_sequence[score]
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_rejects_sensitive_aliases_before_consuming_sequence[success]
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_rejects_sensitive_aliases_before_consuming_sequence[judgment]
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_rejects_sensitive_aliases_before_consuming_sequence[oracle]
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_rejects_sensitive_aliases_before_consuming_sequence[reward]
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_rejects_sensitive_aliases_before_consuming_sequence[evaluator]
+FAILED tests/table2/test_process_isolated_broker.py::test_server_rejects_extra_request_field_without_sequence_desync
+FAILED tests/table2/test_process_isolated_broker.py::test_server_rejects_authenticated_key_from_wrong_peer_pid
+FAILED tests/table2/test_process_isolated_broker.py::test_server_rejects_sensitive_result_and_fails_session_closed
+FAILED tests/table2/test_process_isolated_broker.py::test_broker_binds_one_episode_task_and_pending_action_state
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_close_rejects_missing_after_reset_terminal_receipt
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_close_rejects_pending_post_action_observation
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_close_accepts_receipt_complete_nonterminal_local_stop
+FAILED tests/table2/test_process_isolated_broker.py::test_terminal_receipt_must_match_causal_observation_and_cannot_repeat
+FAILED tests/table2/test_process_isolated_broker.py::test_runtime_client_deep_snapshots_action_and_observation_state
+FAILED tests/table2/test_process_isolated_broker.py::test_worker_independently_rejects_wrong_terminal_receipt_hash
+FAILED tests/table2/test_process_isolated_broker.py::test_broker_requires_recovery_stage_for_recovery_action
+FAILED tests/table2/test_process_isolated_broker.py::test_worker_rejects_cross_identity_even_via_private_request
+FAILED tests/table2/test_process_isolated_broker.py::test_worker_rejects_unregistered_import_loaded_during_operation
+FAILED tests/table2/test_process_isolated_broker.py::test_server_rejects_authenticated_evaluator_name_on_runtime_channel
+FAILED tests/table2/test_process_isolated_broker.py::test_server_rejects_wrong_authentication_and_replayed_message
+65 failed, 1502 passed in 155.04s (0:02:35)

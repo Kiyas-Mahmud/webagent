@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "task": "fixture-text",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "fixture-click",
+      "repeat_id": 0,
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "executed_normal": 24,
+    "executed_recovery": 8,
+    "post_recovery_assessments": 8,
+    "observable_effects": 6,
+    "observable_continuations": 0,
+    "memory_generation_exposures": 4,
+    "memory_context_exclusions": 8,
+    "memory_abstentions": 0,
+    "memory_queries": 4
+  },
+  "live_path_verified": false,
+  "failure_stages": {},
+  "system_diagnostics": {
+    "H0": {
+      "executed_normal": 8,
+      "executed_recovery": 0
+    },
+    "H1": {
+      "executed_normal": 8,
+      "executed_recovery": 0
+    },
+    "H2": {
+      "executed_normal": 4,
+      "executed_recovery": 4,
+      "observable_continuations": 0
+    },
+    "H3": {
+      "executed_normal": 4,
+      "executed_recovery": 4,
+      "memory_generation_exposures": 4,
+      "observable_continuations": 0
+    }
+  },
+  "memory_candidate_frequency": {
+    "p4-review-fac959985684f1cecc78631c": 4
+  },
+  "source_and_assets_verified": true,
+  "context_audit_count": 8,
+  "claim": "Exposure and execution integrity are distinct from improvement."
+}

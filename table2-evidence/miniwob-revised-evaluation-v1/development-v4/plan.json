@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    "click-button",
+    "click-test",
+    "enter-text",
+    "click-button-sequence"
+  ],
+  "systems": [
+    "E0",
+    "E1",
+    "E2",
+    "E3"
+  ],
+  "campaign_id": "miniwob-label-memory-development-v4",
+  "scope": "MATCHED_DEVELOPMENT_ONLY",
+  "reason": "Fix distinct memory decision IDs for repeated recovery; preserve prior implementation failures",
+  "source_sha256": {
+    "/home/aiub/kiyas/webagent/src/web_agent/runtime/episode.py": "4044642c853cab08ced3c0f45e1b8321a188f00c532a9117c83c3a44ab821a38",
+    "/home/aiub/kiyas/webagent/src/web_agent/memory/label_runtime.py": "b272c8aca8335057dc00b746d81104db2d698110af898e0fe0ac204608b3b19b",
+    "/home/aiub/kiyas/table2-evidence/miniwob-feasibility/miniwob_campaign.py": "2b06d0c24edcc351f57f19607979f1367dd00b5056517e532f0bf961d09a4c5c"
+  }
+}

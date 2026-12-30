@@ -1,0 +1,284 @@
+--- before/episode.py
++++ after/episode.py
+@@ -33,6 +33,7 @@
+     RecoveryAssessment,
+     RecoveryAttempt,
+     RecoveryDecision,
++    RecoveryStrategy,
+     RecoveryTransitionInput,
+     RuntimeTaskView,
+     SystemID,
+@@ -180,6 +181,7 @@
+         before_environment_reset: Callable[[], PreBrowserSetupEvidence] | None = None,
+         defer_contract_validation_receipt: bool = False,
+         observable_progress_continuation: bool = False,
++        hybrid_continuation: bool = False,
+     ) -> None:
+         self.protocol = protocol
+         self.system_policy = system_policy
+@@ -196,6 +198,10 @@
+         if type(observable_progress_continuation) is not bool:
+             raise TypeError('observable progress mode must be bool')
+         self.observable_progress_continuation = observable_progress_continuation
++        if type(hybrid_continuation) is not bool:
++            raise TypeError('hybrid continuation mode must be bool')
++        self.hybrid_continuation = hybrid_continuation
++        self._hybrid_incidents: dict[str, str] = {}
+         self._observable_progress_seen = set()
+         if type(defer_contract_validation_receipt) is not bool:
+             raise TypeError("receipt deferral flag must be an exact boolean")
+@@ -390,6 +396,7 @@
+         current: Observation | None = None
+         self.loop_guard.reset()
+         self._observable_progress_seen.clear()
++        self._hybrid_incidents.clear()
+         if self.recovery_controller:
+             self.recovery_controller.reset()
+         try:
+@@ -500,6 +507,8 @@
+             decision_index = 0
+             while terminal_reason is TerminalReason.CLOSED:
+                 self.executor.require_time_remaining()
++                if self.hybrid_continuation and self.executor.steps_used >= self.protocol.budgets.max_executor_steps:
++                    raise ExecutorBudgetExceeded('hybrid normal acting exhausted executor requests')
+                 if current is None:  # pragma: no cover - construction invariant
+                     raise RuntimeError("episode has no current observation")
+                 decision_index += 1
+@@ -779,7 +788,7 @@
+                     terminal_reason = TerminalReason.OPAQUE_VERIFIER_TERMINAL
+                     current = post
+                     break
+-                if loop_detected and not self.switches.recovery_controller:
++                if loop_detected and (self.hybrid_continuation or not self.switches.recovery_controller):
+                     terminal_reason = TerminalReason.LOOP
+                     current = post
+                     break
+@@ -787,8 +796,20 @@
+                     current = post
+                     continue
+ 
+-                counters.failure_incidents += 1
+-                incident_id = f"{episode_id}:incident:{counters.failure_incidents}"
++                failure_key = self._hybrid_failure_key(action, current) if self.hybrid_continuation else None
++                incident_id = self._hybrid_incidents.get(failure_key) if failure_key else None
++                if incident_id is None:
++                    counters.failure_incidents += 1
++                    incident_id = f"{episode_id}:incident:{counters.failure_incidents}"
++                    if failure_key:
++                        self._hybrid_incidents[failure_key] = incident_id
++                if self.hybrid_continuation:
++                    self._log('recoveries', 'hybrid_incident_binding', {
++                        'incident_id': incident_id, 'failed_action_id': action.action_id,
++                        'pre_observation_id': current.observation_id,
++                        'post_observation_id': post.observation_id, 'failure_key': failure_key,
++                        'spent_attempts': self.recovery_controller.incident_attempts(incident_id),
++                    })
+                 terminal_reason, current, signal = self._run_recovery_incident(
+                     task=task,
+                     callback_task=callback_task,
+@@ -927,6 +948,45 @@
+             )
+         return summary
+ 
++    @staticmethod
++    def _hybrid_failure_key(action: ConcreteAction, observation: Observation) -> str:
++        """Do not turn refreshed control/capture IDs into fresh retry credit.
++
++        A different issued action, value, stable control or URL defines a new
++        failed transition. Repeating an unresolved request retains its incident.
++        This is conservative when a page changes around the same request.
++        """
++        parameters = dict(action.parameters)
++        control_id = parameters.pop('target_control_id', None)
++        if control_id is not None:
++            controls = observation.page_state.get('visible_controls', ())
++            matches = [c for c in controls if c.get('control_id') == control_id]
++            parameters['stable_control'] = (
++                {k: matches[0].get(k) for k in ('source_id', 'tag', 'input_type', 'role', 'target_bbox')}
++                if len(matches) == 1 else {'unresolved_current_control': True}
++            )
++        return canonical_sha256({'action_type': action.action_type.value,
++            'parameters': parameters, 'bbox': action.bbox, 'url': observation.url})
++
++    def _hybrid_exhausted(self, incident_id: str, observation: Observation):
++        """Exhaustion permits normal acting, never a false recovery-success claim."""
++        self.executor.require_time_remaining()
++        stop = self.executor.steps_used >= self.protocol.budgets.max_executor_steps
++        incident_exhausted = (self.recovery_controller.incident_attempts(incident_id)
++            >= self.protocol.budgets.max_recovery_attempts_per_incident)
++        self._log('recoveries', 'hybrid_continuation', {
++            'incident_id': incident_id, 'observation_id': observation.observation_id,
++            'incident_status': 'exhausted_unresolved' if incident_exhausted else 'unresolved_episode_allowance_exhausted',
++            'reason': ('episode_recovery_allowance_exhausted'
++                if self.recovery_controller.episode_attempts >= self.protocol.budgets.max_recovery_attempts_per_episode
++                else 'incident_attempts_exhausted'),
++            'next': 'stop_action_budget' if stop else 'normal',
++            'incident_attempts': self.recovery_controller.incident_attempts(incident_id),
++            'episode_attempts': self.recovery_controller.episode_attempts,
++        })
++        return (TerminalReason.ACTION_BUDGET_EXHAUSTED if stop else TerminalReason.CLOSED,
++                observation, None)
++
+     def _run_recovery_incident(
+         self,
+         *,
+@@ -952,7 +1012,21 @@
+         while True:
+             # Check both recovery caps before computing/logging a shadow or
+             # performing an E3 query for an attempt that cannot be invoked.
+-            self.recovery_controller.require_attempt_available(incident_id)
++            try:
++                self.recovery_controller.require_attempt_available(incident_id)
++            except RecoveryBudgetExceeded:
++                if self.hybrid_continuation:
++                    if assessment is not None and assessment.recovery_strategy is RecoveryStrategy.ABORT:
++                        self._log('recoveries', 'hybrid_continuation', {
++                            'incident_id': incident_id, 'observation_id': post_failure.observation_id,
++                            'incident_status': 'aborted_unresolved', 'reason': 'learned_abort',
++                            'next': 'stop_abort',
++                            'incident_attempts': self.recovery_controller.incident_attempts(incident_id),
++                            'episode_attempts': self.recovery_controller.episode_attempts,
++                        })
++                        return TerminalReason.ABORT, post_failure, None
++                    return self._hybrid_exhausted(incident_id, post_failure)
++                raise
+             attempt_index = self.recovery_controller.incident_attempts(incident_id) + 1
+             shadow = self.decision.no_memory_shadow(
+                 trigger=trigger,
+@@ -1041,7 +1115,7 @@
+                     matched_seed=model_seed,
+                     stage=RuntimeStage.MEMORY_QUERY,
+                     decision_index=decision_index,
+-                    incident_index=counters.failure_incidents,
++                    incident_index=int(incident_id.rsplit(":", 1)[1]),
+                     attempt_index=attempt_index,
+                 )
+                 memory_decision = self.executor.run_blocking(
+@@ -1079,7 +1153,7 @@
+                 matched_seed=model_seed,
+                 stage=RuntimeStage.RECOVERY_RESOLUTION,
+                 decision_index=decision_index,
+-                incident_index=counters.failure_incidents,
++                incident_index=int(incident_id.rsplit(":", 1)[1]),
+                 attempt_index=attempt_index,
+             )
+             recovery_observation = self.observation_builder.pre_action(
+@@ -1180,6 +1254,8 @@
+                     self.recovery_controller.incident_attempts(incident_id)
+                     >= self.protocol.budgets.max_recovery_attempts_per_incident
+                 ):
++                    if self.hybrid_continuation:
++                        return self._hybrid_exhausted(incident_id, post_failure)
+                     return (
+                         TerminalReason.RECOVERY_BUDGET_EXHAUSTED,
+                         post_failure,
+@@ -1193,6 +1269,7 @@
+             executed_recovery_actions: list[ConcreteAction] = []
+             recovery_post = post_failure
+             recovery_terminal_signal: OpaqueTerminalSignal | None = None
++            recovery_loop_detected = False
+             for recovery_action in plan.actions:
+                 action_pre = self.observation_builder.pre_action(
+                     task, recovery_post, causal_history=tuple(causal_history)
+@@ -1262,6 +1339,8 @@
+                         recovery=True,
+                     )
+                     contracts.observations.append(recovery_post)
++                    if self.hybrid_continuation:
++                        recovery_loop_detected = self.loop_guard.record(recovery_post, recovery_action)
+                     self._log_observation(
+                         "post_recovery_observation",
+                         recovery_post,
+@@ -1307,7 +1386,7 @@
+                         contracts=contracts,
+                     )
+                     raise
+-                if recovery_terminal_signal.terminate:
++                if recovery_terminal_signal.terminate or recovery_loop_detected:
+                     # The whole plan is fixed before its first browser request;
+                     # the opaque stop bit may terminate execution but cannot
+                     # alter recovery selection or already-bound parameters.
+@@ -1336,6 +1415,10 @@
+                     self.recovery_controller.incident_attempts(incident_id)
+                     >= self.protocol.budgets.max_recovery_attempts_per_incident
+                 ):
++                    if self.hybrid_continuation:
++                        if recovery_loop_detected:
++                            return TerminalReason.LOOP, recovery_post, None
++                        return self._hybrid_exhausted(incident_id, recovery_post)
+                     return (
+                         TerminalReason.RECOVERY_BUDGET_EXHAUSTED,
+                         recovery_post,
+@@ -1343,6 +1426,8 @@
+                     )
+                 failed_action = plan.actions[-1] if plan.actions else failed_action
+                 post_failure = recovery_post
++                if recovery_loop_detected:
++                    return TerminalReason.LOOP, recovery_post, None
+                 continue
+ 
+             try:
+@@ -1370,7 +1455,7 @@
+                     matched_seed=model_seed,
+                     stage=RuntimeStage.RECOVERY_ASSESSMENT,
+                     decision_index=decision_index,
+-                    incident_index=counters.failure_incidents,
++                    incident_index=int(incident_id.rsplit(":", 1)[1]),
+                     attempt_index=attempt_index,
+                 )
+                 recovery_assessment = self.executor.run_blocking(
+@@ -1409,7 +1494,7 @@
+             # and concrete actions are fixed/executed.  Each action receipt was
+             # already written immediately after its causal observation.
+             step_progress = False
+-            if self.observable_progress_continuation:
++            if self.observable_progress_continuation or self.hybrid_continuation:
+                 from web_agent.runtime.observable_progress import observable_step_effect, register_novel_effect
+                 effect = register_novel_effect(observable_step_effect(
+                     executed_recovery_actions[-1],
+@@ -1420,7 +1505,7 @@
+                 self._log('recoveries', 'observable_step_progress', {
+                     **effect, 'attempt_id': plan.attempt_id,
+                     'learned_assessment_id': recovery_assessment.assessment_id,
+-                    'continuation_allowed': step_progress and not (
++                    'continuation_allowed': not self.hybrid_continuation and step_progress and not (
+                         recovery_terminal_signal is not None and recovery_terminal_signal.terminate),
+                 })
+             if (
+@@ -1432,16 +1517,35 @@
+                     recovery_post,
+                     recovery_terminal_signal,
+                 )
++            if recovery_loop_detected:
++                return TerminalReason.LOOP, recovery_post, None
++            if self.hybrid_continuation:
++                learned_resolved = recovery_assessment.predicted_failure_resolved
++                learned_progress = recovery_assessment.predicted_progress
++                self._log('recoveries', 'hybrid_continuation', {
++                    'incident_id': incident_id, 'observation_id': recovery_post.observation_id,
++                    'attempt_id': plan.attempt_id, 'assessment_id': recovery_assessment.assessment_id,
++                    'incident_status': 'predicted_resolved' if learned_resolved else 'unresolved',
++                    'reason': 'learned_resolution' if learned_resolved else (
++                        'learned_progress' if learned_progress else 'negative_learned_assessment'),
++                    'next': 'normal' if learned_resolved or learned_progress else 'check_retry_budget',
++                    'incident_attempts': self.recovery_controller.incident_attempts(incident_id),
++                    'episode_attempts': self.recovery_controller.episode_attempts,
++                })
++                if learned_resolved:
++                    self._hybrid_incidents = {k:v for k,v in self._hybrid_incidents.items() if v != incident_id}
+             if (
+                 recovery_assessment.predicted_failure_resolved
+                 or recovery_assessment.predicted_progress
+-                or step_progress
++                or (step_progress and not self.hybrid_continuation)
+             ):
+                 return TerminalReason.CLOSED, recovery_post, None
+             if (
+                 self.recovery_controller.incident_attempts(incident_id)
+                 >= self.protocol.budgets.max_recovery_attempts_per_incident
+             ):
++                if self.hybrid_continuation:
++                    return self._hybrid_exhausted(incident_id, recovery_post)
+                 return (
+                     TerminalReason.RECOVERY_BUDGET_EXHAUSTED,
+                     recovery_post,

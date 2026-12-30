@@ -1,0 +1,39 @@
+{
+  "schema": "table2.hybrid-development-readiness.v1",
+  "profile": "miniwob-hybrid-dev-v1",
+  "created_utc": "2026-09-13T05:00:38.927172+00:00",
+  "task_6_complete": true,
+  "episodes_completed": 24,
+  "execution_evidence_audit": "PASS",
+  "source_and_assets_verified": true,
+  "final_evaluation_ready": false,
+  "pre_memory_generation_context_isolation": "FAIL",
+  "live_recovery_path_verified": false,
+  "model_chosen_typing_executed": false,
+  "multi_step_continuation_exercised": false,
+  "memory_queries": 0,
+  "memory_exposures": 0,
+  "causal_memory_effect_evaluable": false,
+  "blockers": [
+    {
+      "stage": "pre_memory_generation_context_isolation",
+      "evidence": "pre-memory-context-differences.json",
+      "finding": "H2/H3 system-specific IDs and whole-decision hashes containing latency enter model-visible context before retrieval. Substantive predictions and screenshots match.",
+      "causal_effect_on_completion": "NOT_SEPARATELY_TESTED"
+    },
+    {
+      "stage": "live_recovery_continuation_memory_coverage",
+      "finding": "556/562 requests rejected; six executed CLICK actions all terminal. No live recovery attempt, assessment, continuation or memory query."
+    }
+  ],
+  "completion_counts": {
+    "H0": 1,
+    "H1": 1,
+    "H2": 1,
+    "H3": 0
+  },
+  "preserved_original_audit_sha256": "07f452b9ca7ebc9f44f4c41bf0052bbf407bd57d4bb1de49d233c31e26b7ff48",
+  "plan_sha256": "007eaa91fbbd43605f745af536ad7189dbe3d32ac369cadade174c08a51277bb",
+  "requires_positive_effect_for_readiness": false,
+  "next_action": "Correct model-visible provenance isolation in a new version, test semantic prompt parity, and assess schema failures using preserved development evidence. Do not overwrite or rerun this completed profile."
+}

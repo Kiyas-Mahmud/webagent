@@ -1,0 +1,76 @@
+{
+  "case": "NAVIGATE",
+  "origin": "SAVED_ENGINEERING_STATE_WITH_NEW_DIAGNOSTIC_GOAL",
+  "variant": "controls",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o4:c2\",\n  \"bbox\": [0.343613, 0.0275, 0.01625, 0.0325],\n  \"value\": null\n}",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 66,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "proposal": {
+    "target": "o4:c2",
+    "bbox": [
+      0.343613,
+      0.0275,
+      0.01625,
+      0.0325
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "diagnostic-7add447c7f105dd4fe01482c",
+    "observation_id": "fixture:obs:4",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.343613,
+      0.0275,
+      0.01625,
+      0.0325
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "fixture:obs:4"
+    ],
+    "policy_id": "diagnostic",
+    "policy_version": "hybrid-normal-action-v3",
+    "parameter_hints": {
+      "target": "o4:c2",
+      "resolved_control_id": "o4:c2"
+    },
+    "latency_ms": 0.2091209971695207
+  },
+  "status": "PARAMETERS_VALID",
+  "parameters": {
+    "target_x": 0.351738,
+    "target_y": 0.04375,
+    "target_bbox": [
+      0.343613,
+      0.0275,
+      0.01625,
+      0.0325
+    ],
+    "target_control_id": "o4:c2",
+    "button": "left",
+    "click_count": 1
+  }
+}

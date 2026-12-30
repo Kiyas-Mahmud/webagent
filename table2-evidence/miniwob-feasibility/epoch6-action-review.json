@@ -1,0 +1,38 @@
+{
+  "source_report": "/home/aiub/kiyas/webagent_comparison/outputs/model_comparison/qwen2vl_2b_gold_v2_8_dgx/seed_42/full/report.json",
+  "report_sha256": "4d8990ecf4ed642a17c5be54af3a897a7785e76458343170d4edc098fbdcdcc8",
+  "matches_v3_export": true,
+  "selected_epoch": 6,
+  "validation_rows": 7861,
+  "metrics": {
+    "action_acc": 0.421702073527541,
+    "action_macro_f1": 0.32668455298134735,
+    "action_bal_acc": 0.40935021077434214,
+    "action_mcc": 0.3412419534674259,
+    "action_majority_acc": 0.19068820760717467,
+    "bbox_mean_iou": 0.10095002170283944,
+    "bbox_median_iou": 0.0,
+    "bbox_recall_iou50": 0.08088548318433376,
+    "bbox_rows": 2349
+  },
+  "history_matches_selected_metrics": true,
+  "training_action_counts": {
+    "CLICK": 3851,
+    "NAVIGATE": 4770,
+    "PRESS_KEY": 3677,
+    "SCROLL": 4023,
+    "SELECT": 3906,
+    "TYPE": 3880
+  },
+  "validation_action_counts": {
+    "CLICK": 1287,
+    "NAVIGATE": 1499,
+    "PRESS_KEY": 1194,
+    "SCROLL": 1293,
+    "SELECT": 1292,
+    "TYPE": 1296
+  },
+  "selection_reason": "highest outcome_mcc among all-gate-eligible epochs",
+  "new_dataset_rows_read": 0,
+  "paper_table_status": "N/R"
+}

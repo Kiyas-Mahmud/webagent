@@ -1,0 +1,267 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-tab-2",
+  "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:obs:5",
+  "screenshot_sha256": "4195b71b83029952eeabb63327a8b9bd07e290f740eca9e775d201cf1380e437",
+  "prompt_sha256": "354f8141c34285e131b89ec9338b538de94997193d331770f4815f6dfbd883bf",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"CLICK\", \"bbox\": [0.021084, 0.271028, 0.120576, 0.107477], \"environment_error\": false, \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.021084, 0.271028, 0.120576, 0.107477], \"target_control_id\": \"o1:c0\", \"target_x\": 0.081372, \"target_y\": 0.324766}, \"state_changed\": false}, {\"action_type\": \"CLICK\", \"bbox\": [0.286145, 0.271028, 0.120576, 0.107477], \"environment_error\": false, \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.286145, 0.271028, 0.120576, 0.107477], \"target_control_id\": \"o3:c2\", \"target_x\": 0.346433, \"target_y\": 0.324766}, \"state_changed\": true}], \"current_visible_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"presentation\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"a\", \"target_bbox\": [0.021084, 0.271028, 0.120576, 0.107477], \"text\": \"Tab #1\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"presentation\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"a\", \"target_bbox\": [0.153614, 0.271028, 0.120576, 0.107477], \"text\": \"Tab #2\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": true, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"presentation\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"a\", \"target_bbox\": [0.286145, 0.271028, 0.120576, 0.107477], \"text\": \"Tab #3\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c3\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.204584, 0.537383, 0.056947, 0.051402], \"text\": \"sed.\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o5:c4\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.300028, 0.588785, 0.092103, 0.051402], \"text\": \"magna\", \"value\": null, \"value_present\": false}], \"last_action\": {\"action_type\": \"CLICK\", \"bbox\": [0.286145, 0.271028, 0.120576, 0.107477], \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.286145, 0.271028, 0.120576, 0.107477], \"target_control_id\": \"o3:c2\", \"target_x\": 0.346433, \"target_y\": 0.324766}}, \"observed_failure_diagnosis\": \"PERCEPTION_ERROR\", \"previous_attempt\": {\"code\": \"PREDICTED_RECOVERY_NOT_RESOLVED\", \"detail\": \"The browser action executed; the learned assessment did not predict recovery or progress.\", \"stage\": \"recovery_assessment\"}, \"schema\": \"hybrid-semantic-recovery-v2\", \"selected_recovery_strategy\": \"REPLAN\"}\nnext_action_request: {\"current_goal\": \"Switch between the tabs to find and click on the link \\\"nibh\\\".\", \"instruction\": \"Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Choose among CLICK, TYPE, SELECT, SCROLL, NAVIGATE and PRESS_KEY according to the current control capabilities and goal. Preserve exact supplied values. Do not repeat an action already completed unless the observed state requires it.\", \"previous_generation_rejection\": {\"code\": \"PREDICTED_RECOVERY_NOT_RESOLVED\", \"detail\": \"The browser action executed; the learned assessment did not predict recovery or progress.\", \"stage\": \"recovery_assessment\"}, \"schema\": \"causal-next-action-feedback-v2\"}",
+  "input_suffix_sha256": "26ef7051a9ec58b51d11412d71662cde32a4ec926056721e777730b40ed5002f",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o3:c2\",\n  \"bbox\": [0.286145, 0.271028, 0.120576, 0.107477],\n  \"value\": null\n}",
+  "hybrid_interface_version": 2,
+  "audit_context": {
+    "context": {
+      "schema": "causal-recovery-input-v2",
+      "selected_recovery_strategy": "REPLAN",
+      "observed_failure_diagnosis": "PERCEPTION_ERROR",
+      "completed_actions": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:normal-action:1",
+          "action_type": "CLICK",
+          "bbox": [
+            0.021084,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "parameters": {
+            "target_x": 0.081372,
+            "target_y": 0.324766,
+            "target_bbox": [
+              0.021084,
+              0.271028,
+              0.120576,
+              0.107477
+            ],
+            "target_control_id": "o1:c0",
+            "button": "left",
+            "click_count": 1
+          },
+          "execution_status": "executed",
+          "state_changed": false,
+          "environment_error": false
+        },
+        {
+          "action_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:1:attempt:1:action:1",
+          "action_type": "CLICK",
+          "bbox": [
+            0.286145,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "parameters": {
+            "target_x": 0.346433,
+            "target_y": 0.324766,
+            "target_bbox": [
+              0.286145,
+              0.271028,
+              0.120576,
+              0.107477
+            ],
+            "target_control_id": "o3:c2",
+            "button": "left",
+            "click_count": 1
+          },
+          "execution_status": "executed",
+          "state_changed": true,
+          "environment_error": false
+        }
+      ],
+      "current_visible_controls": [
+        {
+          "tag": "a",
+          "input_type": "",
+          "role": "presentation",
+          "name": "",
+          "text": "Tab #1",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.021084,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c0",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "a",
+          "input_type": "",
+          "role": "presentation",
+          "name": "",
+          "text": "Tab #2",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.153614,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c1",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "a",
+          "input_type": "",
+          "role": "presentation",
+          "name": "",
+          "text": "Tab #3",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.286145,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": true,
+          "control_id": "o5:c2",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "sed.",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.204584,
+            0.537383,
+            0.056947,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "magna",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.300028,
+            0.588785,
+            0.092103,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o5:c4",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "planner_context_sha256": "ca13e3af1b4f0b5fdf0abbda39cd2c9d6e6e696477377c4c2259c84c87cced3c",
+      "previous_attempt": {
+        "attempt_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:1:attempt:1",
+        "stage": "recovery_assessment",
+        "code": "PREDICTED_RECOVERY_NOT_RESOLVED",
+        "detail": "The browser action executed; the learned assessment did not predict recovery or progress."
+      },
+      "last_action": {
+        "action_type": "CLICK",
+        "bbox": [
+          0.286145,
+          0.271028,
+          0.120576,
+          0.107477
+        ],
+        "parameters": {
+          "target_x": 0.346433,
+          "target_y": 0.324766,
+          "target_bbox": [
+            0.286145,
+            0.271028,
+            0.120576,
+            0.107477
+          ],
+          "target_control_id": "o3:c2",
+          "button": "left",
+          "click_count": 1
+        },
+        "execution_status": "executed"
+      }
+    },
+    "request": {
+      "schema": "causal-next-action-feedback-v2",
+      "current_goal": "Switch between the tabs to find and click on the link \"nibh\".",
+      "instruction": "Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Choose among CLICK, TYPE, SELECT, SCROLL, NAVIGATE and PRESS_KEY according to the current control capabilities and goal. Preserve exact supplied values. Do not repeat an action already completed unless the observed state requires it.",
+      "previous_generation_rejection": {
+        "attempt_id": "miniwob-label-memory-development-v5:H3:miniwob.click-tab-2:repeat-0:seed-42:incident:1:attempt:1",
+        "stage": "recovery_assessment",
+        "code": "PREDICTED_RECOVERY_NOT_RESOLVED",
+        "detail": "The browser action executed; the learned assessment did not predict recovery or progress."
+      }
+    }
+  },
+  "status": "REJECTED",
+  "error": "model-named target has 0 exact compatible matches; action=CLICK; target='o3:c2'"
+}

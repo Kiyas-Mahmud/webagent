@@ -1,0 +1,43 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-checkboxes",
+  "observation_id": "miniwob-interface-v2-evaluation:E0:miniwob.click-checkboxes:repeat-4:seed-42:obs:1",
+  "screenshot_sha256": "b9cd41eeee232eddc861c8feda420de300d214f63938375ef8793322ad6a9a3c",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"bY4\"}], \"candidate_options\": [], \"checked\": false, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.257009, 0.060241, 0.060748], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"P7FP4\"}], \"candidate_options\": [], \"checked\": false, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.345794, 0.060241, 0.060748], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"1Rj\"}], \"candidate_options\": [], \"checked\": false, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.434579, 0.060241, 0.060748], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"SP\"}], \"candidate_options\": [], \"checked\": false, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c3\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.523364, 0.060241, 0.060748], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"5S3d\"}], \"candidate_options\": [], \"checked\": false, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c4\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.61215, 0.060241, 0.060748], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"TZr\"}], \"candidate_options\": [], \"checked\": false, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c5\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.700935, 0.060241, 0.060748], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c6\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.006024, 0.827103, 0.287604, 0.14486], \"text\": \"Submit\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "7d6611d91672cb64932e3c2a91bc47f1a3cae9b7adc1a53dfed329ca7243f7bb",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": [0.006024, 0.827103, 0.287604, 0.14486],\n  \"value\": \"Submit\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Submit",
+    "bbox": [
+      0.006024,
+      0.827103,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.006024,
+      0.827103,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.827103,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "all_included_episodes_present": true,
+  "valid_paired_blocks": [
+    [
+      "click-link",
+      0
+    ],
+    [
+      "click-link",
+      1
+    ],
+    [
+      "click-link",
+      2
+    ],
+    [
+      "click-link",
+      3
+    ],
+    [
+      "click-link",
+      4
+    ],
+    [
+      "click-option",
+      0
+    ],
+    [
+      "click-option",
+      1
+    ],
+    [
+      "click-option",
+      2
+    ],
+    [
+      "click-option",
+      3
+    ],
+    [
+      "click-option",
+      4
+    ],
+    [
+      "click-checkboxes",
+      0
+    ],
+    [
+      "click-checkboxes",
+      1
+    ],
+    [
+      "click-checkboxes",
+      2
+    ],
+    [
+      "click-checkboxes",
+      3
+    ],
+    [
+      "click-checkboxes",
+      4
+    ],
+    [
+      "enter-password",
+      0
+    ],
+    [
+      "enter-password",
+      1
+    ],
+    [
+      "enter-password",
+      2
+    ],
+    [
+      "enter-password",
+      3
+    ],
+    [
+      "enter-password",
+      4
+    ],
+    [
+      "login-user",
+      0
+    ],
+    [
+      "login-user",
+      1
+    ],
+    [
+      "login-user",
+      2
+    ],
+    [
+      "login-user",
+      3
+    ],
+    [
+      "login-user",
+      4
+    ],
+    [
+      "focus-text",
+      0
+    ],
+    [
+      "focus-text",
+      1
+    ],
+    [
+      "focus-text",
+      2
+    ],
+    [
+      "focus-text",
+      3
+    ],
+    [
+      "focus-text",
+      4
+    ]
+  ],
+  "excluded_overlap_blocks": [],
+  "excluded_invalid_blocks": [],
+  "runtime_errors": [],
+  "systems": [
+    {
+      "system": "E0",
+      "episodes": 30,
+      "completed": 6,
+      "executor_steps": 30,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 30,
+      "elapsed_seconds": 92.3530736290013,
+      "executed_normal": 23,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "E1",
+      "episodes": 30,
+      "completed": 0,
+      "executor_steps": 90,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 180,
+      "elapsed_seconds": 106.8651043869977,
+      "executed_normal": 0,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "E2",
+      "episodes": 30,
+      "completed": 6,
+      "executor_steps": 56,
+      "recovery_actions": 26,
+      "recovery_attempts": 38,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 150,
+      "elapsed_seconds": 184.68736643800366,
+      "executed_normal": 0,
+      "executed_recovery": 26,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "E3",
+      "episodes": 30,
+      "completed": 6,
+      "executor_steps": 58,
+      "recovery_actions": 28,
+      "recovery_attempts": 46,
+      "memory_queries": 46,
+      "memory_interventions": 46,
+      "model_call_count": 206,
+      "elapsed_seconds": 220.4238965190125,
+      "executed_normal": 0,
+      "executed_recovery": 28,
+      "memory_generation_exposures": 42
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "contrast": "E2 minus E1",
+      "paired_instances": 30,
+      "improved": 6,
+      "worsened": 0,
+      "completion_difference": 0.2,
+      "ci95": [
+        0.16666666666666666,
+        0.26666666666666666
+      ],
+      "exact_two_sided_p": 0.03125,
+      "holm_p": 0.0625,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    },
+    {
+      "contrast": "E3 minus E2",
+      "paired_instances": 30,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    }
+  ],
+  "scope": "Prespecified resets within six previously observed families; seed-42 checkpoint; train-label memory",
+  "interval_note": "Stratified paired bootstrap for the fixed families; small or constant samples can produce degenerate intervals."
+}

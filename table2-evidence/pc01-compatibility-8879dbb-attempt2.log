@@ -1,0 +1,12 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:33<00:33, 33.23s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:36<00:00, 15.54s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:36<00:00, 18.20s/it]
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:28<00:28, 28.97s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:32<00:00, 13.92s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:32<00:00, 16.18s/it]
+Traceback (most recent call last):
+  File "/home/aiub/kiyas/webagent/scripts/run_pc01_checkpoint_compatibility.py", line 60, in <module>
+    main()
+  File "/home/aiub/kiyas/webagent/scripts/run_pc01_checkpoint_compatibility.py", line 34, in main
+    output = run_pc01_checkpoint_compatibility(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiub/kiyas/webagent/src/web_agent/eval/table2/pc01_checkpoint_compatibility.py", line 2261, in run_pc01_checkpoint_compatibility
+    raise PC01CheckpointCompatibilityError(
+web_agent.eval.table2.pc01_checkpoint_compatibility.PC01CheckpointCompatibilityError: selected model state changed during inference-only compatibility checks

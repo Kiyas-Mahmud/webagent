@@ -1,0 +1,61 @@
+{
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "pc01-action-be144f1377c0605862355290",
+    "observation_id": "fixture:obs:4",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.31457775831222534,
+      "TYPE": 0.018094761297106743,
+      "SELECT": 0.017985394224524498,
+      "SCROLL": 0.29878461360931396,
+      "NAVIGATE": 0.33102306723594666,
+      "PRESS_KEY": 0.01953434757888317
+    },
+    "bbox": [
+      0.19044047594070435,
+      0.06740526109933853,
+      0.09514528512954712,
+      0.04382483661174774
+    ],
+    "grounding_confidence": 0.33102306723594666,
+    "confidence_before": 0.18680676817893982,
+    "input_observation_ids": [
+      "fixture:obs:4"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 235.03393600185518
+  },
+  "advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "fixture:obs:4",
+    "input_observation_ids": [
+      "fixture:obs:4"
+    ],
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "source_decision_sha256": "9b2786478c7dbca7efabbe4f9ec4ff0799359813cee58d0d9a53d1d59f3bfc06",
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.31457775831222534,
+      "TYPE": 0.018094761297106743,
+      "SELECT": 0.017985394224524498,
+      "SCROLL": 0.29878461360931396,
+      "NAVIGATE": 0.33102306723594666,
+      "PRESS_KEY": 0.01953434757888317
+    },
+    "argmax": "NAVIGATE",
+    "bbox": [
+      0.19044047594070435,
+      0.06740526109933853,
+      0.09514528512954712,
+      0.04382483661174774
+    ],
+    "grounding_confidence": 0.33102306723594666,
+    "confidence_before": 0.18680676817893982,
+    "advisory_only": true
+  }
+}

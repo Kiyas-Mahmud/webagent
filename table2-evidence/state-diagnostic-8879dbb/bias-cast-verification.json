@@ -1,0 +1,1517 @@
+{
+  "scope": "STATE_MUTATION_DIAGNOSTIC_ONLY",
+  "changed_bias_count": 214,
+  "unchanged_state_entries": 2609,
+  "all_changed_biases_exactly_explained_by_fp32_to_fp16_cast": true,
+  "all_changed_biases_bound_to_pinned_base_snapshot": true,
+  "verified": [
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.0.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.0.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.0.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.0.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.1.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.1.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.1.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.1.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.10.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.10.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.10.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.10.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.11.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.11.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.11.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.11.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.12.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.12.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.12.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.12.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.13.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.13.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.13.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.13.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.14.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.14.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.14.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.14.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.15.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.15.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.15.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.15.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.16.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.16.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.16.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.16.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.17.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.17.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.17.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.17.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.18.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.18.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.18.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.18.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.19.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.19.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.19.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.19.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.2.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.2.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.2.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.2.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.20.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.20.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.20.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.20.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.21.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.21.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.21.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.21.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.22.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.22.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.22.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.22.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.23.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.23.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.23.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.23.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.24.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.24.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.24.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.24.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.25.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.25.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.25.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.25.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.26.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.26.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.26.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.26.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.27.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.27.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.27.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.27.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.3.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.3.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.3.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.3.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.4.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.4.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.4.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.4.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.5.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.5.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.5.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.5.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.6.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.6.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.6.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.6.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.7.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.7.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.7.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.7.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.8.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.8.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.8.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.8.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.k_proj.base_layer.bias",
+      "snapshot_key": "model.layers.9.self_attn.k_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.q_proj.base_layer.bias",
+      "snapshot_key": "model.layers.9.self_attn.q_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.language_model.layers.9.self_attn.v_proj.base_layer.bias",
+      "snapshot_key": "model.layers.9.self_attn.v_proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.0.attn.proj.bias",
+      "snapshot_key": "visual.blocks.0.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.0.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.0.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.0.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.0.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.0.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.0.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.1.attn.proj.bias",
+      "snapshot_key": "visual.blocks.1.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.1.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.1.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.1.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.1.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.1.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.1.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.10.attn.proj.bias",
+      "snapshot_key": "visual.blocks.10.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.10.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.10.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.10.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.10.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.10.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.10.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.11.attn.proj.bias",
+      "snapshot_key": "visual.blocks.11.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.11.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.11.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.11.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.11.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.11.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.11.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.12.attn.proj.bias",
+      "snapshot_key": "visual.blocks.12.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.12.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.12.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.12.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.12.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.12.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.12.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.13.attn.proj.bias",
+      "snapshot_key": "visual.blocks.13.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.13.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.13.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.13.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.13.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.13.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.13.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.14.attn.proj.bias",
+      "snapshot_key": "visual.blocks.14.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.14.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.14.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.14.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.14.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.14.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.14.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.15.attn.proj.bias",
+      "snapshot_key": "visual.blocks.15.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.15.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.15.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.15.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.15.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.15.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.15.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.16.attn.proj.bias",
+      "snapshot_key": "visual.blocks.16.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.16.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.16.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.16.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.16.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.16.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.16.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.17.attn.proj.bias",
+      "snapshot_key": "visual.blocks.17.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.17.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.17.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.17.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.17.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.17.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.17.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.18.attn.proj.bias",
+      "snapshot_key": "visual.blocks.18.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.18.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.18.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.18.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.18.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.18.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.18.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.19.attn.proj.bias",
+      "snapshot_key": "visual.blocks.19.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.19.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.19.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.19.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.19.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.19.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.19.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.2.attn.proj.bias",
+      "snapshot_key": "visual.blocks.2.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.2.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.2.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.2.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.2.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.2.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.2.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.20.attn.proj.bias",
+      "snapshot_key": "visual.blocks.20.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.20.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.20.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.20.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.20.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.20.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.20.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.21.attn.proj.bias",
+      "snapshot_key": "visual.blocks.21.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.21.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.21.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.21.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.21.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.21.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.21.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.22.attn.proj.bias",
+      "snapshot_key": "visual.blocks.22.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.22.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.22.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.22.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.22.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.22.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.22.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.23.attn.proj.bias",
+      "snapshot_key": "visual.blocks.23.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.23.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.23.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.23.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.23.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.23.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.23.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.24.attn.proj.bias",
+      "snapshot_key": "visual.blocks.24.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.24.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.24.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.24.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.24.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.24.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.24.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.25.attn.proj.bias",
+      "snapshot_key": "visual.blocks.25.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.25.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.25.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.25.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.25.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.25.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.25.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.26.attn.proj.bias",
+      "snapshot_key": "visual.blocks.26.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.26.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.26.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.26.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.26.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.26.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.26.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.27.attn.proj.bias",
+      "snapshot_key": "visual.blocks.27.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.27.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.27.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.27.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.27.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.27.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.27.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.28.attn.proj.bias",
+      "snapshot_key": "visual.blocks.28.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.28.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.28.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.28.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.28.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.28.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.28.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.29.attn.proj.bias",
+      "snapshot_key": "visual.blocks.29.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.29.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.29.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.29.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.29.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.29.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.29.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.3.attn.proj.bias",
+      "snapshot_key": "visual.blocks.3.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.3.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.3.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.3.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.3.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.3.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.3.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.30.attn.proj.bias",
+      "snapshot_key": "visual.blocks.30.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.30.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.30.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.30.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.30.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.30.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.30.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.31.attn.proj.bias",
+      "snapshot_key": "visual.blocks.31.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.31.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.31.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.31.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.31.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.31.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.31.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.4.attn.proj.bias",
+      "snapshot_key": "visual.blocks.4.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.4.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.4.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.4.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.4.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.4.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.4.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.5.attn.proj.bias",
+      "snapshot_key": "visual.blocks.5.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.5.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.5.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.5.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.5.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.5.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.5.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.6.attn.proj.bias",
+      "snapshot_key": "visual.blocks.6.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.6.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.6.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.6.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.6.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.6.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.6.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.7.attn.proj.bias",
+      "snapshot_key": "visual.blocks.7.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.7.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.7.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.7.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.7.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.7.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.7.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.8.attn.proj.bias",
+      "snapshot_key": "visual.blocks.8.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.8.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.8.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.8.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.8.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.8.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.8.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.9.attn.proj.bias",
+      "snapshot_key": "visual.blocks.9.attn.proj.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.9.attn.qkv.bias",
+      "snapshot_key": "visual.blocks.9.attn.qkv.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.9.mlp.fc1.bias",
+      "snapshot_key": "visual.blocks.9.mlp.fc1.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.blocks.9.mlp.fc2.bias",
+      "snapshot_key": "visual.blocks.9.mlp.fc2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.merger.mlp.0.bias",
+      "snapshot_key": "visual.merger.mlp.0.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    },
+    {
+      "runtime_key": "encoder.model.base_model.model.model.visual.merger.mlp.2.bias",
+      "snapshot_key": "visual.merger.mlp.2.bias",
+      "snapshot_dtype": "torch.bfloat16",
+      "before_matches_loaded_fp16_promoted_to_fp32": true,
+      "after_matches_loaded_fp16": true
+    }
+  ],
+  "library_sources": [
+    {
+      "path": "/home/aiub/kiyas/webagent/.venv/lib/python3.12/site-packages/peft/utils/other.py",
+      "sha256": "8126f77af650715be3e7eaa8d0acfc66008d22fd803c1932f7c317983d91019b"
+    },
+    {
+      "path": "/home/aiub/kiyas/webagent/.venv/lib/python3.12/site-packages/bitsandbytes/nn/modules.py",
+      "sha256": "f7ab2160681e2f089caae80d6fd283ac6a9b9f1b82269e6f395c3b046faf606e"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "task": "click-checkboxes",
+  "repeat_id": 1,
+  "stage_reset_seed": 6390542573555284319,
+  "browser_reset_seed": 2999318879,
+  "task_html_path": "/home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-checkboxes.html",
+  "task_html_sha256": "b799bd1749dd603029e7479c56efceb38a425af47c04267fe46f6d7a64ac1895",
+  "task_specification": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "TaskSpecification",
+    "task_id": "miniwob.click-checkboxes",
+    "goal": "Select nothing and click Submit.",
+    "benchmark_id": "miniwob",
+    "benchmark_version": "0.14.3",
+    "start_state_id": "seeded-reset",
+    "site": "",
+    "start_url": null,
+    "development_partition": false,
+    "destructive_actions_allowed": false,
+    "metadata": {},
+    "runtime_start_state": null
+  },
+  "overlap_audit": {
+    "schema_version": "miniwob.train-overlap.v1",
+    "task_id": "miniwob.click-checkboxes",
+    "goal_sha256": "ad7b227ed9d0040c9458cd1161a6c4732e8488c99cffb43f4f1084922b61efbb",
+    "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+    "training_item_count": 1974,
+    "matching_source_tasks": []
+  },
+  "eligibility": "ELIGIBLE"
+}

@@ -1,0 +1,43 @@
+{
+  "interface": "visible-description-action-interface-v4",
+  "task_id": "miniwob.click-checkboxes",
+  "observation_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.click-checkboxes:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "35070962ee0de39adfd3ea450a9687b37f669b43a5291ce351e5e752ef6bdb54",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"checkbox\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.018072, 0.257009, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"checkbox\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.018072, 0.345794, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"checkbox\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.018072, 0.434579, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"checkbox\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.018072, 0.523364, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"checkbox\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.018072, 0.61215, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"checkbox\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.018072, 0.700935, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.006024, 0.827103, 0.287604, 0.14486], \"text\": \"Submit\"}], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.1813078671693802, 0.21567443013191223, 0.07121269404888153, 0.043815821409225464], \"parameters\": {}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "1f4eba2749a383030a28269a43e419f0ce9f8570c2db791bd8783a083989c489",
+  "raw_response": "{\"action_type\": \"CLICK\", \"target\": \"Submit\", \"bbox\": [0.006024, 0.827103, 0.287604, 0.14486], \"value\": null}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Submit",
+    "bbox": [
+      0.006024,
+      0.827103,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-description-action-interface-v4",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.006024,
+      0.827103,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.827103,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "task": "login-user",
+  "repeat_id": 3,
+  "system": "E3",
+  "summary": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "EpisodeSummary",
+    "episode_id": "miniwob-interface-v2-evaluation:E3:miniwob.login-user:repeat-3:seed-42",
+    "protocol_id": "table2-miniwob-label-memory-v2",
+    "system_id": "E3",
+    "task_id": "miniwob.login-user",
+    "repeat_id": 3,
+    "model_seed": 42,
+    "valid_for_primary": true,
+    "terminal_reason": "opaque_verifier_terminal",
+    "executor_steps": 2,
+    "normal_actions": 1,
+    "recovery_actions": 1,
+    "recovery_attempts": 1,
+    "failure_incidents": 1,
+    "memory_queries": 1,
+    "memory_interventions": 1,
+    "elapsed_seconds": 6.891613664000033,
+    "model_call_count": 6,
+    "reset_already_success": false,
+    "environment_failure": false,
+    "verifier_event_id": "miniwob-interface-v2-evaluation:E3:miniwob.login-user:repeat-3:seed-42:terminal:4",
+    "verifier_token_sha256": "d27a961e39cc42d53031678f1693ea18d370742b0aabcc40e059756738564c95",
+    "event_log_sha256": "8bd653e0904aee6d5140f8fa3c8ea855baaeea13239672dc0e61ac192d0c5929"
+  },
+  "environment_outcomes": [
+    {
+      "reward": 0.0,
+      "raw_reward": -1.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ],
+  "success": false
+}

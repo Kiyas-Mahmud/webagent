@@ -1,0 +1,106 @@
+"""Explicit visible-name action serialization, separate from the frozen parser.
+
+Preserves action type and resolves only a model-supplied name. It never derives
+an action/target from the task goal, outcome, or memory. Named targets take
+precedence over approximate generated boxes under this versioned interface.
+"""
+from __future__ import annotations
+import hashlib
+import json
+import re
+from pathlib import Path
+from collections.abc import Mapping
+from web_agent.runtime.policy import ActionParseError
+from web_agent.runtime.qwen2vl_pc01 import _UnadaptedBaseRuntime, _strict_json_object, parse_e0_action_output
+
+INTERFACE_ID = 'visible-name-action-interface-v2'
+FENCED_INTERFACE_ID = 'visible-name-action-interface-v3'
+
+
+def _name(value):
+    return ' '.join(value.casefold().split()) if isinstance(value, str) else ''
+
+
+def _compatible(control, action):
+    tag = control.get('tag')
+    if action == 'CLICK':
+        return tag in {'a', 'button', 'input', 'textarea', 'select'} or control.get('role') == 'button'
+    if action == 'TYPE':
+        return tag == 'textarea' or (tag == 'input' and control.get('input_type') not in {'button', 'checkbox', 'radio', 'submit', 'reset', 'file', 'image', 'hidden'})
+    return action == 'SELECT' and tag == 'select'
+
+
+def resolve_named_target(raw, observation, *, allow_json_fence=False):
+    interface = FENCED_INTERFACE_ID if allow_json_fence else INTERFACE_ID
+    envelope = 'bare_json'
+    if allow_json_fence:
+        match = re.fullmatch(r'```(?:json)?[ \t]*\r?\n(.*?)\r?\n```', raw.strip(), re.DOTALL)
+        if match:
+            raw = match.group(1)
+            envelope = 'single_json_fence'
+    value = _strict_json_object(raw, context=interface)
+    expected = {'action_type', 'target', 'bbox', 'value'}
+    if 'action_type' not in value or set(value) - expected:
+        raise ActionParseError('named-target output has unexpected fields')
+    defaulted = sorted(expected - set(value))
+    value = {'target': None, 'bbox': None, 'value': None, **value}
+    for field in ('target', 'value'):
+        if value[field] is not None and not isinstance(value[field], str):
+            raise ActionParseError(f'named-target {field} must be text or null')
+    action = value.get('action_type')
+    name = _name(value.get('target'))
+    source = 'target'
+    # CLICK has no text payload: explicitly support its emitted visible label.
+    if not name and action == 'CLICK' and value.get('target') is None:
+        name = _name(value.get('value'));source = 'click_value'
+    if action not in {'CLICK', 'TYPE', 'SELECT'} or not name:
+        return parse_e0_action_output(json.dumps(value)), {'interface': interface, 'output_envelope': envelope, 'resolution': 'original_box', 'defaulted_nullable_fields': defaulted}
+    controls = observation.current_page_state.get('visible_controls', ())
+    if not isinstance(controls, (list, tuple)):
+        raise ActionParseError('visible controls are unavailable')
+    matches = [c for c in controls if isinstance(c, Mapping) and _compatible(c, action)
+               and name in {_name(c.get('name')), _name(c.get('text'))}]
+    if len(matches) != 1:
+        raise ActionParseError(f'model-named target has {len(matches)} exact compatible matches')
+    control = matches[0]
+    resolved = {**value, 'target': value['target'] if isinstance(value.get('target'), str) else value['value'],
+                'bbox': list(control['target_bbox'])}
+    if action == 'CLICK':resolved['value'] = None
+    parsed = parse_e0_action_output(json.dumps(resolved))
+    return parsed, {'interface': interface, 'output_envelope': envelope, 'resolution': 'unique_visible_name',
+                    'name_source': source, 'normalized_name': name, 'defaulted_nullable_fields': defaulted,
+                    'original_bbox': value.get('bbox'), 'resolved_bbox': parsed['bbox'],
+                    'action_type_preserved': parsed['action_type'] == action}
+
+
+class NamedTargetRuntime(_UnadaptedBaseRuntime):
+    def __init__(self, *, base, evidence_dir, action_prompt=None, allow_json_fence=False):
+        super().__init__(model=base.model, processor=base.processor, torch=base.torch)
+        self.lock = base.lock
+        self.evidence_dir = Path(evidence_dir)
+        self.evidence_dir.mkdir(parents=True, exist_ok=True)
+        self.action_prompt = action_prompt
+        self.allow_json_fence = allow_json_fence
+        self.interface_id = FENCED_INTERFACE_ID if allow_json_fence else INTERFACE_ID
+        self.calls = 0
+
+    def _generate(self, *, prompt, task, observation, suffix):
+        prompt = self.action_prompt or prompt
+        raw = super()._generate(prompt=prompt, task=task, observation=observation, suffix=suffix)
+        self.calls += 1
+        receipt = {'interface': self.interface_id, 'task_id': task.task_id,
+                   'observation_id': observation.observation_id,
+                   'screenshot_sha256': observation.screenshot_sha256,
+                   'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest(),
+                   'input_suffix': suffix,
+                   'input_suffix_sha256': hashlib.sha256(suffix.encode()).hexdigest(),
+                   'raw_response': raw}
+        try:
+            parsed, resolution = resolve_named_target(raw, observation, allow_json_fence=self.allow_json_fence)
+            receipt.update(status='RESOLVED', resolved=parsed, resolution=resolution)
+            return json.dumps(parsed)
+        except ActionParseError as exc:
+            receipt.update(status='REJECTED', error=str(exc))
+            raise
+        finally:
+            (self.evidence_dir / f'output-{self.calls:04d}.json').write_text(json.dumps(receipt, indent=2)+'\n')

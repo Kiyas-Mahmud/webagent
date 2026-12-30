@@ -1,0 +1,17 @@
+{
+  "scope": "RECOVERY_CALLBACK_WIRING_AUDIT",
+  "previous_runner_sha256": "c9ca4320dd70555600492359fe3fb196840a562567f586a47539d4fe1b920cdc",
+  "previous_callback": " def propose(task,observation,recovery_decision,failed_action,rng):\n  decision=runtime.predict_action(task,observation,rng)\n  parameters=provider.resolve(task,observation,decision,rng=rng)\n  return concretize(action_id=recovery_decision.decision_id+':proposal',decision=decision,parameters=parameters)",
+  "omitted_inputs": [
+    "recovery_decision.strategy",
+    "recovery_decision.diagnosis",
+    "failed_action",
+    "observation.causal_history",
+    "observation.current_page_state.visible_controls"
+  ],
+  "new_interface": "causal-recovery-input-v1",
+  "input_change_disclosed": true,
+  "weights_changed": false,
+  "decoding_changed": false,
+  "model_output_repair": false
+}

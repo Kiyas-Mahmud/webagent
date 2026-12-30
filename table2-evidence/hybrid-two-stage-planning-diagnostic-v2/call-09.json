@@ -1,0 +1,52 @@
+{
+  "task": "click-button-sequence",
+  "stage": "action_with_plan",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c0\",\n  \"bbox\": [0.271084, 0.327103, 0.120482, 0.186916],\n  \"value\": null\n}\n```",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 75,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "status": "RESOLVED",
+  "proposal": {
+    "target": "o1:c0",
+    "bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_current_control_id",
+    "name_source": "target",
+    "normalized_name": "o1:c0",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c0",
+    "original_bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "resolved_bbox": [
+      0.271084,
+      0.327103,
+      0.120482,
+      0.186916
+    ],
+    "action_type_preserved": true,
+    "hybrid_interface_version": 3
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "task": 2,
+  "next_task": 3,
+  "focused_tests_passed": 152,
+  "actual_model_inferences": 0,
+  "scripted_browser_model_dispatches": 12,
+  "scripted_browser_actions": 6,
+  "live_evaluation_episodes": 0,
+  "memory_writes": 0,
+  "final_evaluation_ready": false,
+  "development_scope": "/home/aiub/kiyas/table2-evidence/hybrid-dev-v1-preflight/development-scope.json",
+  "development_scope_sha256": "5d244983a522d0d9013c08bf48f20c52faf6dae3b0d932a5c5de14a34e9449b3",
+  "pytest_command": ".venv/bin/python -m pytest -q tests/table2/test_hybrid_agent.py tests/table2/test_development_v4.py tests/table2/test_named_target_policy.py tests/table2/test_action_parameters.py tests/table2/test_model_calls.py tests/table2/test_pc01_processor_parity.py tests/table2/test_pc01_qwen_runtime.py",
+  "browser_command": "PLAYWRIGHT_BROWSERS_PATH=/home/aiub/kiyas/table2-inputs/miniwob-browsers PYTHONPATH=src .venv/bin/python scripts/check_hybrid_action_adapter.py /home/aiub/kiyas/table2-evidence/hybrid-dev-v1-task2-engineering/browser-fixture",
+  "source_files_saved": 356,
+  "runner_integration_pending": true
+}

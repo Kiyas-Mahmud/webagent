@@ -1,0 +1,33 @@
+{
+  "stage": "full",
+  "model_id": "qwen2vl_2b_gold_v2_8",
+  "config": "configs/backbones/qwen2vl_2b_gold_v2_8.yaml",
+  "git_commit": "ef002d9ed3c80214ee0a7367aa627f7d05408d4f",
+  "seed": 42,
+  "max_epochs": 15,
+  "checkpoint_every_steps": 250,
+  "dataset_source": {
+    "type": "local_kaggle_download",
+    "original_search_root": "/home/aiub/kiyas/webagent_full/data/original",
+    "supplement_search_root": "/home/aiub/kiyas/webagent_full/data/supplement"
+  },
+  "resolved_original_root": "/home/aiub/kiyas/webagent_full/data/original/final_data_set_40k",
+  "resolved_supplement_root": "/home/aiub/kiyas/webagent_full/data/supplement/web_gold_40k_retry_abort_supplement_v2_kaggle",
+  "train_rows": 24107,
+  "original_validation_rows": 7861,
+  "supplement_validation_rows": 194,
+  "checkpoint_selection_source": "original_gold_validation_only",
+  "mini_epoch3_quality_checks": {
+    "outcome_mcc_within_0_03_of_v14": true,
+    "action_accuracy_not_down_more_than_0_03": true,
+    "needs_recovery_macro_f1_beats_majority_by_0_03": true,
+    "attempted_strategy_macro_f1_beats_majority_by_0_03": true,
+    "transition_recovery_outcome_mcc_improves_v14_by_0_01": true,
+    "bbox_mean_iou_at_least_0_05": true,
+    "bbox_recall_iou50_at_least_0_01": true,
+    "outcome_ece_not_up_more_than_0_03": true
+  },
+  "mini_protocol_deviation": "Epochs 0-3 completed and epoch 3 passed every registered gate; epoch 4 was interrupted by the Kaggle T4 quota.",
+  "review_mode": "two_person_manual_no_change_attestation",
+  "test_rows_read": 0
+}

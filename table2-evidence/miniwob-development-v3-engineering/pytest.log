@@ -1,0 +1,12 @@
+....F............................................                        [100%]
+=================================== FAILURES ===================================
+_ test_selective_adapter_preserves_top_three_and_abstains_without_replacement __
+
+    def test_selective_adapter_preserves_top_three_and_abstains_without_replacement():
+>       from test_label_memory_runtime import setup_adapter,request
+E       ModuleNotFoundError: No module named 'test_label_memory_runtime'
+
+tests/table2/test_development_v3.py:78: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/table2/test_development_v3.py::test_selective_adapter_preserves_top_three_and_abstains_without_replacement
+1 failed, 48 passed in 3.96s

@@ -1,0 +1,12 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.focus-text",
+  "observation_id": "miniwob-interface-v2-evaluation:E0:miniwob.focus-text:repeat-0:seed-42:obs:1",
+  "screenshot_sha256": "423aeb0c09d27bd660fa491455331dfa66c535d68c6131f9cb7abec87162875f",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.018072, 0.369159, 0.385542, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "e38acd2d829d5a0539f9c65f5bd200b2f186db36c9380e16611d9bbecf612c60",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": null,\n  \"value\": null\n}\n```",
+  "status": "REJECTED",
+  "error": "E0 grounded action bbox must be a four-value JSON list"
+}

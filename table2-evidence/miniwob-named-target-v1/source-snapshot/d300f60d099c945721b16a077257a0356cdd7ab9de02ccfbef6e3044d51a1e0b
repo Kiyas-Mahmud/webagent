@@ -1,0 +1,87 @@
+"""Explicit visible-name action serialization, separate from the frozen parser.
+
+Preserves action type and resolves only a model-supplied name. It never derives
+an action/target from the task goal, outcome, or memory. Named targets take
+precedence over approximate generated boxes under this versioned interface.
+"""
+from __future__ import annotations
+import hashlib
+import json
+from pathlib import Path
+from collections.abc import Mapping
+from web_agent.runtime.policy import ActionParseError
+from web_agent.runtime.qwen2vl_pc01 import _UnadaptedBaseRuntime, _strict_json_object, parse_e0_action_output
+
+INTERFACE_ID = 'visible-name-action-interface-v1'
+
+
+def _name(value):
+    return ' '.join(value.casefold().split()) if isinstance(value, str) else ''
+
+
+def _compatible(control, action):
+    tag = control.get('tag')
+    if action == 'CLICK':
+        return tag in {'a', 'button', 'input', 'textarea', 'select'} or control.get('role') == 'button'
+    if action == 'TYPE':
+        return tag == 'textarea' or (tag == 'input' and control.get('input_type') not in {'button', 'checkbox', 'radio', 'submit', 'reset', 'file', 'image', 'hidden'})
+    return action == 'SELECT' and tag == 'select'
+
+
+def resolve_named_target(raw, observation):
+    value = _strict_json_object(raw, context=INTERFACE_ID)
+    expected = {'action_type', 'target', 'bbox', 'value'}
+    if set(value) not in (expected, expected - {'bbox'}):
+        raise ActionParseError('named-target output has unexpected fields')
+    action = value.get('action_type')
+    name = _name(value.get('target'))
+    source = 'target'
+    # CLICK has no text payload: explicitly support its emitted visible label.
+    if not name and action == 'CLICK' and value.get('target') is None:
+        name = _name(value.get('value'));source = 'click_value'
+    if action not in {'CLICK', 'TYPE', 'SELECT'} or not name:
+        return parse_e0_action_output(raw), {'interface': INTERFACE_ID, 'resolution': 'original_box'}
+    controls = observation.current_page_state.get('visible_controls', ())
+    if not isinstance(controls, (list, tuple)):
+        raise ActionParseError('visible controls are unavailable')
+    matches = [c for c in controls if isinstance(c, Mapping) and _compatible(c, action)
+               and name in {_name(c.get('name')), _name(c.get('text'))}]
+    if len(matches) != 1:
+        raise ActionParseError(f'model-named target has {len(matches)} exact compatible matches')
+    control = matches[0]
+    resolved = {**value, 'target': value['target'] if isinstance(value.get('target'), str) else value['value'],
+                'bbox': list(control['target_bbox'])}
+    if action == 'CLICK':resolved['value'] = None
+    parsed = parse_e0_action_output(json.dumps(resolved))
+    return parsed, {'interface': INTERFACE_ID, 'resolution': 'unique_visible_name',
+                    'name_source': source, 'normalized_name': name,
+                    'original_bbox': value.get('bbox'), 'resolved_bbox': parsed['bbox'],
+                    'action_type_preserved': parsed['action_type'] == action}
+
+
+class NamedTargetRuntime(_UnadaptedBaseRuntime):
+    def __init__(self, *, base, evidence_dir, action_prompt=None):
+        super().__init__(model=base.model, processor=base.processor, torch=base.torch)
+        self.lock = base.lock
+        self.evidence_dir = Path(evidence_dir)
+        self.evidence_dir.mkdir(parents=True, exist_ok=True)
+        self.action_prompt = action_prompt
+        self.calls = 0
+
+    def _generate(self, *, prompt, task, observation, suffix):
+        prompt = self.action_prompt or prompt
+        raw = super()._generate(prompt=prompt, task=task, observation=observation, suffix=suffix)
+        self.calls += 1
+        receipt = {'interface': INTERFACE_ID, 'task_id': task.task_id,
+                   'observation_id': observation.observation_id,
+                   'screenshot_sha256': observation.screenshot_sha256,
+                   'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest(), 'raw_response': raw}
+        try:
+            parsed, resolution = resolve_named_target(raw, observation)
+            receipt.update(status='RESOLVED', resolved=parsed, resolution=resolution)
+            return json.dumps(parsed)
+        except ActionParseError as exc:
+            receipt.update(status='REJECTED', error=str(exc))
+            raise
+        finally:
+            (self.evidence_dir / f'output-{self.calls:04d}.json').write_text(json.dumps(receipt, indent=2)+'\n')

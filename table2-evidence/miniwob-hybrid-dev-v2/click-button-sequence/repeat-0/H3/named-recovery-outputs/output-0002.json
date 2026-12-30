@@ -1,0 +1,151 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-button-sequence",
+  "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:obs:3",
+  "screenshot_sha256": "345e93c54c1671ad03942aa918edf0bf8f763c02749308c593a8af9bc53bfe50",
+  "prompt_sha256": "354f8141c34285e131b89ec9338b538de94997193d331770f4815f6dfbd883bf",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"CLICK\", \"bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"environment_error\": false, \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"target_control_id\": \"o1:c1\", \"target_x\": 0.313253, \"target_y\": 0.373832}, \"state_changed\": true}], \"current_visible_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o3:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.271084, 0.327103, 0.120482, 0.186916], \"text\": \"ONE\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o3:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": true, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"text\": \"TWO\", \"value\": null, \"value_present\": false}], \"last_action\": {\"action_type\": \"CLICK\", \"bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"target_control_id\": \"o1:c1\", \"target_x\": 0.313253, \"target_y\": 0.373832}}, \"observed_failure_diagnosis\": \"PERCEPTION_ERROR\", \"previous_attempt\": {\"code\": \"TARGET_NOT_UNIQUELY_COMPATIBLE\", \"detail\": \"recovery planner rejected: model-named target has 0 exact compatible matches; action=CLICK; target='o1:c1'\", \"stage\": \"target_resolution\"}, \"schema\": \"hybrid-semantic-recovery-v2\", \"selected_recovery_strategy\": \"REPLAN\"}\nnext_action_request: {\"current_goal\": \"Click button ONE, then click button TWO.\", \"instruction\": \"Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Choose among CLICK, TYPE, SELECT, SCROLL, NAVIGATE and PRESS_KEY according to the current control capabilities and goal. Preserve exact supplied values. Do not repeat an action already completed unless the observed state requires it.\", \"previous_generation_rejection\": {\"code\": \"TARGET_NOT_UNIQUELY_COMPATIBLE\", \"detail\": \"recovery planner rejected: model-named target has 0 exact compatible matches; action=CLICK; target='o1:c1'\", \"stage\": \"target_resolution\"}, \"schema\": \"causal-next-action-feedback-v2\"}",
+  "input_suffix_sha256": "b6dfbf0ad481d1a4a7f247ff5b7c9459ad65dd3666683ae4ec0b05a2e392048b",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c1\",\n  \"bbox\": [0.253012, 0.280374, 0.120482, 0.186916],\n  \"value\": null\n}",
+  "hybrid_interface_version": 2,
+  "audit_context": {
+    "context": {
+      "schema": "causal-recovery-input-v2",
+      "selected_recovery_strategy": "REPLAN",
+      "observed_failure_diagnosis": "PERCEPTION_ERROR",
+      "completed_actions": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:normal-action:1",
+          "action_type": "CLICK",
+          "bbox": [
+            0.253012,
+            0.280374,
+            0.120482,
+            0.186916
+          ],
+          "parameters": {
+            "target_x": 0.313253,
+            "target_y": 0.373832,
+            "target_bbox": [
+              0.253012,
+              0.280374,
+              0.120482,
+              0.186916
+            ],
+            "target_control_id": "o1:c1",
+            "button": "left",
+            "click_count": 1
+          },
+          "execution_status": "executed",
+          "state_changed": true,
+          "environment_error": false
+        }
+      ],
+      "current_visible_controls": [
+        {
+          "tag": "button",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "ONE",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.271084,
+            0.327103,
+            0.120482,
+            0.186916
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o3:c0",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "button",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "TWO",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.253012,
+            0.280374,
+            0.120482,
+            0.186916
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": true,
+          "control_id": "o3:c1",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "planner_context_sha256": "93a2719e02c5ed5f0e39518ff868be1f63435b00ad755240a11b100c9e050246",
+      "previous_attempt": {
+        "attempt_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:incident:1:attempt:1",
+        "stage": "target_resolution",
+        "code": "TARGET_NOT_UNIQUELY_COMPATIBLE",
+        "detail": "recovery planner rejected: model-named target has 0 exact compatible matches; action=CLICK; target='o1:c1'"
+      },
+      "last_action": {
+        "action_type": "CLICK",
+        "bbox": [
+          0.253012,
+          0.280374,
+          0.120482,
+          0.186916
+        ],
+        "parameters": {
+          "target_x": 0.313253,
+          "target_y": 0.373832,
+          "target_bbox": [
+            0.253012,
+            0.280374,
+            0.120482,
+            0.186916
+          ],
+          "target_control_id": "o1:c1",
+          "button": "left",
+          "click_count": 1
+        },
+        "execution_status": "executed"
+      }
+    },
+    "request": {
+      "schema": "causal-next-action-feedback-v2",
+      "current_goal": "Click button ONE, then click button TWO.",
+      "instruction": "Choose exactly one immediate next action for the current goal. Use the current screenshot, controls and completed actions to decide what remains unfinished. Complete required preparation before a later submission step. Return only one JSON object with action_type, target, bbox and value; never return an action sequence, multiple objects, an array or commentary. Choose among CLICK, TYPE, SELECT, SCROLL, NAVIGATE and PRESS_KEY according to the current control capabilities and goal. Preserve exact supplied values. Do not repeat an action already completed unless the observed state requires it.",
+      "previous_generation_rejection": {
+        "attempt_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:incident:1:attempt:1",
+        "stage": "target_resolution",
+        "code": "TARGET_NOT_UNIQUELY_COMPATIBLE",
+        "detail": "recovery planner rejected: model-named target has 0 exact compatible matches; action=CLICK; target='o1:c1'"
+      }
+    }
+  },
+  "status": "REJECTED",
+  "error": "model-named target has 0 exact compatible matches; action=CLICK; target='o1:c1'"
+}

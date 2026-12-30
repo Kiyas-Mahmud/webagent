@@ -1,0 +1,41 @@
+{
+  "task": "click-test",
+  "repeat_id": 0,
+  "system": "H2",
+  "profile": "miniwob-hybrid-dev-v3",
+  "summary": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "EpisodeSummary",
+    "episode_id": "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42",
+    "protocol_id": "table2-miniwob-hybrid-v1",
+    "system_id": "H2",
+    "task_id": "miniwob.click-test",
+    "repeat_id": 0,
+    "model_seed": 42,
+    "valid_for_primary": true,
+    "terminal_reason": "opaque_verifier_terminal",
+    "executor_steps": 1,
+    "normal_actions": 1,
+    "recovery_actions": 0,
+    "recovery_attempts": 0,
+    "failure_incidents": 0,
+    "memory_queries": 0,
+    "memory_interventions": 0,
+    "elapsed_seconds": 5.141214336003031,
+    "model_call_count": 3,
+    "reset_already_success": false,
+    "environment_failure": false,
+    "verifier_event_id": "miniwob-label-memory-development-v5:H2:miniwob.click-test:repeat-0:seed-42:terminal:3",
+    "verifier_token_sha256": "b012ba1ce4e6efc86dec9c4208357933b4eaa3f6a3ef1947999b1b5a10415d59",
+    "event_log_sha256": "b9be35108393f5eca35f5354d65d6182d4fa783048f2e37028b844d4f86392c7"
+  },
+  "environment_outcomes": [
+    {
+      "reward": 1.0,
+      "raw_reward": 1.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ],
+  "success": true
+}

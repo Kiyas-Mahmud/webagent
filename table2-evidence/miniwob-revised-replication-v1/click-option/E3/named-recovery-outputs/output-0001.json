@@ -1,0 +1,43 @@
+{
+  "interface": "visible-description-action-interface-v4",
+  "task_id": "miniwob.click-option",
+  "observation_id": "miniwob-table2-label-memory-evaluation-v1:E3:miniwob.click-option:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "09e8a3056b75c0ff99693749dc63faf7e3a5d28745ff14261fe5d7dcf7f4a23f",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"radio\", \"name\": \"radio\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.021084, 0.257009, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"radio\", \"name\": \"radio\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.021084, 0.341121, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"radio\", \"name\": \"radio\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.021084, 0.425234, 0.060241, 0.060748], \"text\": \"on\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.006024, 0.546729, 0.287604, 0.14486], \"text\": \"Submit\"}], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.3518909811973572, 0.13874970376491547, 0.0887879729270935, 0.06077980995178223], \"parameters\": {}}, \"observed_failure_diagnosis\": \"PERCEPTION_ERROR;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "477766500f0a316d8283f3be16729227b45617d6db594aff604b24bc05ba0485",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"Submit\",\n  \"bbox\": [0.006024, 0.546729, 0.287604, 0.14486],\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Submit",
+    "bbox": [
+      0.006024,
+      0.546729,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-description-action-interface-v4",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.006024,
+      0.546729,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.006024,
+      0.546729,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

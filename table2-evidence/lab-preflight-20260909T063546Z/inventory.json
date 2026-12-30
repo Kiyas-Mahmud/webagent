@@ -1,0 +1,199 @@
+{
+  "scope": "LAB_PREREQUISITE_DIAGNOSTIC_ONLY",
+  "paper_table_status": "N/R",
+  "full_checkpoint_gate_executed": false,
+  "model_construction_executed": false,
+  "source_commit": "875bbae27095e3e808875403a9f253cd2f0b02a1",
+  "python": "3.12.3",
+  "architecture": "aarch64",
+  "packages": {
+    "torch": "2.13.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.20.0",
+    "bitsandbytes": "0.50.0",
+    "torchvision": "0.28.0+cu130"
+  },
+  "registered_cuda_stage": {
+    "status": "FAIL",
+    "error_type": "PC01CheckpointCompatibilityError",
+    "message": "DGX CUDA runtime.cuda_device_total_memory_bytes differs: expected 130662936576, got 130662940672"
+  },
+  "clean_source_stage": {
+    "status": "FAIL",
+    "error_type": "PC01CheckpointCompatibilityError",
+    "message": "runtime source repository is dirty; commit all gate/runtime changes first"
+  },
+  "gpu": {
+    "name": "NVIDIA GB10",
+    "memory_bytes": 130662940672,
+    "required_memory_bytes": 130662936576
+  },
+  "artifacts": [
+    {
+      "path": "/home/aiub/kiyas/webagent_comparison/outputs/model_comparison/qwen2vl_2b_gold_v2_8_dgx/seed_42/full/checkpoints/Y_QWEN2VL_2B_GOLD_V2_8_DGX_FULL_SEED42/best_e6_outcome-mcc0.624.ckpt",
+      "size_bytes": 291071781,
+      "sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+    },
+    {
+      "path": "/home/aiub/kiyas/webagent_comparison/outputs/model_comparison/qwen2vl_2b_gold_v2_8_dgx/seed_42/full/report.json",
+      "size_bytes": 279850,
+      "sha256": "4d8990ecf4ed642a17c5be54af3a897a7785e76458343170d4edc098fbdcdcc8",
+      "selection_facts": {
+        "seed": 42,
+        "stage": "full",
+        "status": "PASS",
+        "selected_epoch": 6,
+        "selected_checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+        "test_rows_read": 0,
+        "val_rows": 7861
+      }
+    },
+    {
+      "path": "/home/aiub/kiyas/webagent_comparison/outputs/model_comparison/qwen2vl_2b_gold_v2_8_dgx/seed_42/run_contract.json",
+      "size_bytes": 907,
+      "sha256": "7ed17a7c68ff02a4cd693908aeb85710cee7ef0190339a52eb277cabd083a930",
+      "selection_facts": {
+        "seed": 42,
+        "test_rows_read": 0,
+        "model_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+        "checkpoint_selection_source": "original_gold_validation_only",
+        "supplement_validation_selects_checkpoint": false
+      }
+    },
+    {
+      "path": "/home/aiub/kiyas/webagent/webagent_comparison/outputs/model_comparison/qwen2vl_2b_gold_v2_8_dgx/seed_42/full/checkpoints/Y_QWEN2VL_2B_GOLD_V2_8_DGX_FULL_SEED42/best_e6_outcome-mcc0.624.ckpt",
+      "size_bytes": 291071781,
+      "sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+    },
+    {
+      "path": "/home/aiub/kiyas/webagent/webagent_comparison/outputs/model_comparison/qwen2vl_2b_gold_v2_8_dgx/seed_42/full/report.json",
+      "size_bytes": 279850,
+      "sha256": "4d8990ecf4ed642a17c5be54af3a897a7785e76458343170d4edc098fbdcdcc8",
+      "selection_facts": {
+        "seed": 42,
+        "stage": "full",
+        "status": "PASS",
+        "selected_epoch": 6,
+        "selected_checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+        "test_rows_read": 0,
+        "val_rows": 7861
+      }
+    },
+    {
+      "path": "/home/aiub/kiyas/webagent/webagent_comparison/outputs/model_comparison/qwen2vl_2b_gold_v2_8_dgx/seed_42/run_contract.json",
+      "size_bytes": 907,
+      "sha256": "7ed17a7c68ff02a4cd693908aeb85710cee7ef0190339a52eb277cabd083a930",
+      "selection_facts": {
+        "seed": 42,
+        "test_rows_read": 0,
+        "model_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+        "checkpoint_selection_source": "original_gold_validation_only",
+        "supplement_validation_selects_checkpoint": false
+      }
+    }
+  ],
+  "base_snapshots": [
+    {
+      "path": "/home/aiub/kiyas/webagent_comparison/hf_cache/hub/models--Qwen--Qwen2-VL-2B-Instruct/snapshots/895c3a49bc3fa70a340399125c650a463535e71c",
+      "status": "FAIL",
+      "message": "base-model snapshot contains a symlink: /home/aiub/kiyas/webagent_comparison/hf_cache/hub/models--Qwen--Qwen2-VL-2B-Instruct/snapshots/895c3a49bc3fa70a340399125c650a463535e71c/chat_template.json",
+      "entries": [
+        {
+          "name": "chat_template.json",
+          "symlink": true
+        },
+        {
+          "name": "config.json",
+          "symlink": true
+        },
+        {
+          "name": "generation_config.json",
+          "symlink": true
+        },
+        {
+          "name": "merges.txt",
+          "symlink": true
+        },
+        {
+          "name": "model-00001-of-00002.safetensors",
+          "symlink": true
+        },
+        {
+          "name": "model-00002-of-00002.safetensors",
+          "symlink": true
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "symlink": true
+        },
+        {
+          "name": "preprocessor_config.json",
+          "symlink": true
+        },
+        {
+          "name": "tokenizer.json",
+          "symlink": true
+        },
+        {
+          "name": "tokenizer_config.json",
+          "symlink": true
+        },
+        {
+          "name": "vocab.json",
+          "symlink": true
+        }
+      ]
+    },
+    {
+      "path": "/home/aiub/kiyas/webagent_full/hf_cache/hub/models--Qwen--Qwen2-VL-2B-Instruct/snapshots/895c3a49bc3fa70a340399125c650a463535e71c",
+      "status": "FAIL",
+      "message": "base-model snapshot contains a symlink: /home/aiub/kiyas/webagent_full/hf_cache/hub/models--Qwen--Qwen2-VL-2B-Instruct/snapshots/895c3a49bc3fa70a340399125c650a463535e71c/chat_template.json",
+      "entries": [
+        {
+          "name": "chat_template.json",
+          "symlink": true
+        },
+        {
+          "name": "config.json",
+          "symlink": true
+        },
+        {
+          "name": "generation_config.json",
+          "symlink": true
+        },
+        {
+          "name": "merges.txt",
+          "symlink": true
+        },
+        {
+          "name": "model-00001-of-00002.safetensors",
+          "symlink": true
+        },
+        {
+          "name": "model-00002-of-00002.safetensors",
+          "symlink": true
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "symlink": true
+        },
+        {
+          "name": "preprocessor_config.json",
+          "symlink": true
+        },
+        {
+          "name": "tokenizer.json",
+          "symlink": true
+        },
+        {
+          "name": "tokenizer_config.json",
+          "symlink": true
+        },
+        {
+          "name": "vocab.json",
+          "symlink": true
+        }
+      ]
+    }
+  ]
+}

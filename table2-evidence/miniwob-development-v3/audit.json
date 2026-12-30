@@ -1,0 +1,72 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "task": "click-button",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-test",
+      "repeat_id": 0,
+      "status": "PASS"
+    },
+    {
+      "task": "click-button-sequence",
+      "repeat_id": 0,
+      "status": "PASS"
+    }
+  ],
+  "errors": [
+    {
+      "task": "enter-text",
+      "repeat_id": 0,
+      "error": "unhashable type: 'dict'",
+      "exception": "TypeError"
+    }
+  ],
+  "totals": {
+    "executed_normal": 2,
+    "executed_recovery": 6,
+    "post_recovery_assessments": 6,
+    "observable_effects": 0,
+    "observable_continuations": 0,
+    "memory_generation_exposures": 5,
+    "memory_context_exclusions": 8,
+    "memory_abstentions": 0,
+    "memory_queries": 4
+  },
+  "live_path_verified": false,
+  "failure_stages": {
+    "parameter_resolution": 4
+  },
+  "system_diagnostics": {
+    "E0": {
+      "executed_normal": 2,
+      "executed_recovery": 0
+    },
+    "E1": {
+      "executed_normal": 0,
+      "executed_recovery": 0
+    },
+    "E2": {
+      "executed_normal": 0,
+      "executed_recovery": 3,
+      "observable_continuations": 0,
+      "parameter_resolution": 2
+    },
+    "E3": {
+      "executed_normal": 0,
+      "executed_recovery": 3,
+      "memory_generation_exposures": 5,
+      "observable_continuations": 0,
+      "parameter_resolution": 2
+    }
+  },
+  "memory_candidate_frequency": {
+    "p4-review-758fde3d07a87d2cad810a36": 4
+  },
+  "source_and_assets_verified": true,
+  "context_audit_count": 10,
+  "claim": "Exposure and execution integrity are distinct from improvement."
+}

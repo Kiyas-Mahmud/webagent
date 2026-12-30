@@ -1,0 +1,15 @@
+{
+  "task": "enter-text",
+  "system": "E3",
+  "error": "memory query transition hash differs from canonical record",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/aiub/kiyas/table2-evidence/miniwob-feasibility/miniwob_campaign.py\", line 107, in <module>\n    try:r={'task':task_name,'system':system.value,'summary':runner.run(task,repeat_id=0,model_seed=42).to_dict()}\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/runtime/episode.py\", line 901, in run\n    )\n      \n  File \"/home/aiub/kiyas/webagent/src/web_agent/runtime/contracts.py\", line 2261, in validate_episode_foreign_keys\n    raise ValueError(\n        ^^^^^^^^^^^^^\nValueError: memory query transition hash differs from canonical record\n",
+  "environment_outcomes": [
+    {
+      "reward": 0.0,
+      "terminated": false,
+      "truncated": false
+    }
+  ],
+  "success": false,
+  "evidence_basis": "training-label-memory; revised MiniWoB protocol"
+}

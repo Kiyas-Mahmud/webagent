@@ -1,0 +1,296 @@
+{
+  "schema": "hybrid-normal-action-v2",
+  "system": "H1",
+  "episode_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42",
+  "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+  "observation_sha256": "4cf0b85575d8a08085537ce6c3abe615af0d110208509ab4c13677182589add0",
+  "observation": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PolicyObservation",
+    "task_id": "miniwob.focus-text",
+    "goal": "Focus into the textbox.",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+    "screenshot_sha256": "e9a56b08431a8dbbd97c286e715ecb4e8ec2c5fe8755ddac93035571bbddce2b",
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/miniwob-hybrid-final-selective-memory-v1/focus-text/repeat-4/H1/observation-1.png",
+    "width": 498,
+    "height": 321,
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/focus-text.html",
+    "title": "Focus Text Task",
+    "current_page_state": {
+      "control_interface": "miniwob-observable-controls-v3",
+      "visible_controls": [
+        {
+          "tag": "input",
+          "input_type": "text",
+          "role": "",
+          "source_id": "12",
+          "name": "",
+          "text": "",
+          "accessible_names": [],
+          "value": "",
+          "value_present": false,
+          "target_bbox": [
+            0.006024,
+            0.257009,
+            0.385542,
+            0.098131
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.198795,
+            0.306075
+          ],
+          "control_id": "o1:c0",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK",
+            "TYPE"
+          ]
+        }
+      ],
+      "observable_select_controls": [],
+      "recovery_target_evidence": {
+        "schema_version": "oracle-blind-visible-targets-v1",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+        "task_id": "miniwob.focus-text",
+        "task_goal_sha256": "964de5e1bab55e0435e7875a4737a7ac03ab9bf49312118e1b41d259579d6c9f",
+        "registered_visible_targets": [
+          {
+            "semantic_target_sha256": "21fe5624dc75367a5fe1f0d3f0f52bbaf793022bce10c60a2e69898840be59b6",
+            "compatible_action_types": [
+              "CLICK",
+              "TYPE"
+            ]
+          },
+          {
+            "semantic_target_sha256": "608476e2baa5ce5ed9f7abf996b131447f54fb7ab9b52509d8716d90b7b5f91f",
+            "compatible_action_types": [
+              "SCROLL"
+            ]
+          }
+        ]
+      },
+      "visible_point_targets": {
+        "schema_version": "visible-point-targets-v1",
+        "task_id": "miniwob.focus-text",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+        "task_goal_sha256": "964de5e1bab55e0435e7875a4737a7ac03ab9bf49312118e1b41d259579d6c9f",
+        "targets": [
+          {
+            "fingerprint": "21fe5624dc75367a5fe1f0d3f0f52bbaf793022bce10c60a2e69898840be59b6",
+            "bbox": [
+              0.006024,
+              0.257009,
+              0.385542,
+              0.098131
+            ]
+          }
+        ]
+      }
+    },
+    "causal_history": []
+  },
+  "task_sha256": "3ff589625a0cc6f81058c0d9499cc0bf09b7b5d0eafb9e8f1a10824ae88dca06",
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeTaskView",
+    "task_id": "miniwob.focus-text",
+    "goal": "Focus into the textbox."
+  },
+  "prompt": "Choose one immediate next browser action toward the user's task using the current screenshot, observed controls and completed actions.\nReturn one JSON object containing exactly four fields: action_type, target, bbox and value. Do not return a plan, an array, multiple objects or explanation.\nThe action_type field must contain one string selected from these six allowed names: CLICK, TYPE, SELECT, SCROLL, NAVIGATE, PRESS_KEY. Never concatenate names or return the list of allowed actions.\nFor CLICK, TYPE or SELECT, identify a current control by its exact control_id or a unique observed name in target, with bbox null. For coordinate-only actions use target null and a normalized [x,y,width,height] bbox. Never reuse historical control IDs or invent a control.\nTYPE supplies the exact text to enter in value. SELECT supplies an observed option in value. SCROLL supplies up or down; NAVIGATE supplies an explicitly permitted URL; PRESS_KEY supplies the key. CLICK normally has value null. Respect each control's supported actions, disabled/read-only state and current contents.\nChoose the next unfinished step. Complete required preparation before submitting a form. Use only the user's instruction and current observation to choose values; preserve required case, spaces and punctuation. Observe the next page after this single action before choosing another action. Use completed actions and rejection details to avoid repeating an unchanged failure.\nWhen trained_advice is present, treat its action probabilities, box and confidence as fallible suggestions. Confidence is not a calibrated chance of task completion. You must still choose an action and target supported by the current page; advice does not supply missing values or authorize an unobserved destination.\n",
+  "prompt_sha256": "54e2104a844e8cb7acf58ee22dd3c1b8b7fd3c3843ec5d9a1168c75bd9faf940",
+  "status": "RESOLVED",
+  "stage": "parsing",
+  "trained_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "pc01-action-48b23f323dad715c5f1f8ec8",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.3083915114402771,
+      "TYPE": 0.023137658834457397,
+      "SELECT": 0.0231676883995533,
+      "SCROLL": 0.29603737592697144,
+      "NAVIGATE": 0.32483091950416565,
+      "PRESS_KEY": 0.024434834718704224
+    },
+    "bbox": [
+      0.5642293691635132,
+      0.1170271560549736,
+      0.11042606830596924,
+      0.047831661999225616
+    ],
+    "grounding_confidence": 0.32483091950416565,
+    "confidence_before": 0.2038390040397644,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 242.50738800037652
+  },
+  "trained_advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1"
+    ],
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "source_decision_sha256": "6a1d92e188afc5572a848802a42688e4e813639a4a3d8a3db181943496f790f6",
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.3083915114402771,
+      "TYPE": 0.023137658834457397,
+      "SELECT": 0.0231676883995533,
+      "SCROLL": 0.29603737592697144,
+      "NAVIGATE": 0.32483091950416565,
+      "PRESS_KEY": 0.024434834718704224
+    },
+    "argmax": "NAVIGATE",
+    "bbox": [
+      0.5642293691635132,
+      0.1170271560549736,
+      0.11042606830596924,
+      0.047831661999225616
+    ],
+    "grounding_confidence": 0.32483091950416565,
+    "confidence_before": 0.2038390040397644,
+    "advisory_only": true
+  },
+  "audit_context": {
+    "schema": "table2.hybrid-action-context.v1",
+    "episode_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42",
+    "task_id": "miniwob.focus-text",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+    "screenshot_sha256": "e9a56b08431a8dbbd97c286e715ecb4e8ec2c5fe8755ddac93035571bbddce2b",
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/focus-text.html",
+    "title": "Focus Text Task",
+    "current_controls": [
+      {
+        "tag": "input",
+        "input_type": "text",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [],
+        "value": "",
+        "value_present": false,
+        "target_bbox": [
+          0.006024,
+          0.257009,
+          0.385542,
+          0.098131
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c0",
+        "supported_actions": [
+          "CLICK",
+          "TYPE"
+        ]
+      }
+    ],
+    "completed_actions": [],
+    "last_rejection": null,
+    "trained_advice": {
+      "schema": "table2.trained-advice.v1",
+      "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+      "input_observation_ids": [
+        "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1"
+      ],
+      "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+      "source_decision_sha256": "6a1d92e188afc5572a848802a42688e4e813639a4a3d8a3db181943496f790f6",
+      "policy_id": "validation-selected-web-agent",
+      "policy_version": "v1",
+      "action_probabilities": {
+        "CLICK": 0.3083915114402771,
+        "TYPE": 0.023137658834457397,
+        "SELECT": 0.0231676883995533,
+        "SCROLL": 0.29603737592697144,
+        "NAVIGATE": 0.32483091950416565,
+        "PRESS_KEY": 0.024434834718704224
+      },
+      "argmax": "NAVIGATE",
+      "bbox": [
+        0.5642293691635132,
+        0.1170271560549736,
+        0.11042606830596924,
+        0.047831661999225616
+      ],
+      "grounding_confidence": 0.32483091950416565,
+      "confidence_before": 0.2038390040397644,
+      "advisory_only": true
+    }
+  },
+  "input_suffix": "\nhybrid_action_context: {\"completed_actions\": [], \"current_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"text\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.006024, 0.257009, 0.385542, 0.098131], \"text\": \"\", \"value\": \"\", \"value_present\": false}], \"last_rejection\": null, \"schema\": \"hybrid-semantic-action-v2\", \"title\": \"Focus Text Task\", \"trained_advice\": {\"action_probabilities\": {\"CLICK\": 0.3083915114402771, \"NAVIGATE\": 0.32483091950416565, \"PRESS_KEY\": 0.024434834718704224, \"SCROLL\": 0.29603737592697144, \"SELECT\": 0.0231676883995533, \"TYPE\": 0.023137658834457397}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.5642293691635132, 0.1170271560549736, 0.11042606830596924, 0.047831661999225616], \"confidence_before\": 0.2038390040397644, \"grounding_confidence\": 0.32483091950416565}, \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/focus-text.html\"}",
+  "input_suffix_sha256": "2eb1ea1885cfc4485b585628ab887e836d82c4bd31e12263da2f2a4a49d6ba0b",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": [0.006024, 0.257009, 0.385542, 0.098131],\n  \"value\": null\n}",
+  "resolved_proposal": {
+    "target": null,
+    "bbox": [
+      0.006024,
+      0.257009,
+      0.385542,
+      0.098131
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "target_resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "original_box",
+    "defaulted_nullable_fields": []
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "miniwob-h1-normal-69b6e5e1cb3b232c29cd3d45",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.006024,
+      0.257009,
+      0.385542,
+      0.098131
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.focus-text:repeat-4:seed-42:obs:1"
+    ],
+    "policy_id": "miniwob-h1-normal",
+    "policy_version": "hybrid-normal-action-v2",
+    "parameter_hints": {},
+    "latency_ms": 1168.2498819973262
+  }
+}

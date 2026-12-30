@@ -1,0 +1,33 @@
+..F
+=================================== FAILURES ===================================
+______________ test_complete_production_h_runner_and_audit[False] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-aiub/pytest-53/test_complete_production_h_run0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xe24c5733aba0>
+invalid_first = False
+
+    @pytest.mark.parametrize('invalid_first',[False,True])
+    def test_complete_production_h_runner_and_audit(tmp_path,monkeypatch,invalid_first):
+        plan,rows,audit=engineering_run(tmp_path/'run',monkeypatch,invalid_first=invalid_first)
+>       assert audit['status']=='PASS',audit['errors']
+E       AssertionError: [{'task': 'fixture-text', 'repeat_id': 0, 'error': '', 'exception': 'AssertionError', ...}, {'task': 'fixture-click', 'repeat_id': 0, 'error': '', 'exception': 'AssertionError', ...}]
+E       assert 'FAIL' == 'PASS'
+E         
+E         - PASS
+E         + FAIL
+
+tests/table2/test_hybrid_runner.py:157: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"completed": 1, "task": "fixture-text", "repeat": 0, "system": "H0", "success": true, "error": null}
+{"completed": 2, "task": "fixture-text", "repeat": 0, "system": "H1", "success": true, "error": null}
+{"completed": 3, "task": "fixture-text", "repeat": 0, "system": "H2", "success": true, "error": null}
+{"completed": 4, "task": "fixture-text", "repeat": 0, "system": "H3", "success": true, "error": null}
+{"completed": 5, "task": "fixture-click", "repeat": 0, "system": "H0", "success": true, "error": null}
+{"completed": 6, "task": "fixture-click", "repeat": 0, "system": "H1", "success": true, "error": null}
+{"completed": 7, "task": "fixture-click", "repeat": 0, "system": "H2", "success": true, "error": null}
+{"completed": 8, "task": "fixture-click", "repeat": 0, "system": "H3", "success": true, "error": null}
+{"audit": "FAIL", "live_path_verified": false, "systems": [{"system": "H0", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 8, "elapsed_seconds": 0.35267451199979405, "executed_normal": 8, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H1", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 0, "recovery_attempts": 0, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 16, "elapsed_seconds": 0.399064144001386, "executed_normal": 0, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H2", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 4, "recovery_attempts": 4, "memory_queries": 0, "memory_interventions": 0, "model_call_count": 20, "elapsed_seconds": 0.902919023999857, "executed_normal": 0, "executed_recovery": 0, "memory_generation_exposures": 0}, {"system": "H3", "episodes": 2, "completed": 2, "executor_steps": 8, "recovery_actions": 4, "recovery_attempts": 4, "memory_queries": 4, "memory_interventions": 4, "model_call_count": 24, "elapsed_seconds": 0.9654993599997397, "executed_normal": 0, "executed_recovery": 0, "memory_generation_exposures": 0}], "errors": [{"task": "fixture-text", "repeat_id": 0, "error": "", "exception": "AssertionError", "traceback": "Traceback (most recent call last):\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/table2/miniwob_reporting.py\", line 270, in audit_and_report\n    d=check_episode(row,sub,binding)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/table2/miniwob_reporting.py\", line 253, in check_episode\n    return audit_hybrid_episode(plan, row, folder, binding)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/table2/hybrid_reporting.py\", line 93, in audit_hybrid_episode\n    assert {k:v for k,v in generated.items() if k!='decision_id'}=={k:v for k,v in receipt['decision'].items() if k!='decision_id'}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"}, {"task": "fixture-click", "repeat_id": 0, "error": "", "exception": "AssertionError", "traceback": "Traceback (most recent call last):\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/table2/miniwob_reporting.py\", line 270, in audit_and_report\n    d=check_episode(row,sub,binding)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/table2/miniwob_reporting.py\", line 253, in check_episode\n    return audit_hybrid_episode(plan, row, folder, binding)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/aiub/kiyas/webagent/src/web_agent/eval/table2/hybrid_reporting.py\", line 93, in audit_hybrid_episode\n    assert {k:v for k,v in generated.items() if k!='decision_id'}=={k:v for k,v in receipt['decision'].items() if k!='decision_id'}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"}]}
+=========================== short test summary info ============================
+FAILED tests/table2/test_hybrid_runner.py::test_complete_production_h_runner_and_audit[False]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 3.74s

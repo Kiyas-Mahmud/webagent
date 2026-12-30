@@ -1,0 +1,683 @@
+{
+  "schema": "hybrid-normal-action-v2",
+  "system": "H3",
+  "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42",
+  "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+  "observation_sha256": "28cf85349a153a2423bf374f120b1a810bd8275e6211b89c1f048cf50ec5266a",
+  "observation": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PolicyObservation",
+    "task_id": "miniwob.fixture-click",
+    "goal": "Scripted engineering sequence",
+    "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+    "screenshot_sha256": "a5dc504eb62afd076cd5f09bcaf846a65579e608fc754681f50059efc822617f",
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/hybrid-interface-v2-engineering/browser-fixture/fixture-click/repeat-0/H3/observation-4.png",
+    "width": 800,
+    "height": 400,
+    "url": "http://hybrid.fixture.local/start",
+    "title": "",
+    "current_page_state": {
+      "control_interface": "miniwob-observable-controls-v3",
+      "visible_controls": [
+        {
+          "tag": "input",
+          "input_type": "",
+          "role": "",
+          "source_id": "field",
+          "name": "",
+          "text": "",
+          "accessible_names": [
+            {
+              "value": "Field",
+              "source": "associated_label"
+            }
+          ],
+          "value": "",
+          "value_present": false,
+          "target_bbox": [
+            0.051113,
+            0.0225,
+            0.23125,
+            0.0525
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": true,
+          "hit_point": [
+            0.166738,
+            0.04875
+          ],
+          "control_id": "o4:c0",
+          "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK",
+            "TYPE"
+          ]
+        },
+        {
+          "tag": "select",
+          "input_type": "",
+          "role": "",
+          "source_id": "select",
+          "name": "",
+          "text": "",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.282363,
+            0.025,
+            0.05625,
+            0.0475
+          ],
+          "candidate_options": [
+            "one",
+            "two"
+          ],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [
+            "one"
+          ],
+          "focused": false,
+          "hit_point": [
+            0.310488,
+            0.04875
+          ],
+          "control_id": "o4:c1",
+          "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK",
+            "SELECT"
+          ]
+        },
+        {
+          "tag": "input",
+          "input_type": "checkbox",
+          "role": "",
+          "source_id": "choice",
+          "name": "",
+          "text": "",
+          "accessible_names": [
+            {
+              "value": "Choice",
+              "source": "associated_label"
+            }
+          ],
+          "value": null,
+          "value_present": true,
+          "target_bbox": [
+            0.343613,
+            0.0275,
+            0.01625,
+            0.0325
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": true,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.351738,
+            0.04375
+          ],
+          "control_id": "o4:c2",
+          "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "a",
+          "input_type": "",
+          "role": "",
+          "source_id": "finish",
+          "name": "",
+          "text": "Finish",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.420273,
+            0.025,
+            0.05002,
+            0.0425
+          ],
+          "candidate_options": [],
+          "destination": "http://hybrid.fixture.local/finish",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.445283,
+            0.04625
+          ],
+          "control_id": "o4:c3",
+          "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "recovery_target_evidence": {
+        "schema_version": "oracle-blind-visible-targets-v1",
+        "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+        "task_id": "miniwob.fixture-click",
+        "task_goal_sha256": "ca4df516ca68fa0cf2a1fc279c627964fd1d9153079094e09902a1e80e943e00",
+        "registered_visible_targets": [
+          {
+            "semantic_target_sha256": "206d42546b812887dd40fde96a152a77181353851f6ee42e13ab9e64d69e632e",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "39729626634085a01e9f0a7952099b6ea19e32ed977822ea62d03585602afcb9",
+            "compatible_action_types": [
+              "CLICK",
+              "TYPE"
+            ]
+          },
+          {
+            "semantic_target_sha256": "608476e2baa5ce5ed9f7abf996b131447f54fb7ab9b52509d8716d90b7b5f91f",
+            "compatible_action_types": [
+              "SCROLL"
+            ]
+          },
+          {
+            "semantic_target_sha256": "92ad6520f6d93ac24df9f3a23ccf91f4c07aba4fa5696a3fca670cb975575dc5",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "a0127cbe95f4647ac2da4eda6789aab3b84f74b73a1b59ab0faef2a2b139e0a8",
+            "compatible_action_types": [
+              "NAVIGATE"
+            ]
+          },
+          {
+            "semantic_target_sha256": "f03eac0e03ea35b2c2b69b34df419ecf816bf4cfb2cf3a4df9b048173e8a993d",
+            "compatible_action_types": [
+              "CLICK",
+              "SELECT"
+            ]
+          }
+        ]
+      }
+    },
+    "causal_history": [
+      {
+        "schema_version": "table2.causal-history.v1",
+        "record_type": "CausalHistoryEntry",
+        "history_index": 1,
+        "action_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:normal-action:1",
+        "action_type": "CLICK",
+        "action_target_fingerprint": "6663a4604247b681335bc40ba9b6e42bb2129a337a3c6e0f27df47c1943fcb9c",
+        "execution_status": "executed",
+        "executor_step": 1,
+        "state_changed": true,
+        "environment_error": false,
+        "execution_error_sha256": null,
+        "post_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:2",
+        "post_observation_sha256": "030666fdc44538f44fe63934924671e4b2af28f2770e808cc228a8b7a5297dce",
+        "post_screenshot_sha256": "9135fbb581ba2e15ef1c3ec624c5070482c4d06ca69183383a1fcd0bcd1f2e60",
+        "recovery_attempt_id": null
+      },
+      {
+        "schema_version": "table2.causal-history.v1",
+        "record_type": "CausalHistoryEntry",
+        "history_index": 2,
+        "action_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1:attempt:1:action:1",
+        "action_type": "CLICK",
+        "action_target_fingerprint": "87180a365e472b883c1b55dd507e8320046b5bf914a6d37194972fe4b2a3697f",
+        "execution_status": "executed",
+        "executor_step": 2,
+        "state_changed": true,
+        "environment_error": false,
+        "execution_error_sha256": null,
+        "post_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:3",
+        "post_observation_sha256": "5e4d074a8080e8aa5152b082b0635fb87390170e6acfd3239af7b8574a929ab5",
+        "post_screenshot_sha256": "03c243edecad89dcf15a28d1916136f9b2fe3bf479ab786542ab542938ababb1",
+        "recovery_attempt_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1:attempt:1"
+      },
+      {
+        "schema_version": "table2.causal-history.v1",
+        "record_type": "CausalHistoryEntry",
+        "history_index": 3,
+        "action_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1:attempt:2:action:1",
+        "action_type": "CLICK",
+        "action_target_fingerprint": "8b67bfc2eac44b6336c98bdb028bbdc2736bb7d781d2c4ddebfa516c7c19ac2d",
+        "execution_status": "executed",
+        "executor_step": 3,
+        "state_changed": true,
+        "environment_error": false,
+        "execution_error_sha256": null,
+        "post_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+        "post_observation_sha256": "e1e8e4e6e1486e851e868d9c109b91f35281f39d2f97ca6174bd7b2fd77fb5f5",
+        "post_screenshot_sha256": "a5dc504eb62afd076cd5f09bcaf846a65579e608fc754681f50059efc822617f",
+        "recovery_attempt_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1:attempt:2"
+      }
+    ]
+  },
+  "task_sha256": "ff08c8f682d3e4c15c7a3ad1a6ff9d70e002ed2269034ba3656dd995f78b89d9",
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeTaskView",
+    "task_id": "miniwob.fixture-click",
+    "goal": "Scripted engineering sequence"
+  },
+  "prompt": "Choose one immediate next browser action toward the user's task using the current screenshot, observed controls and completed actions.\nReturn one JSON object containing exactly four fields: action_type, target, bbox and value. Do not return a plan, an array, multiple objects or explanation.\nThe action_type field must contain one string selected from these six allowed names: CLICK, TYPE, SELECT, SCROLL, NAVIGATE, PRESS_KEY. Never concatenate names or return the list of allowed actions.\nFor CLICK, TYPE or SELECT, identify a current control by its exact control_id or a unique observed name in target, with bbox null. For coordinate-only actions use target null and a normalized [x,y,width,height] bbox. Never reuse historical control IDs or invent a control.\nTYPE supplies the exact text to enter in value. SELECT supplies an observed option in value. SCROLL supplies up or down; NAVIGATE supplies an explicitly permitted URL; PRESS_KEY supplies the key. CLICK normally has value null. Respect each control's supported actions, disabled/read-only state and current contents.\nChoose the next unfinished step. Complete required preparation before submitting a form. Use only the user's instruction and current observation to choose values; preserve required case, spaces and punctuation. Observe the next page after this single action before choosing another action. Use completed actions and rejection details to avoid repeating an unchanged failure.\nWhen trained_advice is present, treat its action probabilities, box and confidence as fallible suggestions. Confidence is not a calibrated chance of task completion. You must still choose an action and target supported by the current page; advice does not supply missing values or authorize an unobserved destination.\n",
+  "prompt_sha256": "54e2104a844e8cb7acf58ee22dd3c1b8b7fd3c3843ec5d9a1168c75bd9faf940",
+  "status": "RESOLVED",
+  "stage": "parsing",
+  "trained_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "trained:miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+    "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.01,
+      "TYPE": 0.02,
+      "SELECT": 0.03,
+      "SCROLL": 0.04,
+      "NAVIGATE": 0.85,
+      "PRESS_KEY": 0.05
+    },
+    "bbox": [
+      0.01,
+      0.02,
+      0.1,
+      0.2
+    ],
+    "grounding_confidence": 0.85,
+    "confidence_before": 0.135,
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 0.0
+  },
+  "trained_advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4"
+    ],
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "source_decision_sha256": "029060d2c7dd8e929367a9f46f61df7f2a4f658307a0d674600ebb33877841a3",
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.01,
+      "TYPE": 0.02,
+      "SELECT": 0.03,
+      "SCROLL": 0.04,
+      "NAVIGATE": 0.85,
+      "PRESS_KEY": 0.05
+    },
+    "argmax": "NAVIGATE",
+    "bbox": [
+      0.01,
+      0.02,
+      0.1,
+      0.2
+    ],
+    "grounding_confidence": 0.85,
+    "confidence_before": 0.135,
+    "advisory_only": true
+  },
+  "audit_context": {
+    "schema": "table2.hybrid-action-context.v1",
+    "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42",
+    "task_id": "miniwob.fixture-click",
+    "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+    "screenshot_sha256": "a5dc504eb62afd076cd5f09bcaf846a65579e608fc754681f50059efc822617f",
+    "url": "http://hybrid.fixture.local/start",
+    "title": "",
+    "current_controls": [
+      {
+        "tag": "input",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Field",
+            "source": "associated_label"
+          }
+        ],
+        "value": "",
+        "value_present": false,
+        "target_bbox": [
+          0.051113,
+          0.0225,
+          0.23125,
+          0.0525
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": true,
+        "control_id": "o4:c0",
+        "supported_actions": [
+          "CLICK",
+          "TYPE"
+        ]
+      },
+      {
+        "tag": "select",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.282363,
+          0.025,
+          0.05625,
+          0.0475
+        ],
+        "candidate_options": [
+          "one",
+          "two"
+        ],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [
+          "one"
+        ],
+        "focused": false,
+        "control_id": "o4:c1",
+        "supported_actions": [
+          "CLICK",
+          "SELECT"
+        ]
+      },
+      {
+        "tag": "input",
+        "input_type": "checkbox",
+        "role": "",
+        "name": "",
+        "text": "",
+        "accessible_names": [
+          {
+            "value": "Choice",
+            "source": "associated_label"
+          }
+        ],
+        "value": null,
+        "value_present": true,
+        "target_bbox": [
+          0.343613,
+          0.0275,
+          0.01625,
+          0.0325
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": false,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": true,
+        "selected": [],
+        "focused": false,
+        "control_id": "o4:c2",
+        "supported_actions": [
+          "CLICK"
+        ]
+      },
+      {
+        "tag": "a",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "Finish",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.420273,
+          0.025,
+          0.05002,
+          0.0425
+        ],
+        "candidate_options": [],
+        "destination": "http://hybrid.fixture.local/finish",
+        "clickable": true,
+        "link_like": true,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o4:c3",
+        "supported_actions": [
+          "CLICK"
+        ]
+      }
+    ],
+    "completed_actions": [
+      {
+        "action_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:normal-action:1",
+        "action_type": "CLICK",
+        "parameters": {
+          "target_x": 0.166738,
+          "target_y": 0.04875,
+          "target_bbox": [
+            0.051113,
+            0.0225,
+            0.23125,
+            0.0525
+          ],
+          "target_control_id": "o1:c0",
+          "button": "left",
+          "click_count": 1
+        },
+        "bbox": [
+          0.051113,
+          0.0225,
+          0.23125,
+          0.0525
+        ],
+        "execution_status": "executed",
+        "state_changed": true,
+        "post_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:2",
+        "execution_error_sha256": null
+      },
+      {
+        "action_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1:attempt:1:action:1",
+        "action_type": "CLICK",
+        "parameters": {
+          "target_x": 0.351738,
+          "target_y": 0.04375,
+          "target_bbox": [
+            0.343613,
+            0.0275,
+            0.01625,
+            0.0325
+          ],
+          "target_control_id": "o2:c2",
+          "button": "left",
+          "click_count": 1
+        },
+        "bbox": [
+          0.343613,
+          0.0275,
+          0.01625,
+          0.0325
+        ],
+        "execution_status": "executed",
+        "state_changed": true,
+        "post_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:3",
+        "execution_error_sha256": null
+      },
+      {
+        "action_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:incident:1:attempt:2:action:1",
+        "action_type": "CLICK",
+        "parameters": {
+          "target_x": 0.166738,
+          "target_y": 0.04875,
+          "target_bbox": [
+            0.051113,
+            0.0225,
+            0.23125,
+            0.0525
+          ],
+          "target_control_id": "o3:c0",
+          "button": "left",
+          "click_count": 1
+        },
+        "bbox": [
+          0.051113,
+          0.0225,
+          0.23125,
+          0.0525
+        ],
+        "execution_status": "executed",
+        "state_changed": true,
+        "post_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+        "execution_error_sha256": null
+      }
+    ],
+    "last_rejection": null,
+    "trained_advice": {
+      "schema": "table2.trained-advice.v1",
+      "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+      "input_observation_ids": [
+        "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4"
+      ],
+      "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+      "source_decision_sha256": "029060d2c7dd8e929367a9f46f61df7f2a4f658307a0d674600ebb33877841a3",
+      "policy_id": "validation-selected-web-agent",
+      "policy_version": "v1",
+      "action_probabilities": {
+        "CLICK": 0.01,
+        "TYPE": 0.02,
+        "SELECT": 0.03,
+        "SCROLL": 0.04,
+        "NAVIGATE": 0.85,
+        "PRESS_KEY": 0.05
+      },
+      "argmax": "NAVIGATE",
+      "bbox": [
+        0.01,
+        0.02,
+        0.1,
+        0.2
+      ],
+      "grounding_confidence": 0.85,
+      "confidence_before": 0.135,
+      "advisory_only": true
+    }
+  },
+  "input_suffix": "\nhybrid_action_context: {\"completed_actions\": [{\"action_type\": \"CLICK\", \"bbox\": [0.051113, 0.0225, 0.23125, 0.0525], \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.051113, 0.0225, 0.23125, 0.0525], \"target_control_id\": \"o1:c0\", \"target_x\": 0.166738, \"target_y\": 0.04875}, \"state_changed\": true}, {\"action_type\": \"CLICK\", \"bbox\": [0.343613, 0.0275, 0.01625, 0.0325], \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.343613, 0.0275, 0.01625, 0.0325], \"target_control_id\": \"o2:c2\", \"target_x\": 0.351738, \"target_y\": 0.04375}, \"state_changed\": true}, {\"action_type\": \"CLICK\", \"bbox\": [0.051113, 0.0225, 0.23125, 0.0525], \"execution_status\": \"executed\", \"parameters\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.051113, 0.0225, 0.23125, 0.0525], \"target_control_id\": \"o3:c0\", \"target_x\": 0.166738, \"target_y\": 0.04875}, \"state_changed\": true}], \"current_controls\": [{\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"Field\"}], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o4:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": true, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\", \"TYPE\"], \"tag\": \"input\", \"target_bbox\": [0.051113, 0.0225, 0.23125, 0.0525], \"text\": \"\", \"value\": \"\", \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [\"one\", \"two\"], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o4:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [\"one\"], \"supported_actions\": [\"CLICK\", \"SELECT\"], \"tag\": \"select\", \"target_bbox\": [0.282363, 0.025, 0.05625, 0.0475], \"text\": \"\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [{\"source\": \"associated_label\", \"value\": \"Choice\"}], \"candidate_options\": [], \"checked\": true, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o4:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"checkbox\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"input\", \"target_bbox\": [0.343613, 0.0275, 0.01625, 0.0325], \"text\": \"\", \"value\": null, \"value_present\": true}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o4:c3\", \"destination\": \"http://hybrid.fixture.local/finish\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"a\", \"target_bbox\": [0.420273, 0.025, 0.05002, 0.0425], \"text\": \"Finish\", \"value\": null, \"value_present\": false}], \"last_rejection\": null, \"schema\": \"hybrid-semantic-action-v2\", \"title\": \"\", \"trained_advice\": {\"action_probabilities\": {\"CLICK\": 0.01, \"NAVIGATE\": 0.85, \"PRESS_KEY\": 0.05, \"SCROLL\": 0.04, \"SELECT\": 0.03, \"TYPE\": 0.02}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.01, 0.02, 0.1, 0.2], \"confidence_before\": 0.135, \"grounding_confidence\": 0.85}, \"url\": \"http://hybrid.fixture.local/start\"}",
+  "input_suffix_sha256": "44c2d8ee3f37450abd8d26067c52f51fb7d88e6842762f985c214974da1fcbf9",
+  "raw_response": "{\"action_type\": \"CLICK\", \"target\": \"o4:c3\", \"bbox\": null, \"value\": null}",
+  "resolved_proposal": {
+    "target": "o4:c3",
+    "bbox": [
+      0.420273,
+      0.025,
+      0.05002,
+      0.0425
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "target_resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "o4:c3",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o4:c3",
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.420273,
+      0.025,
+      0.05002,
+      0.0425
+    ],
+    "action_type_preserved": true
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "miniwob-h3-normal-e2ba37d832b5f17b6ccf100c",
+    "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.420273,
+      0.025,
+      0.05002,
+      0.0425
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42:obs:4"
+    ],
+    "policy_id": "miniwob-h3-normal",
+    "policy_version": "hybrid-normal-action-v2",
+    "parameter_hints": {
+      "target": "o4:c3"
+    },
+    "latency_ms": 0.4898930001218105
+  }
+}

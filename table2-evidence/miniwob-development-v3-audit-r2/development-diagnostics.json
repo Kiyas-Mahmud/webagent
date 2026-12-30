@@ -1,0 +1,327 @@
+{
+  "scope": "Development diagnostics only; no extra model calls or episodes",
+  "current_counts": {
+    "E0": 1,
+    "E1": 0,
+    "E2": 2,
+    "E3": 2
+  },
+  "previous_matched_development_counts": {
+    "E0": 1,
+    "E1": 0,
+    "E2": 1,
+    "E3": 1
+  },
+  "generated_recovery_types": {
+    "E2:CLICK": 5,
+    "E3:CLICK": 5
+  },
+  "learned_assessment_flags": {
+    "(False, False)": 6
+  },
+  "memory_exclusion_reasons": {
+    "CORRECTIVE_ARGUMENT_UNAVAILABLE": 2,
+    "BACKTRACK_NO_EXECUTED_IN_EPISODE_NAVIGATION": 5,
+    "SAME_UNRESOLVED_ACTION": 3
+  },
+  "details": [
+    {
+      "task": "click-button",
+      "system": "E0",
+      "completed": false,
+      "terminal_reason": "policy_error",
+      "proposals": [],
+      "progress": []
+    },
+    {
+      "task": "click-button",
+      "system": "E1",
+      "completed": false,
+      "terminal_reason": "loop",
+      "proposals": [],
+      "progress": []
+    },
+    {
+      "task": "click-button",
+      "system": "E2",
+      "completed": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "proposals": [
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/click-button/repeat-0/E2/named-recovery-outputs/output-0001.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c0\",\n  \"bbox\": [0.006024, 0.242991, 0.173193, 0.098131],\n  \"value\": null\n}"
+        }
+      ],
+      "progress": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button:repeat-0:seed-42:incident:1:attempt:1:action:1",
+          "after_state_sha256": null,
+          "attempt_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button:repeat-0:seed-42:incident:1:attempt:1",
+          "before_state_sha256": null,
+          "continuation_allowed": false,
+          "effect_kind": null,
+          "learned_assessment_id": "pc01-recovery-b2280f7952c98722015b0a75",
+          "novel_effect": false,
+          "observed_effect": false,
+          "post_observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button:repeat-0:seed-42:obs:4",
+          "pre_observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-button:repeat-0:seed-42:obs:2",
+          "reason": "NO_VERIFIABLE_CONTROL_EFFECT",
+          "schema": "observable-control-effect-v1",
+          "task_id": "miniwob.click-button"
+        }
+      ]
+    },
+    {
+      "task": "click-button",
+      "system": "E3",
+      "completed": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "proposals": [
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/click-button/repeat-0/E3/named-recovery-outputs/output-0001.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c0\",\n  \"bbox\": [0.006024, 0.242991, 0.173193, 0.098131],\n  \"value\": null\n}"
+        }
+      ],
+      "progress": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:E3:miniwob.click-button:repeat-0:seed-42:incident:1:attempt:1:action:1",
+          "after_state_sha256": null,
+          "attempt_id": "miniwob-label-memory-development-v5:E3:miniwob.click-button:repeat-0:seed-42:incident:1:attempt:1",
+          "before_state_sha256": null,
+          "continuation_allowed": false,
+          "effect_kind": null,
+          "learned_assessment_id": "pc01-recovery-e9d7bf81977d73a3b8e57587",
+          "novel_effect": false,
+          "observed_effect": false,
+          "post_observation_id": "miniwob-label-memory-development-v5:E3:miniwob.click-button:repeat-0:seed-42:obs:4",
+          "pre_observation_id": "miniwob-label-memory-development-v5:E3:miniwob.click-button:repeat-0:seed-42:obs:2",
+          "reason": "NO_VERIFIABLE_CONTROL_EFFECT",
+          "schema": "observable-control-effect-v1",
+          "task_id": "miniwob.click-button"
+        }
+      ]
+    },
+    {
+      "task": "enter-text",
+      "system": "E0",
+      "completed": false,
+      "terminal_reason": "opaque_verifier_terminal",
+      "proposals": [],
+      "progress": []
+    },
+    {
+      "task": "enter-text",
+      "system": "E1",
+      "completed": false,
+      "terminal_reason": "loop",
+      "proposals": [],
+      "progress": []
+    },
+    {
+      "task": "enter-text",
+      "system": "E2",
+      "completed": false,
+      "terminal_reason": "opaque_verifier_terminal",
+      "proposals": [
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/enter-text/repeat-0/E2/named-recovery-outputs/output-0001.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c1\",\n  \"bbox\": [0.051205, 0.448598, 0.287604, 0.14486],\n  \"value\": null\n}"
+        }
+      ],
+      "progress": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:E2:miniwob.enter-text:repeat-0:seed-42:incident:1:attempt:1:action:1",
+          "after_state_sha256": null,
+          "attempt_id": "miniwob-label-memory-development-v5:E2:miniwob.enter-text:repeat-0:seed-42:incident:1:attempt:1",
+          "before_state_sha256": null,
+          "continuation_allowed": false,
+          "effect_kind": null,
+          "learned_assessment_id": "pc01-recovery-c931644273b487eab3a2fe79",
+          "novel_effect": false,
+          "observed_effect": false,
+          "post_observation_id": "miniwob-label-memory-development-v5:E2:miniwob.enter-text:repeat-0:seed-42:obs:4",
+          "pre_observation_id": "miniwob-label-memory-development-v5:E2:miniwob.enter-text:repeat-0:seed-42:obs:2",
+          "reason": "NO_VERIFIABLE_CONTROL_EFFECT",
+          "schema": "observable-control-effect-v1",
+          "task_id": "miniwob.enter-text"
+        }
+      ]
+    },
+    {
+      "task": "enter-text",
+      "system": "E3",
+      "completed": false,
+      "terminal_reason": "opaque_verifier_terminal",
+      "proposals": [
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/enter-text/repeat-0/E3/named-recovery-outputs/output-0001.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c1\",\n  \"bbox\": [0.051205, 0.448598, 0.287604, 0.14486],\n  \"value\": null\n}\n```"
+        }
+      ],
+      "progress": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42:incident:1:attempt:1:action:1",
+          "after_state_sha256": null,
+          "attempt_id": "miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42:incident:1:attempt:1",
+          "before_state_sha256": null,
+          "continuation_allowed": false,
+          "effect_kind": null,
+          "learned_assessment_id": "pc01-recovery-9ddc5be6b452d009e855191d",
+          "novel_effect": false,
+          "observed_effect": false,
+          "post_observation_id": "miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42:obs:4",
+          "pre_observation_id": "miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42:obs:2",
+          "reason": "NO_VERIFIABLE_CONTROL_EFFECT",
+          "schema": "observable-control-effect-v1",
+          "task_id": "miniwob.enter-text"
+        }
+      ]
+    },
+    {
+      "task": "click-test",
+      "system": "E0",
+      "completed": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "proposals": [],
+      "progress": []
+    },
+    {
+      "task": "click-test",
+      "system": "E1",
+      "completed": false,
+      "terminal_reason": "loop",
+      "proposals": [],
+      "progress": []
+    },
+    {
+      "task": "click-test",
+      "system": "E2",
+      "completed": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "proposals": [
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/click-test/repeat-0/E2/named-recovery-outputs/output-0001.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c0\",\n  \"bbox\": [0.03012, 0.336449, 0.243976, 0.378505],\n  \"value\": null\n}"
+        }
+      ],
+      "progress": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:E2:miniwob.click-test:repeat-0:seed-42:incident:1:attempt:1:action:1",
+          "after_state_sha256": null,
+          "attempt_id": "miniwob-label-memory-development-v5:E2:miniwob.click-test:repeat-0:seed-42:incident:1:attempt:1",
+          "before_state_sha256": null,
+          "continuation_allowed": false,
+          "effect_kind": null,
+          "learned_assessment_id": "pc01-recovery-dc55c6abf823e12b9fd87117",
+          "novel_effect": false,
+          "observed_effect": false,
+          "post_observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-test:repeat-0:seed-42:obs:4",
+          "pre_observation_id": "miniwob-label-memory-development-v5:E2:miniwob.click-test:repeat-0:seed-42:obs:2",
+          "reason": "NO_VERIFIABLE_CONTROL_EFFECT",
+          "schema": "observable-control-effect-v1",
+          "task_id": "miniwob.click-test"
+        }
+      ]
+    },
+    {
+      "task": "click-test",
+      "system": "E3",
+      "completed": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "proposals": [
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/click-test/repeat-0/E3/named-recovery-outputs/output-0001.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c0\",\n  \"bbox\": null,\n  \"value\": null\n}"
+        }
+      ],
+      "progress": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:E3:miniwob.click-test:repeat-0:seed-42:incident:1:attempt:1:action:1",
+          "after_state_sha256": null,
+          "attempt_id": "miniwob-label-memory-development-v5:E3:miniwob.click-test:repeat-0:seed-42:incident:1:attempt:1",
+          "before_state_sha256": null,
+          "continuation_allowed": false,
+          "effect_kind": null,
+          "learned_assessment_id": "pc01-recovery-628dadb06996e9579cbce63f",
+          "novel_effect": false,
+          "observed_effect": false,
+          "post_observation_id": "miniwob-label-memory-development-v5:E3:miniwob.click-test:repeat-0:seed-42:obs:4",
+          "pre_observation_id": "miniwob-label-memory-development-v5:E3:miniwob.click-test:repeat-0:seed-42:obs:2",
+          "reason": "NO_VERIFIABLE_CONTROL_EFFECT",
+          "schema": "observable-control-effect-v1",
+          "task_id": "miniwob.click-test"
+        }
+      ]
+    },
+    {
+      "task": "click-button-sequence",
+      "system": "E0",
+      "completed": false,
+      "terminal_reason": "loop",
+      "proposals": [],
+      "progress": []
+    },
+    {
+      "task": "click-button-sequence",
+      "system": "E1",
+      "completed": false,
+      "terminal_reason": "loop",
+      "proposals": [],
+      "progress": []
+    },
+    {
+      "task": "click-button-sequence",
+      "system": "E2",
+      "completed": false,
+      "terminal_reason": "recovery_budget_exhausted",
+      "proposals": [
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/click-button-sequence/repeat-0/E2/named-recovery-outputs/output-0001.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c1\",\n  \"bbox\": null,\n  \"value\": null\n}"
+        },
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/click-button-sequence/repeat-0/E2/named-recovery-outputs/output-0002.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c1\",\n  \"bbox\": null,\n  \"value\": null\n}\n```"
+        }
+      ],
+      "progress": []
+    },
+    {
+      "task": "click-button-sequence",
+      "system": "E3",
+      "completed": false,
+      "terminal_reason": "recovery_budget_exhausted",
+      "proposals": [
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/click-button-sequence/repeat-0/E3/named-recovery-outputs/output-0001.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c1\",\n  \"bbox\": [0.253012, 0.280374, 0.120482, 0.186916],\n  \"value\": null\n}\n```"
+        },
+        {
+          "source": "/home/aiub/kiyas/table2-evidence/miniwob-development-v3/click-button-sequence/repeat-0/E3/named-recovery-outputs/output-0002.json",
+          "action_type": "CLICK",
+          "status": "RESOLVED",
+          "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o2:c0\",\n  \"bbox\": [\n    0.271084,\n    0.327103,\n    0.120482,\n    0.186916\n  ],\n  \"value\": null\n}"
+        }
+      ],
+      "progress": []
+    }
+  ]
+}

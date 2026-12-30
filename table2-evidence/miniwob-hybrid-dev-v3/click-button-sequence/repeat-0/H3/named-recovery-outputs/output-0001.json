@@ -1,0 +1,198 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-button-sequence",
+  "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:obs:3",
+  "screenshot_sha256": "345e93c54c1671ad03942aa918edf0bf8f763c02749308c593a8af9bc53bfe50",
+  "prompt_sha256": "ff5580d73914c19a5464e7904c5baaa5b81df1758ad9ebb6c313c513e4f583fe",
+  "input_suffix": "\ncausal_recovery_context: {\"causal_history\": [{\"issued_arguments\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"target_control_id\": \"o1:c1\", \"target_x\": 0.313253, \"target_y\": 0.373832}, \"issued_box\": [0.253012, 0.280374, 0.120482, 0.186916], \"issued_kind\": \"CLICK\", \"observed_result\": {\"environment_error\": false, \"execution_status\": \"executed\", \"state_changed\": true}}], \"current_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o3:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.271084, 0.327103, 0.120482, 0.186916], \"text\": \"ONE\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o3:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": true, \"input_type\": \"\", \"link_like\": false, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"button\", \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"text\": \"TWO\", \"value\": null, \"value_present\": false}], \"last_attempt\": {\"issued_arguments\": {\"button\": \"left\", \"click_count\": 1, \"target_bbox\": [0.253012, 0.280374, 0.120482, 0.186916], \"target_control_id\": \"o1:c1\", \"target_x\": 0.313253, \"target_y\": 0.373832}, \"issued_box\": [0.253012, 0.280374, 0.120482, 0.186916], \"issued_kind\": \"CLICK\", \"observed_result\": {\"execution_status\": \"executed\"}}, \"observed_failure_diagnosis\": \"PERCEPTION_ERROR\", \"proposal_feedback\": null, \"schema\": \"hybrid-semantic-recovery-v3\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "919e7efb798dfb2df0c5736794bafa2c45f891be0bd6d9d7e1f08c0ef11f7b1a",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o3:c1\",\n  \"bbox\": [0.253012, 0.280374, 0.120482, 0.186916],\n  \"value\": null\n}\n```",
+  "generation_metadata": {
+    "available": true,
+    "generated_token_count": 75,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "eos_observed": true,
+    "token_cap_reached": false,
+    "max_new_tokens": 128,
+    "stop_reason": "eos"
+  },
+  "hybrid_interface_version": 3,
+  "audit_context": {
+    "context": {
+      "schema": "causal-recovery-input-v2",
+      "selected_recovery_strategy": "REPLAN",
+      "observed_failure_diagnosis": "PERCEPTION_ERROR",
+      "completed_actions": [
+        {
+          "action_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:normal-action:1",
+          "action_type": "CLICK",
+          "bbox": [
+            0.253012,
+            0.280374,
+            0.120482,
+            0.186916
+          ],
+          "parameters": {
+            "target_x": 0.313253,
+            "target_y": 0.373832,
+            "target_bbox": [
+              0.253012,
+              0.280374,
+              0.120482,
+              0.186916
+            ],
+            "target_control_id": "o1:c1",
+            "button": "left",
+            "click_count": 1,
+            "target_stable_identity": {
+              "schema_version": "miniwob-stable-target-v1",
+              "task_id": "miniwob.click-button-sequence",
+              "goal_sha256": "f454e87e4196a009fb86f2220b07c75f4f826147198b1c3728c9f921c1cca8ec",
+              "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:obs:1",
+              "control_id": "o1:c1",
+              "source_id": "13",
+              "semantic_sha256": "19f74dcea73579d8ba4102601fc88cb2694bedf0bc030ac89a88745498122023"
+            }
+          },
+          "execution_status": "executed",
+          "state_changed": true,
+          "environment_error": false
+        }
+      ],
+      "current_visible_controls": [
+        {
+          "tag": "button",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "ONE",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.271084,
+            0.327103,
+            0.120482,
+            0.186916
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "control_id": "o3:c0",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "button",
+          "input_type": "",
+          "role": "",
+          "name": "",
+          "text": "TWO",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.253012,
+            0.280374,
+            0.120482,
+            0.186916
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": false,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": true,
+          "control_id": "o3:c1",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "planner_context_sha256": "98f26f680e6315c20d495161d5dde135198a7afabee933d4223366f17b4bb1ad",
+      "previous_attempt": null,
+      "last_action": {
+        "action_type": "CLICK",
+        "bbox": [
+          0.253012,
+          0.280374,
+          0.120482,
+          0.186916
+        ],
+        "parameters": {
+          "target_x": 0.313253,
+          "target_y": 0.373832,
+          "target_bbox": [
+            0.253012,
+            0.280374,
+            0.120482,
+            0.186916
+          ],
+          "target_control_id": "o1:c1",
+          "button": "left",
+          "click_count": 1,
+          "target_stable_identity": {
+            "schema_version": "miniwob-stable-target-v1",
+            "task_id": "miniwob.click-button-sequence",
+            "goal_sha256": "f454e87e4196a009fb86f2220b07c75f4f826147198b1c3728c9f921c1cca8ec",
+            "observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:obs:1",
+            "control_id": "o1:c1",
+            "source_id": "13",
+            "semantic_sha256": "19f74dcea73579d8ba4102601fc88cb2694bedf0bc030ac89a88745498122023"
+          }
+        },
+        "execution_status": "executed"
+      }
+    }
+  },
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "o3:c1",
+    "bbox": [
+      0.253012,
+      0.280374,
+      0.120482,
+      0.186916
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_current_control_id",
+    "name_source": "target",
+    "normalized_name": "o3:c1",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o3:c1",
+    "original_bbox": [
+      0.253012,
+      0.280374,
+      0.120482,
+      0.186916
+    ],
+    "resolved_bbox": [
+      0.253012,
+      0.280374,
+      0.120482,
+      0.186916
+    ],
+    "action_type_preserved": true,
+    "hybrid_interface_version": 3
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "scope": "Post-hoc descriptive diagnosis; no new model calls, browser episodes, tuning or memory writes",
+  "status": "SAVED_RETRIEVAL_AND_DELIVERY_REPLAY_PASS",
+  "queries": 46,
+  "generation_exposures": 42,
+  "candidate_frequency": {
+    "p4-review-f8a13b214b278923c63eec55": 39,
+    "p4-review-758fde3d07a87d2cad810a36": 24,
+    "p4-review-4210f1582e586f88a517b991": 10,
+    "p4-review-bd23fbebc574dd1b298c7004": 25,
+    "p4-review-340611b3b3a49af9e7ca2833": 11,
+    "p4-review-f90a626af9fb98dc9df9e313": 5,
+    "p4-review-c68794cae29973e673b767c7": 2,
+    "p4-review-b604fe69ee9e16f69e796b8c": 2,
+    "p4-review-ecd468eb7c593462d23cbee6": 2,
+    "p4-review-20a154faa8c94082f786c1c1": 2,
+    "p4-review-e046bb34f48d9078b68341f4": 1,
+    "p4-review-c72691528f3e103f836bc259": 4,
+    "p4-review-b231d9e3e32e03ddf7003422": 1,
+    "p4-review-ade052e515b61a20d973163c": 5,
+    "p4-review-f7cff599da9de199a87fc629": 1,
+    "p4-review-7e9c5ec9f384020ffcaa999c": 1,
+    "p4-review-e2fb13b2539ca18ba53e0ae0": 3
+  },
+  "rank_one_frequency": {
+    "p4-review-f8a13b214b278923c63eec55": 39,
+    "p4-review-c68794cae29973e673b767c7": 2,
+    "p4-review-c72691528f3e103f836bc259": 1,
+    "p4-review-ade052e515b61a20d973163c": 3,
+    "p4-review-e2fb13b2539ca18ba53e0ae0": 1
+  },
+  "retrieved_strategy_slots": {
+    "BACKTRACK": 39,
+    "ALTERNATIVE_TARGET": 99
+  },
+  "retrieved_action_slots": {
+    "NAVIGATE": 49,
+    "CLICK": 24,
+    "PRESS_KEY": 58,
+    "SCROLL": 7
+  },
+  "comparable_first_generations": 28,
+  "changed_first_proposals": 17,
+  "first_status_transitions": {
+    "REJECTED -> REJECTED": 6,
+    "RESOLVED -> RESOLVED": 19,
+    "RESOLVED -> REJECTED": 3
+  },
+  "material": {
+    "count": 1974,
+    "prepared_source_matches": 1974,
+    "available_fields": {
+      "recovery_action_value": 0,
+      "reflection_text": 0,
+      "task_description": 1974,
+      "website_domain": 1974
+    },
+    "strategy_counts": {
+      "BACKTRACK": 432,
+      "ALTERNATIVE_TARGET": 1456,
+      "RETRY": 86
+    },
+    "source_action_value_evidence": {
+      "action_value_mode": "OMITTED_FOR_ALL_TRAINING_ROWS",
+      "action_value_supplied_to_processor": false,
+      "combined_train_rows": 24107,
+      "executed_action_type_supplied_to_processor": true,
+      "locked_test_rows_read": 0,
+      "report_sha256": "4d8990ecf4ed642a17c5be54af3a897a7785e76458343170d4edc098fbdcdcc8",
+      "run_contract_sha256": "7ed17a7c68ff02a4cd693908aeb85710cee7ef0190339a52eb277cabd083a930",
+      "runtime_requirement": "OMIT_ACTION_VALUE_TEXT",
+      "schema_version": "table2.pc01-training-action-value-evidence.v1",
+      "sources": [
+        {
+          "action_value_key_occurrences": {
+            "inputs": 0,
+            "labels": 0,
+            "recursive_total": 0,
+            "top_level": 0
+          },
+          "file_name": "split_train.json",
+          "rows": 23499,
+          "sha256": "0522807d74256fa303a20d5b8f3bb1653de44aad187660a655580c708c7ae3de",
+          "source_id": "original_gold"
+        },
+        {
+          "action_value_key_occurrences": {
+            "inputs": 0,
+            "labels": 0,
+            "recursive_total": 0,
+            "top_level": 0
+          },
+          "file_name": "supplement_train.json",
+          "rows": 608,
+          "sha256": "67ade5e971e8fa2f58ec8a269b1e476ae8cc2349a89eb3e3e0d5e161c47c1098",
+          "source_id": "retry_abort_supplement_v2"
+        }
+      ],
+      "test_rows_read": 0,
+      "training_git_commit": "2fadf0f508cec42ce6f89b8961db7cfd2adef1df",
+      "training_rows_read": 24107,
+      "validation_rows_read": 0
+    }
+  },
+  "calibration": {
+    "selected": {
+      "threshold": 0.7371385097503662,
+      "f1": 0.9821935483870968,
+      "true_positive": 1903,
+      "false_positive": 69,
+      "false_negative": 0
+    },
+    "all_admit_f1": 0.9816868712922363,
+    "positive_pairs": 1903,
+    "pairs": 1974,
+    "f1_increment_over_all_admit": 0.0005066770948605193
+  },
+  "training_geometry": {
+    "dominant_evaluation_neighbor_training_top1_count": 2,
+    "training_top1_unique": 1252,
+    "training_top1_most_common": [
+      [
+        "p4-review-6929987f1cc243e01e7d26b3",
+        9
+      ],
+      [
+        "p4-review-ffa64057faae1e0b1d576bcf",
+        7
+      ],
+      [
+        "p4-review-c5b767aac83b5eed49b93530",
+        6
+      ],
+      [
+        "p4-review-0568fc16462194a580d83253",
+        6
+      ],
+      [
+        "p4-review-3341d250913bf38d044881c9",
+        6
+      ]
+    ],
+    "mean_pairwise_cosine_excluding_self": 0.45767128467559814
+  },
+  "model_calls": 0,
+  "browser_episodes": 0,
+  "memory_writes": 0,
+  "original_dataset_rows_read": 0,
+  "images_read_for_content": 0,
+  "archive_files_hash_verified": 2353
+}

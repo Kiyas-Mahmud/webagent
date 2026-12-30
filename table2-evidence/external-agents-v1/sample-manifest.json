@@ -1,0 +1,42 @@
+{
+ "schema": "external-agent-eval-sample.v1",
+ "purpose": "Zero-shot evaluation of open-source GUI agents on the Gold v2.8 validation split",
+ "source_file": "/home/aiub/kiyas/webagent_full/data/original/final_data_set_40k/split_val.json",
+ "source_sha256": "42df34295f2b0f81e48a29e4acae1b8b16c862ed2a140c19d2a63c4c950d435c",
+ "locked_test_rows_read": 0,
+ "seed": 20250912,
+ "requested_rows": 5000,
+ "selected_rows": 4999,
+ "stratified_by": "action_type",
+ "action_distribution": {
+  "CLICK": 819,
+  "TYPE": 824,
+  "SELECT": 822,
+  "SCROLL": 822,
+  "NAVIGATE": 953,
+  "PRESS_KEY": 759
+ },
+ "outcome_distribution": {
+  "SUCCESS": 2082,
+  "FAILURE": 2917
+ },
+ "failure_type_distribution": {
+  "NONE": 2082,
+  "ACTION_MISMATCH": 1396,
+  "PERCEPTION_ERROR": 1380,
+  "LOOP_DETECTED": 141
+ },
+ "grounding_eligibility": {
+  "valid": 1488,
+  "absent": 3198,
+  "out_of_bounds": 313
+ },
+ "grounding_scorable_rows": 1488,
+ "exclusions_declared_before_running_any_agent": {
+  "absent": "row carries no target box",
+  "out_of_bounds": "labelled box falls outside its own screenshot",
+  "degenerate": "zero or negative width/height",
+  "image_missing": "referenced screenshot not on disk"
+ },
+ "sample_sha256": "10d89c67c8717f50b40e082c538e3774e636ab5d63136b4e2a55f8b34e0b6310"
+}

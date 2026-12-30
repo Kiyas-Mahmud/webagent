@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "task": "click-button",
+      "matched_resets": true,
+      "matched_selected_initial_policy": true,
+      "outcome_logs_consistent": true
+    },
+    {
+      "task": "enter-text",
+      "matched_resets": true,
+      "matched_selected_initial_policy": true,
+      "outcome_logs_consistent": true
+    }
+  ],
+  "runtime_errors": [],
+  "totals": {
+    "executed_normal_actions": 0,
+    "executed_recovery_actions": 2,
+    "memory_queries": 4,
+    "memory_interventions": 4,
+    "post_recovery_assessments": 2
+  },
+  "limitations": [],
+  "store_manifest_sha256": "4b577b79e2f8e04424572aa25223a81fa15a8f1f3cb483ef181dda982aa072d6",
+  "scope": "INTERFACE_CORRECTION_DEVELOPMENT_ONLY",
+  "causal_validation": "Runtime canonical foreign-key validation plus replayed logged action/observation bindings; page text redacted in event logs; no claim of raw tensor regeneration from redacted logs"
+}

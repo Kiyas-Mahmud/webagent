@@ -1,0 +1,34 @@
+{
+  "task": "click-button",
+  "repeat_id": 0,
+  "stage_reset_seed": 9892217613611024525,
+  "browser_reset_seed": 606453901,
+  "task_html_path": "/home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-button.html",
+  "task_html_sha256": "54568526a8cfb37c2fc90fc09e41d4186065f955d4ee68ec58bbe39b005ac5b3",
+  "task_specification": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "TaskSpecification",
+    "task_id": "miniwob.click-button",
+    "goal": "Click on the \"Cancel\" button.",
+    "benchmark_id": "miniwob",
+    "benchmark_version": "0.14.3",
+    "start_state_id": "seeded-reset",
+    "site": "",
+    "start_url": null,
+    "development_partition": true,
+    "destructive_actions_allowed": false,
+    "metadata": {},
+    "runtime_start_state": null
+  },
+  "overlap_audit": {
+    "schema_version": "miniwob.train-overlap.v1",
+    "task_id": "miniwob.click-button",
+    "goal_sha256": "1f54bda2cf68fc893cdaafcf59ffbd8dec5b25b96585795d4fcd12bc618e7592",
+    "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+    "training_item_count": 1974,
+    "matching_source_tasks": []
+  },
+  "eligibility": "ELIGIBLE",
+  "initial_screenshot_sha256": "9d393f052c8046ed676fc628f4d83dd9a3b854fdca1e01200d114135e328e869",
+  "reset_replay_pass": true
+}

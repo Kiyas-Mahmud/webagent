@@ -1,0 +1,174 @@
+{
+  "all_included_episodes_present": true,
+  "valid_paired_blocks": [
+    [
+      "click-button",
+      0
+    ],
+    [
+      "enter-text",
+      0
+    ],
+    [
+      "click-test",
+      0
+    ],
+    [
+      "click-button-sequence",
+      0
+    ],
+    [
+      "enter-text-2",
+      0
+    ],
+    [
+      "click-tab-2",
+      0
+    ]
+  ],
+  "excluded_overlap_blocks": [],
+  "excluded_invalid_blocks": [],
+  "runtime_errors": [],
+  "systems": [
+    {
+      "system": "H0",
+      "episodes": 6,
+      "completed": 2,
+      "executor_steps": 13,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 13,
+      "elapsed_seconds": 39.41325776799931,
+      "executed_normal": 13,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0,
+      "normal_schema_valid_proposals": 13,
+      "normal_malformed_proposals": 0,
+      "normal_target_resolution_rejections": 0,
+      "normal_format_repair_successes": 0,
+      "normal_proposal_repair_unresolved": 0,
+      "normal_observed_preparation_effects": 0,
+      "normal_novel_preparation_effects": 0,
+      "normal_executed_actions_after_preparation_effect": 0
+    },
+    {
+      "system": "H1",
+      "episodes": 6,
+      "completed": 2,
+      "executor_steps": 10,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 20,
+      "elapsed_seconds": 36.453647420996276,
+      "executed_normal": 10,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0,
+      "normal_schema_valid_proposals": 10,
+      "normal_malformed_proposals": 0,
+      "normal_target_resolution_rejections": 0,
+      "normal_format_repair_successes": 0,
+      "normal_proposal_repair_unresolved": 0,
+      "normal_observed_preparation_effects": 0,
+      "normal_novel_preparation_effects": 0,
+      "normal_executed_actions_after_preparation_effect": 0
+    },
+    {
+      "system": "H2",
+      "episodes": 6,
+      "completed": 2,
+      "executor_steps": 11,
+      "recovery_actions": 5,
+      "recovery_attempts": 5,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 26,
+      "elapsed_seconds": 45.46888190000391,
+      "executed_normal": 6,
+      "executed_recovery": 5,
+      "memory_generation_exposures": 0,
+      "normal_schema_valid_proposals": 6,
+      "normal_malformed_proposals": 0,
+      "normal_target_resolution_rejections": 0,
+      "normal_format_repair_successes": 0,
+      "normal_proposal_repair_unresolved": 0,
+      "normal_observed_preparation_effects": 0,
+      "normal_novel_preparation_effects": 0,
+      "normal_executed_actions_after_preparation_effect": 0
+    },
+    {
+      "system": "H3",
+      "episodes": 6,
+      "completed": 2,
+      "executor_steps": 11,
+      "recovery_actions": 5,
+      "recovery_attempts": 5,
+      "memory_queries": 5,
+      "memory_interventions": 0,
+      "model_call_count": 31,
+      "elapsed_seconds": 47.72537402899616,
+      "executed_normal": 6,
+      "executed_recovery": 5,
+      "memory_generation_exposures": 0,
+      "normal_schema_valid_proposals": 6,
+      "normal_malformed_proposals": 0,
+      "normal_target_resolution_rejections": 0,
+      "normal_format_repair_successes": 0,
+      "normal_proposal_repair_unresolved": 0,
+      "normal_observed_preparation_effects": 0,
+      "normal_novel_preparation_effects": 0,
+      "normal_executed_actions_after_preparation_effect": 0
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "contrast": "H2 minus H1",
+      "paired_instances": 6,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    },
+    {
+      "contrast": "H3 minus H2",
+      "paired_instances": 6,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    }
+  ],
+  "secondary_contrasts": [
+    {
+      "contrast": "H1 minus H0",
+      "paired_instances": 6,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "role": "secondary",
+      "multiplicity": "not included in the two primary Holm tests"
+    }
+  ],
+  "scope": "Prespecified resets within 6 previously observed families; seed-42 checkpoint; train-label memory",
+  "interval_note": "Stratified paired bootstrap for the fixed families; small or constant samples can produce degenerate intervals."
+}

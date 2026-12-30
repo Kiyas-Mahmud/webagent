@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "task": 3,
+  "next_task": 4,
+  "focused_tests_passed": 128,
+  "new_controller_tests": 20,
+  "compatibility_tests": 108,
+  "actual_model_inferences": 0,
+  "live_evaluation_episodes": 0,
+  "memory_writes": 0,
+  "final_evaluation_ready": false,
+  "flag": "hybrid_continuation",
+  "default": false,
+  "runner_identity_registration_pending": true,
+  "final_controller_evidence": "controller-fixtures-r3",
+  "controller_command": ".venv/bin/python -m pytest -q tests/table2/test_hybrid_continuation.py --basetemp=/home/aiub/kiyas/table2-evidence/hybrid-dev-v1-task3-engineering/controller-fixtures-r3",
+  "compatibility_command": ".venv/bin/python -m pytest -q tests/table2/test_hybrid_agent.py tests/table2/test_episode.py tests/table2/test_recovery.py tests/table2/test_development_v3.py tests/table2/test_development_v4.py tests/table2/test_model_calls.py tests/table2/test_causal_recovery_planner.py tests/table2/test_recovery_interruption.py tests/table2/test_recovery_memory_transition_contract.py",
+  "retained_debugging_runs": [
+    "pytest-initial.txt",
+    "controller-tests.txt",
+    "controller-tests-final.txt"
+  ],
+  "fixture_correction": "The initial reset fixture reused a closed Executor. The final fixture replaces only that executor while reusing runner/controller state. No package/model changes were required."
+}

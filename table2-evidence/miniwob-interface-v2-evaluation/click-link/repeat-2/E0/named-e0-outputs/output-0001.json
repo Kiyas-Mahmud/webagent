@@ -1,0 +1,38 @@
+{
+  "interface": "visible-control-action-interface-v6",
+  "task_id": "miniwob.click-link",
+  "observation_id": "miniwob-interface-v2-evaluation:E0:miniwob.click-link:repeat-2:seed-42:obs:1",
+  "screenshot_sha256": "b75e456ca01cd365bef2cd8c456449df6fe5884624ffc9e5825187aa0561b516",
+  "prompt_sha256": "59987fac7511879e1d9baa95c14e3ac1a098c1de6d6c62cfcb2b1943a5886442",
+  "input_suffix": "\ncurrent_controls: {\"controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.117658, 0.242991, 0.025132, 0.051402], \"text\": \"In\", \"value\": null, \"value_present\": false}], \"schema\": \"miniwob-observable-controls-v2\"}",
+  "input_suffix_sha256": "fe58209553f8e8fd83813daeb9eb906aac91e7f757d08656545b5f107d30d4f5",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": null,\n  \"bbox\": null,\n  \"value\": \"In\"\n}",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "In",
+    "bbox": [
+      0.117658,
+      0.242991,
+      0.025132,
+      0.051402
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_name",
+    "name_source": "click_value",
+    "normalized_name": "in",
+    "defaulted_nullable_fields": [],
+    "original_bbox": null,
+    "resolved_bbox": [
+      0.117658,
+      0.242991,
+      0.025132,
+      0.051402
+    ],
+    "action_type_preserved": true
+  }
+}

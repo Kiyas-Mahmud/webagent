@@ -1,0 +1,43 @@
+{
+  "interface": "visible-description-action-interface-v4",
+  "task_id": "miniwob.enter-text",
+  "observation_id": "miniwob-label-memory-development-v5:E3:miniwob.enter-text:repeat-0:seed-42:obs:2",
+  "screenshot_sha256": "3f0d8952af274ad41d91859c2d92e440b2fc5c450cbff5b9f1bcb240a30ec279",
+  "prompt_sha256": "711a782c947495365625b157231286880f06e1738d6803020d19a897aa6edc35",
+  "input_suffix": "\ncausal_recovery_context: {\"completed_actions\": [{\"action_type\": \"NAVIGATE\", \"environment_error\": false, \"execution_status\": \"rejected\", \"state_changed\": false}], \"current_visible_controls\": [{\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"text\", \"name\": \"\", \"role\": \"\", \"tag\": \"input\", \"target_bbox\": [0.051205, 0.247664, 0.385542, 0.098131], \"text\": \"\"}, {\"candidate_options\": [], \"destination\": \"\", \"input_type\": \"\", \"name\": \"\", \"role\": \"\", \"tag\": \"button\", \"target_bbox\": [0.051205, 0.359813, 0.287604, 0.14486], \"text\": \"Submit\"}], \"failed_action\": {\"action_type\": \"NAVIGATE\", \"bbox\": [0.16838613152503967, 0.0868089497089386, 0.13965195417404175, 0.05278882384300232], \"parameters\": {}}, \"observed_failure_diagnosis\": \"LOOP_DETECTED;parameter_resolution_rejected\", \"schema\": \"causal-recovery-input-v1\", \"selected_recovery_strategy\": \"REPLAN\"}",
+  "input_suffix_sha256": "780b1dc5d0c81f73a6c3ea317957070e288098f32ac72e4490fbffbbc386bbf4",
+  "raw_response": "```json\n{\n  \"action_type\": \"CLICK\",\n  \"target\": \"Submit\",\n  \"bbox\": [0.051205, 0.359813, 0.287604, 0.14486],\n  \"value\": null\n}\n```",
+  "status": "RESOLVED",
+  "resolved": {
+    "target": "Submit",
+    "bbox": [
+      0.051205,
+      0.359813,
+      0.287604,
+      0.14486
+    ],
+    "value": null,
+    "action_type": "CLICK"
+  },
+  "resolution": {
+    "interface": "visible-description-action-interface-v4",
+    "output_envelope": "single_json_fence",
+    "resolution": "unique_visible_name",
+    "name_source": "target",
+    "normalized_name": "submit",
+    "defaulted_nullable_fields": [],
+    "original_bbox": [
+      0.051205,
+      0.359813,
+      0.287604,
+      0.14486
+    ],
+    "resolved_bbox": [
+      0.051205,
+      0.359813,
+      0.287604,
+      0.14486
+    ],
+    "action_type_preserved": true
+  }
+}

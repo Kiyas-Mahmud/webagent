@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-09-10T04:29:48.738003+00:00",
+  "entries": 1974,
+  "dimension": 768,
+  "manifest_sha256": "4b577b79e2f8e04424572aa25223a81fa15a8f1f3cb483ef181dda982aa072d6",
+  "threshold": 0.7371385097503662,
+  "calibration": {
+    "method": "leave-source-task-out top1; relevance proxy same source failure_type and recovery_strategy; choose highest F1 threshold, higher threshold wins ties; no evaluation inputs",
+    "samples": 1974,
+    "proxy_positive_count": 1903,
+    "selected": {
+      "threshold": 0.7371385097503662,
+      "f1": 0.9821935483870968,
+      "true_positive": 1903,
+      "false_positive": 69,
+      "false_negative": 0
+    }
+  },
+  "checks": [
+    "artifact hashes and read-only permissions",
+    "prepared input identity and row mapping",
+    "finite normalized embeddings",
+    "all train-only leave-source-task-out calibration pairs independently recomputed",
+    "selected threshold recomputed",
+    "deterministic top3 retrieval and task exclusion",
+    "store unchanged after queries"
+  ],
+  "scope": "P4 store verification only; live E3 intervention and browser evaluation deferred by user"
+}

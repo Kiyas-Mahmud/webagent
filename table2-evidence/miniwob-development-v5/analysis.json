@@ -1,0 +1,118 @@
+{
+  "all_included_episodes_present": true,
+  "valid_paired_blocks": [
+    [
+      "click-button",
+      0
+    ],
+    [
+      "enter-text",
+      0
+    ],
+    [
+      "click-test",
+      0
+    ],
+    [
+      "click-button-sequence",
+      0
+    ]
+  ],
+  "excluded_overlap_blocks": [],
+  "excluded_invalid_blocks": [],
+  "runtime_errors": [],
+  "systems": [
+    {
+      "system": "E0",
+      "episodes": 4,
+      "completed": 1,
+      "executor_steps": 5,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 5,
+      "elapsed_seconds": 13.053938000000016,
+      "executed_normal": 4,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "E1",
+      "episodes": 4,
+      "completed": 0,
+      "executor_steps": 12,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 24,
+      "elapsed_seconds": 12.955383600001369,
+      "executed_normal": 0,
+      "executed_recovery": 0,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "E2",
+      "episodes": 4,
+      "completed": 2,
+      "executor_steps": 7,
+      "recovery_actions": 3,
+      "recovery_attempts": 5,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "model_call_count": 20,
+      "elapsed_seconds": 20.79360395200092,
+      "executed_normal": 0,
+      "executed_recovery": 3,
+      "memory_generation_exposures": 0
+    },
+    {
+      "system": "E3",
+      "episodes": 4,
+      "completed": 2,
+      "executor_steps": 8,
+      "recovery_actions": 4,
+      "recovery_attempts": 5,
+      "memory_queries": 5,
+      "memory_interventions": 5,
+      "model_call_count": 26,
+      "elapsed_seconds": 25.3735248160001,
+      "executed_normal": 0,
+      "executed_recovery": 4,
+      "memory_generation_exposures": 5
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "contrast": "E2 minus E1",
+      "paired_instances": 4,
+      "improved": 2,
+      "worsened": 0,
+      "completion_difference": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "exact_two_sided_p": 0.5,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    },
+    {
+      "contrast": "E3 minus E2",
+      "paired_instances": 4,
+      "improved": 0,
+      "worsened": 0,
+      "completion_difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_two_sided_p": 1.0,
+      "holm_p": 1.0,
+      "conclusion": "IMPROVEMENT_NOT_DEMONSTRATED"
+    }
+  ],
+  "scope": "Prespecified resets within 4 previously observed families; seed-42 checkpoint; train-label memory",
+  "interval_note": "Stratified paired bootstrap for the fixed families; small or constant samples can produce degenerate intervals."
+}

@@ -1,0 +1,159 @@
+{
+  "family_completions": {
+    "click-link": {
+      "E0": 4,
+      "E1": 0,
+      "E2": 1,
+      "E3": 1
+    },
+    "click-option": {
+      "E0": 0,
+      "E1": 0,
+      "E2": 0,
+      "E3": 0
+    },
+    "click-checkboxes": {
+      "E0": 0,
+      "E1": 0,
+      "E2": 0,
+      "E3": 0
+    },
+    "enter-password": {
+      "E0": 0,
+      "E1": 0,
+      "E2": 0,
+      "E3": 0
+    },
+    "login-user": {
+      "E0": 0,
+      "E1": 0,
+      "E2": 0,
+      "E3": 0
+    },
+    "focus-text": {
+      "E0": 2,
+      "E1": 0,
+      "E2": 5,
+      "E3": 5
+    }
+  },
+  "systems": {
+    "E0": {
+      "normal_proposal_types": {
+        "CLICK": 23
+      },
+      "normal_execution_status": {
+        "executed": 23
+      },
+      "recovery_strategies": {},
+      "generated_context_history_lengths": {},
+      "previous_attempt_feedback_stages": {},
+      "mean_episode_seconds": 3.0784357876333766
+    },
+    "E1": {
+      "normal_proposal_types": {
+        "NAVIGATE": 90
+      },
+      "normal_execution_status": {
+        "rejected": 90
+      },
+      "recovery_strategies": {},
+      "generated_context_history_lengths": {},
+      "previous_attempt_feedback_stages": {},
+      "mean_episode_seconds": 3.5621701462332567
+    },
+    "E2": {
+      "normal_proposal_types": {
+        "NAVIGATE": 30
+      },
+      "normal_execution_status": {
+        "rejected": 30
+      },
+      "recovery_strategies": {
+        "REPLAN": 34,
+        "BACKTRACK": 4
+      },
+      "generated_context_history_lengths": {
+        "1": 34
+      },
+      "previous_attempt_feedback_stages": {
+        "target_resolution": 6
+      },
+      "mean_episode_seconds": 6.156245547933455
+    },
+    "E3": {
+      "normal_proposal_types": {
+        "NAVIGATE": 30
+      },
+      "normal_execution_status": {
+        "rejected": 30
+      },
+      "recovery_strategies": {
+        "REPLAN": 42,
+        "BACKTRACK": 4
+      },
+      "generated_context_history_lengths": {
+        "1": 37,
+        "2": 5
+      },
+      "previous_attempt_feedback_stages": {
+        "target_resolution": 9,
+        "recovery_assessment": 5
+      },
+      "mean_episode_seconds": 7.347463217300416
+    }
+  },
+  "memory": {
+    "queries": 46,
+    "candidate_frequency": {
+      "p4-review-f8a13b214b278923c63eec55": 39,
+      "p4-review-758fde3d07a87d2cad810a36": 24,
+      "p4-review-bd23fbebc574dd1b298c7004": 25,
+      "p4-review-340611b3b3a49af9e7ca2833": 11,
+      "p4-review-4210f1582e586f88a517b991": 10,
+      "p4-review-f90a626af9fb98dc9df9e313": 5,
+      "p4-review-ade052e515b61a20d973163c": 5,
+      "p4-review-f7cff599da9de199a87fc629": 1,
+      "p4-review-7e9c5ec9f384020ffcaa999c": 1,
+      "p4-review-e2fb13b2539ca18ba53e0ae0": 3,
+      "p4-review-c72691528f3e103f836bc259": 4,
+      "p4-review-b231d9e3e32e03ddf7003422": 1,
+      "p4-review-c68794cae29973e673b767c7": 2,
+      "p4-review-b604fe69ee9e16f69e796b8c": 2,
+      "p4-review-ecd468eb7c593462d23cbee6": 2,
+      "p4-review-20a154faa8c94082f786c1c1": 2,
+      "p4-review-e046bb34f48d9078b68341f4": 1
+    },
+    "admitted_frequency": {
+      "p4-review-f8a13b214b278923c63eec55": 39,
+      "p4-review-758fde3d07a87d2cad810a36": 24,
+      "p4-review-bd23fbebc574dd1b298c7004": 25,
+      "p4-review-340611b3b3a49af9e7ca2833": 11,
+      "p4-review-4210f1582e586f88a517b991": 10,
+      "p4-review-f90a626af9fb98dc9df9e313": 5,
+      "p4-review-ade052e515b61a20d973163c": 5,
+      "p4-review-f7cff599da9de199a87fc629": 1,
+      "p4-review-7e9c5ec9f384020ffcaa999c": 1,
+      "p4-review-e2fb13b2539ca18ba53e0ae0": 3,
+      "p4-review-c72691528f3e103f836bc259": 4,
+      "p4-review-b231d9e3e32e03ddf7003422": 1,
+      "p4-review-c68794cae29973e673b767c7": 2,
+      "p4-review-b604fe69ee9e16f69e796b8c": 2,
+      "p4-review-ecd468eb7c593462d23cbee6": 2,
+      "p4-review-20a154faa8c94082f786c1c1": 2,
+      "p4-review-e046bb34f48d9078b68341f4": 1
+    },
+    "rank_one_frequency": {
+      "p4-review-f8a13b214b278923c63eec55": 39,
+      "p4-review-ade052e515b61a20d973163c": 3,
+      "p4-review-c72691528f3e103f836bc259": 1,
+      "p4-review-e2fb13b2539ca18ba53e0ae0": 1,
+      "p4-review-c68794cae29973e673b767c7": 2
+    },
+    "score_range": [
+      0.7653515338897705,
+      0.9349381327629089
+    ],
+    "dominant_rank_one_query_fraction": 0.8478260869565217
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "task": "login-user",
+  "repeat_id": 3,
+  "stage_reset_seed": 3376553511807017747,
+  "browser_reset_seed": 2086331155,
+  "task_html_path": "/home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/login-user.html",
+  "task_html_sha256": "378df4b6bf6f9100319eff052fdcd25d718916f4812b28a4d5581370ff08b692",
+  "task_specification": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "TaskSpecification",
+    "task_id": "miniwob.login-user",
+    "goal": "Enter the username \"cheree\" and the password \"4aLzm\" into the text fields and press login.",
+    "benchmark_id": "miniwob",
+    "benchmark_version": "0.14.3",
+    "start_state_id": "seeded-reset",
+    "site": "",
+    "start_url": null,
+    "development_partition": false,
+    "destructive_actions_allowed": false,
+    "metadata": {},
+    "runtime_start_state": null
+  },
+  "overlap_audit": {
+    "schema_version": "miniwob.train-overlap.v1",
+    "task_id": "miniwob.login-user",
+    "goal_sha256": "1c0a9eab1341c07b22e25005aab481addbc1044985c2fd31ca4bced105de2231",
+    "rule": "exact normalized goal or word-trigram Jaccard >=0.8 (conservative cross-site comparison)",
+    "training_item_count": 1974,
+    "matching_source_tasks": []
+  },
+  "eligibility": "ELIGIBLE"
+}

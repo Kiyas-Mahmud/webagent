@@ -1,0 +1,37 @@
+{
+  "schema": "hybrid-advisory-memory-v1",
+  "system": "H3",
+  "query": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "MemoryQuery",
+    "query_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:incident:1:memory-query:1",
+    "task_id": "miniwob.click-button-sequence",
+    "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:incident:1",
+    "post_failure_observation_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:obs:3",
+    "failed_action_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:normal-action:1",
+    "diagnosis": "PERCEPTION_ERROR",
+    "duplicate_cluster_ids": [
+      "miniwob-eval-a15baeaeb5a0e3da023b6078035daf48313ff8ec9d9d814b48397b13aa63af0e"
+    ],
+    "post_failure_observation_sha256": "96ff604ebd8b12f39455f2e1e1f7b71337d6d202c842607d4243e9d2fb5faf29",
+    "post_action_input_sha256": "2a3285cc5adb801aec48069997ab719134f7c519ac9ae168e24b54aaed9ba219",
+    "processor_contract_sha256": "b3c9f629a3c4ce6ab7bb71b27c7e0b560e3e21c51a19d1235fd4a507ba437797",
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a"
+  },
+  "embedding_request_sha256": "e1edeb7c95632c9f3907d20175bf5bdb96f093ac65f9cebb53c5a1cbd1d77151",
+  "shadow_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RecoveryDecision",
+    "decision_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:incident:1:shadow:cf96f99c49af",
+    "incident_id": "miniwob-label-memory-development-v5:H3:miniwob.click-button-sequence:repeat-0:seed-42:incident:1",
+    "strategy": "REPLAN",
+    "trigger_sources": [
+      "policy"
+    ],
+    "diagnosis": "PERCEPTION_ERROR",
+    "planned_action": null,
+    "memory_experiences": []
+  },
+  "shadow_sha256": "f3caa66c04cacd6e02495d9f086b556e40fa792abcc9ea3b9c35bee7f6bac060"
+}

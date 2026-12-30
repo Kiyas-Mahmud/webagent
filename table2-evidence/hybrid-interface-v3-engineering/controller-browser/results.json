@@ -1,0 +1,730 @@
+[
+  {
+    "task": "fixture-text",
+    "repeat_id": 0,
+    "system": "H0",
+    "profile": "miniwob-hybrid-dev-v3-engineering",
+    "summary": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "EpisodeSummary",
+      "episode_id": "miniwob-label-memory-development-v5:H0:miniwob.fixture-text:repeat-0:seed-42",
+      "protocol_id": "table2-miniwob-hybrid-v1",
+      "system_id": "H0",
+      "task_id": "miniwob.fixture-text",
+      "repeat_id": 0,
+      "model_seed": 42,
+      "valid_for_primary": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "executor_steps": 4,
+      "normal_actions": 4,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "failure_incidents": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "elapsed_seconds": 1.120241916996747,
+      "model_call_count": 4,
+      "reset_already_success": false,
+      "environment_failure": false,
+      "verifier_event_id": "stop:5",
+      "verifier_token_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "event_log_sha256": "120005b96b3533630849b46da56d897e768bee8cfb00b08675fdc18a693ebc82"
+    },
+    "environment_outcomes": [
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": " Exact  Case! ",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "Completed text",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": true,
+        "truncated": false,
+        "raw_reward": 1.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/finish"
+        }
+      }
+    ],
+    "success": true
+  },
+  {
+    "task": "fixture-text",
+    "repeat_id": 0,
+    "system": "H1",
+    "profile": "miniwob-hybrid-dev-v3-engineering",
+    "summary": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "EpisodeSummary",
+      "episode_id": "miniwob-label-memory-development-v5:H1:miniwob.fixture-text:repeat-0:seed-42",
+      "protocol_id": "table2-miniwob-hybrid-v1",
+      "system_id": "H1",
+      "task_id": "miniwob.fixture-text",
+      "repeat_id": 0,
+      "model_seed": 42,
+      "valid_for_primary": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "executor_steps": 4,
+      "normal_actions": 4,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "failure_incidents": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "elapsed_seconds": 1.1590757070007385,
+      "model_call_count": 8,
+      "reset_already_success": false,
+      "environment_failure": false,
+      "verifier_event_id": "stop:5",
+      "verifier_token_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "event_log_sha256": "da1905c14e85c2bbe9ac2488cf1fa1358b91dade46beeba1f571e5e24bfd78db"
+    },
+    "environment_outcomes": [
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": " Exact  Case! ",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "Completed text",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": true,
+        "truncated": false,
+        "raw_reward": 1.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/finish"
+        }
+      }
+    ],
+    "success": true
+  },
+  {
+    "task": "fixture-text",
+    "repeat_id": 0,
+    "system": "H2",
+    "profile": "miniwob-hybrid-dev-v3-engineering",
+    "summary": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "EpisodeSummary",
+      "episode_id": "miniwob-label-memory-development-v5:H2:miniwob.fixture-text:repeat-0:seed-42",
+      "protocol_id": "table2-miniwob-hybrid-v1",
+      "system_id": "H2",
+      "task_id": "miniwob.fixture-text",
+      "repeat_id": 0,
+      "model_seed": 42,
+      "valid_for_primary": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "executor_steps": 4,
+      "normal_actions": 2,
+      "recovery_actions": 2,
+      "recovery_attempts": 2,
+      "failure_incidents": 1,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "elapsed_seconds": 1.320018964997871,
+      "model_call_count": 10,
+      "reset_already_success": false,
+      "environment_failure": false,
+      "verifier_event_id": "stop:5",
+      "verifier_token_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "event_log_sha256": "1b780693750e6bacf9d916b6d27845edbec88d126a8e4105d0531605a151da9b"
+    },
+    "environment_outcomes": [
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": " Exact  Case! ",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "Completed text",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": true,
+        "truncated": false,
+        "raw_reward": 1.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/finish"
+        }
+      }
+    ],
+    "success": true
+  },
+  {
+    "task": "fixture-text",
+    "repeat_id": 0,
+    "system": "H3",
+    "profile": "miniwob-hybrid-dev-v3-engineering",
+    "summary": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "EpisodeSummary",
+      "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-text:repeat-0:seed-42",
+      "protocol_id": "table2-miniwob-hybrid-v1",
+      "system_id": "H3",
+      "task_id": "miniwob.fixture-text",
+      "repeat_id": 0,
+      "model_seed": 42,
+      "valid_for_primary": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "executor_steps": 4,
+      "normal_actions": 2,
+      "recovery_actions": 2,
+      "recovery_attempts": 2,
+      "failure_incidents": 1,
+      "memory_queries": 2,
+      "memory_interventions": 2,
+      "elapsed_seconds": 1.3095503099975758,
+      "model_call_count": 12,
+      "reset_already_success": false,
+      "environment_failure": false,
+      "verifier_event_id": "stop:5",
+      "verifier_token_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "event_log_sha256": "fb1e4abffe4303580d01ac8bd6765e9aacd799e7ce7f2b308256728dd566ad1c"
+    },
+    "environment_outcomes": [
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": " Exact  Case! ",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "Completed text",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": true,
+        "truncated": false,
+        "raw_reward": 1.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/finish"
+        }
+      }
+    ],
+    "success": true
+  },
+  {
+    "task": "fixture-click",
+    "repeat_id": 0,
+    "system": "H0",
+    "profile": "miniwob-hybrid-dev-v3-engineering",
+    "summary": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "EpisodeSummary",
+      "episode_id": "miniwob-label-memory-development-v5:H0:miniwob.fixture-click:repeat-0:seed-42",
+      "protocol_id": "table2-miniwob-hybrid-v1",
+      "system_id": "H0",
+      "task_id": "miniwob.fixture-click",
+      "repeat_id": 0,
+      "model_seed": 42,
+      "valid_for_primary": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "executor_steps": 4,
+      "normal_actions": 4,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "failure_incidents": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "elapsed_seconds": 0.9390375149996544,
+      "model_call_count": 4,
+      "reset_already_success": false,
+      "environment_failure": false,
+      "verifier_event_id": "stop:5",
+      "verifier_token_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "event_log_sha256": "4b388a6697da890127f03390b3124d02732a2fd9fde932babf035f903633404e"
+    },
+    "environment_outcomes": [
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": true,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": true,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": true,
+        "truncated": false,
+        "raw_reward": 1.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/finish"
+        }
+      }
+    ],
+    "success": true
+  },
+  {
+    "task": "fixture-click",
+    "repeat_id": 0,
+    "system": "H1",
+    "profile": "miniwob-hybrid-dev-v3-engineering",
+    "summary": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "EpisodeSummary",
+      "episode_id": "miniwob-label-memory-development-v5:H1:miniwob.fixture-click:repeat-0:seed-42",
+      "protocol_id": "table2-miniwob-hybrid-v1",
+      "system_id": "H1",
+      "task_id": "miniwob.fixture-click",
+      "repeat_id": 0,
+      "model_seed": 42,
+      "valid_for_primary": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "executor_steps": 4,
+      "normal_actions": 4,
+      "recovery_actions": 0,
+      "recovery_attempts": 0,
+      "failure_incidents": 0,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "elapsed_seconds": 1.056501284998376,
+      "model_call_count": 8,
+      "reset_already_success": false,
+      "environment_failure": false,
+      "verifier_event_id": "stop:5",
+      "verifier_token_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "event_log_sha256": "df0b55fdfdd7e2187652998ebd6ce279911d7d12cc5144cb07f735dd2d9ca245"
+    },
+    "environment_outcomes": [
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": true,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": true,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": true,
+        "truncated": false,
+        "raw_reward": 1.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/finish"
+        }
+      }
+    ],
+    "success": true
+  },
+  {
+    "task": "fixture-click",
+    "repeat_id": 0,
+    "system": "H2",
+    "profile": "miniwob-hybrid-dev-v3-engineering",
+    "summary": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "EpisodeSummary",
+      "episode_id": "miniwob-label-memory-development-v5:H2:miniwob.fixture-click:repeat-0:seed-42",
+      "protocol_id": "table2-miniwob-hybrid-v1",
+      "system_id": "H2",
+      "task_id": "miniwob.fixture-click",
+      "repeat_id": 0,
+      "model_seed": 42,
+      "valid_for_primary": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "executor_steps": 4,
+      "normal_actions": 2,
+      "recovery_actions": 2,
+      "recovery_attempts": 2,
+      "failure_incidents": 1,
+      "memory_queries": 0,
+      "memory_interventions": 0,
+      "elapsed_seconds": 1.2576576020001085,
+      "model_call_count": 10,
+      "reset_already_success": false,
+      "environment_failure": false,
+      "verifier_event_id": "stop:5",
+      "verifier_token_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "event_log_sha256": "2b66c3e7a8376e0f4cee7666995e581efded02d8c342bc539c0ec4a5279184a1"
+    },
+    "environment_outcomes": [
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": true,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": true,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": true,
+        "truncated": false,
+        "raw_reward": 1.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/finish"
+        }
+      }
+    ],
+    "success": true
+  },
+  {
+    "task": "fixture-click",
+    "repeat_id": 0,
+    "system": "H3",
+    "profile": "miniwob-hybrid-dev-v3-engineering",
+    "summary": {
+      "schema_version": "table2.runtime.v1",
+      "record_type": "EpisodeSummary",
+      "episode_id": "miniwob-label-memory-development-v5:H3:miniwob.fixture-click:repeat-0:seed-42",
+      "protocol_id": "table2-miniwob-hybrid-v1",
+      "system_id": "H3",
+      "task_id": "miniwob.fixture-click",
+      "repeat_id": 0,
+      "model_seed": 42,
+      "valid_for_primary": true,
+      "terminal_reason": "opaque_verifier_terminal",
+      "executor_steps": 4,
+      "normal_actions": 2,
+      "recovery_actions": 2,
+      "recovery_attempts": 2,
+      "failure_incidents": 1,
+      "memory_queries": 2,
+      "memory_interventions": 2,
+      "elapsed_seconds": 1.3232277290007914,
+      "model_call_count": 12,
+      "reset_already_success": false,
+      "environment_failure": false,
+      "verifier_event_id": "stop:5",
+      "verifier_token_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "event_log_sha256": "b22f6bab9af9662901429300bed8a25dc9d0442a80cebecf3954be30bf2bbc58"
+    },
+    "environment_outcomes": [
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": true,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": false,
+        "truncated": false,
+        "raw_reward": 0.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": true,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/start"
+        }
+      },
+      {
+        "terminated": true,
+        "truncated": false,
+        "raw_reward": 1.0,
+        "evidence_type": "SCRIPTED_FOUR_REQUEST_FIXTURE",
+        "observed_state": {
+          "text": "",
+          "selected": "one",
+          "checked": false,
+          "link_focused": false,
+          "scroll_y": 0,
+          "url": "http://hybrid.fixture.local/finish"
+        }
+      }
+    ],
+    "success": true
+  }
+]

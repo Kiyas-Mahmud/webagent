@@ -1,0 +1,126 @@
+ M docs/TABLE2_END_TO_END_RUNTIME_AND_POST_TRAINING_PLAN.md
+ M docs/TABLE2_LIVE_MATCHED_READINESS_RUNBOOK.md
+ M docs/TABLE2_PILOT_TASK_INTERFACE_DECISION.md
+ M docs/TABLE2_REMAINING_EXECUTION_CHECKLIST.md
+ M docs/TABLE2_UNIVERSITY_LAB_AGENT_HANDOFF.md
+ M notebooks/dgx_three_model_comparison.ipynb
+ M project_progress.md
+ M src/web_agent/runtime/action_parameters.py
+ M src/web_agent/runtime/contracts.py
+ M src/web_agent/runtime/decision.py
+ M src/web_agent/runtime/episode.py
+ M src/web_agent/runtime/protocol.py
+ M src/web_agent/runtime/qwen2vl_pc01.py
+ M src/web_agent/runtime/recovery/controller.py
+ M src/web_agent/runtime/recovery/strategies.py
+?? .vscode/
+?? configs/eval/table2/hybrid_planner_contract_probe_v1.txt
+?? configs/eval/table2/miniwob_development_v3.json
+?? configs/eval/table2/miniwob_development_v4.json
+?? configs/eval/table2/miniwob_development_v5.json
+?? configs/eval/table2/miniwob_development_v6.json
+?? configs/eval/table2/miniwob_development_v7.json
+?? configs/eval/table2/miniwob_hybrid_action_prompt_v1.txt
+?? configs/eval/table2/miniwob_hybrid_action_prompt_v2.txt
+?? configs/eval/table2/miniwob_hybrid_dev_v1.json
+?? configs/eval/table2/miniwob_hybrid_dev_v2.json
+?? configs/eval/table2/miniwob_interface_v2.json
+?? configs/eval/table2/miniwob_recovery_prompt_v2.txt
+?? configs/eval/table2/miniwob_recovery_prompt_v3.txt
+?? docs/EXTERNAL_AGENT_RECOVERY_EVALUATION_PLAN.md
+?? docs/FINAL_TABLES.md
+?? docs/Q1_TABLE_REPLAN.md
+?? docs/TABLE2_AGENT_COMPLETION_PLAN.md
+?? docs/TABLE2_AGENT_SOLVER_HANDOFF.md
+?? docs/TABLE2_CAUSAL_RECOVERY_INTERFACE_REPORT.md
+?? docs/TABLE2_COMPLETION_READINESS.md
+?? docs/TABLE2_DEVELOPMENT_V3.md
+?? docs/TABLE2_DEVELOPMENT_V6.md
+?? docs/TABLE2_E1_DIAGNOSIS.md
+?? docs/TABLE2_FULL_CREDIT_RESULTS.md
+?? docs/TABLE2_FULL_PATH_AUDIT_AND_READINESS.md
+?? docs/TABLE2_HYBRID_ACTION_ADAPTER.md
+?? docs/TABLE2_HYBRID_AGENT_IMPLEMENTATION_PLAN.md
+?? docs/TABLE2_HYBRID_AGENT_TODO.md
+?? docs/TABLE2_HYBRID_CONTINUATION.md
+?? docs/TABLE2_HYBRID_DEVELOPMENT_V1.md
+?? docs/TABLE2_HYBRID_DEVELOPMENT_V2.md
+?? docs/TABLE2_HYBRID_INTERFACE_V2.md
+?? docs/TABLE2_HYBRID_MEMORY.md
+?? docs/TABLE2_HYBRID_PLANNER_PROBE_V1.md
+?? docs/TABLE2_HYBRID_PREFLIGHT.md
+?? docs/TABLE2_HYBRID_RUNNER.md
+?? docs/TABLE2_INTERFACE_CORRECTION_REPORT.md
+?? docs/TABLE2_MEMORY_ADMISSION_CORRECTION_REPORT.md
+?? docs/TABLE2_MEMORY_CONTEXT_DIAGNOSIS.md
+?? docs/TABLE2_MINIWOB_ACTIVE_PLAN.md
+?? docs/TABLE2_MINIWOB_EVALUATION_RESULTS.md
+?? docs/TABLE2_MINIWOB_INTERFACE_V2_IMPLEMENTATION.md
+?? docs/TABLE2_MINIWOB_INTERFACE_V2_RESULTS.md
+?? docs/TABLE2_NAMED_TARGET_INTERFACE_REPORT.md
+?? docs/TABLE2_NEXT_LAB_SESSION.md
+?? docs/TABLE2_OVERLAPPING_TARGET_DIAGNOSIS.md
+?? docs/TABLE2_P4_USEFULNESS_DIAGNOSIS.md
+?? docs/TABLE2_REPLICATION_RESULTS.md
+?? docs/TABLE2_WHOLE_LOOP_DIAGNOSIS.md
+?? docs/TABLE3_RELATED_WEB_AGENTS_DRAFT.md
+?? scripts/analyze_table2_episode_loop.py
+?? scripts/analyze_table2_p4.py
+?? scripts/build_table2_development_v4_engineering.py
+?? scripts/build_table2_development_v5_engineering.py
+?? scripts/build_table2_development_v6_engineering.py
+?? scripts/build_table2_development_v7_engineering.py
+?? scripts/check_hybrid_action_adapter.py
+?? scripts/check_hybrid_memory.py
+?? scripts/check_hybrid_runner.py
+?? scripts/check_miniwob_interface_v2.py
+?? scripts/check_miniwob_overlap_v4.py
+?? scripts/check_miniwob_progress_v3.py
+?? scripts/external_agents/
+?? scripts/probe_hybrid_planner_v1.py
+?? scripts/replay_hybrid_interface_v2.py
+?? scripts/replay_miniwob_prompt_probe.py
+?? scripts/run_table2_development_v3.py
+?? scripts/run_table2_development_v4.py
+?? scripts/run_table2_development_v5.py
+?? scripts/run_table2_development_v6.py
+?? scripts/run_table2_development_v7.py
+?? scripts/run_table2_hybrid_dev.py
+?? scripts/run_table2_hybrid_dev_v2.py
+?? scripts/run_table2_miniwob.py
+?? src/web_agent/benchmarks/browsergym_miniwob.py
+?? src/web_agent/benchmarks/miniwob_controls.py
+?? src/web_agent/benchmarks/miniwob_support.py
+?? src/web_agent/benchmarks/miniwob_worker.py
+?? src/web_agent/eval/table2/hybrid_reporting.py
+?? src/web_agent/eval/table2/hybrid_study.py
+?? src/web_agent/eval/table2/miniwob_model.py
+?? src/web_agent/eval/table2/miniwob_reporting.py
+?? src/web_agent/eval/table2/miniwob_study.py
+?? src/web_agent/memory/context_applicability.py
+?? src/web_agent/memory/hybrid_runtime.py
+?? src/web_agent/memory/label_backed_store.py
+?? src/web_agent/memory/label_experience.py
+?? src/web_agent/memory/label_runtime.py
+?? src/web_agent/memory/miniwob_overlap.py
+?? src/web_agent/runtime/causal_recovery_planner.py
+?? src/web_agent/runtime/hybrid_action_policy.py
+?? src/web_agent/runtime/hybrid_interface.py
+?? src/web_agent/runtime/named_target_policy.py
+?? src/web_agent/runtime/observable_progress.py
+?? tests/table2/test_causal_recovery_planner.py
+?? tests/table2/test_development_v3.py
+?? tests/table2/test_development_v4.py
+?? tests/table2/test_hybrid_agent.py
+?? tests/table2/test_hybrid_continuation.py
+?? tests/table2/test_hybrid_interface_v2.py
+?? tests/table2/test_hybrid_memory.py
+?? tests/table2/test_hybrid_planner_probe.py
+?? tests/table2/test_hybrid_runner.py
+?? tests/table2/test_label_experience_context.py
+?? tests/table2/test_label_memory_runtime.py
+?? tests/table2/test_miniwob_interface_v2.py
+?? tests/table2/test_miniwob_support.py
+?? tests/table2/test_named_target_policy.py
+?? tests/table2/test_point_target_interface.py
+?? tests/table2/test_recovery_memory_transition_contract.py

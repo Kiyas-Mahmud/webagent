@@ -1,0 +1,61 @@
+{
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "pc01-action-ccd787cdf7627eaabecede00",
+    "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:3",
+    "action_type": "PRESS_KEY",
+    "action_probabilities": {
+      "CLICK": 0.05204417183995247,
+      "TYPE": 0.3162359595298767,
+      "SELECT": 0.029354199767112732,
+      "SCROLL": 0.05084673687815666,
+      "NAVIGATE": 0.04644326865673065,
+      "PRESS_KEY": 0.5050756335258484
+    },
+    "bbox": [
+      0.17587339878082275,
+      0.07760658115148544,
+      0.14148107171058655,
+      0.0417964905500412
+    ],
+    "grounding_confidence": 0.5050756335258484,
+    "confidence_before": 0.21728397905826569,
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:3"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 190.60736100072972
+  },
+  "advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:3",
+    "input_observation_ids": [
+      "miniwob-label-memory-development-v5:H1:miniwob.enter-text-2:repeat-0:seed-42:obs:3"
+    ],
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "source_decision_sha256": "72d5e1c8085bbc8588d02457879c89d11a4b6a6b891f133cab226cf912c909dc",
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.05204417183995247,
+      "TYPE": 0.3162359595298767,
+      "SELECT": 0.029354199767112732,
+      "SCROLL": 0.05084673687815666,
+      "NAVIGATE": 0.04644326865673065,
+      "PRESS_KEY": 0.5050756335258484
+    },
+    "argmax": "PRESS_KEY",
+    "bbox": [
+      0.17587339878082275,
+      0.07760658115148544,
+      0.14148107171058655,
+      0.0417964905500412
+    ],
+    "grounding_confidence": 0.5050756335258484,
+    "confidence_before": 0.21728397905826569,
+    "advisory_only": true
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "status": "FAIL",
+  "checks": [],
+  "errors": [
+    {
+      "task": "click-button",
+      "repeat_id": 0,
+      "error": "string indices must be integers, not 'str'",
+      "exception": "TypeError"
+    },
+    {
+      "task": "enter-text",
+      "repeat_id": 0,
+      "error": "string indices must be integers, not 'str'",
+      "exception": "TypeError"
+    },
+    {
+      "task": "click-test",
+      "repeat_id": 0,
+      "error": "string indices must be integers, not 'str'",
+      "exception": "TypeError"
+    },
+    {
+      "task": "click-button-sequence",
+      "repeat_id": 0,
+      "error": "string indices must be integers, not 'str'",
+      "exception": "TypeError"
+    }
+  ],
+  "totals": {
+    "executed_normal": 2,
+    "executed_recovery": 3,
+    "post_recovery_assessments": 3
+  },
+  "live_path_verified": false,
+  "failure_stages": {
+    "parameter_resolution": 2
+  },
+  "system_diagnostics": {
+    "E0": {
+      "executed_normal": 2,
+      "executed_recovery": 0
+    },
+    "E1": {
+      "executed_normal": 0,
+      "executed_recovery": 0
+    },
+    "E2": {
+      "executed_normal": 0,
+      "executed_recovery": 3,
+      "parameter_resolution": 2
+    },
+    "E3": {}
+  },
+  "memory_candidate_frequency": {},
+  "source_and_assets_verified": true,
+  "context_audit_count": 0,
+  "claim": "Exposure and execution integrity are distinct from improvement."
+}

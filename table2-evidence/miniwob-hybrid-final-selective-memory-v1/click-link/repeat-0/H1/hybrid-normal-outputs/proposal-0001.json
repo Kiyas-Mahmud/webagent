@@ -1,0 +1,558 @@
+{
+  "schema": "hybrid-normal-action-v2",
+  "system": "H1",
+  "episode_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42",
+  "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+  "observation_sha256": "d9d121e285729efee5da941ffdf456b608f344aa253ad79aafe4d036310c63a8",
+  "observation": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PolicyObservation",
+    "task_id": "miniwob.click-link",
+    "goal": "Click on the link \"Mus.\".",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+    "screenshot_sha256": "ed73de182e8683d4365e4231edb3e29e6964071f8a4e9bcb598a359225538972",
+    "screenshot_path": "/home/aiub/kiyas/table2-evidence/miniwob-hybrid-final-selective-memory-v1/click-link/repeat-0/H1/observation-1.png",
+    "width": 498,
+    "height": 321,
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-link.html",
+    "title": "Click Link Task",
+    "current_page_state": {
+      "control_interface": "miniwob-observable-controls-v3",
+      "visible_controls": [
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "source_id": "13",
+          "name": "",
+          "text": "et.",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.329113,
+            0.242991,
+            0.033509,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.345868,
+            0.268692
+          ],
+          "control_id": "o1:c0",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "source_id": "14",
+          "name": "",
+          "text": "est,",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.233669,
+            0.345794,
+            0.048569,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.257954,
+            0.371495
+          ],
+          "control_id": "o1:c1",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "source_id": "15",
+          "name": "",
+          "text": "vel",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.290616,
+            0.345794,
+            0.038545,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.309888,
+            0.371495
+          ],
+          "control_id": "o1:c2",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        },
+        {
+          "tag": "span",
+          "input_type": "",
+          "role": "",
+          "source_id": "16",
+          "name": "",
+          "text": "Mus.",
+          "accessible_names": [],
+          "value": null,
+          "value_present": false,
+          "target_bbox": [
+            0.201901,
+            0.397196,
+            0.065277,
+            0.051402
+          ],
+          "candidate_options": [],
+          "destination": "",
+          "clickable": true,
+          "link_like": true,
+          "contenteditable": false,
+          "disabled": false,
+          "readonly": false,
+          "checked": null,
+          "selected": [],
+          "focused": false,
+          "hit_point": [
+            0.23454,
+            0.422897
+          ],
+          "control_id": "o1:c3",
+          "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+          "control_interface": "miniwob-observable-controls-v3",
+          "supported_actions": [
+            "CLICK"
+          ]
+        }
+      ],
+      "observable_select_controls": [],
+      "recovery_target_evidence": {
+        "schema_version": "oracle-blind-visible-targets-v1",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+        "task_id": "miniwob.click-link",
+        "task_goal_sha256": "d7c77437b5129e08c9e9c0942346c22ec0d453b86642e3b321c11221f8c0373a",
+        "registered_visible_targets": [
+          {
+            "semantic_target_sha256": "608476e2baa5ce5ed9f7abf996b131447f54fb7ab9b52509d8716d90b7b5f91f",
+            "compatible_action_types": [
+              "SCROLL"
+            ]
+          },
+          {
+            "semantic_target_sha256": "742004d27c17ec3000e5ba72bf0083db2d793aac56097b361d102df3a2753967",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "83769ae1ee315c3c1959c314c197269c0053f3c7f1c055745b03ad4fa2770e87",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "8e3e191ff2caf89bc9a3c1e89a7931f95cb99ef5606c8b2495763b219c5e7940",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          },
+          {
+            "semantic_target_sha256": "fd801a7b4b96263eb1ed30cd1814affdac17ff1889c2c64d139bde45d0f26806",
+            "compatible_action_types": [
+              "CLICK"
+            ]
+          }
+        ]
+      },
+      "visible_point_targets": {
+        "schema_version": "visible-point-targets-v1",
+        "task_id": "miniwob.click-link",
+        "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+        "task_goal_sha256": "d7c77437b5129e08c9e9c0942346c22ec0d453b86642e3b321c11221f8c0373a",
+        "targets": [
+          {
+            "fingerprint": "742004d27c17ec3000e5ba72bf0083db2d793aac56097b361d102df3a2753967",
+            "bbox": [
+              0.290616,
+              0.345794,
+              0.038545,
+              0.051402
+            ]
+          },
+          {
+            "fingerprint": "83769ae1ee315c3c1959c314c197269c0053f3c7f1c055745b03ad4fa2770e87",
+            "bbox": [
+              0.201901,
+              0.397196,
+              0.065277,
+              0.051402
+            ]
+          },
+          {
+            "fingerprint": "8e3e191ff2caf89bc9a3c1e89a7931f95cb99ef5606c8b2495763b219c5e7940",
+            "bbox": [
+              0.329113,
+              0.242991,
+              0.033509,
+              0.051402
+            ]
+          },
+          {
+            "fingerprint": "fd801a7b4b96263eb1ed30cd1814affdac17ff1889c2c64d139bde45d0f26806",
+            "bbox": [
+              0.233669,
+              0.345794,
+              0.048569,
+              0.051402
+            ]
+          }
+        ]
+      }
+    },
+    "causal_history": []
+  },
+  "task_sha256": "eaf74f3adc0c1dec5bfe326abec1fc23ec694644d4cda93480a02bd41df08140",
+  "task": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "RuntimeTaskView",
+    "task_id": "miniwob.click-link",
+    "goal": "Click on the link \"Mus.\"."
+  },
+  "prompt": "Choose one immediate next browser action toward the user's task using the current screenshot, observed controls and completed actions.\nReturn one JSON object containing exactly four fields: action_type, target, bbox and value. Do not return a plan, an array, multiple objects or explanation.\nThe action_type field must contain one string selected from these six allowed names: CLICK, TYPE, SELECT, SCROLL, NAVIGATE, PRESS_KEY. Never concatenate names or return the list of allowed actions.\nFor CLICK, TYPE or SELECT, identify a current control by its exact control_id or a unique observed name in target, with bbox null. For coordinate-only actions use target null and a normalized [x,y,width,height] bbox. Never reuse historical control IDs or invent a control.\nTYPE supplies the exact text to enter in value. SELECT supplies an observed option in value. SCROLL supplies up or down; NAVIGATE supplies an explicitly permitted URL; PRESS_KEY supplies the key. CLICK normally has value null. Respect each control's supported actions, disabled/read-only state and current contents.\nChoose the next unfinished step. Complete required preparation before submitting a form. Use only the user's instruction and current observation to choose values; preserve required case, spaces and punctuation. Observe the next page after this single action before choosing another action. Use completed actions and rejection details to avoid repeating an unchanged failure.\nWhen trained_advice is present, treat its action probabilities, box and confidence as fallible suggestions. Confidence is not a calibrated chance of task completion. You must still choose an action and target supported by the current page; advice does not supply missing values or authorize an unobserved destination.\n",
+  "prompt_sha256": "54e2104a844e8cb7acf58ee22dd3c1b8b7fd3c3843ec5d9a1168c75bd9faf940",
+  "status": "RESOLVED",
+  "stage": "parsing",
+  "trained_decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "pc01-action-d2f798ec6f42f1b9433d7cee",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+    "action_type": "NAVIGATE",
+    "action_probabilities": {
+      "CLICK": 0.315451443195343,
+      "TYPE": 0.017346443608403206,
+      "SELECT": 0.01733805052936077,
+      "SCROLL": 0.29896080493927,
+      "NAVIGATE": 0.33232128620147705,
+      "PRESS_KEY": 0.018581945449113846
+    },
+    "bbox": [
+      0.253601610660553,
+      0.13571207225322723,
+      0.04667532444000244,
+      0.03255826234817505
+    ],
+    "grounding_confidence": 0.33232128620147705,
+    "confidence_before": 0.18037912249565125,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1"
+    ],
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "parameter_hints": {},
+    "latency_ms": 429.5002079998085
+  },
+  "trained_advice": {
+    "schema": "table2.trained-advice.v1",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1"
+    ],
+    "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+    "source_decision_sha256": "06cc73fd0a865a61d2313715b901fb9e7ddc77960ac508dab7a2417961b346de",
+    "policy_id": "validation-selected-web-agent",
+    "policy_version": "v1",
+    "action_probabilities": {
+      "CLICK": 0.315451443195343,
+      "TYPE": 0.017346443608403206,
+      "SELECT": 0.01733805052936077,
+      "SCROLL": 0.29896080493927,
+      "NAVIGATE": 0.33232128620147705,
+      "PRESS_KEY": 0.018581945449113846
+    },
+    "argmax": "NAVIGATE",
+    "bbox": [
+      0.253601610660553,
+      0.13571207225322723,
+      0.04667532444000244,
+      0.03255826234817505
+    ],
+    "grounding_confidence": 0.33232128620147705,
+    "confidence_before": 0.18037912249565125,
+    "advisory_only": true
+  },
+  "audit_context": {
+    "schema": "table2.hybrid-action-context.v1",
+    "episode_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42",
+    "task_id": "miniwob.click-link",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+    "screenshot_sha256": "ed73de182e8683d4365e4231edb3e29e6964071f8a4e9bcb598a359225538972",
+    "url": "file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-link.html",
+    "title": "Click Link Task",
+    "current_controls": [
+      {
+        "tag": "span",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "et.",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.329113,
+          0.242991,
+          0.033509,
+          0.051402
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": true,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c0",
+        "supported_actions": [
+          "CLICK"
+        ]
+      },
+      {
+        "tag": "span",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "est,",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.233669,
+          0.345794,
+          0.048569,
+          0.051402
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": true,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c1",
+        "supported_actions": [
+          "CLICK"
+        ]
+      },
+      {
+        "tag": "span",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "vel",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.290616,
+          0.345794,
+          0.038545,
+          0.051402
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": true,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c2",
+        "supported_actions": [
+          "CLICK"
+        ]
+      },
+      {
+        "tag": "span",
+        "input_type": "",
+        "role": "",
+        "name": "",
+        "text": "Mus.",
+        "accessible_names": [],
+        "value": null,
+        "value_present": false,
+        "target_bbox": [
+          0.201901,
+          0.397196,
+          0.065277,
+          0.051402
+        ],
+        "candidate_options": [],
+        "destination": "",
+        "clickable": true,
+        "link_like": true,
+        "contenteditable": false,
+        "disabled": false,
+        "readonly": false,
+        "checked": null,
+        "selected": [],
+        "focused": false,
+        "control_id": "o1:c3",
+        "supported_actions": [
+          "CLICK"
+        ]
+      }
+    ],
+    "completed_actions": [],
+    "last_rejection": null,
+    "trained_advice": {
+      "schema": "table2.trained-advice.v1",
+      "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+      "input_observation_ids": [
+        "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1"
+      ],
+      "checkpoint_sha256": "9eaab6d24719b7bce8d0dd2ccf9169c3ddf83e0a800714a84531679c0c94895a",
+      "source_decision_sha256": "06cc73fd0a865a61d2313715b901fb9e7ddc77960ac508dab7a2417961b346de",
+      "policy_id": "validation-selected-web-agent",
+      "policy_version": "v1",
+      "action_probabilities": {
+        "CLICK": 0.315451443195343,
+        "TYPE": 0.017346443608403206,
+        "SELECT": 0.01733805052936077,
+        "SCROLL": 0.29896080493927,
+        "NAVIGATE": 0.33232128620147705,
+        "PRESS_KEY": 0.018581945449113846
+      },
+      "argmax": "NAVIGATE",
+      "bbox": [
+        0.253601610660553,
+        0.13571207225322723,
+        0.04667532444000244,
+        0.03255826234817505
+      ],
+      "grounding_confidence": 0.33232128620147705,
+      "confidence_before": 0.18037912249565125,
+      "advisory_only": true
+    }
+  },
+  "input_suffix": "\nhybrid_action_context: {\"completed_actions\": [], \"current_controls\": [{\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c0\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.329113, 0.242991, 0.033509, 0.051402], \"text\": \"et.\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c1\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.233669, 0.345794, 0.048569, 0.051402], \"text\": \"est,\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c2\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.290616, 0.345794, 0.038545, 0.051402], \"text\": \"vel\", \"value\": null, \"value_present\": false}, {\"accessible_names\": [], \"candidate_options\": [], \"checked\": null, \"clickable\": true, \"contenteditable\": false, \"control_id\": \"o1:c3\", \"destination\": \"\", \"disabled\": false, \"focused\": false, \"input_type\": \"\", \"link_like\": true, \"name\": \"\", \"readonly\": false, \"role\": \"\", \"selected\": [], \"supported_actions\": [\"CLICK\"], \"tag\": \"span\", \"target_bbox\": [0.201901, 0.397196, 0.065277, 0.051402], \"text\": \"Mus.\", \"value\": null, \"value_present\": false}], \"last_rejection\": null, \"schema\": \"hybrid-semantic-action-v2\", \"title\": \"Click Link Task\", \"trained_advice\": {\"action_probabilities\": {\"CLICK\": 0.315451443195343, \"NAVIGATE\": 0.33232128620147705, \"PRESS_KEY\": 0.018581945449113846, \"SCROLL\": 0.29896080493927, \"SELECT\": 0.01733805052936077, \"TYPE\": 0.017346443608403206}, \"advisory_only\": true, \"argmax\": \"NAVIGATE\", \"bbox\": [0.253601610660553, 0.13571207225322723, 0.04667532444000244, 0.03255826234817505], \"confidence_before\": 0.18037912249565125, \"grounding_confidence\": 0.33232128620147705}, \"url\": \"file:///home/aiub/kiyas/table2-inputs/miniwob-plusplus/miniwob/html/miniwob/click-link.html\"}",
+  "input_suffix_sha256": "439746b769f465ba1b4ad4be5064726f94786d4e495395f92fdbbbcdeaa7892c",
+  "raw_response": "{\n  \"action_type\": \"CLICK\",\n  \"target\": \"o1:c3\",\n  \"bbox\": [0.201901, 0.397196, 0.065277, 0.051402],\n  \"value\": \"Mus.\"\n}",
+  "resolved_proposal": {
+    "target": "o1:c3",
+    "bbox": [
+      0.201901,
+      0.397196,
+      0.065277,
+      0.051402
+    ],
+    "value": "Mus.",
+    "action_type": "CLICK"
+  },
+  "target_resolution": {
+    "interface": "visible-control-action-interface-v6",
+    "output_envelope": "bare_json",
+    "resolution": "unique_visible_role_description",
+    "name_source": "target",
+    "normalized_name": "o1:c3",
+    "defaulted_nullable_fields": [],
+    "resolved_control_id": "o1:c3",
+    "original_bbox": [
+      0.201901,
+      0.397196,
+      0.065277,
+      0.051402
+    ],
+    "resolved_bbox": [
+      0.201901,
+      0.397196,
+      0.065277,
+      0.051402
+    ],
+    "action_type_preserved": true
+  },
+  "decision": {
+    "schema_version": "table2.runtime.v1",
+    "record_type": "PreActionDecision",
+    "decision_id": "miniwob-h1-normal-c1bcf0b5f6911a3e61bb6e9e",
+    "observation_id": "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1",
+    "action_type": "CLICK",
+    "action_probabilities": {
+      "CLICK": 1.0,
+      "TYPE": 0.0,
+      "SELECT": 0.0,
+      "SCROLL": 0.0,
+      "NAVIGATE": 0.0,
+      "PRESS_KEY": 0.0
+    },
+    "bbox": [
+      0.201901,
+      0.397196,
+      0.065277,
+      0.051402
+    ],
+    "grounding_confidence": 0.0,
+    "confidence_before": 0.0,
+    "input_observation_ids": [
+      "miniwob-hybrid-final-selective-memory-v1:H1:miniwob.click-link:repeat-0:seed-42:obs:1"
+    ],
+    "policy_id": "miniwob-h1-normal",
+    "policy_version": "hybrid-normal-action-v2",
+    "parameter_hints": {
+      "target": "o1:c3",
+      "value": "Mus."
+    },
+    "latency_ms": 1287.1198760003608
+  }
+}

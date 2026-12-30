@@ -1,0 +1,16 @@
+{
+  "scope": "development diagnostic, not pilot or paper",
+  "task": "miniwob.click-button",
+  "systems": [
+    "E1",
+    "E2"
+  ],
+  "matched_seed": 42,
+  "rng_namespace": "matched-recovery-20260909T094759Z",
+  "seed_mapping": "modulo 2**32",
+  "budgets": "registered, unchanged",
+  "planner": "frozen Qwen base existing action prompt/parser, then existing hybrid provider",
+  "planner_sha256": "fd7181f9e37de9598bb9abd78f59b9506dda06afbc25a7215f9d3a562b9b87ec",
+  "selection": "fixed before execution; one proposal per controller invocation; no rescue",
+  "paper_table_status": "N/R"
+}
