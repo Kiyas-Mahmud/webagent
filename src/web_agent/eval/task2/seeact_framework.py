@@ -9,7 +9,8 @@ the same modules. Only the agent adapter differs:
   * a chosen option is executed as a native SeeAct action (GOTO / TYPE / PRESS ENTER /
     PRESS HOME / GO BACK) and replaces that step's two actor turns;
   * the guard re-asks turn 1 (grounding) only, keeping SeeAct's turn-0 reasoning.
-SeeAct's own code is unchanged; live.py is untouched (frozen record of web-v3).
+SeeAct's own code is unchanged. Systems S2-S5 are the same loop with parts switched
+off (ablation.py); T keeps everything on.
 """
 import asyncio
 from dataclasses import asdict
@@ -19,6 +20,7 @@ import re
 import time
 
 from web_agent.eval.task1.core import write_new
+from web_agent.eval.task2.ablation import RuleDetector, configuration
 from web_agent.eval.task2.assessment import ExecutedTransition, describe_action, recovery_note
 from web_agent.eval.task2.live import Budget, BudgetExhausted, observation, page_path, same_action, search_query
 from web_agent.eval.task2.seeact_common import action_type
@@ -89,18 +91,23 @@ def choice_text(context, options):
             '\n0. None of these; I will choose my own action.\nReply with only the number of the best option.')
 
 
-async def seeact_framework_episode(*, block, root, browser_worker, model_worker, seeact_worker, settings):
+async def seeact_framework_episode(*, block, root, browser_worker, model_worker, seeact_worker, settings, system=SYSTEM):
+    """System T, or one of its reduced configurations S2-S5 (see ablation.py)."""
+    config = configuration(system, 'seeact')
+    if config.detector is None:
+        raise ValueError('SeeAct alone runs in seeact_live.seeact_episode')
     if settings.get('recovery_mode') != 'v3' or settings.get('memory_mode') != 'experience':
-        raise ValueError('System T requires the v3 recovery settings with experience memory (as system C)')
+        raise ValueError(f'System {system} requires the v3 recovery settings with experience memory (as system C)')
     root = Path(root); root.mkdir(parents=True, exist_ok=False)
-    episode_id = f"{block['task']}-r{block['repeat_id']}-{SYSTEM}"
-    write_new(root/'started.json', {'episode_id': episode_id, 'system': SYSTEM, 'block': block, 'settings': settings})
+    episode_id = f"{block['task']}-r{block['repeat_id']}-{system}"
+    write_new(root/'started.json', {'episode_id': episode_id, 'system': system, 'block': block, 'settings': settings})
     reset = await asyncio.to_thread(browser_worker.call, 'reset', episode_id=episode_id, task=block['task'], seed=block['browser_reset_seed'])
     if reset['goal'] != block['goal']:
         raise RuntimeError('Frozen reset goal mismatch')
     await asyncio.to_thread(model_worker.call, 'reset')
     budget = Budget(**settings['budget'])
-    gate = settings.get('recovery_trigger_probability'); regenerations = settings.get('guard_regenerations', 2)
+    gate = settings.get('recovery_trigger_probability'); regenerations = settings.get('guard_regenerations', 2) if config.guard else 0
+    rules = RuleDetector(same_action, page_path) if config.detector == 'rules' else None
     counters = {'executed': 0, 'rejected': 0, 'no_action': 0, 'invalid_outputs': 0, 'limit_hits': 0, 'blocked_navigations': 0,
                 'executed_recoveries': 0, 'assessments': 0, 'memory_queries': 0, 'memory_exposures': 0, 'memory_writes': 0,
                 'blocked_actions': 0, 'guard_blocks': 0, 'guard_overrides': 0, 'option_choices': 0, 'uncertain_failures': 0}
@@ -134,8 +141,11 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                                         before=observation(before), after=observation(after), **action,
                                         phase='recovery_assessment' if next_is_recovery else 'interaction_assessment',
                                         incident_id=incident if next_is_recovery else None, terminated=terminal)
-        budget.charge('assessment')
-        assessment = await asyncio.to_thread(model_worker.call, 'assess', transition=asdict(transition), image_root=reset['image_root'])
+        if rules:
+            assessment = rules.assess(transition, identity=action['target'], url_before=before.get('url'), url_after=after.get('url'))
+        else:
+            budget.charge('assessment')
+            assessment = await asyncio.to_thread(model_worker.call, 'assess', transition=asdict(transition), image_root=reset['image_root'])
         counters['assessments'] += 1
         write_new(root/f'assessment-{step:04d}.json', {'transition': asdict(transition), 'assessment': assessment})
         failed = assessment['signals']['outcome_label'] == 'FAILURE'
@@ -164,7 +174,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                 incident = f'incident-{step}'; incident_attempts = 0
             next_is_recovery = True
             memory = None
-            if budget.available(3):
+            if config.memory and budget.available(3):
                 budget.charge('memory_query')
                 memory = await asyncio.to_thread(model_worker.call, 'experience', transition=asdict(transition), image_root=reset['image_root'],
                                                  store=settings['experience_memory'], episode_id=episode_id, controls=after['controls'], url=reset['url'])
@@ -178,7 +188,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                 counters['memory_queries'] += 1
             facts = await asyncio.to_thread(browser_worker.call, 'facts', goal=reset['goal'])
             advice = recovery_note(transition, assessment, element=element, page_changed=page_changed, facts=facts,
-                                   memory=(memory or {}).get('examples', []), succeeded=[x for x in succeeded if x['action_type'] != 'SCROLL'][-3:])
+                                   memory=(memory or {}).get('examples', []), succeeded=[x for x in succeeded if x['action_type'] != 'SCROLL'][-3:], guard=config.guard)
             if memory and memory.get('examples'):
                 counters['memory_exposures'] += 1
             write_new(root/f'note-{step:04d}.json', advice)
@@ -372,7 +382,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
         await close_incident(resolved=False)
         if stop == 'budget' and time.monotonic()-budget.started >= budget.seconds:
             stop = 'wall_clock'
-        result = {'episode_id': episode_id, 'system': SYSTEM, 'block': block, 'status': 'complete',
+        result = {'episode_id': episode_id, 'system': system, 'block': block, 'status': 'complete',
                   'completion': bool(score['terminated'] and not score.get('invalid_url') and score['raw_reward'] == 1.0),
                   'terminal_score': score, 'stop_reason': stop, 'counters': counters,
                   'model_calls': budget.calls, 'executor_requests': budget.executor_requests, 'recovery_attempts': recovery_total,

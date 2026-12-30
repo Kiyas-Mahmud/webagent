@@ -8,6 +8,7 @@ import time
 
 from web_agent.eval.task1.core import write_new
 from web_agent.eval.task2.assessment import Observation, ExecutedTransition, describe_action, recovery_advice, recovery_note
+from web_agent.eval.task2.ablation import RuleDetector, configuration
 from web_agent.eval.task2.native_model import LocalInternVL
 from web_agent.eval.task2.elements import element_summary
 
@@ -153,7 +154,9 @@ async def create_agent(reset, local_model, output):
 
 
 async def episode(*, system, block, root, browser_worker, model_worker, settings):
-    if system not in ('A','B','C'):raise ValueError('Unknown system')
+    config=configuration(system,'browser_use')
+    if system not in ('A','B','C') and (settings.get('recovery_mode'),settings.get('memory_mode'))!=('v3','experience'):
+        raise ValueError(f'System {system} requires the v3 recovery settings with experience memory (as system C)')
     root=Path(root);root.mkdir(parents=True,exist_ok=False)
     episode_id=f"{block['task']}-r{block['repeat_id']}-{system}"
     write_new(root/'started.json',{'episode_id':episode_id,'system':system,'block':block,'settings':settings})
@@ -163,7 +166,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
     await asyncio.to_thread(model_worker.call,'reset')
     budget=Budget(**settings['budget'])
     llm=LocalInternVL(model_worker,root,budget,settings.get('actor_label'))
-    experience=system=='C' and settings.get('memory_mode')=='experience'
+    experience=config.memory and settings.get('memory_mode')=='experience'
     if experience:llm.memory_kind='experience'
     pending=None
     agent,browser=await create_agent(reset,llm,root)
@@ -193,6 +196,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
     # blocked on this page. The actor still chooses every action.
     v3=system!='A' and settings.get('recovery_mode')=='v3'
     blocked=[]
+    rules=RuleDetector(same_action,page_path) if config.detector=='rules' else None
 
     async def guard(completion):
         if not blocked:return None
@@ -210,7 +214,8 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                 return (f"'{item['label']}' was already tried on this page and did not make progress. "
                         'Choose a different action.')
         return None
-    if v3:
+    if v3 and config.guard:
+        # Without the guard, `blocked` only keeps failed actions out of the offered options.
         llm.guard=guard; llm.guard_regenerations=settings.get('guard_regenerations',2)
 
     def link_options(facts):
@@ -279,8 +284,11 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                 before=observation(before),after=observation(after),**action,
                 phase='recovery_assessment' if next_is_recovery else 'interaction_assessment',
                 incident_id=incident if next_is_recovery else None,terminated=terminal)
-            budget.charge('assessment')
-            assessment=await asyncio.to_thread(model_worker.call,'assess',transition=asdict(transition),image_root=reset['image_root'])
+            if rules:
+                assessment=rules.assess(transition,identity=xpath,url_before=before.get('url'),url_after=after.get('url'))
+            else:
+                budget.charge('assessment')
+                assessment=await asyncio.to_thread(model_worker.call,'assess',transition=asdict(transition),image_root=reset['image_root'])
             counters['assessments']+=1
             write_new(root/f'assessment-{step:04d}.json',{'transition':asdict(transition),'assessment':assessment})
             failed=assessment['signals']['outcome_label']=='FAILURE'
@@ -333,7 +341,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                     facts=await asyncio.to_thread(browser_worker.call,'facts',goal=reset['goal'])
                     llm.advice=recovery_note(transition,assessment,element=element,page_changed=page_changed,
                         facts=facts,memory=(memory or {}).get('examples',[]),
-                        succeeded=[x for x in succeeded if x['action_type']!='SCROLL'][-3:])
+                        succeeded=[x for x in succeeded if x['action_type']!='SCROLL'][-3:],guard=config.guard)
                     llm.memory_context=[]
                     if memory and memory.get('examples'):llm.memory_exposures+=1
                     write_new(root/f'note-{step:04d}.json',llm.advice)

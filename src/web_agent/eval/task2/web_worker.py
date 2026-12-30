@@ -1,6 +1,6 @@
 """Live real-website environment for the agent (same IPC contract as browser_worker).
 
-Tasks come from configs/eval/task2/web_tasks_v2.json: sites taken from the
+Tasks come from configs/eval/task2/web_tasks_v3.json: sites taken from the
 user's own dataset, rendered at the training screenshot size (1280x720).
 Native Browser Use acts through CDP on this Chromium; this worker only resets,
 observes and scores. The completion rule is never exposed to the agent.
@@ -13,7 +13,7 @@ import sys
 import traceback
 
 CHROME = '/home/aiub/kiyas/table2-inputs/miniwob-browsers/chromium-1117/chrome-linux/chrome'
-TASKS = Path(__file__).resolve().parents[4]/'configs/eval/task2/web_tasks_v2.json'
+TASKS = Path(__file__).resolve().parents[4]/'configs/eval/task2/web_tasks_v3.json'
 # Headless Chromium announces itself as "HeadlessChrome"; several dataset sites refuse that.
 USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
 
@@ -27,10 +27,29 @@ def page_identity(url):
     return host + parts.path.rstrip('/')
 
 
+def form_value(text):
+    """One submitted form value: case and spaces ignored (Bible Gateway sends 'John 3' as 'John3'); numbers compared as numbers ('20,000' = '20000.0')."""
+    text = ''.join(str(text).lower().split())
+    try:
+        return float(text.replace(',', '').strip('$% '))
+    except ValueError:
+        return text
+
+
+def query_matches(expected, url):
+    """Every expected form field is in the query string with its value; other fields are ignored."""
+    from urllib.parse import urlsplit, parse_qs
+    sent = parse_qs(urlsplit(url or '').query, keep_blank_values=True)
+    return all([form_value(v) for v in sent.get(name, [])] == [form_value(value)] for name, value in expected.items())
+
+
 def task_complete(success, url):
     """web-tasks-v2 rules. 'page': exact page; 'page_prefix': that page or a sub-path (list pages);
-    'site': any page on that host. The v1 'url_contains' rule is kept for reproducing v1 runs."""
+    'site': any page on that host. The v1 'url_contains' rule is kept for reproducing v1 runs.
+    web-tasks-v3 adds 'query' next to 'page': the submitted form values the address must also carry."""
     page = page_identity(url)
+    if 'query' in success:
+        return page == success['page'] and query_matches(success['query'], url)
     if 'page' in success:
         return page == success['page']
     if 'page_prefix' in success:
@@ -159,6 +178,19 @@ def page_facts(page, goal):
             'search_boxes': [s for s in raw['searches'] if s['visible']][:2], 'field': raw['field']}
 
 
+def open_start(page, url, waits=(10, 30)):
+    """Open the start page. A site that answers with an error (Statcounter: 503 under load) gets two
+    more tries; after that the reset fails, so the episode is rerun instead of counted as a failure."""
+    for wait in (*waits, None):
+        response = page.goto(url, wait_until='load', timeout=60000)
+        status = response.status if response is not None else 200
+        if status < 400:
+            return
+        if wait is not None:
+            page.wait_for_timeout(wait*1000)
+    raise RuntimeError(f'Start page unavailable (HTTP {status}): {url}')
+
+
 def main():
     from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
     from web_agent.benchmarks.miniwob_controls import CONTROL_JAVASCRIPT, bind_controls
@@ -191,7 +223,7 @@ def main():
                     args=[f'--remote-debugging-port={port}', '--remote-debugging-address=127.0.0.1'])
                 context = browser.new_context(viewport=viewport, user_agent=USER_AGENT, locale='en-US')
                 start = context.new_page()
-                start.goto(task['start_url'], wait_until='load', timeout=60000)
+                open_start(start, task['start_url'])
                 start.wait_for_timeout(1500)
                 episode_root = root/request['episode_id']
                 (episode_root/'images').mkdir(parents=True, exist_ok=False)

@@ -18,6 +18,7 @@ def run_loop(tmp_path, monkeypatch, system, p_fail=None, **extra):
         def __init__(self,llm):self.llm=llm;self.state=SimpleNamespace(consecutive_failures=0,last_model_output=None,last_result=[])
         async def step(self,info):
             order.append(('capture',info['step_number']))
+            if info['step_number']==0:order.append(('guard',self.llm.guard is not None))
             await self.llm.ready()  # the real Browser Use step awaits this inside ainvoke
             issued.append(self.llm.advice)
             self.llm.budget.charge('actor');self.llm.calls+=1
@@ -32,7 +33,7 @@ def run_loop(tmp_path, monkeypatch, system, p_fail=None, **extra):
     class Worker:
         def call(self,op,**kw):
             nonlocal seq
-            if op=='reset':return {'goal':'goal','image_root':str(tmp_path)}
+            if op=='reset':return {'goal':'goal','image_root':str(tmp_path),'url':'https://a.org/'}
             if op=='observe':
                 seq+=1
                 return {'episode_id':kw['episode_id'],'observation_id':f'o{seq}','sequence':seq,'image':'images/x.png','sha256':'a'*64,'controls':[]}
@@ -45,6 +46,9 @@ def run_loop(tmp_path, monkeypatch, system, p_fail=None, **extra):
                     out['outcome_probabilities']={'SUCCESS':1-p_fail,'FAILURE':p_fail}
                 return out
             if op=='memory':return {'examples':[],'candidates':[]}
+            if op=='experience':
+                order.append(('memory',kw['store']['directory']))
+                return {'vector':[.1],'store_probability':.2,'examples':[],'candidates':[]}
     settings={'budget':{},'max_agent_steps':4,'recovery_attempts_per_episode':4,'recovery_attempts_per_incident':2,'excluded_memory_tasks':[],**extra}
     block={'task':'test','repeat_id':0,'browser_reset_seed':42,'goal':'goal'}
     r=asyncio.run(live.episode(system=system,block=block,root=tmp_path/'episode',browser_worker=Worker(),model_worker=Worker(),settings=settings))

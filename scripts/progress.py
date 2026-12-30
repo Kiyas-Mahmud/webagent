@@ -42,7 +42,8 @@ def snapshot(run):
                  f"memory written: {sum(r['counters'].get('memory_writes', 0) for r in done)}")
     if current is not None:
         steps = len(list(current.glob('action-*.json')))
-        name = re.sub(r'^episode-\d+-|-s\d+$', '', current.name).replace('-A', '  [baseline]').replace('-C', '  [ours]')
+        name = re.sub(r'^episode-\d+-|-s\d+$', '', current.name)
+        name = re.sub(r'-([ABCST]\d?)$', lambda m: '  ['+{'A': 'baseline', 'C': 'ours'}.get(m[1], m[1])+']', name)
         lines.append(f"now: {name}  step {steps}/15")
     elif not episodes:
         lines.append('now: loading models (about 7 minutes)...')

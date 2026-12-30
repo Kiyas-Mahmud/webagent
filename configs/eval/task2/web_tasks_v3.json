@@ -1,0 +1,1683 @@
+{
+ "suite": "web-tasks-v3",
+ "created": "2026-12-30",
+ "derived_from": "web-tasks-v2 (2026-10-04): its 42 tasks are copied unchanged, 50 held-out tasks are added",
+ "purpose": "Live real-website tasks on domains from the author's dataset (web_agent_gold_v16_500_domain_40k, 305 domains). P1 judges pages like its training data.",
+ "viewport": {
+  "width": 1280,
+  "height": 720
+ },
+ "success_rule": "Completed when the current page equals the target page: lower-cased host without 'www.' plus path without trailing slash, ignoring query string and fragment ('page'); or starts with it ('page_prefix', list pages); or its host is the given site ('site'). Checked by the environment after every step, never shown to the agent. New in v3, 'page' + 'query': the page as above and, in the query string, the listed form fields with these values (case, spaces and number formatting ignored; other fields ignored).",
+ "splits": {
+  "development": "the 18 v1 tasks kept + 2 replacements; recovery v3-v3.3 was designed while observing 10 of these",
+  "held_out": "the 22 v2 held-out tasks (already run with agents in October 2026) + 50 tasks written and verified on 2026-12-30 before any agent run with them (the ones with a 'kind' field)"
+ },
+ "audit_2026_10_04": {
+  "removed": {
+   "arxiv-abs-1706-03762": "title-only search never shows 1706.03762 in the top 50 results (first with author name, which the goal lacks); infeasible as written",
+   "debian-distrib": "goal names a 'Getting Debian' page that does not exist; the link reads 'Other downloads' and the prominent Download button is an ISO file"
+  },
+  "rule_change": "v1 used URL substring matching: it accepted wiki/ephemeral_lake for 'ephemeral' (2 false completions for system C in web-v2), 101 single-talk pages for ted.com/talks, and sub-pages of yale/admissions, ietf/process/rfcs, admission.stanford.edu",
+  "metadata_fix": {
+   "creativecommons-cc-licenses": "target now /cc-licenses/ (old URL redirects there)"
+  },
+  "held_out_rejected": {
+   "w3c-standards": "Cloudflare challenge (403)",
+   "loc-collections": "Cloudflare challenge (403) on target",
+   "creativecommons-about": "/about redirects to /what-we-do",
+   "harvard-admissions": "/admissions redirects to /programs"
+  }
+ },
+ "verification": "Every start page and target fetched live on 2026-10-04 (HTTP 200, final URL equals the rule); start pages checked for a path to the target (link, hidden menu link, or site search). New tasks: see additions_2026_12_30.",
+ "additions_2026_12_30": {
+  "sites": "21 dataset domains not used in v2, all from the val or test split of the dataset, so the assessor never trained on them. 1-3 tasks per start page.",
+  "kinds": {
+   "multi_page": 17,
+   "navigation": 18,
+   "filter": 6,
+   "form": 5,
+   "search": 4
+  },
+  "rules": "Page rules as in v2. Form, model-filter and one search task use the added 'query' condition; the old 42 tasks do not use it.",
+  "verification": "In the browser settings of web_worker (1280x720, same user agent): target opened directly (HTTP 200, no redirect away from the rule, no challenge), start page does not satisfy the rule, and the target reached from the start page over real links or the site's own search ('verified_path'). Walked by a script without any agent or model. Every page on these paths fired its load event within 5 s. The start pages were also opened through Browser Use with a scripted stand-in for the model: largest prompt 12,718 tokens.",
+  "rejected": {
+   "irs.gov (3)": "the site's own search answers Access Denied",
+   "psychologytoday.com (2)": "the site's own search answers 403",
+   "ikea-bookcases": "three category pages fit the goal",
+   "kernel.org (2)": "the same text is served at /releases.html and /category/releases.html",
+   "pbs-shows": "asks to choose a local station",
+   "usps-mailbox-guidelines": "page title differs from the link text",
+   "cornell-history, nist-history, nasa-image-of-the-day, calculator-bmi, statcounter-search-engine, biblegateway-reading-plans, cornell-colleges": "valid but left out: too many plain navigation tasks",
+   "start page not usable": "bandcamp, jstor, slideshare, springer, princeton, plos, apnews (challenge page)",
+   "npr.org (2)": "the page never finishes loading: every observation waits the full 30 s",
+   "replaced by form tasks": "calculator-tip, calculator-roman-numeral, nist-forensic-science, huggingface-pricing, openstreetmap-gps-traces, mit-admissions-aid (valid)",
+   "lichess-coordinates": "the link only shows while the mouse hovers over a menu; the agent has no hover action and never sees it"
+  },
+  "forms": "Only forms that send nothing personal and change nothing on the site: calculators, passage lookup, publication search, model filter, map search. Each was filled in and submitted from the start page; no step before the last one satisfied the rule. No sign-up, contact, order or login forms.",
+  "agent_reachability": "Every task was also completed inside the Browser Use episode loop with a script in place of the model, using only elements Browser Use lists and only click, input, select, key and scroll actions (no typed URLs). Most take 2-10 steps of the 15 allowed."
+ },
+ "tasks": [
+  {
+   "id": "wikipedia-wiki-alan-turing",
+   "split": "development",
+   "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+   "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+   "allowed_domains": [
+    "*.wikipedia.org"
+   ],
+   "dataset_domain": "wikipedia.org",
+   "success": {
+    "page": "en.wikipedia.org/wiki/alan_turing"
+   },
+   "verified_target": "https://en.wikipedia.org/wiki/Alan_Turing"
+  },
+  {
+   "id": "wikipedia-wiki-eiffel-tower",
+   "split": "development",
+   "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+   "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+   "allowed_domains": [
+    "*.wikipedia.org"
+   ],
+   "dataset_domain": "wikipedia.org",
+   "success": {
+    "page": "en.wikipedia.org/wiki/eiffel_tower"
+   },
+   "verified_target": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+   "id": "wikipedia-wiki-photosynthesis",
+   "split": "development",
+   "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+   "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+   "allowed_domains": [
+    "*.wikipedia.org"
+   ],
+   "dataset_domain": "wikipedia.org",
+   "success": {
+    "page": "en.wikipedia.org/wiki/photosynthesis"
+   },
+   "verified_target": "https://en.wikipedia.org/wiki/Photosynthesis"
+  },
+  {
+   "id": "wiktionary-wiki-serendipity",
+   "split": "development",
+   "goal": "Look up the word \"serendipity\" on Wiktionary.",
+   "start_url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page",
+   "allowed_domains": [
+    "*.wiktionary.org"
+   ],
+   "dataset_domain": "wiktionary.org",
+   "success": {
+    "page": "en.wiktionary.org/wiki/serendipity"
+   },
+   "verified_target": "https://en.wiktionary.org/wiki/serendipity"
+  },
+  {
+   "id": "wiktionary-wiki-ephemeral",
+   "split": "development",
+   "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+   "start_url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page",
+   "allowed_domains": [
+    "*.wiktionary.org"
+   ],
+   "dataset_domain": "wiktionary.org",
+   "success": {
+    "page": "en.wiktionary.org/wiki/ephemeral"
+   },
+   "verified_target": "https://en.wiktionary.org/wiki/ephemeral"
+  },
+  {
+   "id": "arxiv-list-cs-ai",
+   "split": "development",
+   "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+   "start_url": "https://arxiv.org/",
+   "allowed_domains": [
+    "*.arxiv.org"
+   ],
+   "dataset_domain": "arxiv.org",
+   "success": {
+    "page_prefix": "arxiv.org/list/cs.ai"
+   },
+   "verified_target": "https://arxiv.org/list/cs.AI/recent"
+  },
+  {
+   "id": "debian-security",
+   "split": "development",
+   "goal": "Open the Debian security information page.",
+   "start_url": "https://www.debian.org/",
+   "allowed_domains": [
+    "*.debian.org"
+   ],
+   "dataset_domain": "debian.org",
+   "success": {
+    "page": "debian.org/security"
+   },
+   "verified_target": "https://www.debian.org/security/"
+  },
+  {
+   "id": "creativecommons-cc-licenses",
+   "split": "development",
+   "goal": "Open the Creative Commons page that explains the CC licenses.",
+   "start_url": "https://creativecommons.org/",
+   "allowed_domains": [
+    "*.creativecommons.org"
+   ],
+   "dataset_domain": "creativecommons.org",
+   "success": {
+    "page": "creativecommons.org/cc-licenses"
+   },
+   "verified_target": "https://creativecommons.org/cc-licenses/"
+  },
+  {
+   "id": "gov-renew-adult-passport",
+   "split": "development",
+   "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+   "start_url": "https://www.gov.uk/",
+   "allowed_domains": [
+    "*.gov.uk"
+   ],
+   "dataset_domain": "www.gov.uk",
+   "success": {
+    "page": "gov.uk/renew-adult-passport"
+   },
+   "verified_target": "https://www.gov.uk/renew-adult-passport"
+  },
+  {
+   "id": "gov-bank-holidays",
+   "split": "development",
+   "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+   "start_url": "https://www.gov.uk/",
+   "allowed_domains": [
+    "*.gov.uk"
+   ],
+   "dataset_domain": "www.gov.uk",
+   "success": {
+    "page": "gov.uk/bank-holidays"
+   },
+   "verified_target": "https://www.gov.uk/bank-holidays"
+  },
+  {
+   "id": "ted-talks",
+   "split": "development",
+   "goal": "Open the TED page that lists talks.",
+   "start_url": "https://www.ted.com/",
+   "allowed_domains": [
+    "*.ted.com"
+   ],
+   "dataset_domain": "ted.com",
+   "success": {
+    "page": "ted.com/talks"
+   },
+   "verified_target": "https://www.ted.com/talks"
+  },
+  {
+   "id": "jquery-download",
+   "split": "development",
+   "goal": "Open the jQuery download page.",
+   "start_url": "https://jquery.com/",
+   "allowed_domains": [
+    "*.jquery.com"
+   ],
+   "dataset_domain": "jquery.com",
+   "success": {
+    "page": "jquery.com/download"
+   },
+   "verified_target": "https://jquery.com/download/"
+  },
+  {
+   "id": "jquery-api-jquery-com",
+   "split": "development",
+   "goal": "Open the jQuery API documentation site.",
+   "start_url": "https://jquery.com/",
+   "allowed_domains": [
+    "*.jquery.com"
+   ],
+   "dataset_domain": "jquery.com",
+   "success": {
+    "site": "api.jquery.com"
+   },
+   "verified_target": "https://api.jquery.com/"
+  },
+  {
+   "id": "epa-climate-change",
+   "split": "development",
+   "goal": "Open the EPA page about climate change.",
+   "start_url": "https://www.epa.gov/",
+   "allowed_domains": [
+    "*.epa.gov"
+   ],
+   "dataset_domain": "epa.gov",
+   "success": {
+    "page": "epa.gov/climate-change"
+   },
+   "verified_target": "https://www.epa.gov/climate-change"
+  },
+  {
+   "id": "ietf-process-rfcs",
+   "split": "development",
+   "goal": "Open the IETF page about RFCs.",
+   "start_url": "https://www.ietf.org/",
+   "allowed_domains": [
+    "*.ietf.org"
+   ],
+   "dataset_domain": "ietf.org",
+   "success": {
+    "page": "ietf.org/process/rfcs"
+   },
+   "verified_target": "https://www.ietf.org/process/rfcs/"
+  },
+  {
+   "id": "stanford-admission-stanford-edu",
+   "split": "development",
+   "goal": "Open Stanford University's admission page.",
+   "start_url": "https://www.stanford.edu/",
+   "allowed_domains": [
+    "*.stanford.edu"
+   ],
+   "dataset_domain": "stanford.edu",
+   "success": {
+    "page": "admission.stanford.edu"
+   },
+   "verified_target": "https://admission.stanford.edu/"
+  },
+  {
+   "id": "yale-admissions",
+   "split": "development",
+   "goal": "Open Yale's admissions page.",
+   "start_url": "https://www.yale.edu/",
+   "allowed_domains": [
+    "*.yale.edu"
+   ],
+   "dataset_domain": "yale.edu",
+   "success": {
+    "page": "yale.edu/admissions"
+   },
+   "verified_target": "https://www.yale.edu/admissions"
+  },
+  {
+   "id": "europa-principles-countries-history-eu-countrie",
+   "split": "development",
+   "goal": "Open the page listing the EU countries.",
+   "start_url": "https://european-union.europa.eu/index_en",
+   "allowed_domains": [
+    "*.europa.eu"
+   ],
+   "dataset_domain": "europa.eu",
+   "success": {
+    "page": "european-union.europa.eu/principles-countries-history/eu-countries_en"
+   },
+   "verified_target": "https://european-union.europa.eu/principles-countries-history/eu-countries_en"
+  },
+  {
+   "id": "arxiv-list-math-recent",
+   "split": "development",
+   "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+   "start_url": "https://arxiv.org/",
+   "allowed_domains": [
+    "*.arxiv.org"
+   ],
+   "dataset_domain": "arxiv.org",
+   "success": {
+    "page_prefix": "arxiv.org/list/math/recent"
+   },
+   "verified_target": "https://arxiv.org/list/math/recent"
+  },
+  {
+   "id": "debian-news",
+   "split": "development",
+   "goal": "Open the Debian news page.",
+   "start_url": "https://www.debian.org/",
+   "allowed_domains": [
+    "*.debian.org"
+   ],
+   "dataset_domain": "debian.org",
+   "success": {
+    "page": "debian.org/news"
+   },
+   "verified_target": "https://www.debian.org/News/"
+  },
+  {
+   "id": "coursera-degrees",
+   "split": "held_out",
+   "goal": "Open the Coursera page that lists online degrees.",
+   "start_url": "https://www.coursera.org/",
+   "allowed_domains": [
+    "*.coursera.org"
+   ],
+   "dataset_domain": "coursera.org",
+   "success": {
+    "page": "coursera.org/degrees"
+   },
+   "verified_target": "https://www.coursera.org/degrees"
+  },
+  {
+   "id": "cpanel-pricing",
+   "split": "held_out",
+   "goal": "Open the cPanel pricing page.",
+   "start_url": "https://cpanel.net/",
+   "allowed_domains": [
+    "*.cpanel.net"
+   ],
+   "dataset_domain": "cpanel.net",
+   "success": {
+    "page": "cpanel.net/pricing"
+   },
+   "verified_target": "https://cpanel.net/pricing/"
+  },
+  {
+   "id": "epa-laws-regulations",
+   "split": "held_out",
+   "goal": "Open the EPA page about laws and regulations.",
+   "start_url": "https://www.epa.gov/",
+   "allowed_domains": [
+    "*.epa.gov"
+   ],
+   "dataset_domain": "epa.gov",
+   "success": {
+    "page": "epa.gov/laws-regulations"
+   },
+   "verified_target": "https://www.epa.gov/laws-regulations"
+  },
+  {
+   "id": "epa-recycle",
+   "split": "held_out",
+   "goal": "Open the EPA page about how to recycle (recycling basics).",
+   "start_url": "https://www.epa.gov/",
+   "allowed_domains": [
+    "*.epa.gov"
+   ],
+   "dataset_domain": "epa.gov",
+   "success": {
+    "page": "epa.gov/recycle"
+   },
+   "verified_target": "https://www.epa.gov/recycle"
+  },
+  {
+   "id": "europa-institutions",
+   "split": "held_out",
+   "goal": "Open the page listing the institutions and bodies of the European Union.",
+   "start_url": "https://european-union.europa.eu/index_en",
+   "allowed_domains": [
+    "*.europa.eu"
+   ],
+   "dataset_domain": "europa.eu",
+   "success": {
+    "page": "european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en"
+   },
+   "verified_target": "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en"
+  },
+  {
+   "id": "github-pricing",
+   "split": "held_out",
+   "goal": "Open the GitHub pricing page.",
+   "start_url": "https://github.com/",
+   "allowed_domains": [
+    "*.github.com"
+   ],
+   "dataset_domain": "github.com",
+   "success": {
+    "page": "github.com/pricing"
+   },
+   "verified_target": "https://github.com/pricing"
+  },
+  {
+   "id": "gitlab-pricing",
+   "split": "held_out",
+   "goal": "Open the GitLab pricing page.",
+   "start_url": "https://about.gitlab.com/",
+   "allowed_domains": [
+    "*.gitlab.com"
+   ],
+   "dataset_domain": "gitlab.com",
+   "success": {
+    "page": "about.gitlab.com/pricing"
+   },
+   "verified_target": "https://about.gitlab.com/pricing/"
+  },
+  {
+   "id": "gov-uk-apply-driving-licence",
+   "split": "held_out",
+   "goal": "Use GOV.UK to open the page for applying for your first provisional driving licence.",
+   "start_url": "https://www.gov.uk/",
+   "allowed_domains": [
+    "*.gov.uk"
+   ],
+   "dataset_domain": "www.gov.uk",
+   "success": {
+    "page": "gov.uk/apply-first-provisional-driving-licence"
+   },
+   "verified_target": "https://www.gov.uk/apply-first-provisional-driving-licence"
+  },
+  {
+   "id": "gov-uk-state-pension-age",
+   "split": "held_out",
+   "goal": "Search GOV.UK for \"state pension age\" and open the page for checking your State Pension age.",
+   "start_url": "https://www.gov.uk/",
+   "allowed_domains": [
+    "*.gov.uk"
+   ],
+   "dataset_domain": "www.gov.uk",
+   "success": {
+    "page": "gov.uk/state-pension-age"
+   },
+   "verified_target": "https://www.gov.uk/state-pension-age"
+  },
+  {
+   "id": "ietf-about",
+   "split": "held_out",
+   "goal": "Open the page that explains what the IETF is (About the IETF).",
+   "start_url": "https://www.ietf.org/",
+   "allowed_domains": [
+    "*.ietf.org"
+   ],
+   "dataset_domain": "ietf.org",
+   "success": {
+    "page": "ietf.org/about"
+   },
+   "verified_target": "https://www.ietf.org/about/"
+  },
+  {
+   "id": "ietf-meetings-upcoming",
+   "split": "held_out",
+   "goal": "Open the IETF page listing upcoming meetings.",
+   "start_url": "https://www.ietf.org/",
+   "allowed_domains": [
+    "*.ietf.org"
+   ],
+   "dataset_domain": "ietf.org",
+   "success": {
+    "page": "ietf.org/meeting/upcoming"
+   },
+   "verified_target": "https://www.ietf.org/meeting/upcoming/"
+  },
+  {
+   "id": "nextcloud-install",
+   "split": "held_out",
+   "goal": "Open the Nextcloud page for installing/downloading Nextcloud.",
+   "start_url": "https://nextcloud.com/",
+   "allowed_domains": [
+    "*.nextcloud.com"
+   ],
+   "dataset_domain": "nextcloud.com",
+   "success": {
+    "page": "nextcloud.com/install"
+   },
+   "verified_target": "https://nextcloud.com/install/"
+  },
+  {
+   "id": "noaa-weather",
+   "split": "held_out",
+   "goal": "Open the NOAA page about weather.",
+   "start_url": "https://www.noaa.gov/",
+   "allowed_domains": [
+    "*.noaa.gov"
+   ],
+   "dataset_domain": "noaa.gov",
+   "success": {
+    "page": "noaa.gov/weather"
+   },
+   "verified_target": "https://www.noaa.gov/weather"
+  },
+  {
+   "id": "stripe-pricing",
+   "split": "held_out",
+   "goal": "Open the Stripe pricing page.",
+   "start_url": "https://stripe.com/",
+   "allowed_domains": [
+    "*.stripe.com"
+   ],
+   "dataset_domain": "stripe.com",
+   "success": {
+    "page": "stripe.com/pricing"
+   },
+   "verified_target": "https://stripe.com/pricing"
+  },
+  {
+   "id": "wikipedia-random",
+   "split": "held_out",
+   "goal": "Open the Wikipedia community portal page.",
+   "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+   "allowed_domains": [
+    "*.wikipedia.org"
+   ],
+   "dataset_domain": "wikipedia.org",
+   "success": {
+    "page": "en.wikipedia.org/wiki/wikipedia:community_portal"
+   },
+   "verified_target": "https://en.wikipedia.org/wiki/Wikipedia:Community_portal"
+  },
+  {
+   "id": "wikipedia-wiki-black-hole",
+   "split": "held_out",
+   "goal": "Use the search box to open the Wikipedia article about black holes.",
+   "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+   "allowed_domains": [
+    "*.wikipedia.org"
+   ],
+   "dataset_domain": "wikipedia.org",
+   "success": {
+    "page": "en.wikipedia.org/wiki/black_hole"
+   },
+   "verified_target": "https://en.wikipedia.org/wiki/Black_hole"
+  },
+  {
+   "id": "wikipedia-wiki-marie-curie",
+   "split": "held_out",
+   "goal": "Search Wikipedia for \"Marie Curie\" and open her article.",
+   "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+   "allowed_domains": [
+    "*.wikipedia.org"
+   ],
+   "dataset_domain": "wikipedia.org",
+   "success": {
+    "page": "en.wikipedia.org/wiki/marie_curie"
+   },
+   "verified_target": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+   "id": "wiktionary-wiki-ubiquitous",
+   "split": "held_out",
+   "goal": "Look up the word \"ubiquitous\" on Wiktionary.",
+   "start_url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page",
+   "allowed_domains": [
+    "*.wiktionary.org"
+   ],
+   "dataset_domain": "wiktionary.org",
+   "success": {
+    "page": "en.wiktionary.org/wiki/ubiquitous"
+   },
+   "verified_target": "https://en.wiktionary.org/wiki/ubiquitous"
+  },
+  {
+   "id": "wisc-admissions",
+   "split": "held_out",
+   "goal": "Open the University of Wisconsin-Madison admissions page.",
+   "start_url": "https://www.wisc.edu/",
+   "allowed_domains": [
+    "*.wisc.edu"
+   ],
+   "dataset_domain": "wisc.edu",
+   "success": {
+    "page": "wisc.edu/admissions"
+   },
+   "verified_target": "https://www.wisc.edu/admissions/"
+  },
+  {
+   "id": "wordpress-download",
+   "split": "held_out",
+   "goal": "Open the WordPress download page.",
+   "start_url": "https://wordpress.org/",
+   "allowed_domains": [
+    "*.wordpress.org"
+   ],
+   "dataset_domain": "wordpress.org",
+   "success": {
+    "page": "wordpress.org/download"
+   },
+   "verified_target": "https://wordpress.org/download/"
+  },
+  {
+   "id": "wordpress-plugins",
+   "split": "held_out",
+   "goal": "Open the WordPress plugin directory.",
+   "start_url": "https://wordpress.org/",
+   "allowed_domains": [
+    "*.wordpress.org"
+   ],
+   "dataset_domain": "wordpress.org",
+   "success": {
+    "page": "wordpress.org/plugins"
+   },
+   "verified_target": "https://wordpress.org/plugins/"
+  },
+  {
+   "id": "yale-about",
+   "split": "held_out",
+   "goal": "Open the 'About Yale' page.",
+   "start_url": "https://www.yale.edu/",
+   "allowed_domains": [
+    "*.yale.edu"
+   ],
+   "dataset_domain": "yale.edu",
+   "success": {
+    "page": "yale.edu/about-yale"
+   },
+   "verified_target": "https://www.yale.edu/about-yale"
+  },
+  {
+   "id": "mdn-justify-content",
+   "goal": "Find the MDN reference page of the CSS property justify-content.",
+   "start_url": "https://developer.mozilla.org/en-US/",
+   "success": {
+    "page": "developer.mozilla.org/en-us/docs/web/css/reference/properties/justify-content"
+   },
+   "verified_target": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/justify-content",
+   "allowed_domains": [
+    "*.mozilla.org"
+   ],
+   "dataset_domain": "mozilla.org",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Properties (inside a menu)",
+    "link: justify-content"
+   ]
+  },
+  {
+   "id": "mdn-fetch-api",
+   "goal": "Open the MDN page about the Fetch API.",
+   "start_url": "https://developer.mozilla.org/en-US/",
+   "success": {
+    "page": "developer.mozilla.org/en-us/docs/web/api/fetch_api"
+   },
+   "verified_target": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+   "allowed_domains": [
+    "*.mozilla.org"
+   ],
+   "dataset_domain": "mozilla.org",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Fetch API (inside a menu)"
+   ]
+  },
+  {
+   "id": "mdn-http-404",
+   "goal": "Find the MDN reference page of the HTTP status code 404 Not Found.",
+   "start_url": "https://developer.mozilla.org/en-US/",
+   "success": {
+    "page": "developer.mozilla.org/en-us/docs/web/http/reference/status/404"
+   },
+   "verified_target": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404",
+   "allowed_domains": [
+    "*.mozilla.org"
+   ],
+   "dataset_domain": "mozilla.org",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: HTTP (inside a menu)",
+    "link: HTTP response status codes",
+    "link: 404 Not Found"
+   ]
+  },
+  {
+   "id": "statcounter-browser-japan",
+   "goal": "On Statcounter Global Stats, show the browser market share for Japan.",
+   "start_url": "https://gs.statcounter.com/",
+   "success": {
+    "page": "gs.statcounter.com/browser-market-share/all/japan"
+   },
+   "verified_target": "https://gs.statcounter.com/browser-market-share/all/japan",
+   "allowed_domains": [
+    "*.statcounter.com"
+   ],
+   "dataset_domain": "statcounter.com",
+   "split": "held_out",
+   "kind": "filter",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Browser Market Share",
+    "link: Japan (inside a menu)"
+   ]
+  },
+  {
+   "id": "statcounter-os-brazil",
+   "goal": "On Statcounter Global Stats, show the operating system market share for Brazil.",
+   "start_url": "https://gs.statcounter.com/",
+   "success": {
+    "page": "gs.statcounter.com/os-market-share/all/brazil"
+   },
+   "verified_target": "https://gs.statcounter.com/os-market-share/all/brazil",
+   "allowed_domains": [
+    "*.statcounter.com"
+   ],
+   "dataset_domain": "statcounter.com",
+   "split": "held_out",
+   "kind": "filter",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: OS Market Share",
+    "link: Brazil (inside a menu)"
+   ]
+  },
+  {
+   "id": "statcounter-social-india",
+   "goal": "On Statcounter Global Stats, show the social media statistics for India.",
+   "start_url": "https://gs.statcounter.com/",
+   "success": {
+    "page": "gs.statcounter.com/social-media-stats/all/india"
+   },
+   "verified_target": "https://gs.statcounter.com/social-media-stats/all/india",
+   "allowed_domains": [
+    "*.statcounter.com"
+   ],
+   "dataset_domain": "statcounter.com",
+   "split": "held_out",
+   "kind": "filter",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Social Media Stats",
+    "link: India"
+   ]
+  },
+  {
+   "id": "huggingface-summarization",
+   "goal": "Open the Hugging Face page that explains the summarization task.",
+   "start_url": "https://huggingface.co/",
+   "success": {
+    "page": "huggingface.co/tasks/summarization"
+   },
+   "verified_target": "https://huggingface.co/tasks/summarization",
+   "allowed_domains": [
+    "*.huggingface.co"
+   ],
+   "dataset_domain": "huggingface.co",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Tasks",
+    "link: Summarization 3,146 models"
+   ]
+  },
+  {
+   "id": "huggingface-peft-docs",
+   "goal": "Open the documentation of the PEFT library on Hugging Face.",
+   "start_url": "https://huggingface.co/",
+   "success": {
+    "page_prefix": "huggingface.co/docs/peft"
+   },
+   "verified_target": "https://huggingface.co/docs/peft/index",
+   "allowed_domains": [
+    "*.huggingface.co"
+   ],
+   "dataset_domain": "huggingface.co",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Docs",
+    "link: PEFT Parameter-efficient finetuning for large language models"
+   ]
+  },
+  {
+   "id": "huggingface-models-filter",
+   "goal": "On Hugging Face, show the models for the Summarization task, sorted by most likes.",
+   "start_url": "https://huggingface.co/",
+   "success": {
+    "page": "huggingface.co/models",
+    "query": {
+     "pipeline_tag": "summarization",
+     "sort": "likes"
+    }
+   },
+   "verified_target": "https://huggingface.co/models?pipeline_tag=summarization&sort=likes",
+   "allowed_domains": [
+    "*.huggingface.co"
+   ],
+   "dataset_domain": "huggingface.co",
+   "split": "held_out",
+   "kind": "filter",
+   "dataset_split": "test",
+   "verified_path": [
+    "click: Models",
+    "click: Tasks",
+    "click: Summarization",
+    "click: Sort: Trending",
+    "click: Most likes"
+   ]
+  },
+  {
+   "id": "itch-free-horror",
+   "goal": "On itch.io, show only games that are both free and tagged Horror.",
+   "start_url": "https://itch.io/",
+   "success": {
+    "page": "itch.io/games/free/tag-horror"
+   },
+   "verified_target": "https://itch.io/games/free/tag-horror",
+   "allowed_domains": [
+    "*.itch.io"
+   ],
+   "dataset_domain": "itch.io",
+   "split": "held_out",
+   "kind": "filter",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Free games",
+    "link: Horror"
+   ]
+  },
+  {
+   "id": "itch-linux-puzzle",
+   "goal": "On itch.io, show only puzzle games that run on Linux.",
+   "start_url": "https://itch.io/",
+   "success": {
+    "page": "itch.io/games/genre-puzzle/platform-linux"
+   },
+   "verified_target": "https://itch.io/games/genre-puzzle/platform-linux",
+   "allowed_domains": [
+    "*.itch.io"
+   ],
+   "dataset_domain": "itch.io",
+   "split": "held_out",
+   "kind": "filter",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Linux games",
+    "link: Puzzle"
+   ]
+  },
+  {
+   "id": "itch-game-jams",
+   "goal": "Open the itch.io page that lists game jams.",
+   "start_url": "https://itch.io/",
+   "success": {
+    "page": "itch.io/jams"
+   },
+   "verified_target": "https://itch.io/jams",
+   "allowed_domains": [
+    "*.itch.io"
+   ],
+   "dataset_domain": "itch.io",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Game Jams"
+   ]
+  },
+  {
+   "id": "letsencrypt-challenge-types",
+   "goal": "Find the Let's Encrypt documentation page about challenge types.",
+   "start_url": "https://letsencrypt.org/",
+   "success": {
+    "page": "letsencrypt.org/docs/challenge-types"
+   },
+   "verified_target": "https://letsencrypt.org/docs/challenge-types/",
+   "allowed_domains": [
+    "*.letsencrypt.org"
+   ],
+   "dataset_domain": "letsencrypt.org",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Documentation",
+    "link: Challenge Types"
+   ]
+  },
+  {
+   "id": "letsencrypt-rate-limits",
+   "goal": "Find the Let's Encrypt documentation page about rate limits.",
+   "start_url": "https://letsencrypt.org/",
+   "success": {
+    "page": "letsencrypt.org/docs/rate-limits"
+   },
+   "verified_target": "https://letsencrypt.org/docs/rate-limits/",
+   "allowed_domains": [
+    "*.letsencrypt.org"
+   ],
+   "dataset_domain": "letsencrypt.org",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Documentation",
+    "link: Rate Limits"
+   ]
+  },
+  {
+   "id": "letsencrypt-stats",
+   "goal": "Open the Let's Encrypt statistics page.",
+   "start_url": "https://letsencrypt.org/",
+   "success": {
+    "page": "letsencrypt.org/stats"
+   },
+   "verified_target": "https://letsencrypt.org/stats/",
+   "allowed_domains": [
+    "*.letsencrypt.org"
+   ],
+   "dataset_domain": "letsencrypt.org",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: More stats"
+   ]
+  },
+  {
+   "id": "lichess-puzzle-themes",
+   "goal": "Open the Lichess page that lists puzzle themes.",
+   "start_url": "https://lichess.org/",
+   "success": {
+    "page": "lichess.org/training/themes"
+   },
+   "verified_target": "https://lichess.org/training/themes",
+   "allowed_domains": [
+    "*.lichess.org"
+   ],
+   "dataset_domain": "lichess.org",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: PUZZLES",
+    "link: « Puzzle Themes"
+   ]
+  },
+  {
+   "id": "berkeley-history",
+   "goal": "Open the UC Berkeley page about its history and discoveries.",
+   "start_url": "https://www.berkeley.edu/",
+   "success": {
+    "page": "berkeley.edu/about/history-discoveries"
+   },
+   "verified_target": "https://www.berkeley.edu/about/history-discoveries/",
+   "allowed_domains": [
+    "*.berkeley.edu"
+   ],
+   "dataset_domain": "berkeley.edu",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: History & discoveries (inside a menu)"
+   ]
+  },
+  {
+   "id": "berkeley-schools-colleges",
+   "goal": "Open the UC Berkeley page that lists its schools and colleges.",
+   "start_url": "https://www.berkeley.edu/",
+   "success": {
+    "page": "berkeley.edu/academics/schools-colleges"
+   },
+   "verified_target": "https://www.berkeley.edu/academics/schools-colleges/",
+   "allowed_domains": [
+    "*.berkeley.edu"
+   ],
+   "dataset_domain": "berkeley.edu",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Schools & colleges (inside a menu)"
+   ]
+  },
+  {
+   "id": "biblegateway-versions",
+   "goal": "Open the Bible Gateway page that lists the available Bible versions.",
+   "start_url": "https://www.biblegateway.com/",
+   "success": {
+    "page": "biblegateway.com/versions"
+   },
+   "verified_target": "https://www.biblegateway.com/versions/",
+   "allowed_domains": [
+    "*.biblegateway.com"
+   ],
+   "dataset_domain": "biblegateway.com",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Available Versions (inside a menu)"
+   ]
+  },
+  {
+   "id": "biblegateway-john-3-kjv",
+   "goal": "On Bible Gateway, look up the passage John 3 in the King James Version (KJV).",
+   "start_url": "https://www.biblegateway.com/",
+   "success": {
+    "page": "biblegateway.com/passage",
+    "query": {
+     "search": "John 3",
+     "version": "KJV"
+    }
+   },
+   "verified_target": "https://www.biblegateway.com/passage/?search=John3&version=KJV",
+   "allowed_domains": [
+    "*.biblegateway.com"
+   ],
+   "dataset_domain": "biblegateway.com",
+   "split": "held_out",
+   "kind": "form",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Advanced Search (inside a menu)",
+    "type John 3 in field search1",
+    "select King James Version (KJV)",
+    "click: Look Up Passage"
+   ]
+  },
+  {
+   "id": "calculator-fuel-cost",
+   "goal": "Use the search box on Calculator.net to find and open the fuel cost calculator.",
+   "start_url": "https://www.calculator.net/",
+   "success": {
+    "page": "calculator.net/fuel-cost-calculator.html"
+   },
+   "verified_target": "https://www.calculator.net/fuel-cost-calculator.html",
+   "allowed_domains": [
+    "*.calculator.net"
+   ],
+   "dataset_domain": "calculator.net",
+   "split": "held_out",
+   "kind": "search",
+   "dataset_split": "test",
+   "verified_path": [
+    "type in the site search: fuel cost",
+    "link: Fuel Cost Calculator"
+   ]
+  },
+  {
+   "id": "calculator-bmi-form",
+   "goal": "Use the BMI calculator on Calculator.net in metric units for a 30-year-old man who is 175 cm tall and weighs 80 kg, and calculate the result.",
+   "start_url": "https://www.calculator.net/",
+   "success": {
+    "page": "calculator.net/bmi-calculator.html",
+    "query": {
+     "ctype": "metric",
+     "cage": "30",
+     "csex": "m",
+     "cheightmeter": "175",
+     "ckg": "80"
+    }
+   },
+   "verified_target": "https://www.calculator.net/bmi-calculator.html?cage=30&csex=m&cheightfeet=5&cheightinch=10&cpound=160&cheightmeter=175&ckg=80&printit=0&ctype=metric&x=Calculate",
+   "allowed_domains": [
+    "*.calculator.net"
+   ],
+   "dataset_domain": "calculator.net",
+   "split": "held_out",
+   "kind": "form",
+   "dataset_split": "test",
+   "verified_path": [
+    "click: BMI Calculator",
+    "click: Metric Units",
+    "type 30 in field cage",
+    "type 175 in field cheightmeter",
+    "type 80 in field ckg",
+    "click: Calculate"
+   ]
+  },
+  {
+   "id": "calculator-loan-form",
+   "goal": "On Calculator.net, use the loan calculator (the first form, amortized loan) to calculate a loan of 20,000 with a term of 5 years and an interest rate of 7%.",
+   "start_url": "https://www.calculator.net/",
+   "success": {
+    "page": "calculator.net/loan-calculator.html",
+    "query": {
+     "type": "1",
+     "cloanamount": "20000",
+     "cloanterm": "5",
+     "cloantermmonth": "0",
+     "cinterestrate": "7"
+    }
+   },
+   "verified_target": "https://www.calculator.net/loan-calculator.html?cloanamount=20%2C000&cloanterm=5&cloantermmonth=0&cinterestrate=7&ccompound=monthly&cpayback=month&x=Calculate&type=1#monthlyfixedr",
+   "allowed_domains": [
+    "*.calculator.net"
+   ],
+   "dataset_domain": "calculator.net",
+   "split": "held_out",
+   "kind": "form",
+   "dataset_split": "test",
+   "verified_path": [
+    "click: Loan Calculator",
+    "type 20000 in field cloanamount",
+    "type 5 in field cloanterm",
+    "type 7 in field cinterestrate",
+    "click: Calculate"
+   ]
+  },
+  {
+   "id": "ikea-smart-home",
+   "goal": "Open the IKEA category page for smart home products.",
+   "start_url": "https://www.ikea.com/us/en/",
+   "success": {
+    "page": "ikea.com/us/en/cat/smart-home-hs001"
+   },
+   "verified_target": "https://www.ikea.com/us/en/cat/smart-home-hs001/",
+   "allowed_domains": [
+    "*.ikea.com"
+   ],
+   "dataset_domain": "ikea.com",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Smart home"
+   ]
+  },
+  {
+   "id": "ilovepdf-merge",
+   "goal": "Open the iLovePDF tool for merging PDF files.",
+   "start_url": "https://www.ilovepdf.com/",
+   "success": {
+    "page": "ilovepdf.com/merge_pdf"
+   },
+   "verified_target": "https://www.ilovepdf.com/merge_pdf",
+   "allowed_domains": [
+    "*.ilovepdf.com"
+   ],
+   "dataset_domain": "ilovepdf.com",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: MERGE PDF"
+   ]
+  },
+  {
+   "id": "ilovepdf-page-numbers",
+   "goal": "Open the iLovePDF tool that adds page numbers to a PDF.",
+   "start_url": "https://www.ilovepdf.com/",
+   "success": {
+    "page": "ilovepdf.com/add_pdf_page_number"
+   },
+   "verified_target": "https://www.ilovepdf.com/add_pdf_page_number",
+   "allowed_domains": [
+    "*.ilovepdf.com"
+   ],
+   "dataset_domain": "ilovepdf.com",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Page numbers Add page numbers into PDFs with ease. Choose your positio"
+   ]
+  },
+  {
+   "id": "mit-about",
+   "goal": "Open the About MIT page.",
+   "start_url": "https://www.mit.edu/",
+   "success": {
+    "page": "mit.edu/about"
+   },
+   "verified_target": "https://www.mit.edu/about",
+   "allowed_domains": [
+    "*.mit.edu"
+   ],
+   "dataset_domain": "mit.edu",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: About MIT"
+   ]
+  },
+  {
+   "id": "nasa-astronauts",
+   "goal": "Open the NASA page about astronauts.",
+   "start_url": "https://www.nasa.gov/",
+   "success": {
+    "page": "nasa.gov/humans-in-space/astronauts"
+   },
+   "verified_target": "https://www.nasa.gov/humans-in-space/astronauts/",
+   "allowed_domains": [
+    "*.nasa.gov"
+   ],
+   "dataset_domain": "nasa.gov",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Astronauts (inside a menu)"
+   ]
+  },
+  {
+   "id": "nasa-missions-a-z",
+   "goal": "Open NASA's A to Z list of missions.",
+   "start_url": "https://www.nasa.gov/",
+   "success": {
+    "page": "nasa.gov/a-to-z-of-nasa-missions"
+   },
+   "verified_target": "https://www.nasa.gov/a-to-z-of-nasa-missions/",
+   "allowed_domains": [
+    "*.nasa.gov"
+   ],
+   "dataset_domain": "nasa.gov",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: A to Z List of Missions (inside a menu)"
+   ]
+  },
+  {
+   "id": "nasa-become-an-astronaut",
+   "goal": "Find the NASA page that explains how to become an astronaut.",
+   "start_url": "https://www.nasa.gov/",
+   "success": {
+    "page": "nasa.gov/humans-in-space/astronauts/become-an-astronaut"
+   },
+   "verified_target": "https://www.nasa.gov/humans-in-space/astronauts/become-an-astronaut/",
+   "allowed_domains": [
+    "*.nasa.gov"
+   ],
+   "dataset_domain": "nasa.gov",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Astronauts (inside a menu)",
+    "link: Learn More about Become An Astronaut"
+   ]
+  },
+  {
+   "id": "nist-cyberframework",
+   "goal": "Find the main page of the NIST Cybersecurity Framework.",
+   "start_url": "https://www.nist.gov/",
+   "success": {
+    "page": "nist.gov/cyberframework"
+   },
+   "verified_target": "https://www.nist.gov/cyberframework",
+   "allowed_domains": [
+    "*.nist.gov"
+   ],
+   "dataset_domain": "nist.gov",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Cybersecurity and Privacy",
+    "link: CYBERSECURITY FRAMEWORK"
+   ]
+  },
+  {
+   "id": "nist-publications-blockchain",
+   "goal": "In the NIST publication search, find publications with \"blockchain\" in the title by the author Yaga.",
+   "start_url": "https://www.nist.gov/",
+   "success": {
+    "page": "nist.gov/publications/search",
+    "query": {
+     "t": "blockchain",
+     "a": "Yaga"
+    }
+   },
+   "verified_target": "https://www.nist.gov/publications/search?k=&t=blockchain&a=Yaga&ps=All&n=&d%5Bmin%5D=&d%5Bmax%5D=&sort_bef_combine=search_api_relevance_DESC",
+   "allowed_domains": [
+    "*.nist.gov"
+   ],
+   "dataset_domain": "nist.gov",
+   "split": "held_out",
+   "kind": "form",
+   "dataset_split": "test",
+   "verified_path": [
+    "click: Publications",
+    "type blockchain in field t",
+    "type Yaga in field a",
+    "click: Search"
+   ]
+  },
+  {
+   "id": "nist-publications-password",
+   "goal": "In the NIST publication search, find publications with \"password\" in the title in the series Special Publication (NIST SP).",
+   "start_url": "https://www.nist.gov/",
+   "success": {
+    "page": "nist.gov/publications/search",
+    "query": {
+     "t": "password",
+     "ps": "8681"
+    }
+   },
+   "verified_target": "https://www.nist.gov/publications/search?k=&t=password&a=&ps=8681&n=&d%5Bmin%5D=&d%5Bmax%5D=&sort_bef_combine=search_api_relevance_DESC",
+   "allowed_domains": [
+    "*.nist.gov"
+   ],
+   "dataset_domain": "nist.gov",
+   "split": "held_out",
+   "kind": "form",
+   "dataset_split": "test",
+   "verified_path": [
+    "click: Publications",
+    "type password in field t",
+    "select Special Publication (NIST SP)",
+    "click: Search"
+   ]
+  },
+  {
+   "id": "openstreetmap-copyright",
+   "goal": "Open the OpenStreetMap page about copyright and license.",
+   "start_url": "https://www.openstreetmap.org/",
+   "success": {
+    "page": "openstreetmap.org/copyright"
+   },
+   "verified_target": "https://www.openstreetmap.org/copyright",
+   "allowed_domains": [
+    "*.openstreetmap.org"
+   ],
+   "dataset_domain": "openstreetmap.org",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Copyright"
+   ]
+  },
+  {
+   "id": "openstreetmap-search-eiffel-tower",
+   "goal": "Search OpenStreetMap for \"Eiffel Tower\".",
+   "start_url": "https://www.openstreetmap.org/",
+   "success": {
+    "page": "openstreetmap.org/search",
+    "query": {
+     "query": "Eiffel Tower"
+    }
+   },
+   "verified_target": "https://www.openstreetmap.org/search?query=Eiffel+Tower&zoom=7&minlon=83.32031250000001&minlat=20.33432561683554&maxlon=97.3828125&maxlat=27.01998400798257#map=19/22.594239/88.466524",
+   "allowed_domains": [
+    "*.openstreetmap.org"
+   ],
+   "dataset_domain": "openstreetmap.org",
+   "split": "held_out",
+   "kind": "search",
+   "dataset_split": "test",
+   "verified_path": [
+    "type Eiffel Tower in field query",
+    "press Enter"
+   ]
+  },
+  {
+   "id": "php-array-map",
+   "goal": "Search the PHP manual for the function array_map and open its page.",
+   "start_url": "https://www.php.net/",
+   "success": {
+    "page": "php.net/manual/en/function.array-map.php"
+   },
+   "verified_target": "https://www.php.net/manual/en/function.array-map.php",
+   "allowed_domains": [
+    "*.php.net"
+   ],
+   "dataset_domain": "php.net",
+   "split": "held_out",
+   "kind": "search",
+   "dataset_split": "test",
+   "verified_path": [
+    "type in the site search: array_map",
+    "link: array_map Function • Applies the callback to the elements of the given"
+   ]
+  },
+  {
+   "id": "php-supported-versions",
+   "goal": "Open the PHP page that shows which versions are currently supported.",
+   "start_url": "https://www.php.net/",
+   "success": {
+    "page": "php.net/supported-versions.php"
+   },
+   "verified_target": "https://www.php.net/supported-versions.php",
+   "allowed_domains": [
+    "*.php.net"
+   ],
+   "dataset_domain": "php.net",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Downloads",
+    "link: Supported Versions"
+   ]
+  },
+  {
+   "id": "php-str-replace",
+   "goal": "Search the PHP manual for the function str_replace and open its page.",
+   "start_url": "https://www.php.net/",
+   "success": {
+    "page": "php.net/manual/en/function.str-replace.php"
+   },
+   "verified_target": "https://www.php.net/manual/en/function.str-replace.php",
+   "allowed_domains": [
+    "*.php.net"
+   ],
+   "dataset_domain": "php.net",
+   "split": "held_out",
+   "kind": "search",
+   "dataset_split": "test",
+   "verified_path": [
+    "type in the site search: str_replace",
+    "link: str_replace Function • Replace all occurrences of the search string wi"
+   ]
+  },
+  {
+   "id": "postgresql-feature-matrix",
+   "goal": "Open the PostgreSQL feature matrix.",
+   "start_url": "https://www.postgresql.org/",
+   "success": {
+    "page": "postgresql.org/about/featurematrix"
+   },
+   "verified_target": "https://www.postgresql.org/about/featurematrix/",
+   "allowed_domains": [
+    "*.postgresql.org"
+   ],
+   "dataset_domain": "postgresql.org",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Feature Matrix"
+   ]
+  },
+  {
+   "id": "postgresql-versioning",
+   "goal": "Open the PostgreSQL page about its versioning policy.",
+   "start_url": "https://www.postgresql.org/",
+   "success": {
+    "page": "postgresql.org/support/versioning"
+   },
+   "verified_target": "https://www.postgresql.org/support/versioning/",
+   "allowed_domains": [
+    "*.postgresql.org"
+   ],
+   "dataset_domain": "postgresql.org",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Why Upgrade?"
+   ]
+  },
+  {
+   "id": "postgresql-licence",
+   "goal": "Open the page that shows the PostgreSQL license.",
+   "start_url": "https://www.postgresql.org/",
+   "success": {
+    "page": "postgresql.org/about/licence"
+   },
+   "verified_target": "https://www.postgresql.org/about/licence/",
+   "allowed_domains": [
+    "*.postgresql.org"
+   ],
+   "dataset_domain": "postgresql.org",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: About",
+    "link: Licence"
+   ]
+  },
+  {
+   "id": "python-success-stories",
+   "goal": "Open the Python page that lists success stories.",
+   "start_url": "https://www.python.org/",
+   "success": {
+    "page": "python.org/success-stories"
+   },
+   "verified_target": "https://www.python.org/success-stories/",
+   "allowed_domains": [
+    "*.python.org"
+   ],
+   "dataset_domain": "python.org",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Success Stories"
+   ]
+  },
+  {
+   "id": "python-json-module",
+   "goal": "Find the documentation page of the json module in the Python standard library.",
+   "start_url": "https://www.python.org/",
+   "success": {
+    "page": "docs.python.org/3/library/json.html"
+   },
+   "verified_target": "https://docs.python.org/3/library/json.html",
+   "allowed_domains": [
+    "*.python.org"
+   ],
+   "dataset_domain": "python.org",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Python Docs (inside a menu)",
+    "link: Library reference",
+    "link: json — JSON encoder and decoder"
+   ]
+  },
+  {
+   "id": "python-psf-mission",
+   "goal": "Open the page that states the mission of the Python Software Foundation.",
+   "start_url": "https://www.python.org/",
+   "success": {
+    "page": "python.org/psf/mission"
+   },
+   "verified_target": "https://www.python.org/psf/mission/",
+   "allowed_domains": [
+    "*.python.org"
+   ],
+   "dataset_domain": "python.org",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: PSF",
+    "link: Mission Statement (inside a menu)"
+   ]
+  },
+  {
+   "id": "redhat-what-is-linux",
+   "goal": "Find the Red Hat article titled \"What is Linux?\" and open it.",
+   "start_url": "https://www.redhat.com/en",
+   "success": {
+    "page": "redhat.com/en/topics/linux/what-is-linux"
+   },
+   "verified_target": "https://www.redhat.com/en/topics/linux/what-is-linux",
+   "allowed_domains": [
+    "*.redhat.com"
+   ],
+   "dataset_domain": "redhat.com",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Read more (inside a menu)",
+    "link: Learn more about Linux"
+   ]
+  },
+  {
+   "id": "redhat-what-is-kubernetes",
+   "goal": "Find the Red Hat article titled \"What is Kubernetes?\" and open it.",
+   "start_url": "https://www.redhat.com/en",
+   "success": {
+    "page": "redhat.com/en/topics/containers/what-is-kubernetes"
+   },
+   "verified_target": "https://www.redhat.com/en/topics/containers/what-is-kubernetes",
+   "allowed_domains": [
+    "*.redhat.com"
+   ],
+   "dataset_domain": "redhat.com",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: See all topics",
+    "link: Containers",
+    "link: (card without text)"
+   ]
+  },
+  {
+   "id": "usps-priority-mail",
+   "goal": "Open the USPS page about Priority Mail (not Priority Mail Express).",
+   "start_url": "https://www.usps.com/",
+   "success": {
+    "page": "usps.com/ship/priority-mail.htm"
+   },
+   "verified_target": "https://www.usps.com/ship/priority-mail.htm",
+   "allowed_domains": [
+    "*.usps.com"
+   ],
+   "dataset_domain": "usps.com",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "test",
+   "verified_path": [
+    "link: Priority Mail"
+   ]
+  },
+  {
+   "id": "who-malaria-fact-sheet",
+   "goal": "Open the WHO fact sheet about malaria.",
+   "start_url": "https://www.who.int/",
+   "success": {
+    "page": "who.int/news-room/fact-sheets/detail/malaria"
+   },
+   "verified_target": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+   "allowed_domains": [
+    "*.who.int"
+   ],
+   "dataset_domain": "who.int",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Fact sheets (inside a menu)",
+    "link: Malaria"
+   ]
+  },
+  {
+   "id": "who-diabetes-fact-sheet",
+   "goal": "Open the WHO fact sheet about diabetes.",
+   "start_url": "https://www.who.int/",
+   "success": {
+    "page": "who.int/news-room/fact-sheets/detail/diabetes"
+   },
+   "verified_target": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+   "allowed_domains": [
+    "*.who.int"
+   ],
+   "dataset_domain": "who.int",
+   "split": "held_out",
+   "kind": "multi_page",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Fact sheets (inside a menu)",
+    "link: Diabetes"
+   ]
+  },
+  {
+   "id": "who-outbreak-news",
+   "goal": "Open the WHO page that lists Disease Outbreak News.",
+   "start_url": "https://www.who.int/",
+   "success": {
+    "page": "who.int/emergencies/disease-outbreak-news"
+   },
+   "verified_target": "https://www.who.int/emergencies/disease-outbreak-news",
+   "allowed_domains": [
+    "*.who.int"
+   ],
+   "dataset_domain": "who.int",
+   "split": "held_out",
+   "kind": "navigation",
+   "dataset_split": "val",
+   "verified_path": [
+    "link: Disease Outbreak News (inside a menu)"
+   ]
+  }
+ ]
+}

@@ -6,7 +6,7 @@
 |---|---|---|
 | **PC 1** (DGX, data আছে) | InternVL3.5-8B: unseen test evaluation | চালানোর জন্য তৈরি |
 | **PC 2** (DGX, সব মোছা) | ~~Qwen2-VL-2B: unseen test evaluation~~ | ✅ **শেষ (1 November 2026)।** আবার চালাতে হবে না |
-| **PC 3** (অন্য ল্যাব, সেট আপ করা) | Browser Use: ৬টা configuration, 92 task | Code আর নতুন 50 task এখনও তৈরি হয়নি |
+| **PC 3** (RTX 5060 Ti 16 GB, 30 December থেকে) | Browser Use: ৬টা configuration, 92 task | Setup আর code তৈরি। নতুন 50 task বাকি |
 | **PC 4** (অন্য ল্যাব, নতুন) | SeeAct: ৬টা configuration, 92 task | আগে setup, তারপর PC 3-এর মতোই |
 
 **Live evaluation-এর সিদ্ধান্ত: 92 task × 2 বার, ৬টা configuration-ই নতুন করে।** বিস্তারিত ২ নম্বরে।
@@ -181,7 +181,12 @@ git push -u origin results/locked-test-qwen2vl-2b
 - সময়টা অক্টোবরের run থেকে আন্দাজ। Setup, model load, rerun আর লম্বা task-এর বাড়তি সময় এর বাইরে।
 - অক্টোবরের 42-task result (Browser Use 61/84 → 72/84, SeeAct 52/84 → 69/84) আগের run হিসেবে থাকবে। **মূল result হবে নতুন run, যা-ই আসুক।**
 
-> **⚠️ ২ থেকে ৫ নম্বরের code এখনও লেখা হয়নি।** `scripts/compare_agents.py` এখন শুধু A, C, S, T চালাতে পারে (Agent alone আর Full WebFARM, দুই agent-এ)। Code push হলে চালানোর command এখানে যোগ হবে।
+> **২ থেকে ৫ নম্বরের code লেখা হয়েছে (30 December)।** `scripts/compare_agents.py`-এ system-এর নাম: Browser Use = `A A2 A3 A4 A5 C`, SeeAct = `S S2 S3 S4 S5 T` (১ থেকে ৬ নম্বর, এই ক্রমে)। Command ২.৫-এ।
+>
+> - **Simple rules:** action-এর পরে screenshot আর URL একদম না বদলালে, অথবা একই page-এ একই action তৃতীয়বার হলে failure ধরা হয়।
+> - **Guard বন্ধ থাকলে** fail করা action আটকানো হয় না, তবে recovery option-এর তালিকায় দেখানোও হয় না। Note-এর "will be blocked" লাইন বাদ যায়।
+> - **Memory:** প্রতিটা configuration-এর আলাদা folder, `memory/<system>`।
+> - **16 GB GPU:** `--backend qwen25_shared` দিতে হবে (agent আর assessor একই model copy ব্যবহার করে)। একটা agent-এর ৬টা configuration একই backend-এ চলবে।
 
 ### ২.২ Task
 
@@ -193,13 +198,15 @@ git push -u origin results/locked-test-qwen2vl-2b
 
 **নতুন 50টা task বানানোর নিয়ম:**
 
-- [ ] সবগুলো **held-out**। এগুলো দেখে system-এর কিছু বদলানো যাবে না।
-- [ ] আলাদা ধরনের website, আর form, filter, search ও multi-page কাজ মেশানো। শুধু সহজ navigation না।
-- [ ] কিছু task একই শুরুর page থেকে (প্রতি page-এ 2–3টা), যাতে experience memory ব্যবহারের সুযোগ পায়।
-- [ ] Login, payment, CAPTCHA বা ব্যক্তিগত তথ্য লাগে এমন site বাদ।
-- [ ] প্রতিটা task-এর স্পষ্ট লক্ষ্য আর completion rule থাকবে।
-- [ ] প্রতিটা rule হাতে যাচাই: সঠিক page-এ মেলে, শুরুর page-এ মেলে না।
-- [ ] পুরনো 42টা task-এর কোনোটার নকল না।
+- [x] সবগুলো **held-out**। এগুলো দেখে system-এর কিছু বদলানো যাবে না।
+- [x] আলাদা ধরনের website, আর form, filter, search ও multi-page কাজ মেশানো। শুধু সহজ navigation না।
+- [x] কিছু task একই শুরুর page থেকে (প্রতি page-এ 2–3টা), যাতে experience memory ব্যবহারের সুযোগ পায়।
+- [x] Login, payment, CAPTCHA বা ব্যক্তিগত তথ্য লাগে এমন site বাদ।
+- [x] প্রতিটা task-এর স্পষ্ট লক্ষ্য আর completion rule থাকবে।
+- [x] প্রতিটা rule হাতে যাচাই: সঠিক page-এ মেলে, শুরুর page-এ মেলে না।
+- [x] পুরনো 42টা task-এর কোনোটার নকল না।
+
+**হয়ে গেছে (30 December):** `configs/eval/task2/web_tasks_v3.json` = পুরনো 42টা (একটুও বদলায়নি) + নতুন 50টা। 21টা নতুন site, সব dataset-এর val/test domain থেকে। ধরন: navigation 18, multi-page 17, filter 6, form 5, search 4। Form task-এর জন্য rule-এ নতুন শর্ত `query` যোগ হয়েছে: submit করা value-গুলো ঠিকানার `?`-এর পরের অংশে থাকতে হবে। পুরনো 42টা task-এর rule আগের মতোই। Sign-up, contact, order বা login form নেওয়া হয়নি।
 
 ### ২.৩ PC-তে সব আছে কিনা দেখো
 
@@ -242,6 +249,38 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=src:scripts systemd-
 
 ### ২.৫ Run-এর নিয়ম
 
+নতুন 50 task যোগ হওয়ার **পরে** freeze করতে হবে। SeeAct-এর জন্য `--agent seeact`; GPU 16 GB-র বেশি হলে `--backend` বাদ দেওয়া যায়।
+
+```bash
+PYTHONPATH=src .task2-assets/browser-use-env/bin/python scripts/compare_agents.py freeze --out .task2-assets/comparison/six-browser-use --repeats 2 --agent browser_use --backend qwen25_shared
+```
+```bash
+PYTHONPATH=src systemd-inhibit --what=shutdown:sleep .task2-assets/browser-use-env/bin/python -u scripts/compare_agents.py run .task2-assets/comparison/six-browser-use
+```
+```bash
+PYTHONPATH=src .task2-assets/browser-use-env/bin/python scripts/compare_agents.py report .task2-assets/comparison/six-browser-use
+```
+
+**PC 4 (SeeAct):** আগে 1টা development task-এ ছোট পরীক্ষা, 6 episode। এটা result না। SeeAct-এর configuration ২–৫ এখনো কোনো আসল website-এ চলেনি, তাই এটা বাদ দেওয়া যাবে না।
+
+```bash
+PYTHONPATH=src .task2-assets/browser-use-env/bin/python scripts/compare_agents.py freeze --out .task2-assets/comparison/pilot-seeact --repeats 1 --agent seeact --tasks epa-climate-change --backend qwen25_shared
+```
+```bash
+PYTHONPATH=src systemd-inhibit --what=shutdown:sleep .task2-assets/browser-use-env/bin/python -u scripts/compare_agents.py run .task2-assets/comparison/pilot-seeact
+```
+
+কোনো `INFRASTRUCTURE ERROR` না এলে আসল run:
+
+```bash
+PYTHONPATH=src .task2-assets/browser-use-env/bin/python scripts/compare_agents.py freeze --out .task2-assets/comparison/six-seeact --repeats 2 --agent seeact --backend qwen25_shared
+```
+```bash
+PYTHONPATH=src systemd-inhibit --what=shutdown:sleep .task2-assets/browser-use-env/bin/python -u scripts/compare_agents.py run .task2-assets/comparison/six-seeact
+```
+
+মূল তুলনা ৬ বনাম ১। Secondary: ৬ বনাম ২, ৩, ৪, ৫, আর ৫ বনাম ২ (trained model বনাম simple rules; এই দুইটায় শুধু failure কে ধরে সেটাই আলাদা)। এই পাঁচটায় একসাথে Holm correction।
+
 - [ ] Task list, repeat আর analysis-এর নিয়ম **run শুরুর আগেই** freeze। Result দেখে task যোগ বা বাদ দেওয়া যাবে না।
 - [ ] দুই PC-তে একই commit, একই actor (Qwen2.5-VL-7B-Instruct), একই trained checkpoint, 15 step limit।
 - [ ] একটা agent-এর ৬টা configuration একই PC-তে, একই সময়ে পাশাপাশি চলবে।
@@ -268,8 +307,9 @@ Unseen test শেষ হলে PC 1 আর PC 2-তেও live run ভাগ �
 ## ৪. এরপর
 
 - [ ] দুইটা test JSON যাচাই, তিন মডেলের validation আর test score এক টেবিলে
-- [ ] ৪টা ablation configuration-এর code লেখা, test করা, push করা
-- [ ] 50টা নতুন held-out task বানানো, যাচাই আর freeze করা
+- [x] ৪টা ablation configuration-এর code push করা (30 December)
+- [x] 50টা নতুন held-out task বানানো আর যাচাই (30 December)
+- [ ] দুই PC-তে freeze করা
 - [ ] 92 task × 2 বার, ৬টা configuration, দুই agent-এ run
 - [ ] Task level-এ analysis
 - [ ] সব result paper-এ যোগ করা

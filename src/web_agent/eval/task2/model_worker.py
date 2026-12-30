@@ -115,7 +115,11 @@ BACKENDS = {
                      actor='InternVL-base', assessor='InternVL-trained-heads'),
     'qwen25': dict(paths='configs/eval/task1/qwen25_dual_lab_paths.json', label='Qwen2.5-VL-7B-Instruct',
                    actor='Qwen2.5-VL-7B-base', assessor='Qwen2.5-VL-7B-trained-heads'),
+    # The same checkpoint and base on one set of weights, for 16 GB GPUs (see shared_model.py).
+    'qwen25_shared': dict(paths='configs/eval/task1/qwen25_dual_lab_paths.json', label='Qwen2.5-VL-7B-Instruct',
+                          actor='Qwen2.5-VL-7B-base', assessor='Qwen2.5-VL-7B-trained-heads'),
 }
+QWEN25_FAMILY = ('qwen25', 'qwen25_shared')
 
 
 def load_actor(backend, config):
@@ -135,7 +139,7 @@ def load_assessor(backend, config):
 
 def actor_batch(backend, actor, messages, images):
     chat = actor.processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-    if backend == 'qwen25':
+    if backend in QWEN25_FAMILY:
         # Unchanged Qwen processor pixel bounds from the selected checkpoint contract.
         batch = actor.processor(text=[chat], images=images or None, return_tensors='pt')
         if images and batch['image_grid_thw'].shape[0] != len(images):
@@ -165,21 +169,28 @@ def experience_store(spec):
 def main():
     import torch
     from PIL import Image
+    from contextlib import nullcontext
     from web_agent.eval.task1.backends import tensor_fingerprints
     backend = sys.argv[1] if len(sys.argv) > 1 else 'internvl'
     spec = BACKENDS[backend]
     config = json.loads(Path(spec['paths']).read_text())
     actor = None; assessor = None; memory = None
+    shared = backend == 'qwen25_shared'
+    if shared:
+        from web_agent.eval.task2.shared_model import load_shared
     for line in sys.stdin:
         try:
             q = json.loads(line); op=q['op']
             if op in ('generate','assess','parity','memory','experience'):require_host_memory()
+            if shared and actor is None and op in ('initialize','generate','assess','parity','experience'):
+                actor,assessor=load_shared(config)
             if op == 'initialize':
-                actor=load_actor(backend,config)
-                assessor=load_assessor(backend,config)
-                memory=load_memory_model()
+                if not shared:
+                    actor=load_actor(backend,config)
+                    assessor=load_assessor(backend,config)
+                    memory=load_memory_model()
                 value={'status':'READY','backend':backend,'actor':spec['actor'],'assessor':spec['assessor'],
-                       'memory_query_checkpoint':memory[2].checkpoint_sha256,'model_calls':0}
+                       'memory_query_checkpoint':memory[2].checkpoint_sha256 if memory else None,'model_calls':0}
             elif op == 'reset':
                 torch.manual_seed(42); torch.cuda.manual_seed_all(42)
                 value = {'seed':42}
@@ -190,7 +201,7 @@ def main():
                 batch = actor_batch(backend,actor,messages,images)
                 hashes = tensor_fingerprints(batch)
                 batch={k:v.to(device=actor.model.device,dtype=torch.bfloat16) if v.is_floating_point() else v.to(actor.model.device) for k,v in batch.items()}
-                with torch.inference_mode():output=actor.model.generate(**batch,generation_config=actor.generation_config)
+                with torch.inference_mode(),getattr(actor,'generation_context',nullcontext)():output=actor.model.generate(**batch,generation_config=actor.generation_config)
                 tokens=output[0,batch['input_ids'].shape[1]:].tolist()
                 value={'raw_response':actor.processor.decode(tokens,skip_special_tokens=True,clean_up_tokenization_spaces=False),
                        'generated_tokens':tokens,'token_count':len(tokens),'limit_hit':len(tokens)==512,
@@ -207,6 +218,7 @@ def main():
                         torch.testing.assert_close(torch.tensor(logits),torch.tensor(value['raw_logits'][key]),rtol=1e-5,atol=1e-5)
                     value={'status':'PASS','original_logits':original['raw_logits'],'bridge_logits':value['raw_logits'],'model_calls':2}
             elif op=='memory':
+                if shared:raise ValueError('The legacy label memory is not available on the shared backend')
                 if memory is None:memory=load_memory_model()
                 model,dataset,store,material=memory
                 transition=transition_from_dict(q['transition']); root=Path(q['image_root'])
@@ -232,7 +244,7 @@ def main():
                        'query_checkpoint_sha256':store.checkpoint_sha256,'threshold':store.threshold,
                        'query_tensor_hashes':tensor_fingerprints(batch),'write_enabled':False}
             elif op=='experience':
-                if backend!='qwen25':raise ValueError('Experience memory is keyed to the selected Qwen2.5 checkpoint')
+                if backend not in QWEN25_FAMILY:raise ValueError('Experience memory is keyed to the selected Qwen2.5 checkpoint')
                 if assessor is None:assessor=load_assessor(backend,config)
                 from web_agent.memory.experience import advice
                 owner=assessor.backend;owner.root=q['image_root']

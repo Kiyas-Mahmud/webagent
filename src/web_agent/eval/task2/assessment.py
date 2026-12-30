@@ -215,13 +215,14 @@ def describe_action(action_type, element=None, value=None):
     return verb
 
 
-def recovery_note(transition, assessment, *, element=None, page_changed=None, facts=None, memory=(), succeeded=()):
+def recovery_note(transition, assessment, *, element=None, page_changed=None, facts=None, memory=(), succeeded=(), guard=True):
     """v3 (2026-10-01): what the actor sees after a confident FAILURE, in plain text.
 
     web-v2 showed the actor ignored JSON advice and that the failure-type and
     strategy heads (macro-F1 0.54 / 0.49) misdirected it. The note keeps only the
     outcome head's verdict and observable page facts; labels are logged, not shown.
-    It never selects an action.
+    It never selects an action. `guard=False` (configurations without the repeat
+    guard) leaves out the sentence that would otherwise announce a block.
     """
     if (assessment['episode_id'], assessment['action_id'], assessment['incident_id'], assessment['phase']) != (
             transition.episode_id, transition.action_id, transition.incident_id, transition.phase):
@@ -234,7 +235,8 @@ def recovery_note(transition, assessment, *, element=None, page_changed=None, fa
              + (f" (learned confidence {p:.2f})" if p is not None else '') + '.']
     if page_changed is False:
         lines.append('- The page did not change after it.')
-    lines.append('- Repeating exactly that action will be blocked.')
+    if guard:
+        lines.append('- Repeating exactly that action will be blocked.')
     facts = facts or {}
     scroll = facts.get('scroll') or {}
     if transition.action_type == 'SCROLL' and scroll.get('at_bottom'):

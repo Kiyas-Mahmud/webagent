@@ -9,15 +9,18 @@ Ours     = the same agent + P1 trained assessment/recovery + P4 experience memor
 SeeAct   = the unmodified SeeAct agent (OSU, ICML 2024) with the same frozen actor (S);
            no assessment, recovery or memory. Optional: `freeze --systems A S`.
 SeeAct+Ours = SeeAct with the same framework attached (T): `freeze --systems S T`.
-Systems alternate per task (A,C then C,A on the next repeat) so site drift
-hits them equally. Memory starts empty in DIR/memory and learns during the run.
+Six configurations of one agent: `freeze --agent browser_use` or `--agent seeact`
+(ablation.py lists them). On a 16 GB GPU add `--backend qwen25_shared`; the backend is
+part of the plan, so every configuration of a run uses the same one.
+Systems run next to each other per task, in reversed order on the next repeat, so site
+drift hits them equally. Each system with memory has its own store in DIR/memory/<system>,
+which starts empty and learns during the run.
 Completion comes only from the task's URL rule; it never reaches the agent.
 """
 import argparse
 import asyncio
 import hashlib
 import json
-import math
 import os
 from pathlib import Path
 import shutil
@@ -25,13 +28,15 @@ import sys
 import time
 import traceback
 
+from web_agent.eval.task2.ablation import AGENTS, CONFIGURATIONS, analyse, exact_sign_p, print_analysis
 from web_agent.eval.task2.campaign import BROWSER_PYTHON, ROOT
 from web_agent.eval.task2.ipc import Worker
 
-SYSTEMS = {'A': 'baseline', 'C': 'ours', 'S': 'seeact', 'T': 'seeact_ours'}
+SYSTEMS = {system: c.name for system, c in CONFIGURATIONS.items()}
+BACKENDS = ('qwen25', 'qwen25_shared')
 SEEACT_PYTHON = ROOT/'.task2-assets/seeact-env/bin/python'
 SETTINGS = ROOT/'configs/eval/task2/qwen25_v1.json'
-WEB_TASKS = ROOT/'configs/eval/task2/web_tasks_v2.json'
+WEB_TASKS = ROOT/'configs/eval/task2/web_tasks_v3.json'
 CALIBRATION = Path('/home/aiub/kiyas/table2-evidence/p4-qwen25-embeddings-v1/manifest.json')
 SOURCES = ['src/web_agent/eval/task2/live.py', 'src/web_agent/eval/task2/web_worker.py',
            'src/web_agent/eval/task2/native_model.py', 'src/web_agent/eval/task2/model_worker.py',
@@ -39,20 +44,27 @@ SOURCES = ['src/web_agent/eval/task2/live.py', 'src/web_agent/eval/task2/web_wor
            'src/web_agent/memory/experience.py', 'scripts/compare_agents.py',
            'src/web_agent/eval/task2/seeact_live.py', 'src/web_agent/eval/task2/seeact_worker.py',
            'src/web_agent/eval/task2/seeact_common.py', 'src/web_agent/eval/task2/seeact_framework.py',
-           'configs/eval/task2/web_tasks_v2.json', 'configs/eval/task2/qwen25_v1.json']
+           'src/web_agent/eval/task2/ablation.py', 'src/web_agent/eval/task2/shared_model.py',
+           'src/web_agent/eval/task1/qwen25_backends.py',
+           'configs/eval/task2/web_tasks_v3.json', 'configs/eval/task2/qwen25_v1.json']
 
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def freeze(out, repeats, only=None, systems=('A', 'C')):
+def freeze(out, repeats, only=None, systems=('A', 'C'), backend='qwen25'):
     systems = tuple(systems)
     if not systems or any(s not in SYSTEMS for s in systems):
         raise SystemExit('systems must be one or more of '+', '.join(SYSTEMS)+' (a single system is for pilots only)')
+    if len(set(systems)) != len(systems) or backend not in BACKENDS:
+        raise SystemExit('repeated system, or backend not one of '+', '.join(BACKENDS))
+    suite = json.loads(WEB_TASKS.read_text())
+    unknown = set(only or ())-{t['id'] for t in suite['tasks']}
+    if unknown:
+        raise SystemExit('unknown task ids: '+', '.join(sorted(unknown)))
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=False)
-    suite = json.loads(WEB_TASKS.read_text())
     if only:
         suite['tasks'] = [t for t in suite['tasks'] if t['id'] in only]
     base = json.loads(SETTINGS.read_text())
@@ -67,11 +79,20 @@ def freeze(out, repeats, only=None, systems=('A', 'C')):
             order += [{'repeat': repeat, 'task': task['id'], 'goal': task['goal'], 'system': s,
                        'split': task.get('split', 'development')} for s in run_order]
     plan = {'schema': 'web-comparison-v2', 'frozen_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'repeats': repeats,
-            'systems': {s: SYSTEMS[s] for s in systems}, 'settings': settings, 'suite': suite['suite'], 'episodes': order,
+            'systems': {s: SYSTEMS[s] for s in systems}, 'model_backend': backend, 'settings': settings, 'suite': suite['suite'], 'episodes': order,
             'sources': {p: sha(ROOT/p) for p in SOURCES},
-            'analysis': 'paired per (task, repeat): exact two-sided sign test on discordant pairs; completion = URL rule'}
+            'analysis': 'completion = URL rule. One unit per task (its repeats added up), exact two-sided sign test. Primary: full WebFARM '
+                        'vs the agent alone. Secondary: full WebFARM vs configurations 2-5, and 5 vs 2 '
+                        '(trained assessor vs simple rules), Holm-adjusted together. Development and held-out '
+                        'tasks are also reported separately. Episode-level pairs are kept for comparison with the October runs.'}
     (out/'plan.json').write_text(json.dumps(plan, indent=2)+'\n')
     print(f'frozen {len(order)} episodes ({len(suite["tasks"])} tasks x {repeats} repeats x {len(systems)} systems {systems}) -> {out}')
+
+
+def settings_for(plan, system):
+    """The plan's settings with this system's own memory store: configurations must not learn from each other."""
+    memory = plan['settings']['experience_memory']
+    return dict(plan['settings'], experience_memory=dict(memory, directory=str(Path(memory['directory'])/system)))
 
 
 def folder_for(out, e):
@@ -103,11 +124,11 @@ async def run(out):
     if not todo:
         return
     stamp = time.strftime('%Y%m%dT%H%M%S')
-    model = Worker(ROOT/'.venv/bin/python', 'web_agent.eval.task2.model_worker', ['qwen25'], out/f'model-{stamp}.log')
+    model = Worker(ROOT/'.venv/bin/python', 'web_agent.eval.task2.model_worker', [plan.get('model_backend', 'qwen25')], out/f'model-{stamp}.log')
     browser = Worker(BROWSER_PYTHON, 'web_agent.eval.task2.web_worker', [out/'browser'/stamp], out/f'browser-{stamp}.log',
                      env={'PLAYWRIGHT_BROWSERS_PATH': '/home/aiub/kiyas/table2-inputs/miniwob-browsers'})
     seeact = None
-    if any(e['system'] in ('S', 'T') for e in todo):
+    if any(CONFIGURATIONS[e['system']].agent == 'seeact' for e in todo):
         seeact = Worker(SEEACT_PYTHON, 'web_agent.eval.task2.seeact_worker', [], out/f'seeact-{stamp}.log')
         print('seeact worker:', seeact.call('ping'), flush=True)
     try:
@@ -115,18 +136,19 @@ async def run(out):
         await asyncio.to_thread(model.call, 'initialize', timeout=1200)
         for e in todo:
             done += 1
+            settings, config = settings_for(plan, e['system']), CONFIGURATIONS[e['system']]
             block = {'task': e['task'], 'repeat_id': e['repeat'], 'browser_reset_seed': 0, 'goal': e['goal']}
             print(f"\n[{done}/{total}] {SYSTEMS[e['system']]:8s} {e['task']}  (repeat {e['repeat']})", flush=True)
             try:
-                if e['system'] == 'S':
+                if config.agent == 'seeact' and config.detector is None:
                     r = await seeact_episode(block=block, root=folder_for(out, e), browser_worker=browser, model_worker=model,
-                                             seeact_worker=seeact, settings=plan['settings'])
-                elif e['system'] == 'T':
+                                             seeact_worker=seeact, settings=settings)
+                elif config.agent == 'seeact':
                     r = await seeact_framework_episode(block=block, root=folder_for(out, e), browser_worker=browser, model_worker=model,
-                                                       seeact_worker=seeact, settings=plan['settings'])
+                                                       seeact_worker=seeact, settings=settings, system=e['system'])
                 else:
                     r = await episode(system=e['system'], block=block, root=folder_for(out, e),
-                                      browser_worker=browser, model_worker=model, settings=plan['settings'])
+                                      browser_worker=browser, model_worker=model, settings=settings)
                 print(f"   completed={r['completion']}  steps={r['agent_steps']}  recoveries={r['counters']['executed_recoveries']}  "
                       f"memory shown={r['counters']['memory_exposures']}  {r['elapsed_seconds']:.0f}s", flush=True)
             except Exception:
@@ -139,13 +161,6 @@ async def run(out):
         # episode is saved, so leave from inside the loop instead of hanging.
         print('run finished; episodes saved', flush=True)
         sys.stdout.flush(); sys.stderr.flush(); os._exit(0)
-
-
-def exact_sign_p(improved, worsened):
-    n = improved+worsened
-    if not n:
-        return 1.0
-    return min(1.0, 2*sum(math.comb(n, k) for k in range(min(improved, worsened)+1))/2**n)
 
 
 def report(out):
@@ -200,7 +215,8 @@ def report(out):
                         'rescue_rate_on_seeact_failures': (len(helped)/len(s_fail)) if s_fail else None,
                         'harm_rate_on_seeact_successes': (len(hurt)/len(s_ok)) if s_ok else None,
                         'helped_pairs': [list(p) for p in helped], 'hurt_pairs': [list(p) for p in hurt]}
-    result = {'planned_episodes': len(plan['episodes']), 'finished_episodes': len(results), 'pairs': len(pairs), 'by_split': by_split,
+    configurations = analyse(results, plan.get('systems', SYSTEMS), split_of, plan['repeats'])
+    result = {'configurations': configurations, 'planned_episodes': len(plan['episodes']), 'finished_episodes': len(results), 'pairs': len(pairs), 'by_split': by_split,
               'versus_baseline': versus_baseline, 'seeact_pairs': seeact_pairs,
               'summary': summary, 'ours_minus_baseline': (len(improved)-len(worsened))/len(pairs) if pairs else None,
               'improved_pairs': [list(p) for p in improved], 'worsened_pairs': [list(p) for p in worsened],
@@ -225,6 +241,7 @@ def report(out):
         hr = f"{b['harm_rate_on_baseline_successes']:.0%}" if b['harm_rate_on_baseline_successes'] is not None else 'n/a'
         print(f"  [{name}] pairs {b['pairs']}  baseline {b['baseline_completed']}  ours {b['ours_completed']}  "
               f"helped {b['helped']} hurt {b['hurt']}  p = {b['exact_sign_test_p']:.3f}  rescue {rr}  harm {hr}")
+    print_analysis(configurations)
 
 
 def main():
@@ -232,14 +249,17 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     f = sub.add_parser('freeze'); f.add_argument('--out', required=True); f.add_argument('--repeats', type=int, default=2)
     f.add_argument('--tasks', nargs='*', help='subset of task ids (smoke tests only)')
-    f.add_argument('--systems', nargs='+', default=['A', 'C'], help='systems to run, e.g. A C, A S, or S alone with A')
+    which = f.add_mutually_exclusive_group()
+    which.add_argument('--systems', nargs='+', default=['A', 'C'], help='systems to run: '+' '.join(SYSTEMS))
+    which.add_argument('--agent', choices=list(AGENTS), help='all six configurations of one agent')
+    f.add_argument('--backend', choices=BACKENDS, default='qwen25', help='qwen25_shared: one model copy, for 16 GB GPUs')
     sub.add_parser('run').add_argument('dir')
     sub.add_parser('report').add_argument('dir')
     args = parser.parse_args()
     os.environ['ANONYMIZED_TELEMETRY'] = 'false'
     os.environ['BROWSER_USE_CONFIG_DIR'] = str(ROOT/'.task2-assets/browser-use-config')
     if args.command == 'freeze':
-        freeze(args.out, args.repeats, args.tasks, args.systems)
+        freeze(args.out, args.repeats, args.tasks, AGENTS[args.agent] if args.agent else args.systems, args.backend)
     elif args.command == 'report':
         report(args.dir)
     else:

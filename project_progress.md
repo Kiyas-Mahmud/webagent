@@ -1,5 +1,58 @@
 # Project Progress Tracker
 
+## 2026-12-30 — Six configurations written for both agents; 16 GB backend; Browser Use pilot 12/12
+- **Configurations** (`src/web_agent/eval/task2/ablation.py`): Browser Use `A A2 A3 A4 A5 C`, SeeAct `S S2 S3 S4 S5 T` =
+  alone / simple rules / assessor + guidance / no guard / no memory / full. Same loops with switches; A, B, C and T are
+  unchanged (22 scripted episodes, 486 files identical between the old and new code). Simple rules: screenshot and URL
+  unchanged, or the same action for the third time on a page. Guard off: nothing is blocked, the note no longer announces
+  a block, failed actions still stay out of the option list.
+- **Run script:** `freeze --agent browser_use|seeact`, `--backend qwen25_shared`; each configuration has its own memory folder
+  `memory/<system>`; the report adds task-level sign tests (primary 6 vs 1; secondary 6 vs 2-5 and 5 vs 2 = trained assessor vs rules, Holm over the five), overall and per split.
+- **16 GB backend** (`shared_model.py`): one model copy, LoRA off for the actor (bf16 autocast) and on for the assessor.
+  6.2 GB loaded; storing the token tables in bf16 changed no output; prompts over 16,384 tokens run the feed-forward layers in
+  blocks (bit-identical on a 19,773-token prompt); 36,273 tokens fit, 44,000 do not.
+- **Pilot** `.task2-assets/comparison/pilot-six-browser-use-20261230` (epa-climate-change = development, cpanel-pricing =
+  held-out, already used in October; 1 repeat; not a result): 12/12 finished, 0 infrastructure errors, 20-100 s per episode,
+  97 prompts checked, largest 14,344 tokens. Each configuration ran only its own parts. The guard never fired and memory was
+  never shown, so those two were exercised live only as far as storing records; their effect is covered by scripted tests.
+  The long-prompt blocks were added after the pilot (no pilot prompt was long enough to use them).
+  Final code vs pilot code: same answers on 4 replayed prompts, same 11/11 assessor outputs. Note: `actor-*-started.json`
+  sorts the schema keys, so a prompt rebuilt from it is not byte-identical to the one the model saw.
+- Tests: `tests/task2` 155 passed, 1 skipped. SeeAct S2-S5 have scripted tests only; not run on a real site (SeeAct is not
+  installed here).
+- **50 new held-out tasks written (2026-12-30): `configs/eval/task2/web_tasks_v3.json`** = the 42 v2 tasks unchanged + 50 new
+  (21 new sites, all dataset val/test domains; navigation 18, multi-page 17, filter 6, form 5, search 4). The 42 old tasks keep their v2 rules;
+  `compare_agents.py`, `run_agent.py` and `web_worker.py` now read v3 (v2 stays for the October results and figures).
+  Each new task was walked start -> target over real links or the site search by a script, no agent or model. Rejected and why: in the file
+  (IRS and Psychology Today block their own search, NPR never finishes loading, IKEA bookcases and kernel.org have several valid addresses).
+  All 42 old tasks rechecked live today: still valid. Largest start-page prompt 12,718 tokens. Form tasks (user asked, same day):
+  new `query` condition in `web_worker.task_complete` = page + submitted field values (case, spaces, number format ignored); 7 tasks use it,
+  each filled in and submitted live from its start page, none satisfied before the last step. They replaced 5 navigation and 2 multi-page tasks.
+- **Recheck of the 50 tasks inside the agent loop (same day).** Each one was completed in the real Browser Use episode loop with a
+  script in place of the model: only elements Browser Use lists, only click/input/select/key/scroll, no typed URLs. 50/50 reachable,
+  2-10 steps (median 4, limit 15), largest prompt 13,988 tokens (fits up to 36,273). `lichess-coordinates` was not reachable (link shows only on
+  hover, the agent has no hover) and was replaced by `ilovepdf-page-numbers`. This shows the tasks are possible, not that the model solves them.
+- `web_worker.open_start`: a start page answering HTTP >= 400 is retried after 10 s and 30 s, then the reset fails (infrastructure error, rerun).
+  Before, a 503 start page (Statcounter, three browsers at once) was scored as an agent failure. SeeAct was not checked: not installed here.
+- Practice with the real model on three forms outside the suite (first 3 of 6 episodes; not a result): alone 0/2,
+  WebFARM 0/1. Causes are the actor's own: a field left empty, the wrong of two "Calculate" buttons. No harness error. Tasks not changed.
+- Next: SeeAct pilot on the other PC (commands in docs/LAB_RUN_PLAN_2026-12-30.md 2.5), then freeze and run.
+
+## 2026-12-30 — Browser Use installed on the RTX 5060 Ti PC (live runs moved here)
+- User decision: Browser Use runs on this PC (16 GB GPU, x86), SeeAct on another PC. LAB_RUN_PLAN still says PC 3 / PC 4.
+- Installed: `.task2-assets/browser-use-env` (Browser Use 0.13.10 from the pinned archive, SHA-256 matches; all 105
+  recorded package versions equal the DGX record) and `/home/aiub/kiyas/table2-envs/miniwob-feasibility`
+  (Playwright 1.44.0, Chromium build 1117). Task 2 tests: 111 passed, 1 skipped.
+- Prompt-size probe (scripted reply, not a result): real Browser Use on all 22 start pages, 44 prompts, 6,306-14,810
+  tokens, median 7,719. Later pages of an episode were not measured and can be larger.
+- GPU: actor + assessor loaded separately do not fit. One shared 4-bit base (LoRA off for the actor) uses 8.3 GB and gave
+  the same output as the separate base on one 3,282-token prompt. The current float32 attention runs out of memory at
+  about 8k tokens; bf16 autocast ran a real 14,810-token prompt at 14.3 GB peak in 11.4 s, 16k fits, 32k does not. Autocast changed a
+  token in one test, so all six configurations must use the same mode.
+- Superseded the same day: the low-memory load, configurations 2-5 and the links now exist (entry above).
+- P4 calibration `manifest.json` pulled (commit 1572435, threshold 0.8390758037567139, checkpoint `71f867cc…` matches) and
+  linked at `/home/aiub/kiyas/table2-evidence/`; `compare_agents.py freeze` works here (checked in a scratch folder).
+
 ## 2026-11-01 — Locked Web-Gold-40K test: Qwen2-VL-2B assessor (entry written 2026-12-30)
 - `scripts/evaluate_locked_test.py` run on the DGX for checkpoint `9eaab6d2…`
   (`best_e6_outcome-mcc0.624.ckpt`), seed 42, code commit `d4e4bac`. Finished 14:35, 40 chunks.
