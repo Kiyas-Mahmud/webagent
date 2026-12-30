@@ -1,12 +1,12 @@
 # six-browser-use: report 2026-12-30
 
-Written 2026-12-30 13:31.
+Written 2026-12-30 13:32.
 
-- **Finished: 22 / 1104 episodes (2.0%)**
-- Finished today: 22
-- Left: 1082, about 10 hours at the speed so far
+- **Finished: 23 / 1104 episodes (2.1%)**
+- Finished today: 23
+- Left: 1081, about 10 hours at the speed so far
 - Tasks finished by all 6 configurations: 3 of 184 (task x repeat)
-- Episodes interrupted and run again (never counted): 0
+- Episodes interrupted and run again (never counted): 1
 
 **Interim counts, not a result.** Tasks, code and settings must not be changed because of them.
 
