@@ -225,6 +225,7 @@ class LocalInternVL:
                             self.finish_overrides += 1
                         else:
                             completion = self.take_option(picked, output_format, 'The finish check reported that the task is not done yet.')
+            regenerated = False
             for attempt in range(self.guard_regenerations if self.guard and output_format else 0):
                 reason = await self.guard(completion)
                 if reason is None:
@@ -237,11 +238,21 @@ class LocalInternVL:
                 self.budget.charge('actor_guard')
                 result = await self.generate(dict(request, previous_proposal_rejection={'stage':'recovery_guard','reason':reason}))
                 write_new(str(prefix)+f'-guard-{attempt}-raw.json', result)
-                completion = self.parse(result['raw_response'], output_format)
+                completion, result = await self.read(str(prefix)+f'-guard-{attempt}', request, result, output_format)
+                regenerated = True
             else:
                 if self.guard and output_format and self.guard_regenerations and await self.guard(completion):
                     # Still the blocked action: let it run rather than turn it into a failure.
                     self.guard_overrides += 1
+            if regenerated and self.finish_check:
+                # The guard's retry may answer "done", which has not been checked yet.
+                refused = await self.finish_check(completion, messages, str(prefix)+'-guard')
+                if refused:
+                    picked = await self.choose(str(prefix)+'-guard-finish', messages, *refused[1], own=False) if refused[1] else None
+                    if picked is None:
+                        self.finish_overrides += 1
+                    else:
+                        completion = self.take_option(picked, output_format, 'The finish check reported that the task is not done yet.')
             write_new(str(prefix)+'-parsed.json', {'status':'valid',
                 'native_proposal':completion.model_dump(mode='json',exclude_none=True) if hasattr(completion,'model_dump') else completion})
             self.validation_feedback = None

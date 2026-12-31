@@ -184,7 +184,7 @@ def compare(results, first, second, tasks, repeats):
 
 
 COUNTERS = ('assessments', 'executed_recoveries', 'option_choices', 'guard_blocks', 'guard_overrides',
-            'memory_writes', 'memory_exposures', 'uncertain_failures', 'finish_checks', 'finish_refused', 'known_pages_shown',
+            'memory_writes', 'memory_exposures', 'uncertain_failures', 'focus_clicks', 'finish_checks', 'finish_refused', 'known_pages_shown',
             'pages_kept', 'output_repairs', 'format_retries')
 
 

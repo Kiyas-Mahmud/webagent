@@ -202,10 +202,8 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
     blocked=[]
     rules=RuleDetector(same_action,page_path) if config.detector=='rules' else None
     repeats=parts.detector(settings,same_action,page_path) if v3 and config.detector=='trained' and settings.get('repeat_rule') else None
-    query_from=page_match.search_query if parts.link_ranking else search_query
-
-    async def page_facts(exclude=()):
-        facts=await asyncio.to_thread(browser_worker.call,'facts',goal=reset['goal'],**parts.facts_request(reset['url'],exclude))
+    async def page_facts(exclude=(),results=False):
+        facts=await asyncio.to_thread(browser_worker.call,'facts',goal=reset['goal'],**parts.facts_request(reset['url'],exclude,results))
         if known_shown(facts):counters['known_pages_shown']=counters.get('known_pages_shown',0)+1
         return facts
 
@@ -245,12 +243,13 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
         """v3.1+: concrete Browser Use actions offered after a confident failure (the actor picks one)."""
         task=f"Task: {reset['goal']}\n"
         selector_map=await agent.browser_session.get_selector_map()
-        query=query_from(reset['goal'],reset['url'])
+        if followup and followup.get('resolve')=='results':parts.searches+=1
+        query=parts.query(reset['goal'],reset['url'],search_query)
         if followup and followup.get('resolve')=='search':
             box=search_box(selector_map)
             return (task+'You scrolled to the top to use the search box.',[search_option(box,query)]) if box is not None and query else None
         if followup and followup.get('resolve')=='results':
-            facts=await page_facts()
+            facts=await page_facts(results=True)
             write_new(root/f'results-facts-{llm.calls:04d}.json',facts)
             links=link_options(facts)
             return (task+'The search was submitted. These links on the results page match the task words.',links) if links else None
@@ -324,6 +323,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                 if repeats:
                     assessment=repeats.apply(assessment,transition,identity=xpath,url_before=before.get('url'),url_after=after.get('url'),
                                              gate=settings.get('recovery_trigger_probability'),label=describe_action(action['action_type'],element,action['value']))
+            parts.executed(action)
             if repeats and assessment.get('rule'):
                 counters['repeat_failures']=counters.get('repeat_failures',0)+1
                 # The first two times looked successful; do not also tell the actor that it worked.
@@ -338,7 +338,9 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
             # one sends no advice and is not listed as succeeded either. The argmax label is unchanged.
             p_fail=assessment.get('outcome_probabilities',{}).get('FAILURE')
             gate=settings.get('recovery_trigger_probability')
-            uncertain=failed and transition.phase=='interaction_assessment' and None not in (p_fail,gate) and p_fail<gate
+            focus=parts.focus_click(assessment,action,element)
+            if focus:counters['focus_clicks']=counters.get('focus_clicks',0)+1
+            uncertain=focus or failed and transition.phase=='interaction_assessment' and None not in (p_fail,gate) and p_fail<gate
             if uncertain:
                 counters['uncertain_failures']=counters.get('uncertain_failures',0)+1
                 write_new(root/f'gate-{step:04d}.json',{'p_failure':p_fail,'gate':gate,'recovery_triggered':False})
@@ -352,6 +354,12 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                     **({'led_to':after.get('url')} if parts.site_memory and before.get('url')!=after.get('url') else {})})
             if not failed and parts.keep_page(before,after,reset['url']):
                 counters['pages_kept']=counters.get('pages_kept',0)+1
+            opened=repeats.opened_from(after.get('url')) if assessment.get('rule')=='returned_page' else []
+            if opened:
+                succeeded[:]=[x for x in succeeded if describe_action(x['action_type'],x['element'],x['value']) not in [o['label'] for o in opened]]
+                if incident and incident_attempts>=settings['recovery_attempts_per_incident']:
+                    await close_incident(resolved=False)  # going round in circles is a new problem and gets its own note
+                    incident=None;incident_attempts=0
             if not failed:
                 # Steps P1 judged successful are named in later advice so they are not redone.
                 succeeded.append({'action_type':action['action_type'],'element':element,'value':action['value']})
@@ -380,7 +388,6 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                     write_new(root/f'memory-{step:04d}.json',{k:v for k,v in memory.items() if k!='vector'})
                     counters['memory_queries']+=1
                 if v3:
-                    opened=repeats.opened_from(after.get('url')) if assessment.get('rule')=='returned_page' else []
                     facts=await page_facts([x['led_to'] for x in opened])
                     llm.advice=recovery_note(transition,assessment,element=element,page_changed=page_changed,
                         facts=facts,memory=(memory or {}).get('examples',[]),

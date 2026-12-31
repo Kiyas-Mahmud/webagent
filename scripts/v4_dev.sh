@@ -62,7 +62,7 @@ finish)
   .venv/bin/python scripts/check_finish.py judge $out ;;
 start) check >/dev/null || { check; exit 1; }; start v4-dev A A2 A5 C ;;
 off)
-  [ -n "${2:-}" ] || { echo "Which part? output_repair link_ranking detector_rules page_returns finish_check site_memory"; exit 1; }
+  [ -n "${2:-}" ] || { echo "Which part? output_repair link_ranking search_steps focus_clicks detector_rules page_returns finish_check site_memory"; exit 1; }
   start "$(name "$2")" C -- "$2" ;;
 status|stop) RUN=$(name "${2:-}") scripts/lab.sh "$1" ;;
 report)

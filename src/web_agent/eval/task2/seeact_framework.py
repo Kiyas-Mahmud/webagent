@@ -112,7 +112,6 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
     rules = RuleDetector(same_action, page_path) if config.detector == 'rules' else None
     parts = Parts(settings, config, episode_id=episode_id, goal=reset['goal'])
     repeats = parts.detector(settings, same_action, page_path) if config.detector == 'trained' and settings.get('repeat_rule') else None
-    query_from = page_match.search_query if parts.link_ranking else search_query
     counters = {'executed': 0, 'rejected': 0, 'no_action': 0, 'invalid_outputs': 0, 'limit_hits': 0, 'blocked_navigations': 0,
                 'executed_recoveries': 0, 'assessments': 0, 'memory_queries': 0, 'memory_exposures': 0, 'memory_writes': 0,
                 'blocked_actions': 0, 'guard_blocks': 0, 'guard_overrides': 0, 'option_choices': 0, 'uncertain_failures': 0}
@@ -123,8 +122,8 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
     pending_memory = None; advice = None; followup = None; assessment_task = None
     attached = False
 
-    async def page_facts(exclude=()):
-        facts = await asyncio.to_thread(browser_worker.call, 'facts', goal=reset['goal'], **parts.facts_request(reset['url'], exclude))
+    async def page_facts(exclude=(), results=False):
+        facts = await asyncio.to_thread(browser_worker.call, 'facts', goal=reset['goal'], **parts.facts_request(reset['url'], exclude, results))
         if known_shown(facts):
             counters['known_pages_shown'] = counters.get('known_pages_shown', 0)+1
         return facts
@@ -144,6 +143,9 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
         write_new(root/f"experience-{record['incident_id']}.json", dict(decision, record=record))
         pending_memory = None
 
+    def opened_from_here(assessment, after):
+        return repeats.opened_from(after.get('url')) if assessment.get('rule') == 'returned_page' else []
+
     async def assess_step(step, action, element, before, after, terminal):
         """Verbatim logic of live.assess_step (v3 + experience memory), with SeeAct's element identity."""
         nonlocal incident, incident_attempts, next_is_recovery, pending_memory, advice
@@ -160,6 +162,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
             if repeats:
                 assessment = repeats.apply(assessment, transition, identity=action['target'], url_before=before.get('url'),
                                            url_after=after.get('url'), gate=gate, label=describe_action(action['action_type'], element, action['value']))
+        parts.executed(action)
         if repeats and assessment.get('rule'):
             counters['repeat_failures'] = counters.get('repeat_failures', 0)+1
             # The first two times looked successful; do not also tell the actor that it worked.
@@ -169,7 +172,10 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
         failed = assessment['signals']['outcome_label'] == 'FAILURE'
         page_changed = before['sha256'] != after['sha256']
         p_fail = assessment.get('outcome_probabilities', {}).get('FAILURE')
-        uncertain = failed and transition.phase == 'interaction_assessment' and None not in (p_fail, gate) and p_fail < gate
+        focus = parts.focus_click(assessment, action, element)
+        if focus:
+            counters['focus_clicks'] = counters.get('focus_clicks', 0)+1
+        uncertain = focus or failed and transition.phase == 'interaction_assessment' and None not in (p_fail, gate) and p_fail < gate
         if uncertain:
             counters['uncertain_failures'] += 1
             write_new(root/f'gate-{step:04d}.json', {'p_failure': p_fail, 'gate': gate, 'recovery_triggered': False})
@@ -183,6 +189,12 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                                                                   **({'led_to': after.get('url')} if parts.site_memory and before.get('url') != after.get('url') else {})})
         if not failed and parts.keep_page(before, after, reset['url']):
             counters['pages_kept'] = counters.get('pages_kept', 0)+1
+        circle = opened_from_here(assessment, after)
+        if circle:
+            succeeded[:] = [x for x in succeeded if describe_action(x['action_type'], x['element'], x['value']) not in [o['label'] for o in circle]]
+            if incident and incident_attempts >= settings['recovery_attempts_per_incident']:
+                await close_incident(resolved=False)  # going round in circles is a new problem and gets its own note
+                incident = None; incident_attempts = 0
         if not failed:
             succeeded.append({'action_type': action['action_type'], 'element': element, 'value': action['value']})
             await close_incident(resolved=True)
@@ -209,7 +221,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                         'failure_type': signals.get('failure_type'), 'strategy': signals.get('recovery_strategy'), 'recovery_attempts': []}}
                 write_new(root/f'memory-{step:04d}.json', {k: v for k, v in memory.items() if k != 'vector'})
                 counters['memory_queries'] += 1
-            opened = repeats.opened_from(after.get('url')) if assessment.get('rule') == 'returned_page' else []
+            opened = circle
             facts = await page_facts([x['led_to'] for x in opened])
             advice = recovery_note(transition, assessment, element=element, page_changed=page_changed, facts=facts,
                                    memory=(memory or {}).get('examples', []), succeeded=[x for x in succeeded if x['action_type'] != 'SCROLL'][-3:], guard=config.guard,
@@ -235,13 +247,15 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
         """Same offers as live.recovery_options, executed as native SeeAct actions."""
         nonlocal followup
         task = f"Task: {reset['goal']}\n"
-        query = query_from(reset['goal'], reset['url'])
         current, followup = followup, None
+        if current and current.get('resolve') == 'results':
+            parts.searches += 1
+        query = parts.query(reset['goal'], reset['url'], search_query)
         if current and current.get('resolve') == 'search':
             box = search_box(prep['element_list'])
             return (task+'You scrolled to the top to use the search box.', [search_option(box, query)]) if box is not None and query else None
         if current and current.get('resolve') == 'results':
-            facts = await page_facts()
+            facts = await page_facts(results=True)
             write_new(root/f'results-facts-{calls:04d}.json', facts)
             links = link_options(facts)
             return (task+'The search was submitted. These links on the results page match the task words.', links) if links else None
@@ -253,7 +267,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
         if not (isinstance(advice, dict) and advice.get('schema') == 'task2.recovery_note.v3'):
             return None
         task = f"Task: {reset['goal']}\n"
-        query = query_from(reset['goal'], reset['url'])
+        query = parts.query(reset['goal'], reset['url'], search_query)
         facts = advice.get('facts') or {}
         offered = link_options(facts)
         box = search_box(prep['element_list'])
@@ -370,6 +384,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                         if offer and parsed['parsed']['action'] == 'TERMINATE' and budget.available():
                             actor_calls += 1  # TERMINATE again: it must pick a way to go on
                             picked, fin = await pick(str(prefix)+'-finish-again', prep, offer, own=False)
+                regenerated = False
                 for attempt in range(regenerations if blocked and fin is None else 0):
                     parsed = await asyncio.to_thread(seeact_worker.call, 'parse', output1=out1['raw_response'])
                     proposed = recorded(parsed['parsed']['action'], parsed['parsed']['value'], parsed['element_tag'], parsed['element_description'])
@@ -385,12 +400,20 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                                            {'role': 'user', 'content': 'PROPOSAL BLOCKED, NOT EXECUTED: '+reason}]
                     out1 = await generate('actor_guard', messages); actor_calls += 1
                     write_new(str(prefix)+f'-guard-{attempt}-raw.json', out1)
+                    regenerated = True
                 else:
                     if blocked and regenerations and fin is None:
                         parsed = await asyncio.to_thread(seeact_worker.call, 'parse', output1=out1['raw_response'])
                         proposed = recorded(parsed['parsed']['action'], parsed['parsed']['value'], parsed['element_tag'], parsed['element_description'])
                         if any(same_action(item, proposed, proposed['target']) for item in blocked):
                             counters['guard_overrides'] += 1
+                if regenerated and parts.finish_limit:
+                    # The guard's retry may answer TERMINATE, which has not been checked yet.
+                    refused = await check_finish(str(prefix)+'-guard', prep, out1['raw_response'])
+                    offer = offered_for(refused, prep) if refused and settings.get('recovery_options') else None
+                    if offer:
+                        actor_calls += 1
+                        picked, fin = await pick(str(prefix)+'-guard-finish', prep, offer, own=False)
                 fin = fin or await asyncio.to_thread(seeact_worker.call, 'finish', output0=out0['raw_response'], output1=out1['raw_response'])
             advice = None
             budget.executor_requests += 1

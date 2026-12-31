@@ -200,6 +200,19 @@ def page_facts(page, goal, ranking=None, known=(), exclude=(), allowed_domains=N
             'search_boxes': [s for s in raw['searches'] if s['visible']][:2], 'field': raw['field']}
 
 
+def wait_for_results(page, quiet=1.5, limit=7.0, step=0.5):
+    """Wait until the number of links stops changing: EPA, IKEA and NOAA fill in search results after 'load'."""
+    count, same, waited = -1, 0.0, 0.0
+    while waited < limit and same < quiet:
+        page.wait_for_timeout(int(step*1000)); waited += step
+        try:
+            now = page.evaluate("document.querySelectorAll('a[href]').length")
+        except Exception:
+            now = -1  # navigating
+        same = same+step if now == count and now > 0 else 0.0
+        count = now
+
+
 def settled_url(newest_page):
     """Address of the page the agent is on now.
 
@@ -302,6 +315,8 @@ def main():
                          'invalid_url': False, 'url': url}
             elif op == 'facts':
                 # Recovery evidence from the live page; the goal text is the only task input.
+                if request.get('settle'):
+                    wait_for_results(page())
                 value = page_facts(page(), request['goal'], request.get('ranking'), request.get('known') or (),
                                    request.get('exclude') or (), task['allowed_domains'])
             elif op == 'close':

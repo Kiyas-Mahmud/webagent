@@ -189,6 +189,7 @@ def test_each_part_belongs_to_its_configurations(tmp_path):
     for system, config in ablation.CONFIGURATIONS.items():
         p = webfarm_v4.Parts(v4_settings(tmp_path), config, episode_id='e', goal='g')
         parts.setdefault(config.number, set()).add((p.output_repair, p.link_ranking, p.unchanged, p.returns, p.finish_limit, p.site_memory))
+        assert p.search_steps == (config.number > 1) and p.focus_clicks == (config.number > 2)
     assert parts == {1: {(True, False, False, None, 0, False)}, 2: {(True, True, False, None, 0, False)}, 3: {(True, True, True, 3, 0, False)},
                      4: {(True, True, True, 3, 0, True)}, 5: {(True, True, True, 3, 3, False)}, 6: {(True, True, True, 3, 3, True)}}
 
@@ -196,7 +197,7 @@ def test_each_part_belongs_to_its_configurations(tmp_path):
 def test_without_the_switches_everything_is_v3(tmp_path):
     for config in ablation.CONFIGURATIONS.values():
         p = webfarm_v4.Parts({}, config, episode_id='e', goal='g')
-        assert not (p.output_repair or p.link_ranking or p.unchanged or p.returns or p.finish_limit or p.site_memory)
+        assert not (p.output_repair or p.link_ranking or p.unchanged or p.returns or p.finish_limit or p.site_memory or p.search_steps or p.focus_clicks)
         assert p.facts_request('u') == {} and p.memory_request('https://a.org/x', 'https://a.org/') == {'url': 'https://a.org/'}
     with pytest.raises(ValueError):
         webfarm_v4.Parts({'v4': {'finish_check': True}}, config, episode_id='e', goal='g')
@@ -414,3 +415,51 @@ def test_seeact_cannot_stop_by_insisting(tmp_path):
     sc.model = answer
     r = seeact_v4(tmp_path, sc, 'T')
     assert sc.executed == [('GOTO', 'https://a.org/pricing', None)] and r['completion'] and 'finish_overrides' not in r['counters']
+
+
+@pytest.mark.parametrize('goal,url,queries', [
+    ('Use the search box to open the Wikipedia article about black holes.', 'https://en.wikipedia.org/', ['black holes']),
+    ('Find the MDN reference page of the CSS property justify-content.', 'https://developer.mozilla.org/', ['justify-content', 'MDN CSS property justify content']),
+    ('Search the PHP manual for the function array_map and open its page.', 'https://www.php.net/', ['array_map']),
+    ('Open the USPS page about Priority Mail (not Priority Mail Express).', 'https://www.usps.com/', ['Priority Mail']),
+    ("Open the Let's Encrypt statistics page.", 'https://letsencrypt.org/', ['statistics']),
+    ('On Bible Gateway, look up the passage John 3 in the King James Version (KJV).', 'https://www.biblegateway.com/', ['passage John 3 King James Version', 'James Version']),
+    ('Open the page that explains what the IETF is (About the IETF).', 'https://www.ietf.org/', [])])
+def test_search_texts_name_the_subject(goal, url, queries):
+    assert page_match.search_queries(goal, url) == queries
+    assert page_match.search_query(goal, url, len(queries)) == ''
+
+
+def test_search_steps_change_the_text_and_leave_out_opened_pages(tmp_path):
+    goal, url, old = 'Open the MDN page about the Fetch API.', 'https://developer.mozilla.org/', lambda g, u: 'old'
+    p = webfarm_v4.Parts(v4_settings(tmp_path), ablation.CONFIGURATIONS['A2'], episode_id='e', goal=goal)
+    assert p.query(goal, url, old) == 'MDN Fetch API'
+    p.searches = 1
+    assert p.query(goal, url, old) == 'Fetch API'
+    p.executed({'action_type': 'NAVIGATE', 'value': 'https://a.org/x'}); p.executed({'action_type': 'CLICK', 'value': None})
+    assert p.facts_request(url)['exclude'] == ['https://a.org/x'] and 'settle' not in p.facts_request(url) and p.facts_request(url, results=True)['settle']
+    assert webfarm_v4.Parts({}, ablation.CONFIGURATIONS['A2'], episode_id='e', goal=goal).query(goal, url, old) == 'old'
+
+
+def test_only_the_trained_verdict_on_a_text_field_click_is_put_aside(tmp_path):
+    p = webfarm_v4.Parts(v4_settings(tmp_path), ablation.CONFIGURATIONS['C'], episode_id='e', goal='g')
+    failure, click = {'signals': {'outcome_label': 'FAILURE'}}, {'action_type': 'CLICK', 'target': '5'}
+    field = lambda **a: {'tag': 'input', 'attributes': a}
+    assert p.focus_click(failure, click, field(type='search')) and p.focus_click(failure, click, field())
+    assert not p.focus_click(dict(failure, rule='page_unchanged'), click, field()) and not p.focus_click({'signals': {'outcome_label': 'SUCCESS'}}, click, field())
+    assert not p.focus_click(failure, click, field(type='submit')) and not p.focus_click(failure, click, {'tag': 'a'}) and not p.focus_click(failure, click, None)
+    assert not p.focus_click(failure, {'action_type': 'TYPE', 'target': '5'}, field())
+    assert not p.focus_click(failure, {'action_type': 'CLICK', 'target': 'input type="submit"|go'}, field())
+
+
+def test_done_after_a_guard_retry_is_checked_too(tmp_path, monkeypatch):
+    option = {'label': 'x', 'action': {'navigate': {'url': 'https://a.org/x', 'new_tab': False}}}
+    other = json.dumps({'action': [{'navigate': {'url': 'https://a.org/bad', 'new_tab': False}}]})
+    actor, requests = actor_with(tmp_path, monkeypatch, [other, DONE, '1'])
+    async def guard(completion):
+        return 'tried' if 'bad' in json.dumps(completion.model_dump(exclude_none=True)) else None
+    async def check(completion, messages, prefix):
+        return (NOTE, ('context', [option])) if 'done' in completion.model_dump(exclude_none=True)['action'][0] else None
+    actor.guard, actor.finish_check, actor.guard_regenerations = guard, check, 2
+    assert asyncio.run(actor.ainvoke([], Output)).completion.value['action'] == [option['action']]
+    assert actor.guard_blocks == 1 and actor.finish_overrides == 0 and len(requests) == 3

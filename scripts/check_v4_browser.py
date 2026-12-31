@@ -47,6 +47,8 @@ class Model:
             if kw['request'].get('plain'):
                 kind, queue = ('finish', self.says) if 'YES or NO' in text else ('options', self.picks)
                 self.asked.append((kind, kw['request']['messages'][0]['content'][-1]['text']))
+                if queue and callable(queue[0]):
+                    return {'raw_response': queue.pop(0)(self.asked[-1][1]), 'limit_hit': False}
                 return {'raw_response': queue.pop(0) if queue else ('NO' if kind == 'finish' else '1'), 'limit_hit': False}
             self.asked.append(('act', (kw['request'].get('previous_proposal_rejection') or {}).get('stage')))
             act = self.acts.pop(0) if self.acts else done(False)
@@ -63,6 +65,11 @@ class Model:
         if op == 'experience_write':
             self.stored.append(('write', kw['record'])); return {'memory_id': 'm', 'store_size': 1}
         raise AssertionError(op)
+
+
+def field(prompt):
+    """Click the first listed text input."""
+    return {'click': {'index': int(re.search(r'\[(\d+)\]<input', prompt).group(1))}}
 
 
 def click(text):
@@ -178,6 +185,27 @@ async def target_on_the_last_step(run):
     check('arriving on the target ends the episode at once', r['completion'] and r['agent_steps'] == 1)
     r, folder = await run('github-pricing', 'A2', Model([click('Pricing')]), steps=3)
     check('  also by a click', r['completion'] and r['agent_steps'] == 1)
+
+
+@scenario
+async def search(run):
+    # Judged a failure by the (scripted) assessor: clicking into the search field, then a scroll.
+    m = Model([field, {'scroll': {'down': True, 'pages': .5}}], failed=[0, 1], picks=['1', '1', '1'])
+    r, folder = await run('wikipedia-wiki-black-hole', 'A5', m)
+    check('a click into a text field opens no recovery', not (folder/'note-0000.json').exists() and r['counters'].get('focus_clicks') == 1)
+    offered = [a[1] for a in m.asked if a[0] == 'options']
+    check('  the search option names the subject only', any("'black holes'" in o for o in offered) and not any('box black' in o for o in offered))
+
+
+@scenario
+async def slow_results(run):
+    which = lambda text: str(next(int(n) for n, line in re.findall(r'\n(\d+)\. (.*)', text) if 'earch this site' in line or 'Press Enter' in line))
+    m = Model([{'scroll': {'down': True, 'pages': .3}}], failed=[0], picks=[which]*4)
+    m.picks = [which, which, '1']
+    r, folder = await run('epa-climate-change', 'A3', m)
+    results = [json.loads(f.read_text()) for f in folder.glob('results-facts-*.json')]
+    print('   offered on the results page:', [l['href'] for f in results for l in f['goal_links']])
+    check('results that load late are offered and lead to the target', r['completion'] and bool(results) and bool(results[0]['goal_links']))
 
 
 @scenario

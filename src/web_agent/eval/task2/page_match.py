@@ -70,11 +70,22 @@ def goal_words(goal, url):
     return _content_words(goal, url)
 
 
+def plain_goal(goal):
+    """The task without the parts that say how to do it or what is not wanted."""
+    goal = re.sub(r'\((?:not|except|excluding|without)\b[^)]*\)', ' ', goal, flags=re.I)
+    goal = re.sub(r'\bsearch (?:box|bar|field)\b', ' ', goal, flags=re.I)
+    return re.sub(r'\bpage (?:(?:that|which) \w+s|listing|showing)\b', 'page', goal, flags=re.I)
+
+
 def _content_words(goal, url):
-    site = host(url)
+    goal, site = plain_goal(goal), host(url)
     site_words, squashed = set(words(site)), re.sub(r'[^a-z0-9]', '', site)
     out, seen = [], set()
-    for word in re.findall(r'[A-Za-z0-9]+', goal):
+    for word in re.findall(r"[A-Za-z0-9]+(?:['\u2019]s\b)?", goal):
+        bare = re.sub(r"['\u2019]s$", '', word)
+        if bare != word and re.sub(r'[^a-z0-9]', '', word.lower()) in squashed:
+            continue  # Let's Encrypt
+        word = bare
         low, short = word.lower(), stem(word.lower())
         # "About the IETF" names a page; "a page about ..." does not.
         heading = low == 'about' and word[0].isupper()
@@ -86,17 +97,32 @@ def _content_words(goal, url):
     return out
 
 
-def search_query(goal, url, limit=4):
-    """A short search text from the goal: its quoted phrase, else its first content words, no near-duplicates."""
+# Words that say what kind of page is asked for, not what it is about: a site search matches them badly.
+QUERY_NOISE = {'reference', 'documentation', 'tool', 'category', 'manual', 'function', 'only', 'both', 'currently', 'available', 'form', 'task'}
+
+
+def search_queries(goal, url, limit=5):
+    """Search texts to try in turn: the quoted phrase, code name or content words of the task, then a shorter or other one."""
     quoted = re.search(r'"([^"]+)"', goal)
-    if quoted:
-        return quoted.group(1)
+    code = re.search(r'\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b|\b[a-z]+(?:-[a-z]+)+\b(?=\.|$)', plain_goal(goal))
     kept = []
-    for short, word in goal_words(goal, url):
+    for short, word in _content_words(goal, url):
         if short != 'about' and not any(short[:5] == k[:5] if min(len(short), len(k)) > 4 else short.startswith(k) or k.startswith(short)
                                         for k, _ in kept):
             kept.append((short, word))
-    return ' '.join(w for _, w in kept[:limit])
+    named = [w for _, w in kept if w.lower() not in QUERY_NOISE] or [w for _, w in kept]
+    numbered = [re.search(re.escape(w)+r' \d+\b', goal) if w[0].isupper() else None for w in named]  # John 3
+    named = [n.group() if n else w for n, w in zip(numbered, named)][:limit]
+    out = [m.group(1 if m is quoted else 0) for m in (quoted, code) if m]+[' '.join(named)]
+    if len(named) > 2:
+        out.append(' '.join(named[-2:]))
+    return [q for i, q in enumerate(out) if q and plain(q) not in [plain(x) for x in out[:i]]]
+
+
+def search_query(goal, url, used=0):
+    """The search text to offer after `used` searches in this episode, '' when all were tried."""
+    queries = search_queries(goal, url)
+    return queries[used] if used < len(queries) else ''
 
 
 def _parts(text, url):

@@ -37,7 +37,17 @@
   - Memory of a site did not cover its other hosts (jquery.com / api.jquery.com).
   - The analysis text still said 5 vs 2 isolates the trained assessor.
   - Known and left: after two failed recovery attempts the next failure gets no note (3 of 172 in the v3.4 runs).
-- Tests: `tests/task2` 227 passed, 1 skipped; browser check 21/21. SeeAct: scripted tests only.
+- **Third review (same day), from the lost v3.4 episodes.** Two new switches, both can be put `--off`:
+  - `search_steps` (configurations 2-6): search text without words such as "box" or "reference", code names kept whole (`justify-content`, `array_map`);
+    another text after a search that led nowhere; wait until the results have loaded; addresses the agent opened itself are not offered again.
+    Measured on the 92 development tasks by typing the text into each site's search box (53 have a visible one): target among the first three
+    links 31 -> 38. The tasks are development data, so this number is optimistic.
+  - `focus_clicks` (3-6): the trained assessor called all 22 clicks into a text field a sure failure; that verdict is now put aside.
+    Simple rules never had this problem, so it cost only the WebFARM configurations.
+  - Bug: "done" given as the answer to a guard retry was not finish-checked. Bug: a broken guard retry lost the step.
+  - Bug: the going-round-in-circles warning was lost after two recovery attempts, and its note listed the circling clicks as "do not redo, done".
+  - Task flaw, not changed: `epa-recycle` accepts only epa.gov/recycle, but "Recycling Basics and Benefits" is another EPA page. Avoid such pairs in the new tasks.
+- Tests: `tests/task2` 237 passed, 1 skipped; browser check 24/24. SeeAct: scripted tests only. Real model: not run with v4.
 
 ## 2026-12-30 — Six configurations written for both agents; 16 GB backend; Browser Use pilot 12/12
 - **Configurations** (`src/web_agent/eval/task2/ablation.py`): Browser Use `A A2 A3 A4 A5 C`, SeeAct `S S2 S3 S4 S5 T` =
