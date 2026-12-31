@@ -1,5 +1,13 @@
 # Project Progress Tracker
 
+## 2026-12-31 (16:40) — Fixed code with the real model: `v4-fix-dev20`, 80/80; what memory does
+- **Details in Banglish: `docs/V4_RESULT_AND_MEMORY.md`.** Report: branch `results/live-v4-fix-dev20`. Code `3990cc94`; the 20 development tasks (the user had one hour), 1 repeat.
+- Completed: alone 10, simple rules 15, no memory 20, full 17 of 20. The same tasks with the old code: 12 / 17 / 19 / 17. C vs A5 +0 -3, p = 0.25.
+- The timing fix works (both Wiktionary tasks solved), but the total of C did not rise: it lost `arxiv-list-cs-ai` and `stanford-admission` by early clicks, with no memory shown.
+- **Memory cannot show a gain on this suite:** in `v4-dev` A5 lost 3 tasks and only one of them had an earlier task on its website; 29 of 38 queries found no record of the website.
+  It is asked only after a failure, and it offered the same irrelevant page twice (`arxiv-list-math-recent`). Its pages were never picked in either run.
+- **Open:** memory from the first step, no duplicate or poorly matching pages, tasks with several per website (ask the user first), at least 3 repeats, configurations A3 and A4.
+
 ## 2026-12-31 — First v4 development run (Browser Use, 148/148) and a fix of the score timing (branch `table2/webfarm-v4-score-fix`)
 - **Checks before the run:** finish check refuses 4 of 84 correct pages (4.8%, limit 10%) and 5 of 10 wrong ones (3 by the exact-link rule, 2 by the YES/NO question).
   Browser check 23/24 twice, then 24/24: `slow_results` depends on how fast the EPA search answers.
