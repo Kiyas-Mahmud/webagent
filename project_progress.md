@@ -6,6 +6,9 @@
 - Completed: A 13, A2 (simple rules) 27, A5 (no memory) 34, C (full) 33 of 37. Exact McNemar, unadjusted: C vs A2 +7 -1, p = 0.070; A5 vs A2 +7 -0, p = 0.016;
   C vs A5 +1 -2, p = 1.0. 20 development tasks: 12/17/19/17; 17 multi-page tasks: 1/10/15/16.
 - The 27 tasks that v3.4 has also finished: A 16 -> 13, A2 23 -> 22, A5 21 -> 25, C 21 -> 24 (different PC and scoring moment, 1 repeat; direction only).
+- **Decided with the user:** v3.4 run stopped at 380/1104 and not continued. Paper run of v4: 125 new held-out tasks (25 websites x 5), the same 6
+  configurations, 2 repeats; Browser Use on this PC, SeeAct on the other. "Push koro" now means report, note, full logs and code: `docs/PUSH_RULE.md`,
+  `scripts/push_logs.py` (checked: 380 episodes, 19,076 files, none missing, only embedded images cut).
 - **Not evidence for the paper:** v4 was designed from failures on these tasks. New held-out tasks are needed.
 - Open: C lost both Wiktionary tasks (6 steps, 2 recoveries; A5 solved each in 2 steps), cause unknown without the logs; memory shows no gain;
   `arxiv-list-math-recent` and `postgresql-licence` failed in all four. Finish-check error rate not reported yet. Not run: A3, A4, `off PART`.
