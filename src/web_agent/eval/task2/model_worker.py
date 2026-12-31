@@ -258,7 +258,7 @@ def main():
                 vector=memory_fused[0].float().cpu().numpy()
                 store=experience_store(q['store'])
                 hits=store.query(vector,current_episode=q['episode_id'],current_controls=q['controls'],current_url=q['url'],
-                                 current_goal=q.get('goal'),scope=q.get('scope','page'))
+                                 current_goal=q.get('goal'),scope=q.get('scope','page'),start_url=q.get('start_url'))
                 value={'vector':vector.tolist(),'store_probability':store_probability,'store_size':len(store),
                        'threshold':store.threshold,'write_enabled':store.write_enabled,
                        'candidates':[{'memory_id':h.memory_id,'similarity':h.similarity,'exclusion_reason':h.exclusion_reason} for h in hits],

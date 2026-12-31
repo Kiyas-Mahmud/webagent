@@ -192,9 +192,10 @@ def analyse(results, systems, split_of, repeats):
     """Six-configuration analysis. `results` maps (repeat, task, system) to result.json contents.
 
     Primary comparison: full WebFARM against the agent alone. Secondary: full WebFARM
-    against configurations 2-5, and 5 against 2, Holm-adjusted together. 5 and 2 differ
-    only in who detects the failure, so that pair isolates the trained assessor (6 against
-    2 also changes the memory). The rest is descriptive.
+    against configurations 2-5, and 5 against 2, Holm-adjusted together. Until v3.4, 5 and 2
+    differ only in who detects the failure. In v4, 5 also has the page-return rule and the
+    finish check, so the pair compares WebFARM without memory with simple rules and does not
+    isolate the trained assessor. The rest is descriptive.
     """
     scopes = {'all': list(split_of)}
     for split in sorted(set(split_of.values())):

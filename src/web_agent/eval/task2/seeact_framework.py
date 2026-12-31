@@ -87,10 +87,10 @@ def insert_note(query_prompt, question_description, note_text):
     return query_prompt + '\n\n' + note_text
 
 
-def choice_text(context, options):
+def choice_text(context, options, own=True):
     lines = '\n'.join(f'{k}. {o["label"]}' for k, o in enumerate(options, 1))
     return (context + '\n\nRecovery options for the next action:\n' + lines +
-            '\n0. None of these; I will choose my own action.\nReply with only the number of the best option.')
+            ('\n0. None of these; I will choose my own action.' if own else '')+'\nReply with only the number of the best option.')
 
 
 async def seeact_framework_episode(*, block, root, browser_worker, model_worker, seeact_worker, settings, system=SYSTEM):
@@ -181,7 +181,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
             pending_memory['record']['recovery_attempts'].append({'action_type': action['action_type'], 'element': element,
                                                                   'value': action['value'], 'assessed_outcome': assessment['signals']['outcome_label'],
                                                                   **({'led_to': after.get('url')} if parts.site_memory and before.get('url') != after.get('url') else {})})
-        if not failed and parts.keep_page(before, after):
+        if not failed and parts.keep_page(before, after, reset['url']):
             counters['pages_kept'] = counters.get('pages_kept', 0)+1
         if not failed:
             succeeded.append({'action_type': action['action_type'], 'element': element, 'value': action['value']})
@@ -204,7 +204,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                     signals = assessment['signals']
                     pending_memory = {'vector': memory['vector'], 'store_probability': memory['store_probability'], 'record': {
                         'episode_id': episode_id, 'incident_id': incident, 'task_goal': reset['goal'],
-                        'page_url': parts.memory_request(before.get('url'), reset['url'])['url'],
+                        'page_url': parts.memory_request(before.get('url'), reset['url'])['url'], 'start_url': reset['url'],
                         'failed_action': {'action_type': action['action_type'], 'element': element, 'value': action['value']},
                         'failure_type': signals.get('failure_type'), 'strategy': signals.get('recovery_strategy'), 'recovery_attempts': []}}
                 write_new(root/f'memory-{step:04d}.json', {k: v for k, v in memory.items() if k != 'vector'})
@@ -280,11 +280,11 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
             return None
         return (task+advice['text'], allowed[:5])
 
-    async def pick(prefix, prep, offer):
+    async def pick(prefix, prep, offer, own=True):
         """Ask the actor for one of the offered options and carry it out; (option, None) when it chose none."""
         nonlocal followup
         context, options = offer
-        messages = [{'role': 'user', 'content': [image_part(prep['screenshot']), {'type': 'text', 'text': choice_text(context, options)}]}]
+        messages = [{'role': 'user', 'content': [image_part(prep['screenshot']), {'type': 'text', 'text': choice_text(context, options, own)}]}]
         result = await generate('actor_choice', messages)
         match = re.search(r'\d+', result['raw_response'])
         number = int(match.group()) if match else 0
@@ -366,6 +366,10 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                         messages = messages + [{'role': 'assistant', 'content': out1['raw_response']}, {'role': 'user', 'content': refused['text']}]
                         out1 = await generate('actor_finish', messages); actor_calls += 1
                         write_new(str(prefix)+'-finish-raw.json', out1)
+                        parsed = await asyncio.to_thread(seeact_worker.call, 'parse', output1=out1['raw_response'])
+                        if offer and parsed['parsed']['action'] == 'TERMINATE' and budget.available():
+                            actor_calls += 1  # TERMINATE again: it must pick a way to go on
+                            picked, fin = await pick(str(prefix)+'-finish-again', prep, offer, own=False)
                 for attempt in range(regenerations if blocked and fin is None else 0):
                     parsed = await asyncio.to_thread(seeact_worker.call, 'parse', output1=out1['raw_response'])
                     proposed = recorded(parsed['parsed']['action'], parsed['parsed']['value'], parsed['element_tag'], parsed['element_description'])

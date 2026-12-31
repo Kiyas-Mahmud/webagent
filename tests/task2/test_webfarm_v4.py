@@ -157,7 +157,7 @@ NOTE = {'schema': 'task2.recovery_note.v3', 'text': 'FINISH CHECK: not finished'
 DONE = {'action': [{'done': {'text': 'x', 'success': True}}]}
 
 
-def test_refused_finish_offers_options_then_regenerates_then_accepts(tmp_path, monkeypatch):
+def test_refused_finish_offers_options_and_does_not_give_in(tmp_path, monkeypatch):
     option = {'label': 'Open News', 'action': {'navigate': {'url': 'https://a.org/n'}}}
     async def refuse(completion, messages, prefix):
         return NOTE, ('context', [option])
@@ -165,10 +165,18 @@ def test_refused_finish_offers_options_then_regenerates_then_accepts(tmp_path, m
     actor.finish_check = refuse
     assert asyncio.run(actor.ainvoke([], Output)).completion.value['action'] == [option['action']] and actor.option_choices == 1
     (tmp_path/'b').mkdir()
-    actor, requests = actor_with(tmp_path/'b', monkeypatch, [DONE, '0', DONE])      # refuses the options and insists
+    actor, requests = actor_with(tmp_path/'b', monkeypatch, [DONE, '0', DONE, '1'])  # turns the options down, says done again: must pick
     actor.finish_check = refuse
-    assert 'done' in asyncio.run(actor.ainvoke([], Output)).completion.value['action'][0]
-    assert actor.finish_overrides == 1 and requests[2]['previous_proposal_rejection'] == {'stage': 'finish_check', 'reason': NOTE['text']}
+    assert asyncio.run(actor.ainvoke([], Output)).completion.value['action'] == [option['action']] and actor.finish_overrides == 0
+    assert requests[2]['previous_proposal_rejection'] == {'stage': 'finish_check', 'reason': NOTE['text']}
+    asked = [json.dumps(r['messages']) for r in (requests[1], requests[3])]
+    assert '0. None of these' in asked[0] and '0. None of these' not in asked[1]
+    (tmp_path/'c').mkdir()
+    actor, _ = actor_with(tmp_path/'c', monkeypatch, [DONE, DONE])                      # nothing to offer: it may stop
+    async def refuse_bare(completion, messages, prefix):
+        return NOTE, None
+    actor.finish_check = refuse_bare
+    assert 'done' in asyncio.run(actor.ainvoke([], Output)).completion.value['action'][0] and actor.finish_overrides == 1
 
 
 def v4_settings(tmp_path, **extra):
@@ -232,9 +240,9 @@ def test_unchanged_page_counts_only_when_switched_on():
 def test_site_pages_come_from_other_tasks_of_the_same_site(tmp_path):
     pages = SitePages(tmp_path/'m')
     assert pages.known('https://a.org/', goal='g', episode_id='e') == []
-    assert pages.add('https://www.a.org/docs#top', 'Docs | A', goal='g1', episode_id='e1')
-    assert not pages.add('https://a.org/', 'Home', goal='g1', episode_id='e1')
-    assert not pages.add('https://a.org/x', 'Page not found', goal='g1', episode_id='e1') and not pages.add('about:blank', 'x', goal='g', episode_id='e')
+    assert pages.add('https://www.a.org/docs#top', 'Docs | A', start_url='https://a.org/', goal='g1', episode_id='e1')
+    assert not pages.add('https://a.org/', 'Home', start_url='https://a.org/', goal='g1', episode_id='e1')
+    assert not pages.add('https://a.org/x', 'Page not found', start_url='https://a.org/', goal='g1', episode_id='e1') and not pages.add('about:blank', 'x', start_url='https://a.org/', goal='g', episode_id='e')
     assert [p['href'] for p in pages.known('https://a.org/start', goal='g2', episode_id='e2')] == ['https://www.a.org/docs']
     assert pages.known('https://a.org/', goal='g1', episode_id='second-repeat') == []       # never the task's own pages
     assert pages.known('https://b.org/', goal='g2', episode_id='e2') == []
@@ -371,3 +379,38 @@ def test_page_refused_as_finish_is_not_offered_again(tmp_path):
     assert p.facts_request('https://a.org/', ['https://a.org/y'])['exclude'] == ['https://a.org/x', 'https://a.org/y']
     assert p.facts_request('https://a.org/')['exclude'] == ['https://a.org/x']                                # the loop exclusion was for one call
     assert p.memory_request('about:blank', 'https://a.org/')['url'] == 'https://a.org/'
+
+
+def test_quoted_search_text_is_not_a_page_name():
+    goal = 'Search GOV.UK for "renew passport" and open the page about renewing an adult passport.'
+    assert page_match.phrase(goal) is None and 'adult' in [w for w, _ in page_match.goal_words(goal, 'https://www.gov.uk/')]
+    assert page_match.search_query(goal, 'https://www.gov.uk/') == 'renew passport'
+    assert page_match.phrase("Open the 'About Yale' page.") == 'About Yale'
+    assert page_match.phrase('Find the Red Hat article titled "What is Linux?" and open it.') == 'What is Linux?'
+    assert page_match.phrase("Open NASA's A to Z list of missions.") is None and page_match.phrase("Open the World's Children's page.") is None
+
+
+def test_memory_of_a_site_covers_its_other_hosts(tmp_path):
+    pages = SitePages(tmp_path/'m')
+    assert pages.add('https://api.jquery.com/on/', '.on() | jQuery API', start_url='https://jquery.com/', goal='g1', episode_id='e1')
+    assert [p['href'] for p in pages.known('https://jquery.com/', goal='g2', episode_id='e2')] == ['https://api.jquery.com/on/']
+    memory = ExperienceMemory(tmp_path/'x', threshold=.8, checkpoint_sha256='c')
+    menu = {'tag': 'a', 'text': 'Menu', 'attributes': {}}
+    memory.add(dict(record('g1', 'https://api.jquery.com/on/', menu), start_url='https://jquery.com/'), np.ones(768))
+    hits = memory.query(np.ones(768), current_episode='now', current_controls=[{'text': 'Menu', 'name': None}], current_url='https://jquery.com/download/',
+                        start_url='https://jquery.com/', current_goal='g2', scope='site')
+    assert [h.exclusion_reason for h in hits] == [None]
+
+
+def test_seeact_cannot_stop_by_insisting(tmp_path):
+    sc = seeact.Scenario(tmp_path, turns=[STOP], verdicts={}, facts=FACTS, terminal_after=1)
+    model, choices = sc.model, iter(['0', '1'])
+    def answer(op, **kw):
+        if op == 'generate' and 'Recovery options for the next action' in json.dumps(kw['request']['messages']):
+            return {'raw_response': next(choices), 'limit_hit': False}
+        if op == 'generate' and 'FINISH CHECK' in json.dumps(kw['request']['messages'][-1]):
+            return {'raw_response': STOP, 'limit_hit': False}
+        return model(op, **kw)
+    sc.model = answer
+    r = seeact_v4(tmp_path, sc, 'T')
+    assert sc.executed == [('GOTO', 'https://a.org/pricing', None)] and r['completion'] and 'finish_overrides' not in r['counters']

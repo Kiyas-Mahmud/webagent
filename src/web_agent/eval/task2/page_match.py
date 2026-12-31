@@ -19,7 +19,7 @@ STOPWORDS = {'the', 'a', 'an', 'of', 'and', 'or', 'to', 'on', 'in', 'for', 'that
              'is', 'are', 'all', 'need', 'it', 'its', 'at', 'as', 'be', 'how', 'what', 'when', 'where', 'who', 'do', 'does', 'can',
              'open', 'page', 'pages', 'about', 'lists', 'list', 'his', 'her', 'their', 'this', 'site', 'website', 'web', 'main',
              'ways', 'way', 'find', 'look', 'up', 'go', 'use', 'using', 'checking', 'check', 'navigate', 'view', 'show', 'shows',
-             'explain', 'explains', 'explaining', 'describe', 'describes', 'article', 'section', 'first', 'search', 'get', 'see'}
+             'word', 'explain', 'explains', 'explaining', 'describe', 'describes', 'article', 'section', 'first', 'search', 'get', 'see'}
 # Address parts that say nothing about the subject of a page.
 PATH_NOISE = {'html', 'htm', 'php', 'aspx', 'index', 'www', 'en', 'us', 'wiki', 'default', 'home'}
 TEXT_WEIGHT, PATH_WEIGHT = 1.0, 0.6
@@ -48,8 +48,12 @@ def host(url):
 
 
 def phrase(goal):
-    """The quoted name in the task, if there is one: Open the 'About Yale' page."""
-    found = re.search(r'"([^"]+)"', goal) or re.search(r"(?<!\w)'([^']+)'(?!\w)", goal)
+    """The quoted name of the asked page, if the task gives one: the 'About Yale' page, the article titled "What is Linux?".
+
+    A quoted search text (search for "renew passport" and open the page about renewing an
+    adult passport) is not a page name: there every word of the task counts.
+    """
+    found = re.search(r'\b(?:titled|called|named)\s+["\'](.+?)["\'](?!\w)', goal) or re.search(r'["\']([^"\']+)["\']\s+(?:page|article|section)\b', goal)
     return found.group(1) if found else None
 
 

@@ -83,6 +83,9 @@ async def main():
         calibration = json.loads(CALIBRATION.read_text())
         settings.update(memory_mode='experience', experience_memory={
             'directory': args.memory_dir, 'threshold': calibration['admission_threshold'], 'write': not args.memory_readonly})
+        if args.suite == 'web':
+            from web_agent.eval.task2.webfarm_v4 import frozen
+            settings.update(repeat_rule=3, v4=frozen())
     model = Worker(ROOT/'.venv/bin/python', 'web_agent.eval.task2.model_worker', [SETTINGS['backend']], out/'model.log')
     worker = 'web_agent.eval.task2.web_worker' if args.suite == 'web' else 'web_agent.eval.task2.browser_worker'
     browser = Worker(BROWSER_PYTHON, worker, [out/'browser'], out/'browser.log',

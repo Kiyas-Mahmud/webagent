@@ -8,11 +8,12 @@ Part of the guard (configurations 5 and 6). The agent may stop only when
     other pages it could open, confirms it.
 An agent that gives up while steps are left is sent back to work without a model
 call. A refused finish is handled like a failure: a note with page facts and
-recovery options. After `finish_limit` refusals the agent's word is final.
+recovery options. An agent that turns the options down and says "done" again in the
+same step has to pick one of them. After `finish_limit` refusals its word is final.
 
 The check sees the goal text, the screenshot, title and address, never the
 completion rule. Because the harness ends an episode by itself on the target
-page, every finish the agent declares there is wrong and a check that always
+page (v4 scores without the one-step delay of v3.4), every finish the agent declares there is wrong and a check that always
 refuses would look perfect. So its error on correct pages must be measured and
 reported too: scripts/check_finish.py.
 """

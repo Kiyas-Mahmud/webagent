@@ -93,7 +93,8 @@ def freeze(out, repeats, only=None, systems=('A', 'C'), backend='qwen25', off=()
             'sources': {p: sha(ROOT/p) for p in SOURCES},
             'analysis': 'completion = URL rule. One unit per task (its repeats added up), exact two-sided sign test. Primary: full WebFARM '
                         'vs the agent alone. Secondary: full WebFARM vs configurations 2-5, and 5 vs 2 '
-                        '(trained assessor vs simple rules), Holm-adjusted together. Development and held-out '
+                        '(WebFARM without memory vs simple rules; v4 also adds the page-return rule and the finish check there), '
+                        'Holm-adjusted together. Development and held-out '
                         'tasks are also reported separately. Episode-level pairs are kept for comparison with the October runs.'}
     (out/'plan.json').write_text(json.dumps(plan, indent=2)+'\n')
     print(f'frozen {len(order)} episodes ({len(suite["tasks"])} tasks x {repeats} repeats x {len(systems)} systems {systems}) -> {out}')

@@ -108,7 +108,7 @@ class ExperienceMemory:
             raise ValueError('memory key must be a finite non-zero 768-vector')
         return vector/np.linalg.norm(vector)
 
-    def query(self, vector, *, current_episode, current_controls, current_url, current_goal=None, scope='page'):
+    def query(self, vector, *, current_episode, current_controls, current_url, current_goal=None, scope='page', start_url=None):
         """Top-k by cosine; admission = threshold and observable applicability.
 
         scope='site' (WebFARM v4) also searches the other pages of the website, same page
@@ -118,7 +118,7 @@ class ExperienceMemory:
         """
         page = page_key(current_url)
         if scope == 'site':
-            return self._query_site(vector, page, current_episode, current_controls, current_url, current_goal)
+            return self._query_site(vector, page, current_episode, current_controls, start_url or current_url, current_goal)
         candidates = np.array([i for i, r in enumerate(self.records) if page_key(r['page_url']) == page], dtype=np.int64)
         if not len(candidates):
             return []
@@ -143,11 +143,11 @@ class ExperienceMemory:
             hits.append(ExperienceHit(record['memory_id'], similarity, reason, record))
         return hits
 
-    def _query_site(self, vector, page, current_episode, current_controls, current_url, current_goal):
+    def _query_site(self, vector, page, current_episode, current_controls, start_url, current_goal):
         scores = np.clip(self.vectors @ self.unit(vector), -1, 1)
         visible, rows = page_labels(current_controls), []
         for index, record in enumerate(self.records):
-            if site_of(record['page_url']) != site_of(current_url):
+            if site_of(record.get('start_url') or record['page_url']) != site_of(start_url):
                 continue
             same_page, similarity = page_key(record['page_url']) == page, float(scores[index])
             recorded = element_labels(record['failed_action'].get('element'))

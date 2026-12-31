@@ -200,6 +200,25 @@ def page_facts(page, goal, ranking=None, known=(), exclude=(), allowed_domains=N
             'search_boxes': [s for s in raw['searches'] if s['visible']][:2], 'field': raw['field']}
 
 
+def settled_url(newest_page):
+    """Address of the page the agent is on now.
+
+    Playwright learns about navigations made over the agent's own connection only while one of
+    its calls is running. Reading page.url alone gave the address of the step before: every
+    completed episode of the runs up to v3.4 ended one step late, and a target reached on the
+    last step would have been missed (it never was). So let events in, then ask the page itself.
+    The address is known long before 'load', which some pages never reach.
+    """
+    from playwright.sync_api import Error as PlaywrightError
+    newest_page().wait_for_timeout(100)
+    page = newest_page()  # a new tab may just have become known
+    try:
+        page.wait_for_load_state('domcontentloaded', timeout=5000)
+        return page.evaluate('location.href')
+    except PlaywrightError:
+        return page.url
+
+
 def open_start(page, url, waits=(10, 30)):
     """Open the start page. A site that answers with an error (Statcounter: 503 under load) gets two
     more tries; after that the reset fails, so the episode is rerun instead of counted as a failure."""
@@ -277,7 +296,7 @@ def main():
                 sequence += 1
             elif op == 'score':
                 # Independent scorer only: never exposed to actor or model inputs.
-                url = page().url
+                url = settled_url(page)
                 done = task_complete(task['success'], url)
                 value = {'terminated': done, 'raw_reward': 1.0 if done else 0.0, 'binary_reward': 1.0 if done else 0.0,
                          'invalid_url': False, 'url': url}

@@ -27,6 +27,14 @@ cd ../webagent-webfarm-v4 && scripts/v4_dev.sh setup
 Shob line-e `OK` ar sheshe `Everything is there.` asha chai. `MISSING` ashle list-ta kopi kore rakhun. SeeAct-er PC-te `browser-use-env`-o lagbe.
 Onno folder-e environment thakle path-ta din: `scripts/v4_dev.sh setup /path/to/old/folder`.
 
+Setup-er por ekbar (GPU lagbe na, 1-2 minute), jate bojha jay sob ongsho oi PC-r browser-e thik kaj kore:
+
+```bash
+.task2-assets/browser-use-env/bin/python scripts/check_v4_browser.py .task2-assets/v4-browser-check
+```
+
+Sheshe `21/21 checks passed` asha chai. Website slow thakle ekta-duita `FAIL` hote pare; tokhon onno folder-er naam diye abar chalan.
+
 ## Kromo
 
 | # | Command | Claude-ke bolleo hobe | Ki hoy |

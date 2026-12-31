@@ -27,7 +27,17 @@
 - `compare_agents.py freeze` labels all tasks of `web_tasks_v2/v3` as development (old label kept as `v3_split`).
 - **Where it runs:** user decision: the PC meant for SeeAct drops SeeAct and tests v4; this PC keeps the v3.4 Browser Use run. Commands and the decision rules,
   written before any result: `docs/V4_TEST_GUIDE.md`, `scripts/v4_dev.sh` (37 tasks: 20 development + 17 multi-page; systems A A2 A5 C; 1 repeat).
-- Tests: `tests/task2` 224 passed, 1 skipped.
+- **Second review (same day), with `scripts/check_v4_browser.py`: real Browser Use, real websites, scripted model, no GPU.** Found and fixed:
+  - **Score one step late, also in every earlier run.** `web_worker` read Playwright's cached address, so an episode ended one step after reaching the target.
+    Checked on the two v3.4 runs: all 271 completed episodes ended exactly one step late, none reached the target and was counted as failed, and
+    the delay is the same for all configurations. Completion counts stand; steps and seconds there include one extra step. v4 scores at once, so
+    its step counts are not comparable with v3.4. The running v3.4 run is left as it is. With the delay the finish check could have refused a correct finish.
+  - Saying "done" twice in one step got past the finish check; now the agent has to pick an option.
+  - A quoted search text ("renew passport") was taken for the page name and the other task words were ignored for ranking.
+  - Memory of a site did not cover its other hosts (jquery.com / api.jquery.com).
+  - The analysis text still said 5 vs 2 isolates the trained assessor.
+  - Known and left: after two failed recovery attempts the next failure gets no note (3 of 172 in the v3.4 runs).
+- Tests: `tests/task2` 227 passed, 1 skipped; browser check 21/21. SeeAct: scripted tests only.
 
 ## 2026-12-30 — Six configurations written for both agents; 16 GB backend; Browser Use pilot 12/12
 - **Configurations** (`src/web_agent/eval/task2/ablation.py`): Browser Use `A A2 A3 A4 A5 C`, SeeAct `S S2 S3 S4 S5 T` =

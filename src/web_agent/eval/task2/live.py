@@ -350,7 +350,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                 pending['record']['recovery_attempts'].append({'action_type':action['action_type'],'element':element,
                     'value':action['value'],'assessed_outcome':assessment['signals']['outcome_label'],
                     **({'led_to':after.get('url')} if parts.site_memory and before.get('url')!=after.get('url') else {})})
-            if not failed and parts.keep_page(before,after):
+            if not failed and parts.keep_page(before,after,reset['url']):
                 counters['pages_kept']=counters.get('pages_kept',0)+1
             if not failed:
                 # Steps P1 judged successful are named in later advice so they are not redone.
@@ -374,7 +374,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                         signals=assessment['signals']
                         pending={'vector':memory['vector'],'store_probability':memory['store_probability'],'record':{
                             'episode_id':episode_id,'incident_id':incident,'task_goal':reset['goal'],
-                            'page_url':parts.memory_request(before.get('url'),reset['url'])['url'],
+                            'page_url':parts.memory_request(before.get('url'),reset['url'])['url'],'start_url':reset['url'],
                             'failed_action':{'action_type':action['action_type'],'element':element,'value':action['value']},
                             'failure_type':signals.get('failure_type'),'strategy':signals.get('recovery_strategy'),'recovery_attempts':[]}}
                     write_new(root/f'memory-{step:04d}.json',{k:v for k,v in memory.items() if k!='vector'})

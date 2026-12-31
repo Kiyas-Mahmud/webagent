@@ -33,14 +33,16 @@ class SitePages:
         return [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
 
     def known(self, url, *, goal, episode_id):
-        """Earlier pages of this website as links, one per address, from other tasks only."""
+        """Earlier pages of the website whose tasks start at `url`, one per address, from other tasks only.
+
+        The website is where the task started: jquery.com tasks also open api.jquery.com."""
         site, found = site_of(url), {}
         for r in self.records():
-            if site_of(r['url']) == site and r['task_goal'] != goal and r['episode_id'] != episode_id:
+            if r['site'] == site and r['task_goal'] != goal and r['episode_id'] != episode_id:
                 found[r['url']] = {'text': r['title'], 'href': r['url'], 'visible': True, 'known': True}
         return list(found.values())
 
-    def add(self, url, title, *, goal, episode_id):
+    def add(self, url, title, *, start_url, goal, episode_id):
         """True when the page was kept."""
         url, title = (url or '').split('#')[0], ' '.join((title or '').split())[:120]
         parts = urlsplit(url)
@@ -50,5 +52,5 @@ class SitePages:
             return False
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open('a') as stream:
-            stream.write(json.dumps({'url': url, 'title': title, 'task_goal': goal, 'episode_id': episode_id}, sort_keys=True)+'\n')
+            stream.write(json.dumps({'site': site_of(start_url), 'url': url, 'title': title, 'task_goal': goal, 'episode_id': episode_id}, sort_keys=True)+'\n')
         return True

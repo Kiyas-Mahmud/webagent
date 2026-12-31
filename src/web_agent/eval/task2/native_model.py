@@ -93,11 +93,11 @@ class LocalInternVL:
         return output_format.model_validate({'evaluation_previous_goal': why, 'memory': 'Chose recovery option: ' + picked['label'],
                                              'next_goal': picked['label'], 'action': [picked['action']]}, strict=True)
 
-    async def choose(self, prefix, messages, context, options):
-        """Ask the actor to pick one recovery option by number; None means 'decide myself'."""
+    async def choose(self, prefix, messages, context, options, own=True):
+        """Ask the actor to pick one recovery option by number; None means 'decide myself' (offered with `own`)."""
         lines = '\n'.join(f'{k}. {o["label"]}' for k, o in enumerate(options, 1))
         text = (context + '\n\nRecovery options for the next action:\n' + lines +
-                '\n0. None of these; I will choose my own action.\n'
+                ('\n0. None of these; I will choose my own action.\n' if own else '\n')+
                 'Reply with only the number of the best option.')
         if not self.budget.available():
             return None
@@ -218,7 +218,13 @@ class LocalInternVL:
                     again = await self.generate(dict(request, previous_proposal_rejection={'stage':'finish_check','reason':note['text']}))
                     write_new(str(prefix)+'-finish-raw.json', again)
                     completion, result = await self.read(str(prefix)+'-finish', request, again, output_format)
-                    self.finish_overrides += 'done' in completion.action[0].model_dump(exclude_none=True) if completion.action else 0
+                    if completion.action and 'done' in completion.action[0].model_dump(exclude_none=True):
+                        # It says "done" again. It must now pick a way to go on; only without one may it stop.
+                        picked = await self.choose(str(prefix)+'-finish-again', messages, *offer, own=False) if offer else None
+                        if picked is None:
+                            self.finish_overrides += 1
+                        else:
+                            completion = self.take_option(picked, output_format, 'The finish check reported that the task is not done yet.')
             for attempt in range(self.guard_regenerations if self.guard and output_format else 0):
                 reason = await self.guard(completion)
                 if reason is None:

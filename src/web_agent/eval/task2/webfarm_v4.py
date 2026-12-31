@@ -61,13 +61,13 @@ class Parts:
     def memory_request(self, before_url, start_url):
         """Where a failure is stored and looked up: v3 used the start page of the task."""
         here = before_url if str(before_url).startswith('http') else start_url
-        return {'url': here, 'goal': self.goal, 'scope': 'site'} if self.site_memory else {'url': start_url}
+        return {'url': here, 'goal': self.goal, 'scope': 'site', 'start_url': start_url} if self.site_memory else {'url': start_url}
 
-    def keep_page(self, before, after):
+    def keep_page(self, before, after, start_url):
         """Remember the page a successful step opened. True when it was stored."""
         if not self.pages or (before.get('url') or '').split('#')[0] == (after.get('url') or '').split('#')[0]:
             return False
-        return self.pages.add(after.get('url'), after.get('title'), goal=self.goal, episode_id=self.episode_id)
+        return self.pages.add(after.get('url'), after.get('title'), start_url=start_url, goal=self.goal, episode_id=self.episode_id)
 
 
 def known_shown(facts):
