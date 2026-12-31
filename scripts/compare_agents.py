@@ -31,6 +31,7 @@ import traceback
 from web_agent.eval.task2.ablation import AGENTS, CONFIGURATIONS, analyse, exact_sign_p, print_analysis
 from web_agent.eval.task2.campaign import BROWSER_PYTHON, ROOT
 from web_agent.eval.task2.ipc import Worker
+from web_agent.eval.task2 import webfarm_v4
 
 SYSTEMS = {system: c.name for system, c in CONFIGURATIONS.items()}
 BACKENDS = ('qwen25', 'qwen25_shared')
@@ -45,15 +46,20 @@ SOURCES = ['src/web_agent/eval/task2/live.py', 'src/web_agent/eval/task2/web_wor
            'src/web_agent/eval/task2/seeact_live.py', 'src/web_agent/eval/task2/seeact_worker.py',
            'src/web_agent/eval/task2/seeact_common.py', 'src/web_agent/eval/task2/seeact_framework.py',
            'src/web_agent/eval/task2/ablation.py', 'src/web_agent/eval/task2/shared_model.py',
-           'src/web_agent/eval/task1/qwen25_backends.py',
+           'src/web_agent/eval/task1/qwen25_backends.py', 'src/web_agent/eval/task2/webfarm_v4.py',
+           'src/web_agent/eval/task2/finish_check.py', 'src/web_agent/eval/task2/page_match.py',
+           'src/web_agent/eval/task2/output_repair.py', 'src/web_agent/eval/task2/site_pages.py',
            'configs/eval/task2/web_tasks_v3.json', 'configs/eval/task2/qwen25_v1.json']
+
+
+SEEN_BY_V4 = ('web-tasks-v2', 'web-tasks-v3')
 
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def freeze(out, repeats, only=None, systems=('A', 'C'), backend='qwen25'):
+def freeze(out, repeats, only=None, systems=('A', 'C'), backend='qwen25', off=()):
     systems = tuple(systems)
     if not systems or any(s not in SYSTEMS for s in systems):
         raise SystemExit('systems must be one or more of '+', '.join(SYSTEMS)+' (a single system is for pilots only)')
@@ -69,15 +75,19 @@ def freeze(out, repeats, only=None, systems=('A', 'C'), backend='qwen25'):
         suite['tasks'] = [t for t in suite['tasks'] if t['id'] in only]
     base = json.loads(SETTINGS.read_text())
     calibration = json.loads(CALIBRATION.read_text())
-    settings = dict(base['settings'], actor_label=base['actor_label'], max_agent_steps=15, memory_mode='experience', repeat_rule=3,
+    settings = dict(base['settings'], actor_label=base['actor_label'], max_agent_steps=15, memory_mode='experience', repeat_rule=3, v4=webfarm_v4.frozen(off),
                     experience_memory={'directory': str(out/'memory'), 'threshold': calibration['admission_threshold'], 'write': True})
     settings['budget'] = dict(settings['budget'], max_executor_requests=15)
+    # WebFARM v4 was designed from the logs of all 92 tasks of this suite, its held-out part included:
+    # for v4 every one of them is a development task. `v3_split` keeps the old label.
+    seen = suite['suite'] in SEEN_BY_V4
     order = []
     for repeat in range(repeats):
         for task in suite['tasks']:
             run_order = systems if repeat % 2 == 0 else tuple(reversed(systems))
             order += [{'repeat': repeat, 'task': task['id'], 'goal': task['goal'], 'system': s,
-                       'split': task.get('split', 'development')} for s in run_order]
+                       'split': 'development' if seen else task.get('split', 'development'),
+                       **({'v3_split': task.get('split', 'development')} if seen else {})} for s in run_order]
     plan = {'schema': 'web-comparison-v2', 'frozen_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'repeats': repeats,
             'systems': {s: SYSTEMS[s] for s in systems}, 'model_backend': backend, 'settings': settings, 'suite': suite['suite'], 'episodes': order,
             'sources': {p: sha(ROOT/p) for p in SOURCES},
@@ -249,6 +259,7 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     f = sub.add_parser('freeze'); f.add_argument('--out', required=True); f.add_argument('--repeats', type=int, default=2)
     f.add_argument('--tasks', nargs='*', help='subset of task ids (smoke tests only)')
+    f.add_argument('--off', nargs='*', default=[], choices=webfarm_v4.SWITCHES, help='WebFARM v4 parts to switch off (development runs only)')
     which = f.add_mutually_exclusive_group()
     which.add_argument('--systems', nargs='+', default=['A', 'C'], help='systems to run: '+' '.join(SYSTEMS))
     which.add_argument('--agent', choices=list(AGENTS), help='all six configurations of one agent')
@@ -259,7 +270,7 @@ def main():
     os.environ['ANONYMIZED_TELEMETRY'] = 'false'
     os.environ['BROWSER_USE_CONFIG_DIR'] = str(ROOT/'.task2-assets/browser-use-config')
     if args.command == 'freeze':
-        freeze(args.out, args.repeats, args.tasks, AGENTS[args.agent] if args.agent else args.systems, args.backend)
+        freeze(args.out, args.repeats, args.tasks, AGENTS[args.agent] if args.agent else args.systems, args.backend, args.off)
     elif args.command == 'report':
         report(args.dir)
     else:

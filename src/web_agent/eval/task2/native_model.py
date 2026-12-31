@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import time
 from web_agent.eval.task1.core import write_new
+from web_agent.eval.task2.output_repair import format_feedback, repair
 
 # Identical to upstream Browser Use 0.13.10 llm/ollama/chat.py (_JSON_FENCE_RE):
 # only a fence enclosing the entire response is removed; the body is never edited.
@@ -65,9 +66,17 @@ class LocalInternVL:
         self.options_provider = None
         self.followup = None
         self.option_choices = 0
+        # v4: answer repair (all configurations) and the finish check, an async callable
+        # (completion, messages, prefix) -> None or (refusal note, options offer or None).
+        self.output_repair = False
+        self.output_repairs = 0
+        self.format_retries = 0
+        self.finish_check = None
+        self.finish_overrides = 0
+        self.last_step = False
 
-    async def choose(self, prefix, messages, context, options):
-        """Ask the actor to pick one recovery option by number; None means 'decide myself'."""
+    async def ask(self, messages, text):
+        """A short plain question about the newest screenshot; no action schema."""
         image = None
         for message in reversed(messages):
             content = message.model_dump(mode='json', exclude_none=True).get('content')
@@ -75,16 +84,25 @@ class LocalInternVL:
             if parts:
                 image = parts[-1]
                 break
+        return await self.generate({'messages': [{'role': 'user', 'content': ([image] if image else []) + [{'type': 'text', 'text': text}]}],
+                                    'output_schema': None, 'advice': None, 'plain': True})
+
+    def take_option(self, picked, output_format, why):
+        self.option_choices += 1
+        self.followup = picked.get('then')
+        return output_format.model_validate({'evaluation_previous_goal': why, 'memory': 'Chose recovery option: ' + picked['label'],
+                                             'next_goal': picked['label'], 'action': [picked['action']]}, strict=True)
+
+    async def choose(self, prefix, messages, context, options):
+        """Ask the actor to pick one recovery option by number; None means 'decide myself'."""
         lines = '\n'.join(f'{k}. {o["label"]}' for k, o in enumerate(options, 1))
         text = (context + '\n\nRecovery options for the next action:\n' + lines +
                 '\n0. None of these; I will choose my own action.\n'
                 'Reply with only the number of the best option.')
-        request = {'messages': [{'role': 'user', 'content': ([image] if image else []) + [{'type': 'text', 'text': text}]}],
-                   'output_schema': None, 'advice': None, 'plain': True}
         if not self.budget.available():
             return None
         self.budget.charge('actor_choice')
-        result = await self.generate(request)
+        result = await self.ask(messages, text)
         match = re.search(r'\d+', result['raw_response'])
         number = int(match.group()) if match else 0
         picked = options[number-1] if 1 <= number <= len(options) else None
@@ -108,12 +126,35 @@ class LocalInternVL:
         if not output_format:
             return raw
         value = strict_object(unwrap_native_fence(raw))
+        if self.output_repair:
+            value, repairs = repair(value)
+            self.output_repairs += bool(repairs)
         # Preserve Browser Use's proposal contract. Its own
         # max_actions_per_step=1 selects the first action before execution,
         # and its own empty-action retry/noop handles an empty list.
         if not isinstance(value.get('action'),list):
             raise ValueError('A native action list is required')
-        return output_format.model_validate(value, strict=True)
+        try:
+            return output_format.model_validate(value, strict=True)
+        except ValueError:
+            if not self.output_repair or len(value['action']) < 2:
+                raise
+            # Only the first action would be executed; a broken later one must not lose it.
+            return output_format.model_validate(dict(value, action=value['action'][:1]), strict=True)
+
+    async def read(self, prefix, request, result, output_format):
+        """Parse an answer; with output repair the actor is asked once more when that fails."""
+        try:
+            return self.parse(result['raw_response'], output_format), result
+        except ValueError as exc:
+            if not self.output_repair or not output_format or not self.budget.available():
+                raise
+            self.budget.charge('actor_format')
+            self.format_retries += 1
+            again = await self.generate(dict(request, previous_proposal_rejection={
+                'stage': 'format', 'reason': format_feedback(result['raw_response'], exc)}))
+            write_new(str(prefix)+'-format-raw.json', dict(again, first_error=str(exc), first_response=result['raw_response']))
+            return self.parse(again['raw_response'], output_format), again
 
     async def ainvoke(self, messages, output_format=None, **kwargs):
         from browser_use.llm.views import ChatInvokeCompletion
@@ -132,12 +173,7 @@ class LocalInternVL:
             if offer:
                 picked = await self.choose(prefix, messages, *offer)
                 if picked is not None:
-                    self.option_choices += 1
-                    self.followup = picked.get('then')
-                    completion = output_format.model_validate({
-                        'evaluation_previous_goal': 'The failure monitor reported that the last action made no progress.',
-                        'memory': 'Chose recovery option: ' + picked['label'],
-                        'next_goal': picked['label'], 'action': [picked['action']]}, strict=True)
+                    completion = self.take_option(picked, output_format, 'The failure monitor reported that the last action made no progress.')
                     write_new(str(prefix)+'-parsed.json', {'status':'valid','recovery_option':picked,
                         'native_proposal':completion.model_dump(mode='json',exclude_none=True)})
                     self.validation_feedback = None
@@ -166,7 +202,23 @@ class LocalInternVL:
                 self.memory_exposures+=1
                 if not self.budget.available(0):
                     raise ValueError('Episode deadline reached before browser execution')
-            completion = self.parse(result['raw_response'], output_format)
+            completion, result = await self.read(prefix, request, result, output_format)
+            refused = await self.finish_check(completion, messages, prefix) if self.finish_check and output_format else None
+            if refused:
+                note, offer = refused
+                picked = await self.choose(str(prefix)+'-finish', messages, *offer) if offer else None
+                if picked is not None:
+                    completion = self.take_option(picked, output_format, 'The finish check reported that the task is not done yet.')
+                    write_new(str(prefix)+'-parsed.json', {'status':'valid','recovery_option':picked,
+                        'native_proposal':completion.model_dump(mode='json',exclude_none=True)})
+                    self.validation_feedback = None
+                    return ChatInvokeCompletion(completion=completion, usage=None, stop_reason='end_turn')
+                if self.budget.available():
+                    self.budget.charge('actor_finish')
+                    again = await self.generate(dict(request, previous_proposal_rejection={'stage':'finish_check','reason':note['text']}))
+                    write_new(str(prefix)+'-finish-raw.json', again)
+                    completion, result = await self.read(str(prefix)+'-finish', request, again, output_format)
+                    self.finish_overrides += 'done' in completion.action[0].model_dump(exclude_none=True) if completion.action else 0
             for attempt in range(self.guard_regenerations if self.guard and output_format else 0):
                 reason = await self.guard(completion)
                 if reason is None:

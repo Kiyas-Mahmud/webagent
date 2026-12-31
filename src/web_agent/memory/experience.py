@@ -29,6 +29,7 @@ import uuid
 import numpy as np
 
 from web_agent.eval.task2.elements import element_summary, normalize_text  # noqa: F401 (re-export)
+from web_agent.eval.task2.site_pages import site_of
 
 SCHEMA = 'p4-experience-memory-v1'
 TOP_K = 3
@@ -65,6 +66,7 @@ class ExperienceHit:
     similarity: float
     exclusion_reason: str | None
     record: dict
+    same_page: bool = True
 
     @property
     def admitted(self):
@@ -106,9 +108,17 @@ class ExperienceMemory:
             raise ValueError('memory key must be a finite non-zero 768-vector')
         return vector/np.linalg.norm(vector)
 
-    def query(self, vector, *, current_episode, current_controls, current_url):
-        """Same-page top-k by cosine; admission = threshold and observable applicability."""
+    def query(self, vector, *, current_episode, current_controls, current_url, current_goal=None, scope='page'):
+        """Top-k by cosine; admission = threshold and observable applicability.
+
+        scope='site' (WebFARM v4) also searches the other pages of the website, same page
+        first, and leaves out the running task itself (`current_goal`), so a repeat of a
+        task cannot read its own earlier run. On the same page no recorded element is
+        needed there: scroll and address failures have none.
+        """
         page = page_key(current_url)
+        if scope == 'site':
+            return self._query_site(vector, page, current_episode, current_controls, current_url, current_goal)
         candidates = np.array([i for i, r in enumerate(self.records) if page_key(r['page_url']) == page], dtype=np.int64)
         if not len(candidates):
             return []
@@ -133,6 +143,25 @@ class ExperienceMemory:
             hits.append(ExperienceHit(record['memory_id'], similarity, reason, record))
         return hits
 
+    def _query_site(self, vector, page, current_episode, current_controls, current_url, current_goal):
+        scores = np.clip(self.vectors @ self.unit(vector), -1, 1)
+        visible, rows = page_labels(current_controls), []
+        for index, record in enumerate(self.records):
+            if site_of(record['page_url']) != site_of(current_url):
+                continue
+            same_page, similarity = page_key(record['page_url']) == page, float(scores[index])
+            recorded = element_labels(record['failed_action'].get('element'))
+            for attempt in record['recovery_attempts']:
+                recorded |= element_labels(attempt.get('element'))
+            reason = ('SAME_EPISODE' if record['episode_id'] == current_episode else
+                      'SAME_TASK' if record['task_goal'] == current_goal else
+                      'BELOW_THRESHOLD' if similarity < self.threshold else
+                      'NO_RECORDED_ELEMENT_ON_CURRENT_PAGE' if not same_page and not recorded & visible else None)
+            rows.append((reason is not None, not same_page, -similarity,
+                         ExperienceHit(record['memory_id'], similarity, reason, record, same_page)))
+        # Usable records first, so that excluded ones do not take their places.
+        return [row[3] for row in sorted(rows, key=lambda row: row[:3])[:TOP_K]]
+
     def add(self, record, vector):
         if not self.write_enabled:
             raise RuntimeError('memory is read-only')
@@ -154,6 +183,7 @@ def advice(hit):
     return {'similarity': round(hit.similarity, 3), 'past_task': record['task_goal'],
             'failed_action': record['failed_action'], 'diagnosed_failure': record['failure_type'],
             'suggested_strategy': record['strategy'],
-            'recovery_attempts': [{k: a.get(k) for k in ('action_type', 'element', 'value', 'assessed_outcome')}
+            'recovery_attempts': [{k: a.get(k) for k in ('action_type', 'element', 'value', 'assessed_outcome', 'led_to') if k != 'led_to' or a.get(k)}
                                   for a in record['recovery_attempts']],
+            **({} if hit.same_page else {'other_page': True}),
             'incident_outcome': 'resolved' if record['resolved'] else 'not resolved'}

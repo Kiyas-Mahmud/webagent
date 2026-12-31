@@ -1,0 +1,176 @@
+"""How well a page or link fits the task text (WebFARM v4, 2026-12-31).
+
+Used to rank the links offered after a failure and to compare the page the agent
+wants to stop on with the other pages it could open. Inputs are the goal text the
+agent already has and what the page itself shows; never the completion rule.
+
+Against goal_links() of v3 (web_worker.py), which is kept for the frozen runs:
+the site's own name is recognised inside the host ("creativecommons" contains
+"creative" and "commons"), short capital words such as CC count, words of the
+link text weigh more than words of its address, and a link about something more
+specific than the task ("CC BY 4.0 International", "Photosynthesis
+(disambiguation)") loses to a plain one.
+"""
+import math
+import re
+from urllib.parse import unquote, urlsplit
+
+STOPWORDS = {'the', 'a', 'an', 'of', 'and', 'or', 'to', 'on', 'in', 'for', 'that', 'which', 'with', 'from', 'by', 'you', 'your',
+             'is', 'are', 'all', 'need', 'it', 'its', 'at', 'as', 'be', 'how', 'what', 'when', 'where', 'who', 'do', 'does', 'can',
+             'open', 'page', 'pages', 'about', 'lists', 'list', 'his', 'her', 'their', 'this', 'site', 'website', 'web', 'main',
+             'ways', 'way', 'find', 'look', 'up', 'go', 'use', 'using', 'checking', 'check', 'navigate', 'view', 'show', 'shows',
+             'explain', 'explains', 'explaining', 'describe', 'describes', 'article', 'section', 'first', 'search', 'get', 'see'}
+# Address parts that say nothing about the subject of a page.
+PATH_NOISE = {'html', 'htm', 'php', 'aspx', 'index', 'www', 'en', 'us', 'wiki', 'default', 'home'}
+TEXT_WEIGHT, PATH_WEIGHT = 1.0, 0.6
+
+
+def stem(word):
+    if len(word) > 5 and word.endswith('ing'):
+        word = word[:-3]
+        return word[:-1] if len(word) > 2 and word[-1] == word[-2] else word
+    if len(word) > 4 and word.endswith('ies'):
+        return word[:-3] + 'y'
+    if len(word) > 4 and word.endswith('ed'):
+        return word[:-2]
+    if len(word) > 3 and word.endswith('s') and not word.endswith('ss'):
+        word = word[:-1]
+    return word[:-1] if len(word) > 4 and word.endswith('e') else word
+
+
+def words(text):
+    return [stem(w) for w in re.findall(r'[a-z0-9]+', str(text).lower())]
+
+
+def host(url):
+    name = (urlsplit(url or '').hostname or '').lower()
+    return name[4:] if name.startswith('www.') else name
+
+
+def phrase(goal):
+    """The quoted name in the task, if there is one: Open the 'About Yale' page."""
+    found = re.search(r'"([^"]+)"', goal) or re.search(r"(?<!\w)'([^']+)'(?!\w)", goal)
+    return found.group(1) if found else None
+
+
+def plain(text):
+    return ' '.join(re.findall(r'[a-z0-9]+', str(text).lower()))
+
+
+def goal_words(goal, url):
+    """Content words of the task (of its quoted name, when it has one) as (stem, word as written), without the site's own name."""
+    if phrase(goal):
+        named = _content_words(phrase(goal), url)
+        if named:
+            return named
+    return _content_words(goal, url)
+
+
+def _content_words(goal, url):
+    site = host(url)
+    site_words, squashed = set(words(site)), re.sub(r'[^a-z0-9]', '', site)
+    out, seen = [], set()
+    for word in re.findall(r'[A-Za-z0-9]+', goal):
+        low, short = word.lower(), stem(word.lower())
+        # "About the IETF" names a page; "a page about ..." does not.
+        heading = low == 'about' and word[0].isupper()
+        if (low in STOPWORDS and not heading) or (len(word) < 3 and not (len(word) == 2 and word.isupper())):
+            continue
+        if short in site_words or (len(low) > 3 and low in squashed) or short in seen:
+            continue
+        seen.add(short); out.append((short, word))
+    return out
+
+
+def search_query(goal, url, limit=4):
+    """A short search text from the goal: its quoted phrase, else its first content words, no near-duplicates."""
+    quoted = re.search(r'"([^"]+)"', goal)
+    if quoted:
+        return quoted.group(1)
+    kept = []
+    for short, word in goal_words(goal, url):
+        if short != 'about' and not any(short[:5] == k[:5] if min(len(short), len(k)) > 4 else short.startswith(k) or k.startswith(short)
+                                        for k, _ in kept):
+            kept.append((short, word))
+    return ' '.join(w for _, w in kept[:limit])
+
+
+def _parts(text, url):
+    path = [w for w in words(unquote(urlsplit(url or '').path)) if w not in PATH_NOISE and not w.isdigit()]
+    return [w for w in words(text) if w not in STOPWORDS or w == 'about'], path
+
+
+def rank(goal, links, current_url, limit=None):
+    """Links that share task words, best first, each with its `score`."""
+    wanted = [w for w, _ in goal_words(goal, current_url)]
+    named = plain(phrase(goal) or '')
+    here = (current_url or '').split('#')[0].rstrip('/')
+    site = set(words(host(current_url)))
+    rows, position = [], {}
+    for link in links:
+        href = link['href'].split('#')[0]
+        several = link.get('current') or link.get('known')  # one row per part of the title
+        if href.rstrip('/') == here and not link.get('current'):
+            continue
+        text, path = _parts(link.get('text'), href)
+        row = dict(link, href=href, _text=[w for w in text if w not in site], _path=path)
+        if href in position and not several:
+            # The same page linked twice (logo and menu): keep the text that says more about the task.
+            old = rows[position[href]]
+            if len(set(wanted) & set(row['_text'])) > len(set(wanted) & set(old['_text'])):
+                rows[position[href]] = row
+            continue
+        if not several:
+            position[href] = len(rows)
+        rows.append(row)
+    if not rows or not wanted:
+        return []
+    weight = {w: math.log(1 + len(rows)/(1 + sum(w in r['_text'] or w in r['_path'] for r in rows))) for w in wanted}
+    total = sum(weight.values()) or 1.0
+    out = []
+    for r in rows:
+        text, path = set(r['_text']), set(r['_path'])
+        found = {w: TEXT_WEIGHT if w in text else PATH_WEIGHT for w in wanted if w in text or w in path}
+        if not found:
+            continue
+        coverage = sum(weight[w]*f for w, f in found.items())/total
+        # Share of the link's own words that the task asks for.
+        own = text | set(r['_path'][-3:]) if text else set(r['_path'])
+        precision = len(own & set(wanted))/len(own) if own else 0.0
+        out.append({'text': r.get('text') or '', 'href': r['href'], 'visible': r.get('visible', True),
+                    'score': 1.0 if named and plain(r.get('text')) == named else round(coverage*(0.5 + 0.5*precision), 3), **({'current': True} if r.get('current') else {}),
+                    **({'known': True} if r.get('known') else {})})
+    out.sort(key=lambda x: -x['score'])
+    return out[:limit]
+
+
+# A link that says exactly what the task asks for (score 1 = all task words and no others) against an
+# open page that covers less than half of it. On the 92 development tasks this held for 4 of 12 pages
+# where an agent stopped wrongly and for none of the 84 correct pages.
+EXACT_LINK, POOR_PAGE = 0.95, 0.5
+
+
+def title_parts(title):
+    """'CC Licenses - Creative Commons' -> the whole title and each part."""
+    return list(dict.fromkeys(p.strip() for p in [title or '', *re.split(r'\s[-|\u2013\u2014\u00b7:]\s', title or '')] if p.strip()))
+
+
+def rank_with_page(goal, links, url, title, limit=3):
+    """(best links, score of the open page itself, by the best part of its title)."""
+    current = [{'text': part, 'href': url, 'visible': True, 'current': True} for part in title_parts(title) or ['']]
+    # Pages from memory are known by their title, links by their text.
+    links = [l for l in links if not l.get('known')]+[dict(l, text=part) for l in links if l.get('known') for part in title_parts(l['text'])]
+    ranked, best = rank(goal, links+current, url), {}
+    for r in ranked:
+        if not r.get('current'):
+            best.setdefault(r['href'], r)
+    return (list(best.values())[:limit],
+            max((r['score'] for r in ranked if r.get('current')), default=0.0))
+
+
+def exact_link(facts):
+    """The link that names the asked page while the open page does not, else None."""
+    links = (facts or {}).get('goal_links') or []
+    if links and links[0]['score'] >= EXACT_LINK and facts.get('page_score', 1.0) < POOR_PAGE:
+        return links[0]
+    return None

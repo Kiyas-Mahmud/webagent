@@ -67,6 +67,8 @@ def native_messages(request):
     rejection = request.get('previous_proposal_rejection')
     if rejection and rejection.get('stage') == 'recovery_guard':
         messages.append({'role':'user','content':[{'type':'text','text':'PROPOSAL BLOCKED, NOT EXECUTED: '+rejection['reason']}]})
+    elif rejection and rejection.get('stage') in ('format','finish_check'):
+        messages.append({'role':'user','content':[{'type':'text','text':rejection['reason']}]})
     elif rejection:
         messages.append({'role':'user','content':[{'type':'text','text':
             'PREVIOUS PROPOSAL WAS NOT EXECUTED. Interface feedback:\n'+json.dumps(request['previous_proposal_rejection'])}]})
@@ -255,7 +257,8 @@ def main():
                     store_probability=torch.sigmoid(owner.model.memory_head(memory_fused)['memory_flag']).item()
                 vector=memory_fused[0].float().cpu().numpy()
                 store=experience_store(q['store'])
-                hits=store.query(vector,current_episode=q['episode_id'],current_controls=q['controls'],current_url=q['url'])
+                hits=store.query(vector,current_episode=q['episode_id'],current_controls=q['controls'],current_url=q['url'],
+                                 current_goal=q.get('goal'),scope=q.get('scope','page'))
                 value={'vector':vector.tolist(),'store_probability':store_probability,'store_size':len(store),
                        'threshold':store.threshold,'write_enabled':store.write_enabled,
                        'candidates':[{'memory_id':h.memory_id,'similarity':h.similarity,'exclusion_reason':h.exclusion_reason} for h in hits],

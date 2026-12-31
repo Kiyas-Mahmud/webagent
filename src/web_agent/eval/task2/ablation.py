@@ -91,28 +91,54 @@ class RuleDetector:
 class RepeatRule(RuleDetector):
     """The repeated-action rule on top of the trained assessor (configurations 3-6).
 
+    WebFARM v4 adds two more: `unchanged`, the other simple rule (same screenshot and
+    address), so the detector catches everything configuration 2 catches; and `returns`,
+    a page the agent comes back to for the n-th time. Going round between pages looks
+    successful step by step to the assessor and to both simple rules.
+
     It only adds failures. A step the assessor already calls a failure with at
     least `gate` confidence is returned unchanged; otherwise the trained output is
     kept under `trained` and the step is handled like a rule failure (no
     probability, hence no gate and no confidence in the note).
     """
 
-    def __init__(self, same_action, page_path, repeats):
+    def __init__(self, same_action, page_path, repeats, *, unchanged=False, returns=None):
         super().__init__(same_action, page_path)
-        if type(repeats) is not int or repeats < 2:
-            raise ValueError('repeat_rule must be a whole number of at least 2')
-        self.REPEATS = repeats
+        for name, value in (('repeat_rule', repeats), ('page_returns', returns)):
+            if value is not None and (type(value) is not int or value < 2) or name == 'repeat_rule' and value is None:
+                raise ValueError(f'{name} must be a whole number of at least 2')
+        self.REPEATS, self.unchanged, self.returns = repeats, unchanged, returns
+        self.arrivals, self.left = {}, {}
 
-    def apply(self, assessment, transition, *, identity, url_before, url_after, gate=None):
-        times = super().assess(transition, identity=identity, url_before=url_before, url_after=url_after)['times_on_page']
+    def apply(self, assessment, transition, *, identity, url_before, url_after, gate=None, label=''):
+        ruled = super().assess(transition, identity=identity, url_before=url_before, url_after=url_after)
+        times, before, after = ruled['times_on_page'], self.page_path(url_before), self.page_path(url_after)
+        rule = 'repeated_action' if times >= self.REPEATS else ruled['rule'] if self.unchanged else None
+        if not self.arrivals:
+            self.arrivals[before] = 1
+        if after != before:
+            self.arrivals[after] = self.arrivals.get(after, 0)+1
+            self.left.setdefault(before, []).append({'action_type': transition.action_type, 'target': transition.target,
+                                                     'value': transition.value, 'xpath': identity, 'label': label, 'led_to': url_after})
+            if self.returns and self.arrivals[after] >= self.returns:
+                rule = 'returned_page'
         p = assessment.get('outcome_probabilities', {}).get('FAILURE')
         confident = assessment['signals']['outcome_label'] == 'FAILURE' and (
             transition.phase != 'interaction_assessment' or None in (p, gate) or p >= gate)
-        if times < self.REPEATS or confident:
+        if rule is None or confident and rule != 'returned_page':
             return assessment
         kept = {k: v for k, v in assessment.items() if k not in ('signals', 'outcome_probabilities')}
-        return dict(kept, signals=dict(assessment['signals'], outcome_label='FAILURE'), rule='repeated_action', times_on_page=times,
+        return dict(kept, signals=dict(assessment['signals'], outcome_label='FAILURE'), rule=rule, times_on_page=times,
+                    **({'arrivals': self.arrivals[after]} if rule == 'returned_page' else {}),
                     trained={'signals': assessment['signals'], 'outcome_probabilities': assessment.get('outcome_probabilities')})
+
+    def opened_from(self, url):
+        """Actions that already led away from this page, each once."""
+        out = []
+        for action in self.left.get(self.page_path(url), []):
+            if not any(self.same_action(item, action, action['xpath']) for item in out):
+                out.append(action)
+        return out
 
 
 def exact_sign_p(better, worse):
@@ -158,7 +184,8 @@ def compare(results, first, second, tasks, repeats):
 
 
 COUNTERS = ('assessments', 'executed_recoveries', 'option_choices', 'guard_blocks', 'guard_overrides',
-            'memory_writes', 'memory_exposures', 'uncertain_failures')
+            'memory_writes', 'memory_exposures', 'uncertain_failures', 'finish_checks', 'finish_refused', 'known_pages_shown',
+            'pages_kept', 'output_repairs', 'format_retries')
 
 
 def analyse(results, systems, split_of, repeats):
@@ -215,7 +242,8 @@ def print_analysis(analysis):
                               for scope, v in row['scopes'].items())
             c = row['counters']
             print(f"  {row['number']} {row['title']:38s} {cells}  | episodes with guard block {c['guard_blocks']['episodes']}, "
-                  f"memory shown {c['memory_exposures']['episodes']}")
+                  f"memory shown {c['memory_exposures']['episodes']}, known pages shown {c['known_pages_shown']['episodes']}, "
+                  f"finish refused {c['finish_refused']['episodes']}")
         for scope, tests in block['comparisons'].items():
             print(f"  [{scope}] one unit per task")
             for kind in ('primary', 'secondary', 'descriptive'):

@@ -171,8 +171,30 @@ def goal_links(goal, links, current_url, limit=3):
     return [{'text': r['text'], 'href': r['href'], 'visible': r['visible'], 'score': round(s, 3)} for s, r in scored[:limit]]
 
 
-def page_facts(page, goal):
+def page_title(page):
+    """Title of the page, or '' while it is navigating."""
+    try:
+        return ' '.join(page.title().split())[:160]
+    except Exception:
+        return ''
+
+
+def page_facts(page, goal, ranking=None, known=(), exclude=(), allowed_domains=None):
+    """`ranking='v4'` uses page_match and may add `known` pages from memory; default is the v3 ranking.
+
+    It leaves out `exclude` (pages already found to be wrong in this episode) and links the
+    agent's browser would refuse to open (`allowed_domains`: LinkedIn, GitHub, ...)."""
     raw = page.evaluate(PAGE_FACTS_JAVASCRIPT)
+    if ranking == 'v4':
+        from web_agent.eval.task2.page_match import rank_with_page
+        from web_agent.eval.task2.seeact_common import host_allowed
+        on_page, wrong = {l['href'].split('#')[0] for l in raw['links']}, {page_identity(u) for u in exclude}
+        usable = [l for l in raw['links']+[k for k in known if k['href'] not in on_page] if page_identity(l['href']) not in wrong
+                  and (allowed_domains is None or host_allowed(l['href'], allowed_domains))]
+        title = page_title(page)
+        links, score = rank_with_page(goal, usable, page.url, title)
+        return {'url': page.url, 'title': title, 'page_score': score, 'scroll': {k: raw[k] for k in ('scroll_y', 'viewport_h', 'page_h', 'at_top', 'at_bottom')},
+                'goal_links': links, 'search_boxes': [s for s in raw['searches'] if s['visible']][:2], 'field': raw['field']}
     return {'url': page.url, 'scroll': {k: raw[k] for k in ('scroll_y', 'viewport_h', 'page_h', 'at_top', 'at_bottom')},
             'goal_links': goal_links(goal, raw['links'], page.url),
             'search_boxes': [s for s in raw['searches'] if s['visible']][:2], 'field': raw['field']}
@@ -251,7 +273,7 @@ def main():
                     controls, notes['controls_error'] = [], str(exc)
                 value = {'episode_id': request['episode_id'], 'observation_id': observation_id, 'sequence': sequence,
                          'image': str(p.relative_to(episode_root)), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest(),
-                         'controls': controls, 'url': current.url, **notes}
+                         'controls': controls, 'url': current.url, 'title': page_title(current), **notes}
                 sequence += 1
             elif op == 'score':
                 # Independent scorer only: never exposed to actor or model inputs.
@@ -261,7 +283,8 @@ def main():
                          'invalid_url': False, 'url': url}
             elif op == 'facts':
                 # Recovery evidence from the live page; the goal text is the only task input.
-                value = page_facts(page(), request['goal'])
+                value = page_facts(page(), request['goal'], request.get('ranking'), request.get('known') or (),
+                                   request.get('exclude') or (), task['allowed_domains'])
             elif op == 'close':
                 close(); value = {}
             else:

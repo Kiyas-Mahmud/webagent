@@ -3,6 +3,7 @@
 #   scripts/lab.sh start    start, or continue where it stopped
 #   scripts/lab.sh stop     finish the current episode, then stop
 #   scripts/lab.sh status   progress
+#   RUN=<folder> scripts/lab.sh ...   another run than the default one
 #   scripts/lab.sh report   write today's report and push it to GitHub
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 1
@@ -21,7 +22,7 @@ start)
   pgrep -f "compare_agents.py run" >/dev/null && { echo "Another comparison is running on this PC; not starting."; exit 1; }
   [ "$(finished)" -ge "$total" ] && { echo "All $total episodes are finished."; exit 0; }
   systemctl --user reset-failed "$UNIT" 2>/dev/null
-  systemd-run --user --collect --quiet --unit="$UNIT" --description="WebFARM $RUN" "$ROOT/scripts/lab.sh" _loop || exit 1
+  systemd-run --user --collect --quiet --unit="$UNIT" --setenv=RUN="$RUN" --description="WebFARM $RUN" "$ROOT/scripts/lab.sh" _loop || exit 1
   sleep 20
   if active; then echo "Started. $(finished)/$total were already finished; continuing from there."
   else echo "It did not stay up. Last lines of the log:"; tail -5 "$LOG"; exit 1; fi ;;
@@ -67,5 +68,5 @@ report)
   git push -q origin "$commit:refs/heads/$branch"
   [ "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$commit" ] || { echo "PUSH NOT CONFIRMED"; exit 1; }
   cat "$tmp/files/README.md"; echo; echo "Pushed to GitHub, branch $branch (${commit:0:7})." ;;
-*) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+*) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

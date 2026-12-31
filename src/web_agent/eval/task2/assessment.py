@@ -215,7 +215,7 @@ def describe_action(action_type, element=None, value=None):
     return verb
 
 
-def recovery_note(transition, assessment, *, element=None, page_changed=None, facts=None, memory=(), succeeded=(), guard=True):
+def recovery_note(transition, assessment, *, element=None, page_changed=None, facts=None, memory=(), succeeded=(), guard=True, opened=()):
     """v3 (2026-10-01): what the actor sees after a confident FAILURE, in plain text.
 
     web-v2 showed the actor ignored JSON advice and that the failure-type and
@@ -235,7 +235,13 @@ def recovery_note(transition, assessment, *, element=None, page_changed=None, fa
              + (f" (learned confidence {p:.2f})" if p is not None else '') + '.']
     if page_changed is False:
         lines.append('- The page did not change after it.')
-    if guard:
+    if assessment.get('rule') == 'returned_page':
+        lines.append(f"- You have come to this page {assessment['arrivals']} times: you are going round in circles.")
+        if opened:
+            lines.append('- Already opened from here without finishing the task: ' + '; '.join(opened[:5]) + '.')
+        if guard:
+            lines.append('- Opening those again from here will be blocked.')
+    elif guard:
         lines.append('- Repeating exactly that action will be blocked.')
     facts = facts or {}
     scroll = facts.get('scroll') or {}
@@ -254,14 +260,16 @@ def recovery_note(transition, assessment, *, element=None, page_changed=None, fa
     if links:
         lines.append('- Links on this page whose words match the task (hidden = inside a closed menu; '
                      'any of them can be opened with navigate):')
-        lines += [f"  * '{l['text'] or l['href']}' -> {l['href']}" + ('' if l.get('visible') else ' (hidden)') for l in links]
+        lines += [f"  * '{l['text'] or l['href']}' -> {l['href']}" + (' (opened in an earlier task on this site)' if l.get('known') else
+                                                                       '' if l.get('visible') else ' (hidden)') for l in links]
     for box in facts.get('search_boxes') or []:
         lines.append(f"- This page has a search box" + (f" ('{box['label']}')" if box.get('label') else '') + '.')
     for past in memory:
         tried = '; '.join(f"{describe_action(a['action_type'], a.get('element'), a.get('value'))} -> {a.get('assessed_outcome')}"
+                          + (f" (opened {a['led_to']})" if a.get('led_to') else '')
                           for a in past.get('recovery_attempts') or []) or 'nothing'
         failed = past.get('failed_action') or {}
-        lines.append(f"- Earlier on this page: {describe_action(failed.get('action_type'), failed.get('element'), failed.get('value'))} "
+        lines.append(f"- Earlier on {'another page of this site' if past.get('other_page') else 'this page'}: {describe_action(failed.get('action_type'), failed.get('element'), failed.get('value'))} "
                      f"failed; then tried: {tried} ({past.get('incident_outcome')}).")
     if succeeded:
         lines.append('- Already done successfully, do not redo: '

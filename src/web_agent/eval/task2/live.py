@@ -8,9 +8,11 @@ import time
 
 from web_agent.eval.task1.core import write_new
 from web_agent.eval.task2.assessment import Observation, ExecutedTransition, describe_action, recovery_advice, recovery_note
-from web_agent.eval.task2.ablation import RepeatRule, RuleDetector, configuration
+from web_agent.eval.task2.ablation import RuleDetector, configuration
 from web_agent.eval.task2.native_model import LocalInternVL
 from web_agent.eval.task2.elements import element_summary
+from web_agent.eval.task2 import finish_check, page_match
+from web_agent.eval.task2.webfarm_v4 import Parts, block_failed, known_shown
 
 NATIVE_ACTIONS={'click':'CLICK','input':'TYPE','select_dropdown':'SELECT','scroll':'SCROLL',
                 'navigate':'NAVIGATE','send_keys':'PRESS_KEY','go_back':'NAVIGATE'}
@@ -168,6 +170,8 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
     llm=LocalInternVL(model_worker,root,budget,settings.get('actor_label'))
     experience=config.memory and settings.get('memory_mode')=='experience'
     if experience:llm.memory_kind='experience'
+    parts=Parts(settings,config,episode_id=episode_id,goal=reset['goal'])
+    llm.output_repair=parts.output_repair
     pending=None
     agent,browser=await create_agent(reset,llm,root)
     before=await asyncio.to_thread(browser_worker.call,'observe',episode_id=episode_id)
@@ -197,7 +201,13 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
     v3=system!='A' and settings.get('recovery_mode')=='v3'
     blocked=[]
     rules=RuleDetector(same_action,page_path) if config.detector=='rules' else None
-    repeats=RepeatRule(same_action,page_path,settings['repeat_rule']) if v3 and config.detector=='trained' and settings.get('repeat_rule') else None
+    repeats=parts.detector(settings,same_action,page_path) if v3 and config.detector=='trained' and settings.get('repeat_rule') else None
+    query_from=page_match.search_query if parts.link_ranking else search_query
+
+    async def page_facts(exclude=()):
+        facts=await asyncio.to_thread(browser_worker.call,'facts',goal=reset['goal'],**parts.facts_request(reset['url'],exclude))
+        if known_shown(facts):counters['known_pages_shown']=counters.get('known_pages_shown',0)+1
+        return facts
 
     async def guard(completion):
         if not blocked:return None
@@ -220,7 +230,8 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
         llm.guard=guard; llm.guard_regenerations=settings.get('guard_regenerations',2)
 
     def link_options(facts):
-        return [{'label':f"Open the link '{link['text'] or link['href']}' ({link['href']})",
+        return [{'label':(f"Open '{link['text']}', a page known from an earlier task ({link['href']})" if link.get('known') else
+                          f"Open the link '{link['text'] or link['href']}' ({link['href']})"),
                  'action':{'navigate':{'url':link['href'],'new_tab':False}}} for link in (facts.get('goal_links') or [])[:3]]
 
     def search_option(box,query):
@@ -234,12 +245,12 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
         """v3.1+: concrete Browser Use actions offered after a confident failure (the actor picks one)."""
         task=f"Task: {reset['goal']}\n"
         selector_map=await agent.browser_session.get_selector_map()
-        query=search_query(reset['goal'],reset['url'])
+        query=query_from(reset['goal'],reset['url'])
         if followup and followup.get('resolve')=='search':
             box=search_box(selector_map)
             return (task+'You scrolled to the top to use the search box.',[search_option(box,query)]) if box is not None and query else None
         if followup and followup.get('resolve')=='results':
-            facts=await asyncio.to_thread(browser_worker.call,'facts',goal=reset['goal'])
+            facts=await page_facts()
             write_new(root/f'results-facts-{llm.calls:04d}.json',facts)
             links=link_options(facts)
             return (task+'The search was submitted. These links on the results page match the task words.',links) if links else None
@@ -277,6 +288,26 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
     if v3 and settings.get('recovery_options'):
         llm.options_provider=recovery_options
 
+    async def check_finish(completion,messages,prefix):
+        """v4 guard: None lets the agent stop, else (refusal note, recovery options or None)."""
+        claim=finish_check.claim_of(completion.action[0].model_dump(mode='json',exclude_none=True)) if completion.action else None
+        if claim is None or llm.last_step or counters.get('finish_refused',0)>=parts.finish_limit or not budget.available(3):return None
+        facts=await page_facts(); raw=None; kind='gave_up'
+        if claim.get('success',True):kind='better_link' if page_match.exact_link(facts) else 'not_confirmed'
+        if kind=='not_confirmed':
+            budget.charge('finish_check')
+            raw=(await llm.ask(messages,finish_check.question(reset['goal'],facts)))['raw_response']
+        allowed=raw is not None and finish_check.confirmed(raw) is not False
+        write_new(str(prefix)+'-finish.json',{'claim':claim,'facts':facts,'raw_response':raw,'allowed':allowed})
+        counters['finish_checks']=counters.get('finish_checks',0)+1
+        if allowed:return None
+        counters['finish_refused']=counters.get('finish_refused',0)+1
+        if kind!='gave_up' and facts.get('url'):parts.wrong.append(facts['url'])
+        note=finish_check.refusal(kind,facts)
+        return note,await recovery_options(note,None) if settings.get('recovery_options') else None
+    if v3 and parts.finish_limit:
+        llm.finish_check=check_finish
+
     async def assess_step(step,action,element,xpath,before,after,terminal):
         nonlocal incident,incident_attempts,recovery_total,next_is_recovery,incident_diagnosis,pending
         try:
@@ -292,7 +323,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                 assessment=await asyncio.to_thread(model_worker.call,'assess',transition=asdict(transition),image_root=reset['image_root'])
                 if repeats:
                     assessment=repeats.apply(assessment,transition,identity=xpath,url_before=before.get('url'),url_after=after.get('url'),
-                                             gate=settings.get('recovery_trigger_probability'))
+                                             gate=settings.get('recovery_trigger_probability'),label=describe_action(action['action_type'],element,action['value']))
             if repeats and assessment.get('rule'):
                 counters['repeat_failures']=counters.get('repeat_failures',0)+1
                 # The first two times looked successful; do not also tell the actor that it worked.
@@ -311,14 +342,16 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
             if uncertain:
                 counters['uncertain_failures']=counters.get('uncertain_failures',0)+1
                 write_new(root/f'gate-{step:04d}.json',{'p_failure':p_fail,'gate':gate,'recovery_triggered':False})
-            if v3 and failed and not uncertain and not (action['action_type']=='SCROLL' and page_changed):
-                # A scroll that moved the page is not a dead end even if judged unproductive.
-                blocked.append(dict(action,xpath=xpath,url=after.get('url'),
-                                    label=describe_action(action['action_type'],element,action['value'])))
-                counters['blocked_actions']=counters.get('blocked_actions',0)+1
+            if v3 and failed and not uncertain:
+                added=block_failed(blocked,dict(action,xpath=xpath),label=describe_action(action['action_type'],element,action['value']),
+                                   url=after.get('url'),assessment=assessment,page_changed=page_changed,detector=repeats)
+                if added:counters['blocked_actions']=counters.get('blocked_actions',0)+added
             if pending and transition.phase=='recovery_assessment':
                 pending['record']['recovery_attempts'].append({'action_type':action['action_type'],'element':element,
-                    'value':action['value'],'assessed_outcome':assessment['signals']['outcome_label']})
+                    'value':action['value'],'assessed_outcome':assessment['signals']['outcome_label'],
+                    **({'led_to':after.get('url')} if parts.site_memory and before.get('url')!=after.get('url') else {})})
+            if not failed and parts.keep_page(before,after):
+                counters['pages_kept']=counters.get('pages_kept',0)+1
             if not failed:
                 # Steps P1 judged successful are named in later advice so they are not redone.
                 succeeded.append({'action_type':action['action_type'],'element':element,'value':action['value']})
@@ -336,20 +369,23 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
                     budget.charge('memory_query')
                     memory=await asyncio.to_thread(model_worker.call,'experience',transition=asdict(transition),
                         image_root=reset['image_root'],store=settings['experience_memory'],
-                        episode_id=episode_id,controls=after['controls'],url=reset['url'])
+                        episode_id=episode_id,controls=after['controls'],**parts.memory_request(before.get('url'),reset['url']))
                     if new_incident:
                         signals=assessment['signals']
                         pending={'vector':memory['vector'],'store_probability':memory['store_probability'],'record':{
-                            'episode_id':episode_id,'incident_id':incident,'task_goal':reset['goal'],'page_url':reset['url'],
+                            'episode_id':episode_id,'incident_id':incident,'task_goal':reset['goal'],
+                            'page_url':parts.memory_request(before.get('url'),reset['url'])['url'],
                             'failed_action':{'action_type':action['action_type'],'element':element,'value':action['value']},
                             'failure_type':signals.get('failure_type'),'strategy':signals.get('recovery_strategy'),'recovery_attempts':[]}}
                     write_new(root/f'memory-{step:04d}.json',{k:v for k,v in memory.items() if k!='vector'})
                     counters['memory_queries']+=1
                 if v3:
-                    facts=await asyncio.to_thread(browser_worker.call,'facts',goal=reset['goal'])
+                    opened=repeats.opened_from(after.get('url')) if assessment.get('rule')=='returned_page' else []
+                    facts=await page_facts([x['led_to'] for x in opened])
                     llm.advice=recovery_note(transition,assessment,element=element,page_changed=page_changed,
                         facts=facts,memory=(memory or {}).get('examples',[]),
-                        succeeded=[x for x in succeeded if x['action_type']!='SCROLL'][-3:],guard=config.guard)
+                        succeeded=[x for x in succeeded if x['action_type']!='SCROLL'][-3:],guard=config.guard,
+                        opened=[x['label'] for x in opened])
                     llm.memory_context=[]
                     if memory and memory.get('examples'):llm.memory_exposures+=1
                     write_new(root/f'note-{step:04d}.json',llm.advice)
@@ -384,6 +420,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
             if agent.state.consecutive_failures>=5:
                 stop='native_max_failures';break
             calls_before=llm.calls
+            llm.last_step=step==settings['max_agent_steps']-1  # Browser Use then offers only `done`
             await agent.step(AgentStepInfo(step_number=step,max_steps=settings['max_agent_steps']))
             steps_completed+=1
             if llm.infrastructure_error:
@@ -466,6 +503,8 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
         await llm.ready()
         await close_incident(resolved=False)
         counters['memory_exposures']=llm.memory_exposures
+        if parts.output_repair:counters.update(output_repairs=llm.output_repairs,format_retries=llm.format_retries)
+        if parts.finish_limit:counters.update(finish_overrides=llm.finish_overrides)
         if v3:counters.update(guard_blocks=llm.guard_blocks,guard_overrides=llm.guard_overrides,option_choices=llm.option_choices)
         result={'episode_id':episode_id,'system':system,'block':block,'status':'complete',
                 'completion':bool(score['terminated'] and not score.get('invalid_url') and score['raw_reward']==1.0),

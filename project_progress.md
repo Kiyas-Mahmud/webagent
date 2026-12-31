@@ -1,5 +1,34 @@
 # Project Progress Tracker
 
+## 2026-12-31 — WebFARM v4 written (branch `table2/webfarm-v4`, folder `webagent-webfarm-v4`); not yet run with the model
+- **Why:** in the v3.4 run simple rules (A2) solve as much as WebFARM (interim). Of 36 failed WebFARM episodes 16 ran out of steps, 12 stopped on a
+  wrong page, 6 broke on malformed answers, 2 gave up. Memory was shown in 0 of 57 queries, the guard blocked 3 times in about 150 episodes.
+- **The v3.4 run goes on unchanged in `webagent-lab-handoff`.** Its logs, including its held-out tasks, were read to design v4: the 92 tasks of
+  `web_tasks_v3.json` are **development data for v4**. v4 needs new held-out tasks. Switches: `settings.v4` (`webfarm_v4.py`), absent = v3.4 behaviour;
+  `compare_agents.py freeze --off PART` switches one off for development runs. Both agents.
+- **Parts and who has them:**
+  1. `output_repair` (all six, Browser Use): `DoneAction` -> `done`, `click.click` -> `click.index`, scroll amounts from 100 read as pixels ("720 pages" took
+     160 s a step); an unreadable answer is asked again once in the same step. 1,599 recorded answers replayed: 61 of 99 rejected ones now valid, none lost.
+  2. `link_ranking` (2-6): `page_match.py`. On 51 development start pages that link to the target: target among the first three 38 -> 47, first 34 -> 41.
+     Tuned on these pages. Links outside the task's allowed domains are left out (LinkedIn, GitHub: offered in 11 of 77 tasks before).
+  3. `detector_rules`, `page_returns=3` (3-6): the second simple rule and "back on the same page for the third time". Replayed on 207 recorded
+     episodes: page returns fire 8 times, all in 2 failed episodes, never in the 171 solved ones; the unchanged-page rule adds nothing to the trained detector.
+  4. `finish_check` (5, 6; part of the guard): giving up early is refused; "done" is refused when a link says exactly what the task asks and the open
+     page does not (4 of 12 wrong pages, 0 of 84 correct ones, threshold chosen on them), else the actor answers YES/NO. At most 3 refusals; a refused
+     page is not offered again in the episode.
+  5. `site_memory` (4, 6): failure records are found across the website and pages opened in earlier tasks join the ranked links. Never from the same task,
+     so repeat 2 cannot read repeat 1 of its own task.
+- **To disclose:** configuration 2 has the repeat guard but not the finish check, so 5 vs 2 no longer isolates the trained assessor (it compares WebFARM without
+  memory with simple rules). The harness stops on the target page by itself, so a check that always refuses would look perfect: report its refusals on correct pages.
+- **Open, needs the GPU:** `scripts/check_finish.py judge .task2-assets/finish-check-dev` (84 correct, 10 wrong pages saved), then a development run of v4 and
+  each part switched off; a part that does not help is dropped. SeeAct has scripted tests only.
+- **Review before the push (same day), found and fixed:** the options offered pages already opened from a page the agent was circling on; a page refused as
+  finish could be offered again; `RUN=... scripts/lab.sh start` started the default run in the background; "720 pages" went to the bottom instead of one page.
+- `compare_agents.py freeze` labels all tasks of `web_tasks_v2/v3` as development (old label kept as `v3_split`).
+- **Where it runs:** user decision: the PC meant for SeeAct drops SeeAct and tests v4; this PC keeps the v3.4 Browser Use run. Commands and the decision rules,
+  written before any result: `docs/V4_TEST_GUIDE.md`, `scripts/v4_dev.sh` (37 tasks: 20 development + 17 multi-page; systems A A2 A5 C; 1 repeat).
+- Tests: `tests/task2` 224 passed, 1 skipped.
+
 ## 2026-12-30 — Six configurations written for both agents; 16 GB backend; Browser Use pilot 12/12
 - **Configurations** (`src/web_agent/eval/task2/ablation.py`): Browser Use `A A2 A3 A4 A5 C`, SeeAct `S S2 S3 S4 S5 T` =
   alone / simple rules / assessor + guidance / no guard / no memory / full. Same loops with switches; A, B, C and T are
