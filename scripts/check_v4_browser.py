@@ -188,6 +188,14 @@ async def target_on_the_last_step(run):
 
 
 @scenario
+async def enter_opens_target(run):
+    # The page opens some 0.3 s after Enter: the score has to wait for it (2 episodes lost on 2026-12-31).
+    typed = lambda prompt: {'input': {'index': field(prompt)['click']['index'], 'text': 'serendipity', 'clear': True}}
+    r, _ = await run('wiktionary-wiki-serendipity', 'A', Model([typed, {'send_keys': {'keys': 'Enter'}}]))
+    check('a search that opens the target ends the episode in the same step', r['completion'] and r['agent_steps'] == 2)
+
+
+@scenario
 async def search(run):
     # Judged a failure by the (scripted) assessor: clicking into the search field, then a scroll.
     m = Model([field, {'scroll': {'down': True, 'pages': .5}}], failed=[0, 1], picks=['1', '1', '1'])

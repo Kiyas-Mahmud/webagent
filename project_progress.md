@@ -1,5 +1,17 @@
 # Project Progress Tracker
 
+## 2026-12-31 — First v4 development run (Browser Use, 148/148) and a fix of the score timing (branch `table2/webfarm-v4-score-fix`)
+- **Checks before the run:** finish check refuses 4 of 84 correct pages (4.8%, limit 10%) and 5 of 10 wrong ones (3 by the exact-link rule, 2 by the YES/NO question).
+  Browser check 23/24 twice, then 24/24: `slow_results` depends on how fast the EPA search answers.
+- **Run `v4-dev`, old code `2f17685d`, 37 development tasks x 1:** alone 13, simple rules 27, no memory 34, full 33. No infrastructure errors. Report on `results/live-v4-dev`.
+- **Bug: the score did not wait for a page change under way.** After Enter in a search box the old page stays open until the server answers; the score read the
+  old address about 0.3 s before the observation saw the new one. Full WebFARM had reached the target in `wiktionary-serendipity` and `-ephemeral`, was then offered
+  other links as "search results", left the page and was counted as failed. Counting pages reached, from the logs: 13 / 27 / 34 / 35. The other configurations lose steps, not tasks.
+- **Fix:** `web_worker.PendingNavigations`; `settled_url` waits (at most 10 s) while a main-frame navigation is under way. Type + Enter with a scripted model: late 10 of 10
+  before, on time 10 of 10 after. `tests/task2` 240 passed, browser check 25/25 (new scenario `enter_opens_target`). **Not yet run with the real model.**
+- **Memory:** no measurable effect (6 vs 5: better 1, worse 2). Pages known from earlier tasks were offered in 2 tasks and never picked; a failure record was shown once.
+- **Open:** a new run with the fixed code. After a search that opens an article directly the actor is still offered only other links, not "stay here".
+
 ## 2026-12-31 — WebFARM v4 written (branch `table2/webfarm-v4`, folder `webagent-webfarm-v4`); not yet run with the model
 - **Why:** in the v3.4 run simple rules (A2) solve as much as WebFARM (interim). Of 36 failed WebFARM episodes 16 ran out of steps, 12 stopped on a
   wrong page, 6 broke on malformed answers, 2 gave up. Memory was shown in 0 of 57 queries, the guard blocked 3 times in about 150 episodes.

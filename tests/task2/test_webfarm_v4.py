@@ -463,3 +463,45 @@ def test_done_after_a_guard_retry_is_checked_too(tmp_path, monkeypatch):
     actor.guard, actor.finish_check, actor.guard_regenerations = guard, check, 2
     assert asyncio.run(actor.ainvoke([], Output)).completion.value['action'] == [option['action']]
     assert actor.guard_blocks == 1 and actor.finish_overrides == 0 and len(requests) == 3
+
+
+class FakePage:
+    """A page whose navigation is committed after `commit` waits (never when None)."""
+
+    def __init__(self, commit):
+        self.commit, self.waits, self.handlers, self.main_frame = commit, 0, {}, object()
+
+    def on(self, name, handler):
+        self.handlers[name] = handler
+
+    def wait_for_timeout(self, ms):
+        self.waits += 1
+        if self.waits == self.commit:
+            self.handlers['framenavigated'](self.main_frame)
+
+
+def navigation(commit):
+    from types import SimpleNamespace
+    from web_agent.eval.task2.web_worker import PendingNavigations
+    handlers, page = {}, FakePage(commit)
+    pending = PendingNavigations(SimpleNamespace(on=lambda name, handler: handlers.__setitem__(name, handler)))
+    handlers['page'](page)
+    request = SimpleNamespace(is_navigation_request=lambda: True, frame=SimpleNamespace(parent_frame=None, page=page))
+    return pending, page, handlers, request
+
+
+def test_score_waits_for_a_navigation_under_way():
+    pending, page, handlers, request = navigation(commit=4)
+    pending.wait(lambda: page)
+    assert page.waits == 0                         # nothing under way: no delay
+    handlers['request'](request); pending.wait(lambda: page)
+    assert page.waits == 4 and not pending.open
+
+
+def test_score_wait_ends_when_the_navigation_fails_or_never_comes():
+    pending, page, handlers, request = navigation(commit=None)
+    handlers['request'](request); handlers['requestfailed'](request); pending.wait(lambda: page)
+    assert page.waits == 0
+    handlers['request'](request); pending.wait(lambda: page, limit=1.0)
+    first = page.waits; pending.wait(lambda: page, limit=1.0)
+    assert first >= 19 and page.waits == first     # a download is waited for once

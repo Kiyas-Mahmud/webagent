@@ -33,7 +33,7 @@ Setup-er por ekbar (GPU lagbe na, 1-2 minute), jate bojha jay sob ongsho oi PC-r
 .task2-assets/browser-use-env/bin/python scripts/check_v4_browser.py .task2-assets/v4-browser-check
 ```
 
-Sheshe `24/24 checks passed` asha chai. Website slow thakle ekta-duita `FAIL` hote pare; tokhon onno folder-er naam diye abar chalan.
+Sheshe `25/25 checks passed` asha chai. Website slow thakle ekta-duita `FAIL` hote pare; tokhon onno folder-er naam diye abar chalan.
 
 ## Kromo
 
