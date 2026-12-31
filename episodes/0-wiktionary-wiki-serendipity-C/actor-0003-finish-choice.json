@@ -1,0 +1,52 @@
+{
+  "chosen": 1,
+  "context": "Task: Look up the word \"serendipity\" on Wiktionary.\nFINISH CHECK: the task is not finished. The open page 'serendipitet - Wiktionary, the free dictionary' (https://en.wiktionary.org/wiki/serendipitet) is not the page the task asks for. The link 'serendipity' (https://en.wiktionary.org/wiki/serendipity) fits the task better.\nChoose the next action that leads to the asked page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wiktionary.org/wiki/serendipity"
+        }
+      },
+      "label": "Open the link 'serendipity' (https://en.wiktionary.org/wiki/serendipity)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 5900,
+          "text": "serendipity"
+        }
+      },
+      "label": "Search this site for 'serendipity' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://en.wiktionary.org/wiki/serendipity"
+      }
+    },
+    "label": "Open the link 'serendipity' (https://en.wiktionary.org/wiki/serendipity)"
+  },
+  "raw_response": "1"
+}

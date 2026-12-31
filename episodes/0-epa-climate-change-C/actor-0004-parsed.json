@@ -1,0 +1,28 @@
+{
+  "native_proposal": {
+    "action": [
+      {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Scroll to the top and search this site for 'climate change'",
+    "next_goal": "Scroll to the top and search this site for 'climate change'"
+  },
+  "recovery_option": {
+    "action": {
+      "scroll": {
+        "down": false,
+        "pages": 10.0
+      }
+    },
+    "label": "Scroll to the top and search this site for 'climate change'",
+    "then": {
+      "resolve": "search"
+    }
+  },
+  "status": "valid"
+}

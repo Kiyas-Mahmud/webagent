@@ -1,0 +1,45 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "67ef1fce128f",
+  "record": {
+    "episode_id": "arxiv-list-math-recent-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "href": "/list/math.AG/recent?skip=0&show=100"
+        },
+        "tag": "a",
+        "text": "more"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-1",
+    "page_url": "https://arxiv.org/list/math.AG/recent",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "FAILURE",
+        "element": null,
+        "led_to": "https://arxiv.org/list/math.AG/recent?skip=0&show=250",
+        "value": "https://arxiv.org/list/math.AG/recent?skip=0&show=250"
+      },
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://arxiv.org/list/math.AG/new",
+        "value": "https://arxiv.org/list/math.AG/new"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://arxiv.org/",
+    "strategy": "REPLAN",
+    "task_goal": "Open the arXiv list of recent papers in Mathematics (math)."
+  },
+  "resolved": true,
+  "store_probability": 0.7078715562820435,
+  "store_size": 8,
+  "stored": true
+}

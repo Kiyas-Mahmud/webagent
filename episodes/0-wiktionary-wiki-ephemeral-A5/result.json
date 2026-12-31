@@ -1,0 +1,44 @@
+{
+  "agent_steps": 4,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+    "repeat_id": 0,
+    "task": "wiktionary-wiki-ephemeral"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 4,
+    "blocked_actions": 2,
+    "executed": 4,
+    "executed_recoveries": 2,
+    "finish_overrides": 0,
+    "format_retries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "option_choices": 2,
+    "output_repairs": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 24.923596435000945,
+  "episode_id": "wiktionary-wiki-ephemeral-r0-A5",
+  "executor_requests": 4,
+  "model_calls": {
+    "actor": 4,
+    "actor_choice": 2,
+    "assessment": 4
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A5",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://en.wiktionary.org/wiki/ephemeral"
+  }
+}

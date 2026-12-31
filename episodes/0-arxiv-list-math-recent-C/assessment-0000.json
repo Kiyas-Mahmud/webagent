@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "arxiv-list-math-recent-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "607",
+      "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "arxiv-list-math-recent-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.2076212614774704,
+      "SUCCESS": 0.7923787236213684
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.7604777812957764,
+          -1.4216662645339966,
+          0.17978496849536896,
+          0.2117261290550232
+        ]
+      ],
+      "outcome": [
+        [
+          0.7027300000190735,
+          -0.6365938782691956
+        ]
+      ],
+      "recovery": [
+        [
+          -3.601107358932495,
+          -1.106173038482666,
+          -1.1756892204284668,
+          1.06290602684021,
+          1.1380640268325806,
+          -1.4758065938949585
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "arxiv-list-math-recent-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "14b0b6d63782d2f22aa929b6374a30a02203d25d1628ab38b31abff9fedabfed"
+    },
+    "before": {
+      "episode_id": "arxiv-list-math-recent-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "08ac8dad9f0e96706ddf66eae034168d7979e3666c2c59ad0db71e5ce330b645"
+    },
+    "episode_id": "arxiv-list-math-recent-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "607",
+    "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+    "task_id": "web.arxiv-list-math-recent",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "arxiv.org"
+  }
+}

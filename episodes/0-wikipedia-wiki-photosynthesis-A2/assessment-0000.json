@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "episode_id": "wikipedia-wiki-photosynthesis-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "wikipedia-wiki-photosynthesis-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "0dbe81c0ae12dc5ed7758c903ba0f5279763d224550a85a1047fbe3bd0a2c77b"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-photosynthesis-r0-A2",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "f44999cbb429ab57363577d4740cbce47867aeaec4503b67908893c1f0a9a017"
+    },
+    "episode_id": "wikipedia-wiki-photosynthesis-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "329",
+    "task_description": "Search Wikipedia for \"photosynthesis\" and open the article.",
+    "task_id": "web.wikipedia-wiki-photosynthesis",
+    "terminated": false,
+    "truncated": false,
+    "value": "photosynthesis",
+    "website_domain": "wikipedia.org"
+  }
+}

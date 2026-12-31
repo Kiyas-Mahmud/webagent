@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a11",
+    "actor_context": {
+      "action_id": "a11",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o12",
+      "before_observation_id": "o11",
+      "episode_id": "arxiv-list-math-recent-r0-C",
+      "execution_status": "executed",
+      "incident_id": "incident-10",
+      "target": null,
+      "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "arxiv-list-math-recent-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-10",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          5.065678119659424
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a11",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "arxiv-list-math-recent-r0-C",
+      "image": "images/0012.png",
+      "observation_id": "o12",
+      "sequence": 12,
+      "sha256": "49d5e9d85be5b2efe7af89d09a5a68a33d50237bfc88a9a02fbc8fd42b5a46c5"
+    },
+    "before": {
+      "episode_id": "arxiv-list-math-recent-r0-C",
+      "image": "images/0011.png",
+      "observation_id": "o11",
+      "sequence": 11,
+      "sha256": "7a4a3d049546391a996caf7d1a625912a1aff4d7a7b0d62579f361dce3c1615e"
+    },
+    "episode_id": "arxiv-list-math-recent-r0-C",
+    "execution_status": "executed",
+    "incident_id": "incident-10",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+    "task_id": "web.arxiv-list-math-recent",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "arxiv.org"
+  }
+}

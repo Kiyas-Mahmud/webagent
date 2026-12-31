@@ -1,0 +1,64 @@
+{
+  "chosen": 2,
+  "context": "Task: Open Stanford University's admission page.\nFAILURE MONITOR: your last action (click <a> 'Quick Links') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'University Policies' -> https://admission.stanford.edu/policies/index.html\n- This page has a search box ('Search Admission\u2026').\n- Already done successfully, do not redo: navigate https://www.stanford.edu/admissions-aid; click <a> 'Undergraduate admission Visit the undergraduate admission we'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://admission.stanford.edu/policies/index.html"
+        }
+      },
+      "label": "Open the link 'University Policies' (https://admission.stanford.edu/policies/index.html)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 12053,
+          "text": "University admission"
+        }
+      },
+      "label": "Search this site for 'University admission' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 12053,
+        "text": "University admission"
+      }
+    },
+    "label": "Search this site for 'University admission' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "2"
+}

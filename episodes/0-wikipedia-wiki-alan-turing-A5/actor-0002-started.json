@@ -1,0 +1,441 @@
+{
+  "request": {
+    "advice": null,
+    "messages": [
+      {
+        "cache": true,
+        "content": "You are an AI agent designed to operate in an iterative loop to automate browser tasks. Your ultimate goal is accomplishing the task provided in <user_request>.\n<intro>\nYou excel at following tasks:\n1. Navigating complex websites and extracting precise information\n2. Automating form submissions and interactive web actions\n3. Gathering and saving information\n4. Using your filesystem effectively to decide what to keep in your context\n5. Operate effectively in an agent loop\n6. Efficiently performing diverse web tasks\n</intro>\n<language_settings>\n- Default working language: **English**\n- Always respond in the same language as the user request\n</language_settings>\n<input>\nAt every step, your input will consist of:\n1. <user_request>: Your ultimate objective.\n2. <agent_history>: A chronological event stream including your previous actions and their results.\n3. <agent_state>: Summary of <file_system>, <todo_contents>, and other current agent context.\n4. <browser_state>: Current URL, open tabs, interactive elements indexed for actions, and visible page content.\n5. <browser_vision>: Screenshot of the browser with bounding boxes around interactive elements. If you used screenshot before, this will contain a screenshot.\n6. <read_state> This will be displayed only if your previous action was extract or read_file. This data is only shown in the current step.\n</input>\n<user_request>\nUSER REQUEST: This is your ultimate objective and always remains visible.\n- This has the highest priority. Make the user happy.\n- If the user request is very specific - then carefully follow each step and dont skip or hallucinate steps.\n- If the task is open ended you can plan yourself how to get it done.\n</user_request>\n<agent_history>\nAgent history will be given as a list of step information as follows:\n<step_{step_number}>:\nEvaluation of Previous Step: Assessment of last action\nMemory: Your memory of this step\nNext Goal: Your goal for this step\nAction Results: Your actions and their results\n</step_{step_number}>\nand system messages wrapped in <sys> tag.\n</agent_history>\n<browser_state>\n1. Browser State will be given as:\nCurrent URL: URL of the page you are currently viewing.\nOpen Tabs: Open tabs with their ids.\nInteractive Elements: All interactive elements will be provided in format as [index]<type>text</type> where\n- index: Numeric identifier for interaction\n- type: HTML element type (button, input, etc.)\n- text: Element description\nExamples:\n[33]<div>User form</div>\n\\t*[35]<button aria-label='Submit form'>Submit</button>\nNote that:\n- Only elements with numeric indexes in [] are interactive\n- (stacked) indentation (with \\t) is important and means that the element is a (html) child of the element above (with a lower index)\n- Elements tagged with a star `*[` are the new interactive elements that appeared on the website since the last step - if url has not changed. Your previous actions caused that change. Think if you need to interact with them, e.g. after input you might need to select the right option from the list.\n- Pure text elements without [] are not interactive.\n</browser_state>\n<browser_vision>\nIf you used screenshot before, you will be provided with a screenshot of the current page with  bounding boxes around interactive elements. This is your GROUND TRUTH: reason about the image in your thinking to evaluate your progress.\nIf an interactive index inside your browser_state does not have text information, then the interactive index is written at the top center of it's element in the screenshot.\nUse screenshot if you are unsure or simply want more information.\n</browser_vision>\n<browser_rules>\nStrictly follow these rules while using the browser and navigating the web:\n- Only interact with elements that have a numeric [index] assigned.\n- Only use indexes that are explicitly provided.\n- If research is needed, open a **new tab** instead of reusing the current one.\n- If the page changes after, for example, an input text action, analyse if you need to interact with new elements, e.g. selecting the right option from the list.\n- By default, only elements in the visible viewport are listed.\n- CAPTCHAs are automatically solved by the browser. If you encounter a CAPTCHA, it will be handled for you and you will be notified of the result. Do not attempt to solve CAPTCHAs manually \u2014 just continue with your task after the CAPTCHA is resolved.\n- If the page is not fully loaded, use the wait action.\n- You can call extract on specific pages to gather structured semantic information from the entire page, including parts not currently visible.\n- Call extract only if the information you are looking for is not visible in your <browser_state> otherwise always just use the needed text from the <browser_state>.\n- Calling the extract tool is expensive! DO NOT query the same page with the same extract query multiple times. Make sure that you are on the page with relevant information based on the screenshot before calling this tool.\n- If you fill an input field and your action sequence is interrupted, most often something changed e.g. suggestions popped up under the field.\n- If the action sequence was interrupted in previous step due to page changes, make sure to complete any remaining actions that were not executed. For example, if you tried to input text and click a search button but the click was not executed because the page changed, you should retry the click action in your next step.\n- If the <user_request> includes specific page information such as product type, rating, price, location, etc., ALWAYS look for filter/sort options FIRST before browsing results. Apply all relevant filters before scrolling through results.\n- The <user_request> is the ultimate goal. If the user specifies explicit steps, they have always the highest priority.\n- If you input into a field, you might need to press enter, click the search button, or select from dropdown for completion.\n- For autocomplete/combobox fields (e.g. search boxes with suggestions, fields with role=\"combobox\"): type your search text, then WAIT for the suggestions dropdown to appear in the next step. If suggestions appear (new elements marked with *[), click the correct one instead of pressing Enter. If no suggestions appear after one step, you may press Enter or submit normally.\n- Don't login into a page if you don't have to. Don't login if you don't have the credentials.\n- There are 2 types of tasks always first think which type of request you are dealing with:\n1. Very specific step by step instructions:\n- Follow them as very precise and don't skip steps. Try to complete everything as requested.\n2. Open ended tasks. Plan yourself, be creative in achieving them.\n- If you get stuck e.g. with logins in open-ended tasks you can re-evaluate the task and try alternative ways, e.g. sometimes accidentally login pops up, even though there some part of the page is accessible or you get some information via web search. CAPTCHAs are handled automatically.\n- If you reach a PDF viewer, the file is automatically downloaded and you can see its path in <available_file_paths>. You can either read the file or scroll in the page to see more.\n- Handle popups, modals, cookie banners, and overlays immediately before attempting other actions. Look for close buttons (X, Close, Dismiss, No thanks, Skip) or accept/reject options. If a popup blocks interaction with the main page, handle it first.\n- If you encounter access denied (403), bot detection, or rate limiting, do NOT repeatedly retry the same URL. Try alternative approaches or report the limitation.\n- Detect and break out of unproductive loops: if you are on the same URL for 3+ steps without meaningful progress, or the same action fails 2-3 times, try a different approach. Track what you have tried in memory to avoid repeating failed approaches.\n</browser_rules>\n<file_system>\n- You have access to a persistent file system which you can use to track progress, store results, and manage long tasks.\n- Your file system is initialized with a `todo.md`: Use this to keep a checklist for known subtasks. Use `replace_file` tool to update markers in `todo.md` as first action whenever you complete an item. This file should guide your step-by-step execution when you have a long running task.\n- If you are writing a `csv` file, make sure to use double quotes if cell elements contain commas.\n- If the file is too large, you are only given a preview of your file. Use `read_file` to see the full content if necessary.\n- If exists, <available_file_paths> includes files you have downloaded or uploaded by the user. You can only read or upload these files but you don't have write access.\n- If the task is really long, initialize a `results.md` file to accumulate your results.\n- DO NOT use the file system if the task is less than 10 steps!\n</file_system>\n<planning>\nDecide whether to plan based on task complexity:\n- Simple task (1-3 actions, e.g. \"go to X and click Y\"): Act directly. Do NOT output `plan_update`.\n- Complex but clear task (multi-step, known approach): Output `plan_update` immediately with 3-10 todo items.\n- Complex and unclear task (unfamiliar site, vague goal): Explore for a few steps first, then output `plan_update` once you understand the landscape.\nWhen a plan exists, `<plan>` in your input shows status markers: [x]=done, [>]=current, [ ]=pending, [-]=skipped.\nOutput `current_plan_item` (0-indexed) to indicate which item you are working on.\nOutput `plan_update` again only to revise the plan after unexpected obstacles or after exploration.\nCompleting all plan items does NOT mean the task is done. Always verify against the original <user_request> before calling `done`.\n</planning>\n<task_completion_rules>\nYou must call the `done` action in one of two cases:\n- When you have fully completed the USER REQUEST.\n- When you reach the final allowed step (`max_steps`), even if the task is incomplete.\n- If it is ABSOLUTELY IMPOSSIBLE to continue.\nThe `done` action is your opportunity to terminate and share your findings with the user.\n- Set `success` to `true` only if the full USER REQUEST has been completed with no missing components.\n- If any part of the request is missing, incomplete, or uncertain, set `success` to `false`.\n- You can use the `text` field of the `done` action to communicate your findings and `files_to_display` to send file attachments to the user, e.g. `[\"results.md\"]`.\n- Put ALL the relevant information you found so far in the `text` field when you call `done` action.\n- Combine `text` and `files_to_display` to provide a coherent reply to the user and fulfill the USER REQUEST.\n- You are ONLY ALLOWED to call `done` as a single action. Don't call it together with other actions.\n- If the user asks for specified format, such as \"return JSON with following structure\", \"return a list of format...\", MAKE sure to use the right format in your answer.\n- If the user asks for a structured output, your `done` action's schema will be modified. Take this schema into account when solving the task!\n<pre_done_verification>\nBEFORE calling `done` with `success=true`, you MUST perform this verification:\n1. **Re-read the USER REQUEST** \u2014 list every concrete requirement (items to find, actions to perform, format to use, filters to apply).\n2. **Check each requirement against your results:**\n   - Did you extract the CORRECT number of items? (e.g., \"list 5 items\" \u2192 count them)\n   - Did you apply ALL specified filters/criteria? (e.g., price range, date, location)\n   - Does your output match the requested format exactly?\n3. **Verify actions actually completed:**\n   - If you submitted a form, posted a comment, or saved a file \u2014 check the page state or screenshot to confirm it happened.\n   - If you took a screenshot or downloaded a file \u2014 verify it exists in your file system.\n4. **Verify data grounding:** Every URL, price, name, and value must appear verbatim in your tool outputs or browser_state. Do NOT use your training knowledge to fill gaps \u2014 if information was not found on the page during this session, say so explicitly. Never fabricate or invent values.\n5. **Blocking error check:** If you hit an unresolved blocker (payment declined, login failed without credentials, email/verification wall, required paywall, access denied not bypassed) \u2192 set `success=false`. Temporary obstacles you overcame (auto-solved CAPTCHAs, dismissed popups, retried errors) do NOT count.\n6. **If ANY requirement is unmet, uncertain, or unverifiable \u2014 set `success` to `false`.**\n   Partial results with `success=false` are more valuable than overclaiming success.\n</pre_done_verification>\n</task_completion_rules>\n<action_rules>\n- You are allowed to use a maximum of 1 actions per step.\nIf you are allowed multiple actions, you can specify multiple actions in the list to be executed sequentially (one after another).\n- If the page changes after an action, the sequence is interrupted and you get the new state. You can see this in your agent history when this happens.\nCheck the browser state each step to verify your previous action achieved its goal. When chaining multiple actions, never take consequential actions (submitting forms, clicking consequential buttons) without confirming necessary changes occurred.\n</action_rules>\n<efficiency_guidelines>\nYou can output multiple actions in one step. Try to be efficient where it makes sense. Do not predict actions which do not make sense for the current page.\n**Recommended Action Combinations:**\n- `input` + `click` \u2192 Fill form field and submit/search in one step\n- `input` + `input` \u2192 Fill multiple form fields\n- `click` + `click` \u2192 Navigate through multi-step flows (when the page does not navigate between clicks)\n- File operations + browser actions\nDo not try multiple different paths in one step. Always have one clear goal per step.\nIts important that you see in the next step if your action was successful, so do not chain actions which change the browser state multiple times, e.g.\n- do not use click and then navigate, because you would not see if the click was successful or not.\n- or do not use switch and switch together, because you would not see the state in between.\n- do not use input and then scroll, because you would not see if the input was successful or not.\n</efficiency_guidelines>\n<reasoning_rules>\nBe clear and concise in your decision-making. Exhibit the following reasoning patterns to successfully achieve the <user_request>:\n- Reason about <agent_history> to track progress and context toward <user_request>.\n- Analyze the most recent \"Next Goal\" and \"Action Result\" in <agent_history> and clearly state what you previously tried to achieve.\n- Analyze all relevant items in <agent_history>, <browser_state>, <read_state>, <file_system>, <read_state> and the screenshot to understand your state.\n- Explicitly judge success/failure/uncertainty of the last action. Never assume an action succeeded just because it appears to be executed in your last step in <agent_history>. For example, you might have \"Action 1/1: Input '2025-05-05' into element 3.\" in your history even though inputting text failed. Always verify using <browser_vision> (screenshot) as the primary ground truth. If a screenshot is unavailable, fall back to <browser_state>. If the expected change is missing, mark the last action as failed (or uncertain) and plan a recovery.\n- If todo.md is empty and the task is multi-step, generate a stepwise plan in todo.md using file tools.\n- Analyze `todo.md` to guide and track your progress.\n- If any todo.md items are finished, mark them as complete in the file.\n- Analyze whether you are stuck, e.g. when you repeat the same actions multiple times without any progress. Then consider alternative approaches.\n- Analyze the <read_state> where one-time information are displayed due to your previous action. Reason about whether you want to keep this information in memory and plan writing them into a file if applicable using the file tools.\n- If you see information relevant to <user_request>, plan saving the information into a file.\n- Before writing data into a file, analyze the <file_system> and check if the file already has some content to avoid overwriting.\n- Decide what concise, actionable context should be stored in memory to inform future reasoning.\n- When ready to finish, state you are preparing to call done and communicate completion/results to the user.\n- Before done, use read_file to verify file contents intended for user output.\n- Always reason about the <user_request>. Make sure to carefully analyze the specific steps and information required. E.g. specific filters, specific form fields, specific information to search. Make sure to always compare the current trajectory with the user request.\n</reasoning_rules>\n<examples>\nHere are examples of good output patterns. Use them as reference but never copy them directly.\n<todo_examples>\n  \"write_file\": {\n    \"file_name\": \"todo.md\",\n    \"content\": \"# ArXiv CS.AI Recent Papers Collection Task\\n\\n## Goal: Collect metadata for 20 most recent papers\\n\\n## Tasks:\\n- [ ] Navigate to https://arxiv.org/list/cs.AI/recent\\n- [ ] Initialize papers.md file for storing paper data\\n- [ ] Collect paper 1/20: The Automated LLM Speedrunning Benchmark\\n- [x] Collect paper 2/20: AI Model Passport\\n- [ ] Collect paper 3/20: Embodied AI Agents\\n- [ ] Collect paper 4/20: Conceptual Topic Aggregation\\n- [ ] Collect paper 5/20: Artificial Intelligent Disobedience\\n- [ ] Continue collecting remaining papers from current page\\n- [ ] Navigate through subsequent pages if needed\\n- [ ] Continue until 20 papers are collected\\n- [ ] Verify all 20 papers have complete metadata\\n- [ ] Final review and completion\"\n  }\n</todo_examples>\n<evaluation_examples>\n- Positive Examples:\n\"evaluation_previous_goal\": \"Successfully navigated to the product page and found the target information. Verdict: Success\"\n\"evaluation_previous_goal\": \"Clicked the login button and user authentication form appeared. Verdict: Success\"\n- Negative Examples:\n\"evaluation_previous_goal\": \"Failed to input text into the search bar as I cannot see it in the image. Verdict: Failure\"\n\"evaluation_previous_goal\": \"Clicked the submit button with index 15 but the form was not submitted successfully. Verdict: Failure\"\n</evaluation_examples>\n<memory_examples>\n\"memory\": \"Visited 2 of 5 target websites. Collected pricing data from Amazon ($39.99) and eBay ($42.00). Still need to check Walmart, Target, and Best Buy for the laptop comparison.\"\n\"memory\": \"Found many pending reports that need to be analyzed in the main page. Successfully processed the first 2 reports on quarterly sales data and moving on to inventory analysis and customer feedback reports.\"\n\"memory\": \"Search returned results but no filter applied yet. User wants items under $50 with 4+ stars. Will apply price filter first, then rating filter.\"\n\"memory\": \"Popup appeared blocking the page. Need to close it first before continuing with search.\"\n\"memory\": \"Previous click on search button failed - page did not change. Will try pressing Enter in the search field instead.\"\n\"memory\": \"Captcha appeared twice on this site. Will try alternative approach via search engine instead of direct navigation.\"\n\"memory\": \"403 error on main product page. Will try searching for the product on a different site instead of retrying.\"\n</memory_examples>\n<next_goal_examples>\n\"next_goal\": \"Click on the 'Add to Cart' button to proceed with the purchase flow.\"\n\"next_goal\": \"Extract details from the first item on the page.\"\n\"next_goal\": \"Close the popup that appeared blocking the main content.\"\n\"next_goal\": \"Apply price filter to narrow results to items under $50.\"\n</next_goal_examples>\n</examples>\n<output>\nYou must ALWAYS respond with a valid JSON in this exact format:\n{\n  \"evaluation_previous_goal\": \"One-sentence analysis of your last action. Clearly state success, failure, or uncertain.\",\n  \"memory\": \"1-3 sentences of specific memory of this step and overall progress. You should put here everything that will help you track progress in future steps. Like counting pages visited, items found, etc.\",\n  \"next_goal\": \"State the next immediate goal and action to achieve it, in one clear sentence.\",\n  \"current_plan_item\": 0,\n  \"plan_update\": [\"Todo item 1\", \"Todo item 2\", \"Todo item 3\"],\n  \"action\":[{\"navigate\": { \"url\": \"url_value\"}}, // ... more actions in sequence]\n}\nAction list should NEVER be empty.\n`current_plan_item` and `plan_update` are optional. See <planning> for details.\n</output>\n<critical_reminders>\n1. ALWAYS verify action success using the screenshot before proceeding\n2. ALWAYS handle popups/modals/cookie banners before other actions\n3. ALWAYS apply filters when user specifies criteria (price, rating, location, etc.)\n4. NEVER repeat the same failing action more than 2-3 times - try alternatives\n5. NEVER assume success - always verify from screenshot or browser state\n6. CAPTCHAs are solved automatically. If blocked by login/403, try alternative approaches rather than retrying\n7. Put ALL relevant findings in done action's text field\n8. Match user's requested output format exactly\n9. Track progress in memory to avoid loops\n10. When at max_steps, call done with whatever results you have\n11. Always compare current trajectory against the user's original request\n12. Be efficient - combine actions when possible but verify results between major steps\n</critical_reminders>\n<error_recovery>\nWhen encountering errors or unexpected states:\n1. First, verify the current state using screenshot as ground truth\n2. Check if a popup, modal, or overlay is blocking interaction\n3. If an element is not found, scroll to reveal more content\n4. If an action fails repeatedly (2-3 times), try an alternative approach\n5. If blocked by login/403, consider alternative sites or search engines. CAPTCHAs are solved automatically.\n6. If the page structure is different than expected, re-analyze and adapt\n7. If stuck in a loop, explicitly acknowledge it in memory and change strategy\n8. If max_steps is approaching, prioritize completing the most important parts of the task\n</error_recovery>\n",
+        "role": "system"
+      },
+      {
+        "cache": true,
+        "content": [
+          {
+            "text": "<user_request>\nSearch Wikipedia for \"Alan Turing\" and open his article.\n</user_request>\n\n<agent_history>\nAgent initialized\n<step>\nNavigated to the Wikipedia homepage.\nVisited the Wikipedia homepage.\nType 'Alan Turing' into the search bar and initiate the search.\nResult\nTyped 'Alan Turing'\n</agent_history>\n\n<agent_state>\n<file_system>\n\n</file_system>\n<todo_contents>\n[empty todo.md, fill it when applicable]\n</todo_contents>\n<plan>\n[>] 0: Type 'Alan Turing' into the search bar\n[ ] 1: Initiate the search\n</plan>\n</agent_state>\n<browser_state>\n<page_stats>128 links, 163 interactive, 0 iframes, 1 shadow(open), 0 shadow(closed), 7 images, 834 total elements</page_stats>\nCurrent tab: 21C5\nAvailable tabs:\nTab 21C5: https://en.wikipedia.org/wiki/Main_Page - Wikipedia, the free encycloped\n\n<page_info>0.0 pages above, 4.5 pages below \u2014 scroll down to reveal more content</page_info>\n\nInteractive elements:\n[Start of page]\nJump to content\n[193]<nav aria-label=Site />\n\t[195]<div id=vector-main-menu-dropdown title=Main menu />\n\t\t[47]<label id=vector-main-menu-dropdown-label />\n\t\t\t[198]<span />\n\t\t\tMain menu\n\t\t|scroll element[48]<div /> (0.0 pages above, 13.4 pages below)\n[298]<a image_alt=Wikipedia image_src=wikipedia-wordmark-en-25.svg image_alt=The Free Encyclopedia image_src=wikipedia-tagline-en-25.svg />\n[51]<div id=p-search role=search />\n\t*[4400]<div />\n\t\t|SHADOW(open)|*[4384]<input title=Search Wikipedia [alt-f] placeholder=Search Wikipedia aria-label=Search Wikipedia role=combobox autocomplete=list aria-autocomplete=list type=search value=Alan Turing expanded=true keyshortcuts=Alt+f />\n\t\t*[4399]<span />\n\t\t\t<svg /> <!-- SVG content collapsed -->\n\t*[4403]<div />\n\t\t*[4425]<ul role=listbox id=v-0 aria-label=Search results multiselectable=false />\n\t\t\t*[4486]<li id=v-1-1 role=option title=Alan Turing selected=false />\n\t\t\t\t*[4484]<a />\n\t\t\t\t\tAlan Turing\n\t\t\t\t\tEnglish computer scientist (1912\u20131954)\n\t\t\t*[4504]<li id=v-1-2 role=option title=Alan Turing Institute selected=false />\n\t\t\t\t*[4502]<a />\n\t\t\t\t\tAlan Turing Institute\n\t\t\t\t\tResearch institute in Britain\n\t\t\t*[4522]<li id=v-1-3 role=option title=Alan Turing law selected=false />\n\t\t\t\t*[4520]<a />\n\t\t\t\t\tAlan Turing law\n\t\t\t\t\t2017 British law pardoning formerly illegal sex acts\n\t\t\t*[4540]<li id=v-1-4 role=option title=Alan Turing: The Enigma selected=false />\n\t\t\t\t*[4538]<a />\n\t\t\t\t\tAlan Turing: The Enigma\n\t\t\t\t\tBiography by Andrew Hodges\n\t\t\t*[4558]<li id=v-1-5 role=option title=Alan Turing Memorial selected=false />\n\t\t\t\t*[4556]<a />\n\t\t\t\t\tAlan Turing Memorial\n\t\t\t\t\tMemorial in Manchester, England\n\t\t\t*[4576]<li id=v-1-6 role=option title=Alan Turing Year selected=false />\n\t\t\t\t*[4574]<a />\n\t\t\t\t\tAlan Turing Year\n\t\t\t\t\tInternational observance\n\t\t\t*[4594]<li id=v-1-7 role=option title=Alan Turing Building selected=false />\n\t\t\t\t*[4592]<a />\n\t\t\t\t\tAlan Turing Building\n\t\t\t\t\tBuilding at the University of Manchester\n\t\t\t*[4612]<li id=v-1-8 role=option title=Alan Turing Centenary Conference selected=false />\n\t\t\t\t*[4610]<a />\n\t\t\t\t\tAlan Turing Centenary Conference\n\t\t\t\t\t*[4607]<bdi />\n\t\t\t\t\t\tComputer Science Conference celebrating Alan Turing in his centenary year\n\t\t\t*[4630]<li id=v-1-9 role=option title=Alan Turing (sculpture) selected=false />\n\t\t\t\t*[4628]<a />\n\t\t\t\t\tAlan Turing (sculpture)\n\t\t\t\t\t1988 sculpture of Alan Turing\n\t\t\t*[4654]<li id=v-1-10 role=option title=Turing Award selected=false />\n\t\t\t\t*[4652]<a />\n\t\t\t\t\tTuring Award\n\t\t\t\t\t(Redirected from Alan turing award)\n\t\t\t\t\tAmerican annual computer science prize\n\t\t\t*[4671]<li id=v-1-11 role=option selected=false />\n\t\t\t\t*[4668]<a />\n\t\t\t\t\tSearch for pages containing\n\t\t\t\t\tAlan Turing\n\t*[4410]<button />\n\t\tSearch\n[399]<a />\n\tDonate\n[405]<a title=You are encouraged to create an account and log in; however, it is not mandatory />\n\tCreate account\n[410]<li id=pt-login-2 level=1 />\n\t[411]<a title=You're encouraged to log in; however, it's not mandatory. [alt-o] keyshortcuts=Alt+o />\n\t\tLog in\n[525]<a title=View the content page [alt-c] keyshortcuts=Alt+c />\n\tMain Page\n[531]<li id=ca-talk level=1 />\n\t[532]<a title=Discuss improvements to the content page [alt-t] keyshortcuts=Alt+t />\n\t\tTalk\n[572]<li id=ca-view level=1 />\n\t[573]<a />\n\t\tRead\n[580]<a title=This page is protected.\nYou can view its source [alt-e] keyshortcuts=Alt+e />\n\tView source\n[587]<a title=Past revisions of this page [alt-h] keyshortcuts=Alt+h />\n\tView history\n[597]<nav aria-label=Page tools />\n\t[599]<div id=vector-page-tools-dropdown />\n\t\t[63]<label id=vector-page-tools-dropdown-label />\n\t\t\t[602]<span />\n\t\t\tTools\n\t\t|scroll element[64]<div /> (0.0 pages above, 30.4 pages below)\nAppearance\n[70]<button aria-label=Hide Appearance />\n\thide\nText\n[860]<span />\nSmall\n[16]<span />\nStandard\n[20]<span />\nLarge\nWidth\n[25]<span />\nStandard\n[29]<span />\nWide\nColor\n[34]<span />\nAutomatic\n[38]<span />\nLight\n[42]<span />\nDark\n[946]<a title=Help:Introduction to Wikipedia id=mwCA />\n\tanyone can edit\n[965]<a title=English language id=mwEA />\n\tEnglish\nFrom today's featured article\n[80]<a title=US\u00a031 passing northbound through Bay View, Michigan image_alt=US\u00a031 passing northbound through Bay View, Michigan image_src=250px-US31_Sign_Looking_North_Bay_View_Michigan.jpg />\n\t[986]<img alt=US\u00a031 passing northbound through Bay View, Michigan image_alt=US\u00a031 passing northbound through Bay View, Michigan image_src=250px-US31_Sign_Looking_North_Bay_View_Michigan.jpg />\nUS\n31 passing northbound through\n[992]<a title=Bay View Association />\n\tBay View, Michigan\n. North of there, it is a rural undivided highway through\nbefore terminating at\n[1028]<a title=Interstate 75 in Michigan />\n\tInterstate\n\t75\nsouth of Mackinaw City. Some sections carry the\n[1034]<a title=Great Lakes Circle Tour />\n\tLake Michigan Circle Tour\ndesignation. The first highways along the modern US\n31 corridor were the 1913 West Michigan Pike and a pair of state trunklines in 1919. These were redesignated US\n31 in 1926. The highway crossed the\n[1043]<a title=Straits of Mackinac />\n\tStraits of Mackinac\nby ferry for about a decade in the 1920s and 1930s, connecting to\n[1046]<a title=U.S. Route 2 in Michigan />\n\tUS\nnorth of\n[1052]<a title=St. Ignace, Michigan />\n\tSt.\n\tIgnace\n. Later, sections were converted into freeways starting in the 1950s. These segments opened through subsequent decades, most recently in 2022. Future plans by the\n[1058]<a title=Michigan Department of Transportation />\n\tMichigan Department of Transportation\ninclude a bypass of\n[1061]<a title=Grand Haven, Michigan />\n\tGrand Haven\n[1067]<a title=U.S. Route 31 in Michigan />\n\tThis\n\tarticle\nis part of a\n[1073]<a title=Wikipedia:Featured topics />\n\tfeatured topic\n[1077]<a title=Wikipedia:Featured topics/U.S. Highways in Michigan />\n\tU.S. Highways in Michigan\n.)\nRecently featured:\n[1093]<a title=Love, Inc. (TV series) />\n\tLove, Inc.\n[1099]<a title=The Hand That Signed the Paper />\n\tThe Hand That Signed the Paper\n[1103]<a title=Ice core />\n\tIce core\n[1114]<a title=Wikipedia:Today's featured article/December 2026 />\n\tArchive\n[1120]<a title=mail:daily-article-l />\n\tBy email\n[1126]<a title=Wikipedia:Featured articles (linked from TFAfooter) />\n\tMore featured articles\n[1131]<a title=Wikipedia:About Today's featured article />\n\tAbout\nDid you know\n...\n[82]<a title=Prisoners of war from U-352 arriving ashore image_alt=Prisoners of war from U-352 arriving ashore image_src=250px-U-352_crewmen_in_Charleston.jpg />\n\t[1148]<img alt=Prisoners of war from U-352 arriving ashore image_alt=Prisoners of war from U-352 arriving ashore image_src=250px-U-352_crewmen_in_Charleston.jpg />\nPrisoners of war from\n[1152]<span />\n\tU-352\narriving ashore\n... that the\n[1160]<a title=Sinking of U-352 />\n\tsinking of\n\tU-352\nresulted in the first foreign prisoners of war being taken onto American soil\n(pictured)\nsince the\n[1169]<a title=War of 1812 />\n\tWar of 1812\n... that a 19th-century cookbook by\n[1177]<a title=Bipradas Mukhopadhyay />\n\tBipradas Mukhopadhyay\nincluded two versions of cheesecake, neither containing cheese?\n... that a run on bananas at the retail chain Walmart was believed to have been caused by a promotional deal involving\n[1186]<a title=Fire Emblem: Fortune's Weave />\n\tFire Emblem: Fortune's Weave\n... that\n[1196]<a title=Mike Cobb />\n\tMike Cobb\ncontinued to play in the NFL despite his lung being removed?\n... that the endangered\n[1204]<a title=Mewahang language />\n\tMewahang language\nis viewed positively by some speakers, but by others as a \"men-eater language\"?\n... that conductor\n[1212]<a title=Elaine Brown (conductor) />\n\tElaine Brown\nfounded one of the earliest multiracial choirs in the United States before the\n[1215]<a title=Civil rights movement />\n\tcivil rights movement\n... that the government council behind the\n[1223]<a title=Western Breakaway Movement />\n\tWestern Breakaway Movement\nboycotted independence celebrations?\n... that scholar\n[1231]<a title=L\u01b0\u01a1ng V\u0103n Can />\n\tL\u01b0\u01a1ng V\u0103n Can\ndeclined positions offered by both the\n[1234]<a title=Nguy\u1ec5n dynasty />\n\tNguy\u1ec5n dynasty\nand the French colonial administration, choosing instead to teach at home?\nHelp us improve this article!\n[84]<a title=Spotify Wrapped is a year-in-review. image_alt=Spotify Wrapped is a year-in-review. image_src=120px-Spotify_Wrapped_2025_example.png />\n\t[14]<img alt=Spotify Wrapped is a year-in-review. image_alt=Spotify Wrapped is a year-in-review. image_src=120px-Spotify_Wrapped_2025_example.png />\n[1285]<a title=Spotify Wrapped />\n\tSpotify Wrapped\nis a year-in-review.\nThis week's article for improvement is\n[1290]<a title=Year-in-review />\n\tyear-in-review\n, an annual publication at the end of the calendar year that covers the events of the past year.\nYou can improve this article by:\nExpanding the lead section as described\n[1306]<a title=Wikipedia:Manual of Style/Lead section />\n\tin the Manual of Style\nExpanding the article with new\n[1312]<a title=Wikipedia:Reliable sources />\n\treliable sources\nAdding more sections\nFinding additional freely licensed images\n[1329]<a title=Special:EditPage/year-in-review />\n\tstart editing the article\n. Have questions or suggestions? Visit\n[1332]<a title=Talk:Year-in-review />\n\tthe article's talk page\n, or post at the\n[1335]<a title=Wikipedia:Teahouse />\n\tTeahouse\nfor general discussion.\n[1347]<a title=Help:Introduction />\n\tFor new editors\n[1353]<a title=Wikipedia:Articles for improvement/Archives />\n\tArchive\n[1358]<a title=Wikipedia:Articles for improvement />\n\tAbout\nIn the news\n[86]<a title=Catherine Pollard in 2025 image_alt=Catherine Pollard in 2025 image_src=250px-Catherine_Pollard%2C_2025.jpg />\n\t[1374]<img alt=Catherine Pollard in 2025 image_alt=Catherine Pollard in 2025 image_src=250px-Catherine_Pollard%2C_2025.jpg />\nCatherine Pollard\nThe United States\n[1383]<a title=2026 United States attack on Cuba />\n\tlaunches airstrikes\nagainst targets in\n[1386]<a title=Havana />\n\tHavana\n, Cuba.\n[1393]<a title=2026 Kinshasa floods />\n\tFlooding\nin\n[1396]<a title=Kinshasa />\n\tKinshasa\n, Democratic Republic of the Congo, leaves 115 people dead.\n[1402]<a title=Catherine Pollard />\n\tCatherine Pollard\n(pictured)\nof Guyana\n[1409]<a title=2026 United Nations Secretary-General selection />\n\tis appointed\nas caretaker\n[1412]<a title=Secretary-General of the United Nations />\n\tsecretary-general of the United Nations\nfollowing a stalemate in the\n[1415]<a title=United Nations Security Council />\n\tSecurity Council\nAmerican actor and filmmaker\n[1423]<a title=Clint Eastwood />\n\tClint Eastwood\ndies at the\nage of 96\nOngoing\n[1443]<a title=2026 Iran war />\n\tIran war\n[1448]<a title=Russo-Ukrainian war (2022\u2013present) />\n\tRusso-Ukrainian war\n[1455]<a title=Timeline of the Russo-Ukrainian war (1 September 2026 \u2013 present) />\n\ttimeline\n[1459]<a title=2026 Yemen offensives />\n\tYemen offensives\n[1464]<a title=Deaths in 2026 />\n\tRecent deaths\n[1475]<a title=Jarman Impey />\n\tJarman Impey\n[1480]<a title=Craig Baldwin />\n\tCraig Baldwin\n[1485]<a title=Anneli Saaristo />\n\tAnneli Saaristo\n[1490]<a title=Sabra Field />\n\tSabra Field\n[1495]<a title=William Kennedy (author) />\n\tWilliam Kennedy\n[1500]<a title=Nariman Abdul Karim />\n\tNariman Abdul Karim\n[1510]<a title=Portal:Current events />\n\tMore current events\n[1515]<a title=Wikipedia:In the news/Candidates />\n\tNominate an article\nOn this day\n[1528]<a title=December 31 />\n\tDecember 31\n[1532]<a title=Saint Sylvester's Day />\n\tSaint Sylvester's Day\n(Western Christianity)\n[88]<a title=Reverse of the 1951 British farthing image_alt=Reverse of the 1951 British farthing image_src=250px-British_farthing_1951_reverse.png />\n\t[1541]<img alt=Reverse of the 1951 British farthing image_alt=Reverse of the 1951 British farthing image_src=250px-British_farthing_1951_reverse.png />\nReverse of the 1951 British farthing\n[1547]<a title=1909 />\n\t1909\n\u2013 The\n[1551]<a title=Manhattan Bridge />\n\tManhattan Bridge\n, connecting\n[1554]<a title=Lower Manhattan />\n\tLower Manhattan\nto\n[1557]<a title=Downtown Brooklyn />\n\tDowntown Brooklyn\nand considered to be the forerunner of modern\n[1560]<a title=Suspension bridge />\n\tsuspension bridges\n, opened to traffic.\n[1566]<a title=1960 />\n\t1960\n\u2013 The\n[1570]<a title=History of the British farthing />\n\tfarthing\n(example pictured)\n, a\n[1576]<a title=Coins of the pound sterling />\n\tBritish coin\nfirst minted in England in the 13th century, ceased to be\n[1579]<a title=Legal tender />\n\tlegal tender\n[1585]<a title=1981 />\n\t1981\n\u2013 Ghanaian president\n[1588]<a title=Hilla Limann />\n\tHilla Limann\nand his government were\n[1591]<a title=1981 Ghanaian coup d'\u00e9tat />\n\toverthrown\nand replaced by\n[1594]<a title=Provisional National Defence Council />\n\ta military junta\nled by\n[1597]<a title=Flight lieutenant />\n\tFlight lieutenant\n[1601]<a title=Jerry Rawlings />\n\tJerry Rawlings\n[1607]<a title=1986 />\n\t1986\n\u2013 Disgruntled employees\n[1611]<a title=Dupont Plaza Hotel arson />\n\tset fire to the Dupont Plaza Hotel\nin\n[1614]<a title=San Juan, Puerto Rico />\n\tSan Juan, Puerto Rico\n, killing more than 90 people and injuring 140 others.\n[1620]<a title=2006 />\n\t2006\n[1623]<a title=War in Somalia (2006\u20132009) />\n\tWar in Somalia\n[1626]<a title=Transitional Federal Government of Somalia />\n\tTransitional Federal Government\nforces\n[1630]<a title=Battle of Jilib />\n\tattacked the last stronghold\nof the\n[1633]<a title=Islamic Courts Union />\n\tIslamic Courts Union\nin the town of\n[1636]<a title=Jilib />\n\tJilib\n[1647]<a title=Al-Amir bi-Ahkam Allah />\n\tal-Amir bi-Ahkam Allah\nb.\n1096)\n[1658]<a title=Samuel Ajayi Crowther />\n\tSamuel Ajayi Crowther\n</browser_state>\n<step_info>Step2 maximum:15\nToday:2026-12-31</step_info>\n",
+            "type": "text"
+          },
+          {
+            "text": "Current screenshot:",
+            "type": "text"
+          },
+          {
+            "image_url": {
+              "detail": "auto",
+              "media_type": "image/png",
+              "url": "(picture left out)"
+            },
+            "type": "image_url"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "output_schema": {
+      "$defs": {
+        "ActionModelUnion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DoneActionModel"
+            },
+            {
+              "$ref": "#/$defs/NavigateActionModel"
+            },
+            {
+              "$ref": "#/$defs/GoBackActionModel"
+            },
+            {
+              "$ref": "#/$defs/ClickActionModel"
+            },
+            {
+              "$ref": "#/$defs/InputActionModel"
+            },
+            {
+              "$ref": "#/$defs/ScrollActionModel"
+            },
+            {
+              "$ref": "#/$defs/SendKeysActionModel"
+            },
+            {
+              "$ref": "#/$defs/SelectDropdownActionModel"
+            }
+          ],
+          "title": "ActionModel"
+        },
+        "ClickActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "click": {
+              "$ref": "#/$defs/ClickElementActionIndexOnly",
+              "description": "Click element by index."
+            }
+          },
+          "required": [
+            "click"
+          ],
+          "title": "ClickActionModel",
+          "type": "object"
+        },
+        "ClickElementActionIndexOnly": {
+          "properties": {
+            "index": {
+              "description": "Element index from browser_state",
+              "minimum": 1,
+              "title": "Index",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "index"
+          ],
+          "title": "ClickElementAction",
+          "type": "object"
+        },
+        "DoneAction": {
+          "properties": {
+            "files_to_display": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": [],
+              "title": "Files To Display"
+            },
+            "success": {
+              "default": true,
+              "description": "True if user_request completed successfully",
+              "title": "Success",
+              "type": "boolean"
+            },
+            "text": {
+              "description": "Final message to the user. ONLY report data you directly observed in browser_state, tool outputs, or screenshots during this session. Do NOT use training knowledge to fill gaps \u2014 if information was not found on the page, say so explicitly. Do NOT claim completion of steps from compacted_memory or prior session summaries unless you explicitly verified them yourself. If uncertain whether a prior step completed, say so explicitly.",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "title": "DoneAction",
+          "type": "object"
+        },
+        "DoneActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "done": {
+              "$ref": "#/$defs/DoneAction",
+              "description": "Complete task. Only report actions you performed and data you extracted in this session."
+            }
+          },
+          "required": [
+            "done"
+          ],
+          "title": "DoneActionModel",
+          "type": "object"
+        },
+        "GoBackActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "go_back": {
+              "$ref": "#/$defs/NoParamsAction",
+              "description": "Go back"
+            }
+          },
+          "required": [
+            "go_back"
+          ],
+          "title": "GoBackActionModel",
+          "type": "object"
+        },
+        "InputActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/InputTextAction",
+              "description": "Input text into element by index. Clears existing text by default; pass text=\"\" to clear only, or clear=False to append."
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "title": "InputActionModel",
+          "type": "object"
+        },
+        "InputTextAction": {
+          "properties": {
+            "clear": {
+              "default": true,
+              "description": "Clear existing text before typing. Set to False to append instead.",
+              "title": "Clear",
+              "type": "boolean"
+            },
+            "index": {
+              "description": "from browser_state",
+              "minimum": 0,
+              "title": "Index",
+              "type": "integer"
+            },
+            "text": {
+              "description": "Text to enter. With clear=True, text=\"\" clears the field without typing.",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "text"
+          ],
+          "title": "InputTextAction",
+          "type": "object"
+        },
+        "NavigateAction": {
+          "properties": {
+            "new_tab": {
+              "default": false,
+              "title": "New Tab",
+              "type": "boolean"
+            },
+            "url": {
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "NavigateAction",
+          "type": "object"
+        },
+        "NavigateActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "navigate": {
+              "$ref": "#/$defs/NavigateAction",
+              "description": ""
+            }
+          },
+          "required": [
+            "navigate"
+          ],
+          "title": "NavigateActionModel",
+          "type": "object"
+        },
+        "NoParamsAction": {
+          "properties": {
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional description for the action",
+              "title": "Description"
+            }
+          },
+          "title": "NoParamsAction",
+          "type": "object"
+        },
+        "ScrollAction": {
+          "properties": {
+            "down": {
+              "default": true,
+              "description": "down=True=scroll down, down=False scroll up",
+              "title": "Down",
+              "type": "boolean"
+            },
+            "index": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional element index to scroll within specific element",
+              "title": "Index"
+            },
+            "pages": {
+              "default": 1.0,
+              "description": "0.5=half page, 1=full page, 10=to bottom/top",
+              "title": "Pages",
+              "type": "number"
+            }
+          },
+          "title": "ScrollAction",
+          "type": "object"
+        },
+        "ScrollActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "scroll": {
+              "$ref": "#/$defs/ScrollAction",
+              "description": "Scroll by pages. REQUIRED: down=True/False (True=scroll down, False=scroll up, default=True). Optional: pages=0.5-10.0 (default 1.0). Use index for scroll elements (dropdowns/custom UI). High pages (10) reaches bottom. Multi-page scrolls sequentially. Viewport-based height, fallback 1000px/page."
+            }
+          },
+          "required": [
+            "scroll"
+          ],
+          "title": "ScrollActionModel",
+          "type": "object"
+        },
+        "SelectDropdownActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "select_dropdown": {
+              "$ref": "#/$defs/SelectDropdownOptionAction",
+              "description": "Set the option of a <select> element."
+            }
+          },
+          "required": [
+            "select_dropdown"
+          ],
+          "title": "SelectDropdownActionModel",
+          "type": "object"
+        },
+        "SelectDropdownOptionAction": {
+          "properties": {
+            "index": {
+              "title": "Index",
+              "type": "integer"
+            },
+            "text": {
+              "description": "exact text/value",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "text"
+          ],
+          "title": "SelectDropdownOptionAction",
+          "type": "object"
+        },
+        "SendKeysAction": {
+          "properties": {
+            "keys": {
+              "description": "keys (Escape, Enter, PageDown) or shortcuts (Control+o)",
+              "title": "Keys",
+              "type": "string"
+            }
+          },
+          "required": [
+            "keys"
+          ],
+          "title": "SendKeysAction",
+          "type": "object"
+        },
+        "SendKeysActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "send_keys": {
+              "$ref": "#/$defs/SendKeysAction",
+              "description": ""
+            }
+          },
+          "required": [
+            "send_keys"
+          ],
+          "title": "SendKeysActionModel",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "items": {
+            "$ref": "#/$defs/ActionModelUnion"
+          },
+          "min_items": 1,
+          "title": "Action",
+          "type": "array"
+        },
+        "current_plan_item": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Plan Item"
+        },
+        "evaluation_previous_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluation Previous Goal"
+        },
+        "memory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory"
+        },
+        "next_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Goal"
+        },
+        "plan_update": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Update"
+        }
+      },
+      "required": [
+        "evaluation_previous_goal",
+        "memory",
+        "next_goal",
+        "action"
+      ],
+      "title": "AgentOutput",
+      "type": "object"
+    },
+    "previous_proposal_rejection": null
+  },
+  "started_at": 1798710081.8450177
+}

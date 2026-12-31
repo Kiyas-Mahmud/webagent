@@ -1,0 +1,56 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {},
+    "tag": "button",
+    "text": "Search"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 3957
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Successfully typed 'ephemeral' into the search bar.",
+    "memory": "Typed 'ephemeral' into the search bar on Wiktionary.",
+    "next_goal": "Click the 'Search' button to initiate the search for 'ephemeral'.",
+    "plan_update": [
+      "Type 'ephemeral' into the search bar",
+      "Click the 'Search' button"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked button \"Search\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 734.6484375,
+        "click_y": 33.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "3957",
+  "value": null
+}

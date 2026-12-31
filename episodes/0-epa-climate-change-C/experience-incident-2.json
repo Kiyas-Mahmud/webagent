@@ -1,0 +1,29 @@
+{
+  "incident_id": "incident-2",
+  "record": {
+    "episode_id": "epa-climate-change-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 1.5}"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-2",
+    "page_url": "https://www.epa.gov/",
+    "recovery_attempts": [
+      {
+        "action_type": "SCROLL",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "{\"down\": false, \"pages\": 10.0}"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://www.epa.gov/",
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the EPA page about climate change."
+  },
+  "resolved": true,
+  "store_probability": 0.38483595848083496,
+  "stored": false
+}

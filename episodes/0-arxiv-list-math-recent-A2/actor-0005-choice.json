@@ -1,0 +1,52 @@
+{
+  "chosen": 2,
+  "context": "Task: Open the arXiv list of recent papers in Mathematics (math).\nFAILURE MONITOR: your last action (scroll down) did not make progress.\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- This page has a search box ('Search term...').\n- Already done successfully, do not redo: click <form> 'home-adv-search'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 1238,
+          "text": "recent papers Mathematics"
+        }
+      },
+      "label": "Search this site for 'recent papers Mathematics' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      },
+      "label": "Scroll back to the top of the page"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "scroll": {
+        "down": false,
+        "pages": 10.0
+      }
+    },
+    "label": "Scroll back to the top of the page"
+  },
+  "raw_response": "2"
+}

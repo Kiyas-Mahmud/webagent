@@ -1,0 +1,55 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the arXiv list of recent papers in Mathematics (math).\nFAILURE MONITOR: your last action (scroll down) did not make progress.\n- Repeating exactly that action will be blocked.\n- This page has a search box ('Search term...').\n- Already done successfully, do not redo: click <form> 'home-adv-search'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 1238,
+          "text": "recent papers Mathematics"
+        }
+      },
+      "label": "Search this site for 'recent papers Mathematics' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 1238,
+        "text": "recent papers Mathematics"
+      }
+    },
+    "label": "Search this site for 'recent papers Mathematics' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "1"
+}

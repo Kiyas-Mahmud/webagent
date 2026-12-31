@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Use GOV.UK to find the page for checking the UK bank holidays.\nFAILURE MONITOR: your last action (type '' into <div>) did not make progress (learned confidence 0.94).\n- Repeating exactly that action will be blocked.\n- The text you typed was empty.\n- This page has a search box ('keywords').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 21,
+          "text": "bank holidays"
+        }
+      },
+      "label": "Search this site for 'bank holidays' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 21,
+        "text": "bank holidays"
+      }
+    },
+    "label": "Search this site for 'bank holidays' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "1"
+}

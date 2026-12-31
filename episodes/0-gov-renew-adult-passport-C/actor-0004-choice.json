@@ -1,0 +1,29 @@
+{
+  "chosen": 1,
+  "context": "Task: Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.\nYour recovery step typed the search text; it has not been submitted yet.",
+  "options": [
+    {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  ],
+  "picked": {
+    "action": {
+      "send_keys": {
+        "keys": "Enter"
+      }
+    },
+    "label": "Press Enter to submit the search",
+    "then": {
+      "resolve": "results"
+    }
+  },
+  "raw_response": "1"
+}

@@ -1,0 +1,25 @@
+{
+  "native_proposal": {
+    "action": [
+      {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/list/cs/recent?skip=0&show=2000"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Open the link 'all' (https://arxiv.org/list/cs/recent?skip=0&show=2000)",
+    "next_goal": "Open the link 'all' (https://arxiv.org/list/cs/recent?skip=0&show=2000)"
+  },
+  "recovery_option": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://arxiv.org/list/cs/recent?skip=0&show=2000"
+      }
+    },
+    "label": "Open the link 'all' (https://arxiv.org/list/cs/recent?skip=0&show=2000)"
+  },
+  "status": "valid"
+}

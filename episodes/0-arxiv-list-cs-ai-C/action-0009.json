@@ -1,0 +1,50 @@
+{
+  "action_type": "NAVIGATE",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": "incident-8",
+  "native_output": {
+    "action": [
+      {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/list/cs/recent?skip=0&show=2000"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Scrolling down did not make progress.",
+    "memory": "Visited the arXiv list of recent papers in Computer Science, Artificial Intelligence. Continued scrolling to view more papers.",
+    "next_goal": "Click on the 'main CS archive page' to navigate back to the main page.",
+    "plan_update": [
+      "Click on the 'main CS archive page'",
+      "Click on the 'recent' link",
+      "Navigate to https://arxiv.org/list/cs/recent?skip=0&show=2000"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "\ud83d\udd17 Navigated to https://arxiv.org/list/cs/recent?skip=0&show=2000",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Navigated to https://arxiv.org/list/cs/recent?skip=0&show=2000",
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0010",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 9,
+  "target": null,
+  "value": "https://arxiv.org/list/cs/recent?skip=0&show=2000"
+}

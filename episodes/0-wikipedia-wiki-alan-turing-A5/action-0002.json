@@ -1,0 +1,43 @@
+{
+  "action_type": "PRESS_KEY",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": "incident-1",
+  "native_output": {
+    "action": [
+      {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Press Enter to submit the search",
+    "next_goal": "Press Enter to submit the search"
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Sent keys: Enter",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Sent keys: Enter",
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 2,
+  "target": null,
+  "value": "Enter"
+}

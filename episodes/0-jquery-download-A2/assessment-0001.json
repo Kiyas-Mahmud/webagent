@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "episode_id": "jquery-download-r0-A2",
+    "incident_id": "incident-0",
+    "model_calls": 0,
+    "phase": "recovery_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "jquery-download-r0-A2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "da7627374f6a31bedbfdbf9d8b2d4a135fb6a42e9bcfba0af69df7ce202b75e2"
+    },
+    "before": {
+      "episode_id": "jquery-download-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "4ab029bb6714e30393b4d4ea94332d9c781d2dec4cf964150de702d9d0e761fb"
+    },
+    "episode_id": "jquery-download-r0-A2",
+    "execution_status": "executed",
+    "incident_id": "incident-0",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the jQuery download page.",
+    "task_id": "web.jquery-download",
+    "terminated": true,
+    "truncated": false,
+    "value": "https://jquery.com/download/",
+    "website_domain": "jquery.com"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "Search Wiktionary",
+      "submit": "Search",
+      "value": "ephemeral"
+    },
+    "goal_links": [
+      {
+        "href": "https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=ephemeral&wprov=acrw1_0",
+        "score": 0.75,
+        "text": "ephemeral",
+        "visible": true
+      },
+      {
+        "href": "https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=ephemeral+state&wprov=acrw1_2",
+        "score": 0.667,
+        "text": "ephemeral state",
+        "visible": true
+      },
+      {
+        "href": "https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=ephemeral+lake&wprov=acrw1_6",
+        "score": 0.667,
+        "text": "ephemeral lake",
+        "visible": true
+      }
+    ],
+    "page_score": 0.0,
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3718,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wiktionary",
+        "visible": true
+      },
+      {
+        "label": "search",
+        "visible": true
+      }
+    ],
+    "title": "Wiktionary, the free dictionary",
+    "url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9998224377632141,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <div>) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'ephemeral' -> https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=ephemeral&wprov=acrw1_0\n  * 'ephemeral state' -> https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=ephemeral+state&wprov=acrw1_2\n  * 'ephemeral lake' -> https://en.wiktionary.org/w/index.php?title=Special%3ASearch&search=ephemeral+lake&wprov=acrw1_6\n- This page has a search box ('Search Wiktionary').\n- This page has a search box ('search').\n- Already done successfully, do not redo: type 'ephemeral' into <div>.\nChoose your next action yourself from the current page."
+}

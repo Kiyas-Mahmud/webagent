@@ -1,0 +1,30 @@
+{
+  "incident_id": "incident-6",
+  "record": {
+    "episode_id": "arxiv-list-math-recent-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 0.5}"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-6",
+    "page_url": "https://arxiv.org/list/math.AG/new",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://arxiv.org/list/math.AG/recent?skip=0&show=250",
+        "value": null
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://arxiv.org/",
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the arXiv list of recent papers in Mathematics (math)."
+  },
+  "resolved": true,
+  "store_probability": 0.12696105241775513,
+  "stored": false
+}

@@ -1,0 +1,39 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.debian.org/security/",
+        "score": 0.306,
+        "text": "Security Updates",
+        "visible": true
+      },
+      {
+        "href": "https://www.debian.org/News/2026/20260712",
+        "score": 0.229,
+        "text": "Security support for Bookworm handed over to the LTS team",
+        "visible": true
+      }
+    ],
+    "page_score": 0.0,
+    "scroll": {
+      "at_bottom": true,
+      "at_top": false,
+      "page_h": 2078,
+      "scroll_y": 1358,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "title": "Debian -- The Universal Operating System",
+    "url": "https://www.debian.org/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9998032450675964,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Security Updates' -> https://www.debian.org/security/\n  * 'Security support for Bookworm handed over to the LTS team' -> https://www.debian.org/News/2026/20260712\nChoose your next action yourself from the current page."
+}

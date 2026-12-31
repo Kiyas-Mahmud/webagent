@@ -1,0 +1,49 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open Stanford University's admission page.",
+    "repeat_id": 0,
+    "task": "stanford-admission-stanford-edu"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 14,
+    "blocked_actions": 1,
+    "executed": 14,
+    "executed_recoveries": 2,
+    "finish_overrides": 0,
+    "format_retries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "memory_exposures": 0,
+    "memory_queries": 3,
+    "memory_writes": 1,
+    "option_choices": 2,
+    "output_repairs": 0,
+    "pages_kept": 4,
+    "rejected": 0,
+    "repeat_failures": 1,
+    "uncertain_failures": 2
+  },
+  "elapsed_seconds": 123.5908204949992,
+  "episode_id": "stanford-admission-stanford-edu-r0-C",
+  "executor_requests": 14,
+  "model_calls": {
+    "actor": 15,
+    "actor_choice": 3,
+    "assessment": 14,
+    "memory_query": 3
+  },
+  "recovery_attempts": 3,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://admission.stanford.edu/apply/"
+  }
+}

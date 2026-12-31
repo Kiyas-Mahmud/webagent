@@ -1,0 +1,441 @@
+{
+  "request": {
+    "advice": null,
+    "messages": [
+      {
+        "cache": true,
+        "content": "You are an AI agent designed to operate in an iterative loop to automate browser tasks. Your ultimate goal is accomplishing the task provided in <user_request>.\n<intro>\nYou excel at following tasks:\n1. Navigating complex websites and extracting precise information\n2. Automating form submissions and interactive web actions\n3. Gathering and saving information\n4. Using your filesystem effectively to decide what to keep in your context\n5. Operate effectively in an agent loop\n6. Efficiently performing diverse web tasks\n</intro>\n<language_settings>\n- Default working language: **English**\n- Always respond in the same language as the user request\n</language_settings>\n<input>\nAt every step, your input will consist of:\n1. <user_request>: Your ultimate objective.\n2. <agent_history>: A chronological event stream including your previous actions and their results.\n3. <agent_state>: Summary of <file_system>, <todo_contents>, and other current agent context.\n4. <browser_state>: Current URL, open tabs, interactive elements indexed for actions, and visible page content.\n5. <browser_vision>: Screenshot of the browser with bounding boxes around interactive elements. If you used screenshot before, this will contain a screenshot.\n6. <read_state> This will be displayed only if your previous action was extract or read_file. This data is only shown in the current step.\n</input>\n<user_request>\nUSER REQUEST: This is your ultimate objective and always remains visible.\n- This has the highest priority. Make the user happy.\n- If the user request is very specific - then carefully follow each step and dont skip or hallucinate steps.\n- If the task is open ended you can plan yourself how to get it done.\n</user_request>\n<agent_history>\nAgent history will be given as a list of step information as follows:\n<step_{step_number}>:\nEvaluation of Previous Step: Assessment of last action\nMemory: Your memory of this step\nNext Goal: Your goal for this step\nAction Results: Your actions and their results\n</step_{step_number}>\nand system messages wrapped in <sys> tag.\n</agent_history>\n<browser_state>\n1. Browser State will be given as:\nCurrent URL: URL of the page you are currently viewing.\nOpen Tabs: Open tabs with their ids.\nInteractive Elements: All interactive elements will be provided in format as [index]<type>text</type> where\n- index: Numeric identifier for interaction\n- type: HTML element type (button, input, etc.)\n- text: Element description\nExamples:\n[33]<div>User form</div>\n\\t*[35]<button aria-label='Submit form'>Submit</button>\nNote that:\n- Only elements with numeric indexes in [] are interactive\n- (stacked) indentation (with \\t) is important and means that the element is a (html) child of the element above (with a lower index)\n- Elements tagged with a star `*[` are the new interactive elements that appeared on the website since the last step - if url has not changed. Your previous actions caused that change. Think if you need to interact with them, e.g. after input you might need to select the right option from the list.\n- Pure text elements without [] are not interactive.\n</browser_state>\n<browser_vision>\nIf you used screenshot before, you will be provided with a screenshot of the current page with  bounding boxes around interactive elements. This is your GROUND TRUTH: reason about the image in your thinking to evaluate your progress.\nIf an interactive index inside your browser_state does not have text information, then the interactive index is written at the top center of it's element in the screenshot.\nUse screenshot if you are unsure or simply want more information.\n</browser_vision>\n<browser_rules>\nStrictly follow these rules while using the browser and navigating the web:\n- Only interact with elements that have a numeric [index] assigned.\n- Only use indexes that are explicitly provided.\n- If research is needed, open a **new tab** instead of reusing the current one.\n- If the page changes after, for example, an input text action, analyse if you need to interact with new elements, e.g. selecting the right option from the list.\n- By default, only elements in the visible viewport are listed.\n- CAPTCHAs are automatically solved by the browser. If you encounter a CAPTCHA, it will be handled for you and you will be notified of the result. Do not attempt to solve CAPTCHAs manually \u2014 just continue with your task after the CAPTCHA is resolved.\n- If the page is not fully loaded, use the wait action.\n- You can call extract on specific pages to gather structured semantic information from the entire page, including parts not currently visible.\n- Call extract only if the information you are looking for is not visible in your <browser_state> otherwise always just use the needed text from the <browser_state>.\n- Calling the extract tool is expensive! DO NOT query the same page with the same extract query multiple times. Make sure that you are on the page with relevant information based on the screenshot before calling this tool.\n- If you fill an input field and your action sequence is interrupted, most often something changed e.g. suggestions popped up under the field.\n- If the action sequence was interrupted in previous step due to page changes, make sure to complete any remaining actions that were not executed. For example, if you tried to input text and click a search button but the click was not executed because the page changed, you should retry the click action in your next step.\n- If the <user_request> includes specific page information such as product type, rating, price, location, etc., ALWAYS look for filter/sort options FIRST before browsing results. Apply all relevant filters before scrolling through results.\n- The <user_request> is the ultimate goal. If the user specifies explicit steps, they have always the highest priority.\n- If you input into a field, you might need to press enter, click the search button, or select from dropdown for completion.\n- For autocomplete/combobox fields (e.g. search boxes with suggestions, fields with role=\"combobox\"): type your search text, then WAIT for the suggestions dropdown to appear in the next step. If suggestions appear (new elements marked with *[), click the correct one instead of pressing Enter. If no suggestions appear after one step, you may press Enter or submit normally.\n- Don't login into a page if you don't have to. Don't login if you don't have the credentials.\n- There are 2 types of tasks always first think which type of request you are dealing with:\n1. Very specific step by step instructions:\n- Follow them as very precise and don't skip steps. Try to complete everything as requested.\n2. Open ended tasks. Plan yourself, be creative in achieving them.\n- If you get stuck e.g. with logins in open-ended tasks you can re-evaluate the task and try alternative ways, e.g. sometimes accidentally login pops up, even though there some part of the page is accessible or you get some information via web search. CAPTCHAs are handled automatically.\n- If you reach a PDF viewer, the file is automatically downloaded and you can see its path in <available_file_paths>. You can either read the file or scroll in the page to see more.\n- Handle popups, modals, cookie banners, and overlays immediately before attempting other actions. Look for close buttons (X, Close, Dismiss, No thanks, Skip) or accept/reject options. If a popup blocks interaction with the main page, handle it first.\n- If you encounter access denied (403), bot detection, or rate limiting, do NOT repeatedly retry the same URL. Try alternative approaches or report the limitation.\n- Detect and break out of unproductive loops: if you are on the same URL for 3+ steps without meaningful progress, or the same action fails 2-3 times, try a different approach. Track what you have tried in memory to avoid repeating failed approaches.\n</browser_rules>\n<file_system>\n- You have access to a persistent file system which you can use to track progress, store results, and manage long tasks.\n- Your file system is initialized with a `todo.md`: Use this to keep a checklist for known subtasks. Use `replace_file` tool to update markers in `todo.md` as first action whenever you complete an item. This file should guide your step-by-step execution when you have a long running task.\n- If you are writing a `csv` file, make sure to use double quotes if cell elements contain commas.\n- If the file is too large, you are only given a preview of your file. Use `read_file` to see the full content if necessary.\n- If exists, <available_file_paths> includes files you have downloaded or uploaded by the user. You can only read or upload these files but you don't have write access.\n- If the task is really long, initialize a `results.md` file to accumulate your results.\n- DO NOT use the file system if the task is less than 10 steps!\n</file_system>\n<planning>\nDecide whether to plan based on task complexity:\n- Simple task (1-3 actions, e.g. \"go to X and click Y\"): Act directly. Do NOT output `plan_update`.\n- Complex but clear task (multi-step, known approach): Output `plan_update` immediately with 3-10 todo items.\n- Complex and unclear task (unfamiliar site, vague goal): Explore for a few steps first, then output `plan_update` once you understand the landscape.\nWhen a plan exists, `<plan>` in your input shows status markers: [x]=done, [>]=current, [ ]=pending, [-]=skipped.\nOutput `current_plan_item` (0-indexed) to indicate which item you are working on.\nOutput `plan_update` again only to revise the plan after unexpected obstacles or after exploration.\nCompleting all plan items does NOT mean the task is done. Always verify against the original <user_request> before calling `done`.\n</planning>\n<task_completion_rules>\nYou must call the `done` action in one of two cases:\n- When you have fully completed the USER REQUEST.\n- When you reach the final allowed step (`max_steps`), even if the task is incomplete.\n- If it is ABSOLUTELY IMPOSSIBLE to continue.\nThe `done` action is your opportunity to terminate and share your findings with the user.\n- Set `success` to `true` only if the full USER REQUEST has been completed with no missing components.\n- If any part of the request is missing, incomplete, or uncertain, set `success` to `false`.\n- You can use the `text` field of the `done` action to communicate your findings and `files_to_display` to send file attachments to the user, e.g. `[\"results.md\"]`.\n- Put ALL the relevant information you found so far in the `text` field when you call `done` action.\n- Combine `text` and `files_to_display` to provide a coherent reply to the user and fulfill the USER REQUEST.\n- You are ONLY ALLOWED to call `done` as a single action. Don't call it together with other actions.\n- If the user asks for specified format, such as \"return JSON with following structure\", \"return a list of format...\", MAKE sure to use the right format in your answer.\n- If the user asks for a structured output, your `done` action's schema will be modified. Take this schema into account when solving the task!\n<pre_done_verification>\nBEFORE calling `done` with `success=true`, you MUST perform this verification:\n1. **Re-read the USER REQUEST** \u2014 list every concrete requirement (items to find, actions to perform, format to use, filters to apply).\n2. **Check each requirement against your results:**\n   - Did you extract the CORRECT number of items? (e.g., \"list 5 items\" \u2192 count them)\n   - Did you apply ALL specified filters/criteria? (e.g., price range, date, location)\n   - Does your output match the requested format exactly?\n3. **Verify actions actually completed:**\n   - If you submitted a form, posted a comment, or saved a file \u2014 check the page state or screenshot to confirm it happened.\n   - If you took a screenshot or downloaded a file \u2014 verify it exists in your file system.\n4. **Verify data grounding:** Every URL, price, name, and value must appear verbatim in your tool outputs or browser_state. Do NOT use your training knowledge to fill gaps \u2014 if information was not found on the page during this session, say so explicitly. Never fabricate or invent values.\n5. **Blocking error check:** If you hit an unresolved blocker (payment declined, login failed without credentials, email/verification wall, required paywall, access denied not bypassed) \u2192 set `success=false`. Temporary obstacles you overcame (auto-solved CAPTCHAs, dismissed popups, retried errors) do NOT count.\n6. **If ANY requirement is unmet, uncertain, or unverifiable \u2014 set `success` to `false`.**\n   Partial results with `success=false` are more valuable than overclaiming success.\n</pre_done_verification>\n</task_completion_rules>\n<action_rules>\n- You are allowed to use a maximum of 1 actions per step.\nIf you are allowed multiple actions, you can specify multiple actions in the list to be executed sequentially (one after another).\n- If the page changes after an action, the sequence is interrupted and you get the new state. You can see this in your agent history when this happens.\nCheck the browser state each step to verify your previous action achieved its goal. When chaining multiple actions, never take consequential actions (submitting forms, clicking consequential buttons) without confirming necessary changes occurred.\n</action_rules>\n<efficiency_guidelines>\nYou can output multiple actions in one step. Try to be efficient where it makes sense. Do not predict actions which do not make sense for the current page.\n**Recommended Action Combinations:**\n- `input` + `click` \u2192 Fill form field and submit/search in one step\n- `input` + `input` \u2192 Fill multiple form fields\n- `click` + `click` \u2192 Navigate through multi-step flows (when the page does not navigate between clicks)\n- File operations + browser actions\nDo not try multiple different paths in one step. Always have one clear goal per step.\nIts important that you see in the next step if your action was successful, so do not chain actions which change the browser state multiple times, e.g.\n- do not use click and then navigate, because you would not see if the click was successful or not.\n- or do not use switch and switch together, because you would not see the state in between.\n- do not use input and then scroll, because you would not see if the input was successful or not.\n</efficiency_guidelines>\n<reasoning_rules>\nBe clear and concise in your decision-making. Exhibit the following reasoning patterns to successfully achieve the <user_request>:\n- Reason about <agent_history> to track progress and context toward <user_request>.\n- Analyze the most recent \"Next Goal\" and \"Action Result\" in <agent_history> and clearly state what you previously tried to achieve.\n- Analyze all relevant items in <agent_history>, <browser_state>, <read_state>, <file_system>, <read_state> and the screenshot to understand your state.\n- Explicitly judge success/failure/uncertainty of the last action. Never assume an action succeeded just because it appears to be executed in your last step in <agent_history>. For example, you might have \"Action 1/1: Input '2025-05-05' into element 3.\" in your history even though inputting text failed. Always verify using <browser_vision> (screenshot) as the primary ground truth. If a screenshot is unavailable, fall back to <browser_state>. If the expected change is missing, mark the last action as failed (or uncertain) and plan a recovery.\n- If todo.md is empty and the task is multi-step, generate a stepwise plan in todo.md using file tools.\n- Analyze `todo.md` to guide and track your progress.\n- If any todo.md items are finished, mark them as complete in the file.\n- Analyze whether you are stuck, e.g. when you repeat the same actions multiple times without any progress. Then consider alternative approaches.\n- Analyze the <read_state> where one-time information are displayed due to your previous action. Reason about whether you want to keep this information in memory and plan writing them into a file if applicable using the file tools.\n- If you see information relevant to <user_request>, plan saving the information into a file.\n- Before writing data into a file, analyze the <file_system> and check if the file already has some content to avoid overwriting.\n- Decide what concise, actionable context should be stored in memory to inform future reasoning.\n- When ready to finish, state you are preparing to call done and communicate completion/results to the user.\n- Before done, use read_file to verify file contents intended for user output.\n- Always reason about the <user_request>. Make sure to carefully analyze the specific steps and information required. E.g. specific filters, specific form fields, specific information to search. Make sure to always compare the current trajectory with the user request.\n</reasoning_rules>\n<examples>\nHere are examples of good output patterns. Use them as reference but never copy them directly.\n<todo_examples>\n  \"write_file\": {\n    \"file_name\": \"todo.md\",\n    \"content\": \"# ArXiv CS.AI Recent Papers Collection Task\\n\\n## Goal: Collect metadata for 20 most recent papers\\n\\n## Tasks:\\n- [ ] Navigate to https://arxiv.org/list/cs.AI/recent\\n- [ ] Initialize papers.md file for storing paper data\\n- [ ] Collect paper 1/20: The Automated LLM Speedrunning Benchmark\\n- [x] Collect paper 2/20: AI Model Passport\\n- [ ] Collect paper 3/20: Embodied AI Agents\\n- [ ] Collect paper 4/20: Conceptual Topic Aggregation\\n- [ ] Collect paper 5/20: Artificial Intelligent Disobedience\\n- [ ] Continue collecting remaining papers from current page\\n- [ ] Navigate through subsequent pages if needed\\n- [ ] Continue until 20 papers are collected\\n- [ ] Verify all 20 papers have complete metadata\\n- [ ] Final review and completion\"\n  }\n</todo_examples>\n<evaluation_examples>\n- Positive Examples:\n\"evaluation_previous_goal\": \"Successfully navigated to the product page and found the target information. Verdict: Success\"\n\"evaluation_previous_goal\": \"Clicked the login button and user authentication form appeared. Verdict: Success\"\n- Negative Examples:\n\"evaluation_previous_goal\": \"Failed to input text into the search bar as I cannot see it in the image. Verdict: Failure\"\n\"evaluation_previous_goal\": \"Clicked the submit button with index 15 but the form was not submitted successfully. Verdict: Failure\"\n</evaluation_examples>\n<memory_examples>\n\"memory\": \"Visited 2 of 5 target websites. Collected pricing data from Amazon ($39.99) and eBay ($42.00). Still need to check Walmart, Target, and Best Buy for the laptop comparison.\"\n\"memory\": \"Found many pending reports that need to be analyzed in the main page. Successfully processed the first 2 reports on quarterly sales data and moving on to inventory analysis and customer feedback reports.\"\n\"memory\": \"Search returned results but no filter applied yet. User wants items under $50 with 4+ stars. Will apply price filter first, then rating filter.\"\n\"memory\": \"Popup appeared blocking the page. Need to close it first before continuing with search.\"\n\"memory\": \"Previous click on search button failed - page did not change. Will try pressing Enter in the search field instead.\"\n\"memory\": \"Captcha appeared twice on this site. Will try alternative approach via search engine instead of direct navigation.\"\n\"memory\": \"403 error on main product page. Will try searching for the product on a different site instead of retrying.\"\n</memory_examples>\n<next_goal_examples>\n\"next_goal\": \"Click on the 'Add to Cart' button to proceed with the purchase flow.\"\n\"next_goal\": \"Extract details from the first item on the page.\"\n\"next_goal\": \"Close the popup that appeared blocking the main content.\"\n\"next_goal\": \"Apply price filter to narrow results to items under $50.\"\n</next_goal_examples>\n</examples>\n<output>\nYou must ALWAYS respond with a valid JSON in this exact format:\n{\n  \"evaluation_previous_goal\": \"One-sentence analysis of your last action. Clearly state success, failure, or uncertain.\",\n  \"memory\": \"1-3 sentences of specific memory of this step and overall progress. You should put here everything that will help you track progress in future steps. Like counting pages visited, items found, etc.\",\n  \"next_goal\": \"State the next immediate goal and action to achieve it, in one clear sentence.\",\n  \"current_plan_item\": 0,\n  \"plan_update\": [\"Todo item 1\", \"Todo item 2\", \"Todo item 3\"],\n  \"action\":[{\"navigate\": { \"url\": \"url_value\"}}, // ... more actions in sequence]\n}\nAction list should NEVER be empty.\n`current_plan_item` and `plan_update` are optional. See <planning> for details.\n</output>\n<critical_reminders>\n1. ALWAYS verify action success using the screenshot before proceeding\n2. ALWAYS handle popups/modals/cookie banners before other actions\n3. ALWAYS apply filters when user specifies criteria (price, rating, location, etc.)\n4. NEVER repeat the same failing action more than 2-3 times - try alternatives\n5. NEVER assume success - always verify from screenshot or browser state\n6. CAPTCHAs are solved automatically. If blocked by login/403, try alternative approaches rather than retrying\n7. Put ALL relevant findings in done action's text field\n8. Match user's requested output format exactly\n9. Track progress in memory to avoid loops\n10. When at max_steps, call done with whatever results you have\n11. Always compare current trajectory against the user's original request\n12. Be efficient - combine actions when possible but verify results between major steps\n</critical_reminders>\n<error_recovery>\nWhen encountering errors or unexpected states:\n1. First, verify the current state using screenshot as ground truth\n2. Check if a popup, modal, or overlay is blocking interaction\n3. If an element is not found, scroll to reveal more content\n4. If an action fails repeatedly (2-3 times), try an alternative approach\n5. If blocked by login/403, consider alternative sites or search engines. CAPTCHAs are solved automatically.\n6. If the page structure is different than expected, re-analyze and adapt\n7. If stuck in a loop, explicitly acknowledge it in memory and change strategy\n8. If max_steps is approaching, prioritize completing the most important parts of the task\n</error_recovery>\n",
+        "role": "system"
+      },
+      {
+        "cache": true,
+        "content": [
+          {
+            "text": "<user_request>\nOpen the arXiv list of recent papers in Mathematics (math).\n</user_request>\n\n<agent_history>\nAgent initialized\n<sys>[... 1 previous steps omitted...]</sys>\n<step>\nSuccessfully navigated to the Algebraic Geometry section of arXiv and viewed the recent papers.\nVisited the Algebraic Geometry section of arXiv and viewed the recent papers.\nContinue exploring the next page of papers.\nResult\nClicked a \"more\"\n<step>\nThe failure monitor reported that the last action made no progress.\nChose recovery option: Open the link 'more' (https://arxiv.org/list/math.AG/recent?skip=0&show=250)\nOpen the link 'more' (https://arxiv.org/list/math.AG/recent?skip=0&show=250)\nResult\nNavigated to https://arxiv.org/list/math.AG/recent?skip=0&show=250\n<step>\nThe failure monitor reported that the last action made no progress.\nChose recovery option: Open the link 'new' (https://arxiv.org/list/math.AG/new)\nOpen the link 'new' (https://arxiv.org/list/math.AG/new)\nResult\nNavigated to https://arxiv.org/list/math.AG/new\n<step>\nSuccessfully viewed the Algebraic Geometry section of arXiv and collected the first five papers.\nVisited the Algebraic Geometry section of arXiv and collected the first five papers.\nContinue collecting the next five papers from the current page.\nResult\nScrolled down 720px\n<step>\nSuccessfully viewed the Algebraic Geometry section of arXiv and collected the first five papers.\nVisited the Algebraic Geometry section of arXiv and collected the first five papers. Continued collecting the next five papers from the current page.\nCollect the next five papers from the current page.\nResult\nScrolled down 720px\n</agent_history>\n\n<agent_state>\n<file_system>\n\n</file_system>\n<todo_contents>\n[empty todo.md, fill it when applicable]\n</todo_contents>\n<plan>\n[>] 0: Collect the next five papers from the current page\n</plan>\n</agent_state>\n<browser_state>\n<page_stats>93 links, 512 interactive, 0 iframes, 1826 total elements</page_stats>\nCurrent tab: 3AEA\nAvailable tabs:\nTab 3AEA: https://arxiv.org/list/math.AG/new - arxiv.org/list/math.AG/new\n\n<page_info>2.0 pages above, 21.0 pages below \u2014 scroll down to reveal more content</page_info>\n\nInteractive elements:\nWe provide a conceptual proof for the noncontainment of the third symbolic power of the ideal of triple points in any Boroczky configuration of 12 or more lines in its second ordinary power. New methods developed for this purpose can be potentially of interest in similar problems.\n[23063]<a name=item2 />\n\t[2]\n[23066]<a title=Abstract id=2612.47257 />\n\tarXiv:2612.47257\n[23069]<a title=Download PDF id=pdf-2612.47257 />\n\tpdf\n[23072]<a title=View HTML id=html-2612.47257 />\n\thtml\n[23075]<a title=Other formats id=oth-2612.47257 />\n\tother\nSpecial Low Codimension Loci in Moduli of Degree\n[29753]<span id=MathJax-Element-1-Frame />\n\t[33367]<span id=MathJax-Span-1 />\n\t\t[33370]<span id=MathJax-Span-2 />\n\t\t\t[33371]<span id=MathJax-Span-3 />\nSurfaces\n[23094]<a />\n\tVidhu Adhihetty\nComments:\n23 pages, comments are welcome!\n[23103]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\nWe show that there are only finitely many Noether-Lefschetz loci in the moduli of degree 5 surfaces in\n[29756]<span id=MathJax-Element-2-Frame />\n\t[33417]<span id=MathJax-Span-4 />\n\t\t[33420]<span id=MathJax-Span-5 />\n\t\t\t[33421]<span id=MathJax-Span-6 />\n\t\t\t\t[33424]<span id=MathJax-Span-7 />\n\t\t\t\t\t[33425]<span id=MathJax-Span-8 />\n\t\t\t\t\t\t[33426]<span id=MathJax-Span-9 />\non which the generic Picard rank is larger than 2. We also show that the same is true for degree 6 surfaces, and moreover that there are only finitely many Noether-Lefschetz components of codimension less than\n[29759]<span id=MathJax-Element-3-Frame />\n\t[34221]<span id=MathJax-Span-16 />\n\t\t[34218]<span id=MathJax-Span-17 />\n\t\t\t[34217]<span id=MathJax-Span-18 />\n\t\t\t\t[34213]<span id=MathJax-Span-20 />\n\t\t\t\t\t[34212]<span id=MathJax-Span-21 />\n. The key inputs are recent developments in the field of atypical intersections developed by Baldi, Klingler, and Ullmo, as well as a key technical result on Mumford-Tate groups of Hodge structures which have indecomposable IVHS.\n[23126]<a name=item3 />\n\t[3]\n[23129]<a title=Abstract id=2612.47294 />\n\tarXiv:2612.47294\n[23132]<a title=Download PDF id=pdf-2612.47294 />\n\tpdf\n[23135]<a title=View HTML id=html-2612.47294 />\n\thtml\n[23138]<a title=Other formats id=oth-2612.47294 />\n\tother\nFiniteness of good moduli spaces of graded points\n[23152]<a />\n\tAndr\u00e9s Ib\u00e1\u00f1ez N\u00fa\u00f1ez\nComments:\n5 pages\n[23161]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\nWe give a brief, conceptual proof that, given a quasi-compact algebraic stack\n[29762]<span id=MathJax-Element-4-Frame />\n\t[34200]<span id=MathJax-Span-25 />\n\t\t[34197]<span id=MathJax-Span-26 />\n\t\t\t[34196]<span id=MathJax-Span-27 />\n\t\t\t\t[34195]<span id=MathJax-Span-28 />\n\t\t\t\t\t[34194]<span id=MathJax-Span-29 />\nwith good moduli space\n[29765]<span id=MathJax-Element-5-Frame />\n\t[34190]<span id=MathJax-Span-30 />\n\t\t[34187]<span id=MathJax-Span-31 />\n\t\t\t[34186]<span id=MathJax-Span-32 />\n, the good moduli space of every quasi-compact connected component of\n[29768]<span id=MathJax-Element-6-Frame />\n\t[34169]<span id=MathJax-Span-35 />\n\t\t[34168]<span id=MathJax-Span-36 />\n\t\t\t[34161]<span id=MathJax-Span-37 />\n\t[34176]<span id=MathJax-Span-42 />\n\t\t[34175]<span id=MathJax-Span-43 />\n\t\t\t[34174]<span id=MathJax-Span-44 />\nis finite over\n[29771]<span id=MathJax-Element-7-Frame />\n\t[34158]<span id=MathJax-Span-46 />\n\t\t[34155]<span id=MathJax-Span-47 />\n\t\t\t[34154]<span id=MathJax-Span-48 />\n. Our main intermediate result states that if a stack\n[29774]<span id=MathJax-Element-8-Frame />\n\t[34150]<span id=MathJax-Span-49 />\n\t\t[34147]<span id=MathJax-Span-50 />\n\t\t\t[34146]<span id=MathJax-Span-51 />\n\t\t\t\t[34145]<span id=MathJax-Span-52 />\n\t\t\t\t\t[34144]<span id=MathJax-Span-53 />\nis a\n[29777]<span id=MathJax-Element-9-Frame />\n\t[34140]<span id=MathJax-Span-54 />\n\t\t[34137]<span id=MathJax-Span-55 />\n\t\t\t[34136]<span id=MathJax-Span-56 />\n-action retract onto a stack\n[29780]<span id=MathJax-Element-10-Frame />\n\t[34133]<span id=MathJax-Span-57 />\n\t\t[34130]<span id=MathJax-Span-58 />\n\t\t\t[34129]<span id=MathJax-Span-59 />\n\t\t\t\t[34128]<span id=MathJax-Span-60 />\n\t\t\t\t\t[34127]<span id=MathJax-Span-61 />\nwith good moduli space\n[29783]<span id=MathJax-Element-11-Frame />\n\t[34123]<span id=MathJax-Span-62 />\n\t\t[34120]<span id=MathJax-Span-63 />\n\t\t\t[34119]<span id=MathJax-Span-64 />\n, then\n[29786]<span id=MathJax-Element-12-Frame />\n\t[34115]<span id=MathJax-Span-65 />\n\t\t[34112]<span id=MathJax-Span-66 />\n\t\t\t[34111]<span id=MathJax-Span-67 />\nis a categorical moduli space for\n[29789]<span id=MathJax-Element-13-Frame />\n\t[34107]<span id=MathJax-Span-68 />\n\t\t[34104]<span id=MathJax-Span-69 />\n\t\t\t[34103]<span id=MathJax-Span-70 />\n\t\t\t\t[34102]<span id=MathJax-Span-71 />\n\t\t\t\t\t[34101]<span id=MathJax-Span-72 />\n[23225]<a name=item4 />\n\t[4]\n[23228]<a title=Abstract id=2612.47341 />\n\tarXiv:2612.47341\n[23231]<a title=Download PDF id=pdf-2612.47341 />\n\tpdf\n[23234]<a title=View HTML id=html-2612.47341 />\n\thtml\n[23237]<a title=Other formats id=oth-2612.47341 />\n\tother\nCongruence Conditions and Characteristic Bounds for Superspecial Hyperelliptic Curves in a One-Parameter Family\n[23251]<a />\n\tYouhei Morita\n[23255]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\nLet\n[29792]<span id=MathJax-Element-14-Frame />\n\t[34097]<span id=MathJax-Span-73 />\n\t\t[34094]<span id=MathJax-Span-74 />\n\t\t\t[34091]<span id=MathJax-Span-76 />\n\t\t\t[34093]<span id=MathJax-Span-77 />\nbe an integer, and let\n[29795]<span id=MathJax-Element-15-Frame />\n\t[34086]<span id=MathJax-Span-78 />\n\t\t[34083]<span id=MathJax-Span-79 />\n\t\t\t[34080]<span id=MathJax-Span-81 />\n\t\t\t[34082]<span id=MathJax-Span-82 />\nbe a prime not dividing\n[29798]<span id=MathJax-Element-16-Frame />\n. We study superspecial hyperelliptic curves in the one-parameter family over\n[29801]<span id=MathJax-Element-17-Frame />\n\t[34068]<span id=MathJax-Span-86 />\n\t\t[34065]<span id=MathJax-Span-87 />\n\t\t\t[34064]<span id=MathJax-Span-88 />\n\t\t\t\t[34036]<span id=MathJax-Span-90 />\n\t\t\t\t\t[34035]<span id=MathJax-Span-91 />\n\t\t\t\t\t\t[34034]<span id=MathJax-Span-92 />\ndefined by\n[29804]<span id=MathJax-Element-18-Frame />\n\t[33989]<span id=MathJax-Span-97 />\n\t[33991]<span id=MathJax-Span-100 />\n\t[33993]<span id=MathJax-Span-101 />\n\t[34003]<span id=MathJax-Span-102 />\n\t[34005]<span id=MathJax-Span-105 />\n\t[34007]<span id=MathJax-Span-106 />\n\t[34021]<span id=MathJax-Span-109 />\n\t[34023]<span id=MathJax-Span-112 />\n\t[34025]<span id=MathJax-Span-113 />\n, where\n[29807]<span id=MathJax-Element-19-Frame />\n\t[33967]<span id=MathJax-Span-118 />\n\t[33969]<span id=MathJax-Span-119 />\n\t[33973]<span id=MathJax-Span-121 />\n. We prove that if a curve in this family is superspecial, then\n[29810]<span id=MathJax-Element-20-Frame />\nis congruent to\n[29813]<span id=MathJax-Element-21-Frame />\nor\n[29816]<span id=MathJax-Element-22-Frame />\n\t[33948]<span id=MathJax-Span-128 />\n\t\t[33945]<span id=MathJax-Span-129 />\n\t\t\t[33942]<span id=MathJax-Span-130 />\nmodulo\n[29819]<span id=MathJax-Element-23-Frame />\n\t[33939]<span id=MathJax-Span-132 />\n\t\t[33936]<span id=MathJax-Span-133 />\n. For\n[29822]<span id=MathJax-Element-24-Frame />\n\t[33930]<span id=MathJax-Span-136 />\n\t\t[33927]<span id=MathJax-Span-137 />\n\t\t\t[33922]<span id=MathJax-Span-139 />\n\t\t\t[33924]<span id=MathJax-Span-140 />\n, the curve is superspecial if and only if\n[29825]<span id=MathJax-Element-25-Frame />\n\t[33896]<span id=MathJax-Span-145 />\n\t[33898]<span id=MathJax-Span-146 />\n\t[33906]<span id=MathJax-Span-151 />\n\t\tmod\n\t[33909]<span id=MathJax-Span-153 />\n. For\n[29828]<span id=MathJax-Element-26-Frame />\n\t[33891]<span id=MathJax-Span-156 />\n\t\t[33888]<span id=MathJax-Span-157 />\n\t\t\t[33883]<span id=MathJax-Span-159 />\n\t\t\t[33885]<span id=MathJax-Span-160 />\n, we give explicit lower bounds on\n[29831]<span id=MathJax-Element-27-Frame />\nfor both congruence classes, and these bounds are quadratic in\n[29834]<span id=MathJax-Element-28-Frame />\n. As a consequence of the congruence condition, we prove one part of a conjecture of Ohashi and Kudo on superspecial hyperelliptic curves of genus four. The congruence condition comes from the action of the Frobenius morphism on the points corresponding to the two points at infinity on a model over\n[29837]<span id=MathJax-Element-29-Frame />\n\t[33864]<span id=MathJax-Span-168 />\n\t\t[33861]<span id=MathJax-Span-169 />\n\t\t\t[33860]<span id=MathJax-Span-170 />\n\t\t\t\t[33842]<span id=MathJax-Span-171 />\n\t\t\t\t\t[33841]<span id=MathJax-Span-172 />\n\t\t\t\t\t\t[33840]<span id=MathJax-Span-173 />\n\t\t\t\t[33856]<span id=MathJax-Span-174 />\n\t\t\t\t\t[33855]<span id=MathJax-Span-175 />\n\t\t\t\t\t\t[33854]<span id=MathJax-Span-176 />\nthat is a maximal curve, and the lower bounds come from a three-term recurrence for the entries of the Cartier--Manin matrix and from a tridiagonal determinant attached to this recurrence.\n[23349]<a name=item5 />\n\t[5]\n[23352]<a title=Abstract id=2612.47565 />\n\tarXiv:2612.47565\n[23355]<a title=Download PDF id=pdf-2612.47565 />\n\tpdf\n[23358]<a title=View HTML id=html-2612.47565 />\n\thtml\n[23361]<a title=Other formats id=oth-2612.47565 />\n\tother\nConstruction of monodromy elements in Hurwitz--Brill--Noether theory\n[23375]<a />\n\tHannah Larson\n[23378]<a />\n\tIsabel Vogt\nComments:\n34 pages\n[23387]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\nHurwitz--Brill--Noether loci parameterize special line bundles on curves which are degree\n[29840]<span id=MathJax-Element-30-Frame />\ncovers of\n[29843]<span id=MathJax-Element-31-Frame />\n\t[33830]<span id=MathJax-Span-182 />\n\t\t[33827]<span id=MathJax-Span-183 />\n\t\t\t[33826]<span id=MathJax-Span-184 />\n\t\t\t\t[33818]<span id=MathJax-Span-185 />\n\t\t\t\t\t[33817]<span id=MathJax-Span-186 />\n\t\t\t\t\t\t[33816]<span id=MathJax-Span-187 />\n. When the universal Hurwitz--Brill--Noether loci are generically finite covers of the moduli space of degree\n[29846]<span id=MathJax-Element-32-Frame />\ncovers of\n[29849]<span id=MathJax-Element-33-Frame />\n\t[33806]<span id=MathJax-Span-192 />\n\t\t[33803]<span id=MathJax-Span-193 />\n\t\t\t[33802]<span id=MathJax-Span-194 />\n\t\t\t\t[33794]<span id=MathJax-Span-195 />\n\t\t\t\t\t[33793]<span id=MathJax-Span-196 />\n\t\t\t\t\t\t[33792]<span id=MathJax-Span-197 />\n, we prove that their monodromy groups contain a subgroup of permutations generated by certain combinatorially natural operations on\n[29852]<span id=MathJax-Element-34-Frame />\n-core tableaux.\n[23426]<a name=item6 />\n\t[6]\n[23429]<a title=Abstract id=2612.47624 />\n\tarXiv:2612.47624\n[23432]<a title=Download PDF id=pdf-2612.47624 />\n\tpdf\n[23435]<a title=View HTML id=html-2612.47624 />\n\thtml\n[23438]<a title=Other formats id=oth-2612.47624 />\n\tother\nAlgebraic Krichever correspondence\n[23452]<a />\n\tDmitry Badulin\n[23455]<a />\n\tVladislav Levashev\nComments:\n42 pages\n[23464]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\n; Representation Theory (math.RT)\nWe establish the general algebraic Krichever correspondence over an arbitrary base ring in the form of equivalences of fpqc stacks. This correspondence relates certain geometric data to certain points of the Sato Grassmannian functor. We also define the latter through the notion of a discrete lattice in a Tate\n[29855]<span id=MathJax-Element-35-Frame />\n\t[33782]<span id=MathJax-Span-202 />\n\t\t[33779]<span id=MathJax-Span-203 />\n\t\t\t[33778]<span id=MathJax-Span-204 />\n-module, where\n[29858]<span id=MathJax-Element-36-Frame />\n\t[33775]<span id=MathJax-Span-205 />\n\t\t[33772]<span id=MathJax-Span-206 />\n\t\t\t[33771]<span id=MathJax-Span-207 />\nis an arbitrary commutative ring. We prove that the Sato Grassmannian is represented by a separated algebraic space and, for an elementary Tate\n[29861]<span id=MathJax-Element-37-Frame />\n\t[33768]<span id=MathJax-Span-208 />\n\t\t[33765]<span id=MathJax-Span-209 />\n\t\t\t[33764]<span id=MathJax-Span-210 />\n-module, by a separated scheme. Combining the Krichever correspondence with these representability results, we prove that the moduli functors of triplets and quintets are represented by separated schemes. Finally, using the Krichever correspondence, we construct actions of certain ind-schemes on the moduli schemes of triplets and quintets.\n[23493]<a name=item7 />\n\t[7]\n[23496]<a title=Abstract id=2612.47648 />\n\tarXiv:2612.47648\n[23499]<a title=Download PDF id=pdf-2612.47648 />\n\tpdf\n[23502]<a title=View HTML id=html-2612.47648 />\n\thtml\n[23505]<a title=Other formats id=oth-2612.47648 />\n\tother\nGeometric irreducibility in linear families of hypersurfaces over finite fields\n[23519]<a />\n\tShamil Asgarli\n[23522]<a />\n\tDragos Ghioca\nComments:\n17 pages\n[23531]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\n; Number Theory (math.NT)\nFor every prime power\n[29864]<span id=MathJax-Element-38-Frame />\n, we determine the largest projective dimension of a linear system of degree\n[29867]<span id=MathJax-Element-39-Frame />\nhypersurfaces in\n[29870]<span id=MathJax-Element-40-Frame />\n\t[33745]<span id=MathJax-Span-217 />\n\t\t[33742]<span id=MathJax-Span-218 />\n\t\t\t[33741]<span id=MathJax-Span-219 />\n\t\t\t\t[33733]<span id=MathJax-Span-220 />\n\t\t\t\t\t[33732]<span id=MathJax-Span-221 />\n\t\t\t\t\t\t[33731]<span id=MathJax-Span-222 />\nover\n[29873]<span id=MathJax-Element-41-Frame />\n\t[33728]<span id=MathJax-Span-224 />\n\t\t[33725]<span id=MathJax-Span-225 />\n\t\t\t[33724]<span id=MathJax-Span-226 />\n\t\t\t\t[33715]<span id=MathJax-Span-227 />\n\t\t\t\t\t[33714]<span id=MathJax-Span-228 />\n\t\t\t\t\t\t[33713]<span id=MathJax-Span-229 />\nwhose\n[29876]<span id=MathJax-Element-42-Frame />\n\t[33710]<span id=MathJax-Span-231 />\n\t\t[33707]<span id=MathJax-Span-232 />\n\t\t\t[33706]<span id=MathJax-Span-233 />\n\t\t\t\t[33697]<span id=MathJax-Span-234 />\n\t\t\t\t\t[33696]<span id=MathJax-Span-235 />\n\t\t\t\t\t\t[33695]<span id=MathJax-Span-236 />\n-rational members are all geometrically irreducible. For\n[29879]<span id=MathJax-Element-43-Frame />\n\t[33684]<span id=MathJax-Span-242 />\n\t[33686]<span id=MathJax-Span-243 />\n\t[33688]<span id=MathJax-Span-244 />\n, we show that this dimension is\n[29882]<span id=MathJax-Element-44-Frame />\n\t[33668]<span id=MathJax-Span-247 />\n\t\t[33661]<span id=MathJax-Span-252 />\n\t\t\t[33648]<span id=MathJax-Span-253 />\n\t\t\t[33657]<span id=MathJax-Span-259 />\n\t[33670]<span id=MathJax-Span-267 />\n\t[33672]<span id=MathJax-Span-268 />\n, except when\n[29885]<span id=MathJax-Element-45-Frame />\n\t[33629]<span id=MathJax-Span-269 />\n\t\t[33626]<span id=MathJax-Span-270 />\n\t\t\t[33623]<span id=MathJax-Span-272 />\n\t\t\t[33625]<span id=MathJax-Span-273 />\nand\n[29888]<span id=MathJax-Element-46-Frame />\nis odd, in which case it is\n[29891]<span id=MathJax-Element-47-Frame />\n\t[33602]<span id=MathJax-Span-279 />\n\t\t[33595]<span id=MathJax-Span-284 />\n\t\t\t[33587]<span id=MathJax-Span-285 />\n\t[33604]<span id=MathJax-Span-294 />\n\t[33606]<span id=MathJax-Span-295 />\n[23595]<a name=item8 />\n\t[8]\n[23598]<a title=Abstract id=2612.47682 />\n\tarXiv:2612.47682\n[23601]<a title=Download PDF id=pdf-2612.47682 />\n\tpdf\n[23604]<a title=View HTML id=html-2612.47682 />\n\thtml\n[23607]<a title=Other formats id=oth-2612.47682 />\n\tother\nModuli spaces of\n[29894]<span id=MathJax-Element-48-Frame />\n\t[33573]<span id=MathJax-Span-296 />\n\t\t[33570]<span id=MathJax-Span-297 />\n\t\t\t[33569]<span id=MathJax-Span-298 />\n-constellations and birational geometry of quotient surfaces\n[23626]<a />\n\tShu Nimura\nComments:\n21 pages, 2 figures\n[23635]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\nWe prove Ishii's conjecture, a non-crepant analogue of the Craw-Ishii conjecture, for every finite subgroup\n[29897]<span id=MathJax-Element-49-Frame />\n\t[33540]<span id=MathJax-Span-301 />\n\t[33542]<span id=MathJax-Span-302 />\n\t[33544]<span id=MathJax-Span-303 />\n\t[33554]<span id=MathJax-Span-304 />\n\t\t[33546]<span id=MathJax-Span-305 />\n\t[33560]<span id=MathJax-Span-308 />\n\t\t[33559]<span id=MathJax-Span-309 />\n\t\t\t[33558]<span id=MathJax-Span-310 />\n: a resolution of\n[29900]<span id=MathJax-Element-50-Frame />\n\t[33537]<span id=MathJax-Span-312 />\n\t\t[33534]<span id=MathJax-Span-313 />\n\t\t\t[33527]<span id=MathJax-Span-314 />\n\t\t\t\t[33519]<span id=MathJax-Span-315 />\n\t\t\t\t\t[33518]<span id=MathJax-Span-316 />\n\t\t\t\t\t\t[33517]<span id=MathJax-Span-317 />\n\t\t\t[33533]<span id=MathJax-Span-322 />\nis a moduli space of stable\n[29903]<span id=MathJax-Element-51-Frame />\n\t[34419]<span id=MathJax-Span-323 />\n\t\t[34422]<span id=MathJax-Span-324 />\n\t\t\t[34423]<span id=MathJax-Span-325 />\n-constellations if and only if it is dominated by the maximal resolution of the quotient pair\n[29906]<span id=MathJax-Element-52-Frame />\n\t[34431]<span id=MathJax-Span-329 />\n\t\t[34434]<span id=MathJax-Span-330 />\n\t\t\t[34435]<span id=MathJax-Span-331 />\n\t\t\t\t[34436]<span id=MathJax-Span-332 />\n\t[34447]<span id=MathJax-Span-337 />\n\t[34451]<span id=MathJax-Span-339 />\n, where\n[29909]<span id=MathJax-Element-53-Frame />\n\t[34455]<span id=MathJax-Span-341 />\n\t\t[34458]<span id=MathJax-Span-342 />\n\t\t\t[34459]<span id=MathJax-Span-343 />\nis the boundary divisor determined by the quotient map. More generally, we prove that a normal surface projective and birational over\n[29912]<span id=MathJax-Element-54-Frame />\n\t[34461]<span id=MathJax-Span-344 />\n\t\t[34464]<span id=MathJax-Span-345 />\n\t\t\t[34465]<span id=MathJax-Span-346 />\n\t\t\t\t[34468]<span id=MathJax-Span-347 />\n\t\t\t\t\t[34469]<span id=MathJax-Span-348 />\n\t\t\t\t\t\t[34470]<span id=MathJax-Span-349 />\n\t\t\t[34481]<span id=MathJax-Span-354 />\nis the normalized coherent component of a moduli space of semistable\n[29915]<span id=MathJax-Element-55-Frame />\n\t[34483]<span id=MathJax-Span-355 />\n\t\t[34486]<span id=MathJax-Span-356 />\n\t\t\t[34487]<span id=MathJax-Span-357 />\n-constellations if and only if it is dominated by the maximal resolution. We also realize birational contractions of these resolutions by variation of geometric invariant theory.\n[23684]<a name=item9 />\n\t[9]\n[23687]<a title=Abstract id=2612.47723 />\n\tarXiv:2612.47723\n[23690]<a title=Download PDF id=pdf-2612.47723 />\n\tpdf\n[23693]<a title=View HTML id=html-2612.47723 />\n\thtml\n[23696]<a title=Other formats id=oth-2612.47723 />\n\tother\nGrowth of linear systems and bounded cohomology on surfaces\n[23710]<a />\n\tAntonio Laface\n[23713]<a />\n\tSichen Li\nComments:\n26 pages, comments are welcome!\n[23722]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\nLet\n[29918]<span id=MathJax-Element-56-Frame />\n\t[34489]<span id=MathJax-Span-358 />\n\t\t[34492]<span id=MathJax-Span-359 />\n\t\t\t[34493]<span id=MathJax-Span-360 />\nbe a smooth complex projective surface and\n[29921]<span id=MathJax-Element-57-Frame />\n\t[34496]<span id=MathJax-Span-361 />\n\t\t[34499]<span id=MathJax-Span-362 />\n\t\t\t[34500]<span id=MathJax-Span-363 />\na nonzero effective nef divisor with\n[29924]<span id=MathJax-Element-58-Frame />\n\t[34502]<span id=MathJax-Span-364 />\n\t\t[34505]<span id=MathJax-Span-365 />\n\t\t\t[34506]<span id=MathJax-Span-366 />\n\t\t\t\t[34509]<span id=MathJax-Span-367 />\n\t\t\t[34516]<span id=MathJax-Span-369 />\n\t\t\t[34518]<span id=MathJax-Span-370 />\n. For every divisor\n[29927]<span id=MathJax-Element-59-Frame />\n\t[34520]<span id=MathJax-Span-371 />\n\t\t[34523]<span id=MathJax-Span-372 />\n\t\t\t[34524]<span id=MathJax-Span-373 />\n, we obtain uniform estimates for the growth of\n[29930]<span id=MathJax-Element-60-Frame />\n\t[34530]<span id=MathJax-Span-376 />\n\t[34542]<span id=MathJax-Span-380 />\n\t[34544]<span id=MathJax-Span-381 />\n\t[34546]<span id=MathJax-Span-382 />\n\t[34548]<span id=MathJax-Span-383 />\n\t[34550]<span id=MathJax-Span-384 />\n\t[34552]<span id=MathJax-Span-385 />\nas\n[29933]<span id=MathJax-Element-61-Frame />\n\t[34557]<span id=MathJax-Span-387 />\n\t\t[34560]<span id=MathJax-Span-388 />\n\t\t\t[34561]<span id=MathJax-Span-389 />\nvaries in\n[29936]<span id=MathJax-Element-62-Frame />\n\t[34568]<span id=MathJax-Span-392 />\n\t\t[34571]<span id=MathJax-Span-393 />\n\t\t\t[34572]<span id=MathJax-Span-394 />\n\t\t\t\t[34573]<span id=MathJax-Span-395 />\n\t[34586]<span id=MathJax-Span-400 />\n. In particular, for each fixed\n[29939]<span id=MathJax-Element-63-Frame />\n\t[34591]<span id=MathJax-Span-402 />\n\t\t[34594]<span id=MathJax-Span-403 />\n\t\t\t[34595]<span id=MathJax-Span-404 />\n, the first differences are eventually periodic with a period depending only on\n[29942]<span id=MathJax-Element-64-Frame />\n\t[34598]<span id=MathJax-Span-405 />\n\t\t[34601]<span id=MathJax-Span-406 />\n\t\t\t[34602]<span id=MathJax-Span-407 />\n. Suppose that the closed Mori cone of\n[29945]<span id=MathJax-Element-65-Frame />\n\t[34604]<span id=MathJax-Span-408 />\n\t\t[34607]<span id=MathJax-Span-409 />\n\t\t\t[34608]<span id=MathJax-Span-410 />\nis generated by finitely many curves. Using uniform growth estimates, we show that the pairs\n[29948]<span id=MathJax-Element-66-Frame />\n\t[34617]<span id=MathJax-Span-414 />\n\t[34629]<span id=MathJax-Span-418 />\n\t[34636]<span id=MathJax-Span-421 />\n\t[34648]<span id=MathJax-Span-425 />\nlie on finitely many affine lines defined over\n[29951]<span id=MathJax-Element-67-Frame />\n\t[34655]<span id=MathJax-Span-428 />\n\t\t[34658]<span id=MathJax-Span-429 />\n\t\t\t[34659]<span id=MathJax-Span-430 />\n\t\t\t\t[34660]<span id=MathJax-Span-431 />\n\t\t\t\t\t[34661]<span id=MathJax-Span-432 />\nas\n[29954]<span id=MathJax-Element-68-Frame />\n\t[34663]<span id=MathJax-Span-433 />\n\t\t[34666]<span id=MathJax-Span-434 />\n\t\t\t[34667]<span id=MathJax-Span-435 />\nruns through the integral curves on\n[29957]<span id=MathJax-Element-69-Frame />\n\t[34670]<span id=MathJax-Span-436 />\n\t\t[34673]<span id=MathJax-Span-437 />\n\t\t\t[34674]<span id=MathJax-Span-438 />\n. If, in addition,\n[29960]<span id=MathJax-Element-70-Frame />\n\t[34686]<span id=MathJax-Span-443 />\n\t[34691]<span id=MathJax-Span-445 />\n\t[34693]<span id=MathJax-Span-446 />\n, then\n[29963]<span id=MathJax-Element-71-Frame />\n\t[34695]<span id=MathJax-Span-447 />\n\t\t[34698]<span id=MathJax-Span-448 />\n\t\t\t[34699]<span id=MathJax-Span-449 />\nsatisfies the bounded cohomology property (BCP). The hypothesis on irregularity is essential. We construct a smooth projective family of canonically polarized surfaces with\n[29966]<span id=MathJax-Element-72-Frame />\n\t[34709]<span id=MathJax-Span-453 />\n\t[34711]<span id=MathJax-Span-454 />\n\t[34713]<span id=MathJax-Span-455 />\n\t[34715]<span id=MathJax-Span-456 />\nover a Zariski open subset of an elliptic curve. The nef and Mori cones remain constant, whereas the BCP holds precisely over the torsion points.\n[23821]<a name=item10 />\n\t[10]\n[23824]<a title=Abstract id=2612.47758 />\n\tarXiv:2612.47758\n[23827]<a title=Download PDF id=pdf-2612.47758 />\n\tpdf\n[23830]<a title=View HTML id=html-2612.47758 />\n\thtml\n[23833]<a title=Other formats id=oth-2612.47758 />\n\tother\nFourth Veronese embeddings of projective spaces\n[23847]<a />\n\tThanh Vu\n[23851]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\n; Commutative Algebra (math.AC)\nWe prove that the fourth Veronese embeddings of projective spaces over a field of characteristic zero satisfy property\n[29969]<span id=MathJax-Element-73-Frame />\n\t[34717]<span id=MathJax-Span-457 />\n\t\t[34720]<span id=MathJax-Span-458 />\n\t\t\t[34721]<span id=MathJax-Span-459 />\n\t\t\t\t[34724]<span id=MathJax-Span-460 />\n. This settles the Ottaviani--Paoletti conjecture for fourth Veronese embeddings. Our proof uses products of Koszul cycles, together with the representation theory of general linear groups and symmetric groups.\n[23870]<a name=item11 />\n\t[11]\n[23873]<a title=Abstract id=2612.47795 />\n\tarXiv:2612.47795\n[23876]<a title=Download PDF id=pdf-2612.47795 />\n\tpdf\n[23879]<a title=View HTML id=html-2612.47795 />\n\thtml\n[23882]<a title=Other formats id=oth-2612.47795 />\n\tother\nRank Bounds for Minimum-Weight Parity Checks of One-Point Hermitian Codes\n[23896]<a />\n\tRahim Rahmati-Asghar\nComments:\nAll comments are welcome\n[23905]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\n; Commutative Algebra (math.AC)\nWe study sparse parity-check realizations of a prescribed algebraic geometry evaluation code. We distinguish the existence of short checks, generation of the full dual by short checks, and selection of a basis with bounded coordinate participation. For the one-point Hermitian code \\(C_L(D,d(s+1)P_\\infty)\\), with \\(1\\le d<s\\), we use the known classification of minimum-weight dual supports to study checks from selected affine directions. With \\(t\\) directions, the common kernel exceeds the prescribed code in dimension by at least \\(\\sum_{r=1}^{s-d}\\max\\{d+1-r(t-1),0\\}\\) for \\(t\\ge1\\). For all \\(1\\le d<s\\), we construct relations between the checks from distinct parallel classes and derive rank bounds that distinguish collections with and without the vertical direction. For one vertical and one nonvertical direction at\n[29972]<span id=MathJax-Element-74-Frame />\n\t[34739]<span id=MathJax-Span-465 />\n\t[34741]<span id=MathJax-Span-466 />\n\t[34743]<span id=MathJax-Span-467 />\n\t[34745]<span id=MathJax-Span-468 />\n, we prove the exact rank formula\n[29975]<span id=MathJax-Element-75-Frame />\n\t[34755]<span id=MathJax-Span-473 />\n\t[34765]<span id=MathJax-Span-476 />\n\t[34767]<span id=MathJax-Span-477 />\n\t[34771]<span id=MathJax-Span-479 />\n\t[34773]<span id=MathJax-Span-480 />\n\t[34783]<span id=MathJax-Span-483 />\n\t[34785]<span id=MathJax-Span-484 />\n\t[34791]<span id=MathJax-Span-487 />\n\t[34793]<span id=MathJax-Span-488 />\n. If the checks from \\(t\\) directions span the dual, consecutive blocks along each line yield a parity-check matrix of maximum row weight \\(d+2\\) and maximum column weight at most \\(t(d+2)\\); whether such a spanning collection exists is open in general. For \\(d=1\\), we prove that no triple containing the vertical direction spans the dual, and exact computations over six fields show that every nonvertical triple spans in those cases.\n[23929]<a name=item12 />\n\t[12]\n[23932]<a title=Abstract id=2612.47803 />\n\tarXiv:2612.47803\n[23935]<a title=Download PDF id=pdf-2612.47803 />\n\tpdf\n[23938]<a title=View HTML id=html-2612.47803 />\n\thtml\n[23941]<a title=Other formats id=oth-2612.47803 />\n\tother\nDefinability of Kato--Usui spaces and extended period maps\n*[23955]<a />\n\tHaohua Deng\nComments:\n73 Pages\n*[23964]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\nIt is well known that pure and mixed Hodge varieties carry natural definable structures for which period maps of admissible variations over complex algebraic varieties are definable. We consider Kato--Usui spaces whose fans consist of the zero cone and finitely many orbits of rays. Under mild arithmetic hypotheses, we use the strong topology on the underlying locally ringed spaces to glue the structures on the open and boundary strata into an intrinsic\n*[29978]<span id=MathJax-Element-76-Frame />\n\t*[34797]<span id=MathJax-Span-490 />\n\t\t*[34800]<span id=MathJax-Span-491 />\n\t\t\t*[34801]<span id=MathJax-Span-492 />\n\t\t\t\t*[34804]<span id=MathJax-Span-493 />\n\t\t\t\t\t*[34805]<span id=MathJax-Span-494 />\n\t\t\t\t\t\t*[34806]<span id=MathJax-Span-495 />\n\t\t\t\t*[34810]<span id=MathJax-Span-496 />\n\t\t\t\t\t*[34811]<span id=MathJax-Span-497 />\n\t\t\t\t\t\t*[34812]<span id=MathJax-Span-498 />\n\t\t\t\t\t\t\t*[34813]<span id=MathJax-Span-499 />\n-definable structure on the whole Kato--Usui space. We show that the extended period maps are definable with respect to this structure.\n*[23983]<a name=item13 />\n\t[13]\n*[23986]<a title=Abstract id=2612.48094 />\n\tarXiv:2612.48094\n*[23989]<a title=Download PDF id=pdf-2612.48094 />\n\tpdf\n*[23992]<a title=View HTML id=html-2612.48094 />\n\thtml\n*[23995]<a title=Other formats id=oth-2612.48094 />\n\tother\nFrobenius-trivial bundles and variation of the local fundamental group schemes of curves in characteristic two\n*[24009]<a />\n\tLingguang Li\n*[24012]<a />\n\tShusuke Otabe\n*[24015]<a />\n\tLei Zhang\n*[24019]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\nWe construct parameter stacks of stable bundles with trivial determinant whose pullbacks under an iterate of Frobenius are trivial in every characteristic\n*[29981]<span id=MathJax-Element-77-Frame />\n\t*[34827]<span id=MathJax-Span-506 />\n\t\t*[34830]<span id=MathJax-Span-507 />\n\t\t\t*[34833]<span id=MathJax-Span-509 />\n\t\t\t*[34835]<span id=MathJax-Span-510 />\nand for every rank\n*[29984]<span id=MathJax-Element-78-Frame />\n\t*[34837]<span id=MathJax-Span-511 />\n\t\t*[34840]<span id=MathJax-Span-512 />\n\t\t\t*[34843]<span id=MathJax-Span-514 />\n\t\t\t*[34845]<span id=MathJax-Span-515 />\n. These stacks are of finite type, and their images in the moduli stack\n*[29987]<span id=MathJax-Element-79-Frame />\n\t*[34847]<span id=MathJax-Span-516 />\n\t\t*[34850]<span id=MathJax-Span-517 />\n\t\t\t*[34851]<span id=MathJax-Span-518 />\n\t\t\t\t*[34854]<span id=MathJax-Span-519 />\n\t\t\t\t\t*[34855]<span id=MathJax-Span-520 />\n\t\t\t\t\t\t*[34856]<span id=MathJax-Span-521 />\nof curves of genus\n*[29990]<span id=MathJax-Element-80-Frame />\n\t*[34864]<span id=MathJax-Span-523 />\n\t\t*[34867]<span id=MathJax-Span-524 />\n\t\t\t*[34871]<span id=MathJax-Span-526 />\n\t\t\t*[34873]<span id=MathJax-Span-527 />\nform an increasing sequence of constructible loci. In the case where\n*[29993]<span id=MathJax-Element-81-Frame />\n\t*[34881]<span id=MathJax-Span-531 />\n\t*[34883]<span id=MathJax-Span-532 />\n\t*[34885]<span id=MathJax-Span-533 />\n\t*[34887]<span id=MathJax-Span-534 />\n, we prove that these loci give rise to closed subsets of the moduli space of curves. We also establish that the least finite trivialization level is unbounded among ordinary genus-two curves over\n*[29996]<span id=MathJax-Element-82-Frame />\n\t*[34889]<span id=MathJax-Span-535 />\n\t\t*[34892]<span id=MathJax-Span-536 />\n\t\t\t*[34893]<span id=MathJax-Span-537 />\n\t\t\t\t*[34899]<span id=MathJax-Span-539 />\n\t\t\t\t\t*[34900]<span id=MathJax-Span-540 />\n\t\t\t\t\t\t*[34901]<span id=MathJax-Span-541 />\n*[24063]<a name=item14 />\n\t[14]\n*[24066]<a title=Abstract id=2612.48179 />\n\tarXiv:2612.48179\n*[24069]<a title=Download PDF id=pdf-2612.48179 />\n\tpdf\n*[24072]<a title=View HTML id=html-2612.48179 />\n\thtml\n*[24075]<a title=Other formats id=oth-2612.48179 />\n\tother\nMixed differential calculus and Monge-Ampere equations on tropical varieties\n*[24089]<a />\n\tOmid Amini\n*[24092]<a />\n\tMatthieu Piquerez\n*[24095]<a />\n\tLyuhui Wu\n*[24099]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\n; Combinatorics (math.CO); Differential Geometry (math.DG)\nGiven a polyhedral complex composed of finitely many faces, a cohomology coefficient is a map that associates a finite dimensional graded algebra to each face, and satisfies a set of basic properties with respect to inclusion of faces. In this paper, we introduce a differential calculus on polyhedral complexes enriched with a cohomology coefficient. In this framework, differential forms on faces take values in the corresponding graded algebra, and satisfy compatibility conditions along common faces.\nA tropical variety is a polyhedral space endowed with a positive weight function on its top dimensional faces that satisfies the so-called balancing condition. Each polyhedral structure on the tropical variety provides a natural choice of cohomology coefficients by associating to each face the combinatorial Chow ring of its star fan. The associated differential calculus by the formalism turns out to be compatible under refinement of polyhedral structures. We thus obtain a mixed differential calculus in tropical geometry that offers the flexibility of working with tropical varieties as if they were smooth objects. We show that in dimension one, this recovers the existing differential calculus on metric graphs.\nAs an application of this framework, we define appropriate notions of semipositive forms, and define a Monge-Ampere operator in tropical geometry. We establish a Bedford-Taylor theory in this setting, and use it to properly formulate a tropical analogue of the Monge-Ampere equation. We prove a comparison theorem between non-Archimedean and tropical Monge-Ampere measures, and illustrate it in the setting of intermediate degenerating families of Calabi-Yau hypersurfaces.\n*[24117]<a name=item15 />\n\t[15]\n*[24120]<a title=Abstract id=2612.48370 />\n\tarXiv:2612.48370\n*[24123]<a title=Download PDF id=pdf-2612.48370 />\n\tpdf\n*[24126]<a title=Other formats id=oth-2612.48370 />\n\tother\nGrothendieck duality over commutative DG-algebras\n*[24140]<a />\n\tLeovigildo Alonso\n*[24143]<a />\n\tAna Jerem\u00edas\n*[24146]<a />\n\tEduardo Loureiro\nComments:\n30 pages. Comments welcome\n*[24155]<span />\n\tSubjects:\nAlgebraic Geometry (math.AG)\n; Commutative Algebra (math.AC); Category Theory (math.CT)\n</browser_state>\n<step_info>Step7 maximum:15\nToday:2026-12-31</step_info>\n",
+            "type": "text"
+          },
+          {
+            "text": "Current screenshot:",
+            "type": "text"
+          },
+          {
+            "image_url": {
+              "detail": "auto",
+              "media_type": "image/png",
+              "url": "(picture left out)"
+            },
+            "type": "image_url"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "output_schema": {
+      "$defs": {
+        "ActionModelUnion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DoneActionModel"
+            },
+            {
+              "$ref": "#/$defs/NavigateActionModel"
+            },
+            {
+              "$ref": "#/$defs/GoBackActionModel"
+            },
+            {
+              "$ref": "#/$defs/ClickActionModel"
+            },
+            {
+              "$ref": "#/$defs/InputActionModel"
+            },
+            {
+              "$ref": "#/$defs/ScrollActionModel"
+            },
+            {
+              "$ref": "#/$defs/SendKeysActionModel"
+            },
+            {
+              "$ref": "#/$defs/SelectDropdownActionModel"
+            }
+          ],
+          "title": "ActionModel"
+        },
+        "ClickActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "click": {
+              "$ref": "#/$defs/ClickElementActionIndexOnly",
+              "description": "Click element by index."
+            }
+          },
+          "required": [
+            "click"
+          ],
+          "title": "ClickActionModel",
+          "type": "object"
+        },
+        "ClickElementActionIndexOnly": {
+          "properties": {
+            "index": {
+              "description": "Element index from browser_state",
+              "minimum": 1,
+              "title": "Index",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "index"
+          ],
+          "title": "ClickElementAction",
+          "type": "object"
+        },
+        "DoneAction": {
+          "properties": {
+            "files_to_display": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": [],
+              "title": "Files To Display"
+            },
+            "success": {
+              "default": true,
+              "description": "True if user_request completed successfully",
+              "title": "Success",
+              "type": "boolean"
+            },
+            "text": {
+              "description": "Final message to the user. ONLY report data you directly observed in browser_state, tool outputs, or screenshots during this session. Do NOT use training knowledge to fill gaps \u2014 if information was not found on the page, say so explicitly. Do NOT claim completion of steps from compacted_memory or prior session summaries unless you explicitly verified them yourself. If uncertain whether a prior step completed, say so explicitly.",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "title": "DoneAction",
+          "type": "object"
+        },
+        "DoneActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "done": {
+              "$ref": "#/$defs/DoneAction",
+              "description": "Complete task. Only report actions you performed and data you extracted in this session."
+            }
+          },
+          "required": [
+            "done"
+          ],
+          "title": "DoneActionModel",
+          "type": "object"
+        },
+        "GoBackActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "go_back": {
+              "$ref": "#/$defs/NoParamsAction",
+              "description": "Go back"
+            }
+          },
+          "required": [
+            "go_back"
+          ],
+          "title": "GoBackActionModel",
+          "type": "object"
+        },
+        "InputActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/InputTextAction",
+              "description": "Input text into element by index. Clears existing text by default; pass text=\"\" to clear only, or clear=False to append."
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "title": "InputActionModel",
+          "type": "object"
+        },
+        "InputTextAction": {
+          "properties": {
+            "clear": {
+              "default": true,
+              "description": "Clear existing text before typing. Set to False to append instead.",
+              "title": "Clear",
+              "type": "boolean"
+            },
+            "index": {
+              "description": "from browser_state",
+              "minimum": 0,
+              "title": "Index",
+              "type": "integer"
+            },
+            "text": {
+              "description": "Text to enter. With clear=True, text=\"\" clears the field without typing.",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "text"
+          ],
+          "title": "InputTextAction",
+          "type": "object"
+        },
+        "NavigateAction": {
+          "properties": {
+            "new_tab": {
+              "default": false,
+              "title": "New Tab",
+              "type": "boolean"
+            },
+            "url": {
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "NavigateAction",
+          "type": "object"
+        },
+        "NavigateActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "navigate": {
+              "$ref": "#/$defs/NavigateAction",
+              "description": ""
+            }
+          },
+          "required": [
+            "navigate"
+          ],
+          "title": "NavigateActionModel",
+          "type": "object"
+        },
+        "NoParamsAction": {
+          "properties": {
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional description for the action",
+              "title": "Description"
+            }
+          },
+          "title": "NoParamsAction",
+          "type": "object"
+        },
+        "ScrollAction": {
+          "properties": {
+            "down": {
+              "default": true,
+              "description": "down=True=scroll down, down=False scroll up",
+              "title": "Down",
+              "type": "boolean"
+            },
+            "index": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional element index to scroll within specific element",
+              "title": "Index"
+            },
+            "pages": {
+              "default": 1.0,
+              "description": "0.5=half page, 1=full page, 10=to bottom/top",
+              "title": "Pages",
+              "type": "number"
+            }
+          },
+          "title": "ScrollAction",
+          "type": "object"
+        },
+        "ScrollActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "scroll": {
+              "$ref": "#/$defs/ScrollAction",
+              "description": "Scroll by pages. REQUIRED: down=True/False (True=scroll down, False=scroll up, default=True). Optional: pages=0.5-10.0 (default 1.0). Use index for scroll elements (dropdowns/custom UI). High pages (10) reaches bottom. Multi-page scrolls sequentially. Viewport-based height, fallback 1000px/page."
+            }
+          },
+          "required": [
+            "scroll"
+          ],
+          "title": "ScrollActionModel",
+          "type": "object"
+        },
+        "SelectDropdownActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "select_dropdown": {
+              "$ref": "#/$defs/SelectDropdownOptionAction",
+              "description": "Set the option of a <select> element."
+            }
+          },
+          "required": [
+            "select_dropdown"
+          ],
+          "title": "SelectDropdownActionModel",
+          "type": "object"
+        },
+        "SelectDropdownOptionAction": {
+          "properties": {
+            "index": {
+              "title": "Index",
+              "type": "integer"
+            },
+            "text": {
+              "description": "exact text/value",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "text"
+          ],
+          "title": "SelectDropdownOptionAction",
+          "type": "object"
+        },
+        "SendKeysAction": {
+          "properties": {
+            "keys": {
+              "description": "keys (Escape, Enter, PageDown) or shortcuts (Control+o)",
+              "title": "Keys",
+              "type": "string"
+            }
+          },
+          "required": [
+            "keys"
+          ],
+          "title": "SendKeysAction",
+          "type": "object"
+        },
+        "SendKeysActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "send_keys": {
+              "$ref": "#/$defs/SendKeysAction",
+              "description": ""
+            }
+          },
+          "required": [
+            "send_keys"
+          ],
+          "title": "SendKeysActionModel",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "items": {
+            "$ref": "#/$defs/ActionModelUnion"
+          },
+          "min_items": 1,
+          "title": "Action",
+          "type": "array"
+        },
+        "current_plan_item": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Plan Item"
+        },
+        "evaluation_previous_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluation Previous Goal"
+        },
+        "memory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory"
+        },
+        "next_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Goal"
+        },
+        "plan_update": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Update"
+        }
+      },
+      "required": [
+        "evaluation_previous_goal",
+        "memory",
+        "next_goal",
+        "action"
+      ],
+      "title": "AgentOutput",
+      "type": "object"
+    },
+    "previous_proposal_rejection": null
+  },
+  "started_at": 1798713273.6612241
+}

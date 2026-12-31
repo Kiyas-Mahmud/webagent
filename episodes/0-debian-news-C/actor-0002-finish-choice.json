@@ -1,0 +1,43 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the Debian news page.\nFINISH CHECK: do not stop yet. The task is not done and there are steps left.\nChoose the next action that leads to the asked page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.debian.org/News/"
+        }
+      },
+      "label": "Open the link 'News' (https://www.debian.org/News/)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.debian.org/News/weekly/"
+        }
+      },
+      "label": "Open the link 'Project News' (https://www.debian.org/News/weekly/)"
+    },
+    {
+      "action": {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      },
+      "label": "Scroll back to the top of the page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.debian.org/News/"
+      }
+    },
+    "label": "Open the link 'News' (https://www.debian.org/News/)"
+  },
+  "raw_response": "1"
+}

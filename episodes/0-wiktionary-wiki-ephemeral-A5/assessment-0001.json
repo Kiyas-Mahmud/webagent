@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wiktionary-wiki-ephemeral-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "3947",
+      "task_description": "Look up the word \"ephemeral\" on Wiktionary.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wiktionary-wiki-ephemeral-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9998224377632141,
+      "SUCCESS": 0.00017759048205334693
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.528054714202881,
+          2.877192258834839,
+          -2.2897987365722656,
+          1.4635175466537476
+        ]
+      ],
+      "outcome": [
+        [
+          -4.095791816711426,
+          4.540060520172119
+        ]
+      ],
+      "recovery": [
+        [
+          -9.385327339172363,
+          -2.5409772396087646,
+          3.088548421859741,
+          -1.3753899335861206,
+          0.4312644600868225,
+          -2.364102840423584
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wiktionary-wiki-ephemeral-r0-A5",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "110c0d46f5706479b28564b689524b9b9d66c62de6916508926c2c63fdc0ad6c"
+    },
+    "before": {
+      "episode_id": "wiktionary-wiki-ephemeral-r0-A5",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "f7065af55a49e5635cd3f316cbccede1da51c380597afdbcb9d2ad92b70f6585"
+    },
+    "episode_id": "wiktionary-wiki-ephemeral-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "3947",
+    "task_description": "Look up the word \"ephemeral\" on Wiktionary.",
+    "task_id": "web.wiktionary-wiki-ephemeral",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wiktionary.org"
+  }
+}

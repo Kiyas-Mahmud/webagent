@@ -1,0 +1,740 @@
+{
+  "configurations": {
+    "browser_use": {
+      "configurations": [
+        {
+          "number": 1,
+          "system": "A",
+          "title": "Browser Use alone",
+          "scopes": {
+            "all": {
+              "episodes": 20,
+              "planned": 20,
+              "completed": 10,
+              "rate": 0.5,
+              "wilson_95": [
+                0.2992980081982123,
+                0.7007019918017877
+              ]
+            },
+            "development": {
+              "episodes": 20,
+              "planned": 20,
+              "completed": 10,
+              "rate": 0.5,
+              "wilson_95": [
+                0.2992980081982123,
+                0.7007019918017877
+              ]
+            }
+          },
+          "mean_seconds": 59.1602046429507,
+          "counters": {
+            "assessments": {
+              "total": 0,
+              "episodes": 0
+            },
+            "executed_recoveries": {
+              "total": 0,
+              "episodes": 0
+            },
+            "option_choices": {
+              "total": 0,
+              "episodes": 0
+            },
+            "guard_blocks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "guard_overrides": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_writes": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_exposures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "uncertain_failures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "focus_clicks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "finish_checks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "finish_refused": {
+              "total": 0,
+              "episodes": 0
+            },
+            "known_pages_shown": {
+              "total": 0,
+              "episodes": 0
+            },
+            "pages_kept": {
+              "total": 0,
+              "episodes": 0
+            },
+            "output_repairs": {
+              "total": 7,
+              "episodes": 3
+            },
+            "format_retries": {
+              "total": 1,
+              "episodes": 1
+            }
+          }
+        },
+        {
+          "number": 2,
+          "system": "A2",
+          "title": "Browser Use + simple rules",
+          "scopes": {
+            "all": {
+              "episodes": 20,
+              "planned": 20,
+              "completed": 15,
+              "rate": 0.75,
+              "wilson_95": [
+                0.531299122381256,
+                0.8881382985923343
+              ]
+            },
+            "development": {
+              "episodes": 20,
+              "planned": 20,
+              "completed": 15,
+              "rate": 0.75,
+              "wilson_95": [
+                0.531299122381256,
+                0.8881382985923343
+              ]
+            }
+          },
+          "mean_seconds": 26.85830203759997,
+          "counters": {
+            "assessments": {
+              "total": 67,
+              "episodes": 20
+            },
+            "executed_recoveries": {
+              "total": 9,
+              "episodes": 7
+            },
+            "option_choices": {
+              "total": 14,
+              "episodes": 7
+            },
+            "guard_blocks": {
+              "total": 4,
+              "episodes": 1
+            },
+            "guard_overrides": {
+              "total": 1,
+              "episodes": 1
+            },
+            "memory_writes": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_exposures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "uncertain_failures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "focus_clicks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "finish_checks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "finish_refused": {
+              "total": 0,
+              "episodes": 0
+            },
+            "known_pages_shown": {
+              "total": 0,
+              "episodes": 0
+            },
+            "pages_kept": {
+              "total": 0,
+              "episodes": 0
+            },
+            "output_repairs": {
+              "total": 2,
+              "episodes": 2
+            },
+            "format_retries": {
+              "total": 0,
+              "episodes": 0
+            }
+          }
+        },
+        {
+          "number": 5,
+          "system": "A5",
+          "title": "Browser Use + WebFARM without memory",
+          "scopes": {
+            "all": {
+              "episodes": 20,
+              "planned": 20,
+              "completed": 20,
+              "rate": 1.0,
+              "wilson_95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "development": {
+              "episodes": 20,
+              "planned": 20,
+              "completed": 20,
+              "rate": 1.0,
+              "wilson_95": [
+                0.8388748419471806,
+                1.0
+              ]
+            }
+          },
+          "mean_seconds": 26.068103763250654,
+          "counters": {
+            "assessments": {
+              "total": 66,
+              "episodes": 20
+            },
+            "executed_recoveries": {
+              "total": 15,
+              "episodes": 12
+            },
+            "option_choices": {
+              "total": 25,
+              "episodes": 13
+            },
+            "guard_blocks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "guard_overrides": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_writes": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_exposures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "uncertain_failures": {
+              "total": 5,
+              "episodes": 5
+            },
+            "focus_clicks": {
+              "total": 1,
+              "episodes": 1
+            },
+            "finish_checks": {
+              "total": 2,
+              "episodes": 2
+            },
+            "finish_refused": {
+              "total": 2,
+              "episodes": 2
+            },
+            "known_pages_shown": {
+              "total": 0,
+              "episodes": 0
+            },
+            "pages_kept": {
+              "total": 0,
+              "episodes": 0
+            },
+            "output_repairs": {
+              "total": 1,
+              "episodes": 1
+            },
+            "format_retries": {
+              "total": 0,
+              "episodes": 0
+            }
+          }
+        },
+        {
+          "number": 6,
+          "system": "C",
+          "title": "Browser Use + WebFARM",
+          "scopes": {
+            "all": {
+              "episodes": 20,
+              "planned": 20,
+              "completed": 17,
+              "rate": 0.85,
+              "wilson_95": [
+                0.6395811352592431,
+                0.9476312541037835
+              ]
+            },
+            "development": {
+              "episodes": 20,
+              "planned": 20,
+              "completed": 17,
+              "rate": 0.85,
+              "wilson_95": [
+                0.6395811352592431,
+                0.9476312541037835
+              ]
+            }
+          },
+          "mean_seconds": 43.36993877009972,
+          "counters": {
+            "assessments": {
+              "total": 93,
+              "episodes": 20
+            },
+            "executed_recoveries": {
+              "total": 22,
+              "episodes": 12
+            },
+            "option_choices": {
+              "total": 27,
+              "episodes": 14
+            },
+            "guard_blocks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "guard_overrides": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_writes": {
+              "total": 8,
+              "episodes": 8
+            },
+            "memory_exposures": {
+              "total": 1,
+              "episodes": 1
+            },
+            "uncertain_failures": {
+              "total": 8,
+              "episodes": 7
+            },
+            "focus_clicks": {
+              "total": 1,
+              "episodes": 1
+            },
+            "finish_checks": {
+              "total": 3,
+              "episodes": 3
+            },
+            "finish_refused": {
+              "total": 3,
+              "episodes": 3
+            },
+            "known_pages_shown": {
+              "total": 4,
+              "episodes": 1
+            },
+            "pages_kept": {
+              "total": 30,
+              "episodes": 18
+            },
+            "output_repairs": {
+              "total": 1,
+              "episodes": 1
+            },
+            "format_retries": {
+              "total": 1,
+              "episodes": 1
+            }
+          }
+        }
+      ],
+      "comparisons": {
+        "all": {
+          "primary": {
+            "baseline": "A",
+            "system": "C",
+            "tasks": 20,
+            "better": 8,
+            "worse": 1,
+            "same": 11,
+            "sign_test_p": 0.0390625,
+            "better_tasks": [
+              "wikipedia-wiki-alan-turing",
+              "wikipedia-wiki-photosynthesis",
+              "creativecommons-cc-licenses",
+              "ted-talks",
+              "jquery-api-jquery-com",
+              "epa-climate-change",
+              "ietf-process-rfcs",
+              "debian-news"
+            ],
+            "worse_tasks": [
+              "stanford-admission-stanford-edu"
+            ]
+          },
+          "secondary": [
+            {
+              "baseline": "A2",
+              "system": "C",
+              "tasks": 20,
+              "better": 4,
+              "worse": 2,
+              "same": 14,
+              "sign_test_p": 0.6875,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "wikipedia-wiki-eiffel-tower",
+                "wiktionary-wiki-serendipity",
+                "debian-news"
+              ],
+              "worse_tasks": [
+                "arxiv-list-cs-ai",
+                "stanford-admission-stanford-edu"
+              ],
+              "holm_p": 0.6875
+            },
+            {
+              "baseline": "A5",
+              "system": "C",
+              "tasks": 20,
+              "better": 0,
+              "worse": 3,
+              "same": 17,
+              "sign_test_p": 0.25,
+              "better_tasks": [],
+              "worse_tasks": [
+                "arxiv-list-cs-ai",
+                "stanford-admission-stanford-edu",
+                "arxiv-list-math-recent"
+              ],
+              "holm_p": 0.5
+            },
+            {
+              "baseline": "A2",
+              "system": "A5",
+              "tasks": 20,
+              "better": 5,
+              "worse": 0,
+              "same": 15,
+              "sign_test_p": 0.0625,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "wikipedia-wiki-eiffel-tower",
+                "wiktionary-wiki-serendipity",
+                "arxiv-list-math-recent",
+                "debian-news"
+              ],
+              "worse_tasks": [],
+              "holm_p": 0.1875
+            }
+          ],
+          "descriptive": [
+            {
+              "baseline": "A",
+              "system": "A2",
+              "tasks": 20,
+              "better": 7,
+              "worse": 2,
+              "same": 11,
+              "sign_test_p": 0.1796875,
+              "better_tasks": [
+                "wikipedia-wiki-photosynthesis",
+                "arxiv-list-cs-ai",
+                "creativecommons-cc-licenses",
+                "ted-talks",
+                "jquery-api-jquery-com",
+                "epa-climate-change",
+                "ietf-process-rfcs"
+              ],
+              "worse_tasks": [
+                "wikipedia-wiki-eiffel-tower",
+                "wiktionary-wiki-serendipity"
+              ]
+            },
+            {
+              "baseline": "A",
+              "system": "A5",
+              "tasks": 20,
+              "better": 10,
+              "worse": 0,
+              "same": 10,
+              "sign_test_p": 0.001953125,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "wikipedia-wiki-photosynthesis",
+                "arxiv-list-cs-ai",
+                "creativecommons-cc-licenses",
+                "ted-talks",
+                "jquery-api-jquery-com",
+                "epa-climate-change",
+                "ietf-process-rfcs",
+                "arxiv-list-math-recent",
+                "debian-news"
+              ],
+              "worse_tasks": []
+            }
+          ]
+        },
+        "development": {
+          "primary": {
+            "baseline": "A",
+            "system": "C",
+            "tasks": 20,
+            "better": 8,
+            "worse": 1,
+            "same": 11,
+            "sign_test_p": 0.0390625,
+            "better_tasks": [
+              "wikipedia-wiki-alan-turing",
+              "wikipedia-wiki-photosynthesis",
+              "creativecommons-cc-licenses",
+              "ted-talks",
+              "jquery-api-jquery-com",
+              "epa-climate-change",
+              "ietf-process-rfcs",
+              "debian-news"
+            ],
+            "worse_tasks": [
+              "stanford-admission-stanford-edu"
+            ]
+          },
+          "secondary": [
+            {
+              "baseline": "A2",
+              "system": "C",
+              "tasks": 20,
+              "better": 4,
+              "worse": 2,
+              "same": 14,
+              "sign_test_p": 0.6875,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "wikipedia-wiki-eiffel-tower",
+                "wiktionary-wiki-serendipity",
+                "debian-news"
+              ],
+              "worse_tasks": [
+                "arxiv-list-cs-ai",
+                "stanford-admission-stanford-edu"
+              ],
+              "holm_p": 0.6875
+            },
+            {
+              "baseline": "A5",
+              "system": "C",
+              "tasks": 20,
+              "better": 0,
+              "worse": 3,
+              "same": 17,
+              "sign_test_p": 0.25,
+              "better_tasks": [],
+              "worse_tasks": [
+                "arxiv-list-cs-ai",
+                "stanford-admission-stanford-edu",
+                "arxiv-list-math-recent"
+              ],
+              "holm_p": 0.5
+            },
+            {
+              "baseline": "A2",
+              "system": "A5",
+              "tasks": 20,
+              "better": 5,
+              "worse": 0,
+              "same": 15,
+              "sign_test_p": 0.0625,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "wikipedia-wiki-eiffel-tower",
+                "wiktionary-wiki-serendipity",
+                "arxiv-list-math-recent",
+                "debian-news"
+              ],
+              "worse_tasks": [],
+              "holm_p": 0.1875
+            }
+          ],
+          "descriptive": [
+            {
+              "baseline": "A",
+              "system": "A2",
+              "tasks": 20,
+              "better": 7,
+              "worse": 2,
+              "same": 11,
+              "sign_test_p": 0.1796875,
+              "better_tasks": [
+                "wikipedia-wiki-photosynthesis",
+                "arxiv-list-cs-ai",
+                "creativecommons-cc-licenses",
+                "ted-talks",
+                "jquery-api-jquery-com",
+                "epa-climate-change",
+                "ietf-process-rfcs"
+              ],
+              "worse_tasks": [
+                "wikipedia-wiki-eiffel-tower",
+                "wiktionary-wiki-serendipity"
+              ]
+            },
+            {
+              "baseline": "A",
+              "system": "A5",
+              "tasks": 20,
+              "better": 10,
+              "worse": 0,
+              "same": 10,
+              "sign_test_p": 0.001953125,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "wikipedia-wiki-photosynthesis",
+                "arxiv-list-cs-ai",
+                "creativecommons-cc-licenses",
+                "ted-talks",
+                "jquery-api-jquery-com",
+                "epa-climate-change",
+                "ietf-process-rfcs",
+                "arxiv-list-math-recent",
+                "debian-news"
+              ],
+              "worse_tasks": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "planned_episodes": 80,
+  "finished_episodes": 80,
+  "pairs": 20,
+  "by_split": {
+    "development": {
+      "pairs": 20,
+      "baseline_completed": 10,
+      "ours_completed": 17,
+      "helped": 8,
+      "hurt": 1,
+      "exact_sign_test_p": 0.0390625,
+      "rescue_rate_on_baseline_failures": 0.8,
+      "harm_rate_on_baseline_successes": 0.1
+    }
+  },
+  "versus_baseline": {
+    "rules": {
+      "pairs": 20,
+      "baseline_completed": 10,
+      "completed": 15,
+      "better": 7,
+      "worse": 2,
+      "exact_sign_test_p": 0.1796875
+    },
+    "no_memory": {
+      "pairs": 20,
+      "baseline_completed": 10,
+      "completed": 20,
+      "better": 10,
+      "worse": 0,
+      "exact_sign_test_p": 0.001953125
+    },
+    "ours": {
+      "pairs": 20,
+      "baseline_completed": 10,
+      "completed": 17,
+      "better": 8,
+      "worse": 1,
+      "exact_sign_test_p": 0.0390625
+    }
+  },
+  "seeact_pairs": null,
+  "summary": {
+    "baseline": {
+      "episodes": 20,
+      "completed": 10,
+      "recoveries": 0,
+      "memory_shown": 0,
+      "memory_written": 0,
+      "mean_seconds": 59
+    },
+    "rules": {
+      "episodes": 20,
+      "completed": 15,
+      "recoveries": 9,
+      "memory_shown": 0,
+      "memory_written": 0,
+      "mean_seconds": 27
+    },
+    "no_memory": {
+      "episodes": 20,
+      "completed": 20,
+      "recoveries": 15,
+      "memory_shown": 0,
+      "memory_written": 0,
+      "mean_seconds": 26
+    },
+    "ours": {
+      "episodes": 20,
+      "completed": 17,
+      "recoveries": 22,
+      "memory_shown": 1,
+      "memory_written": 8,
+      "mean_seconds": 43
+    }
+  },
+  "ours_minus_baseline": 0.35,
+  "improved_pairs": [
+    [
+      0,
+      "creativecommons-cc-licenses"
+    ],
+    [
+      0,
+      "debian-news"
+    ],
+    [
+      0,
+      "epa-climate-change"
+    ],
+    [
+      0,
+      "ietf-process-rfcs"
+    ],
+    [
+      0,
+      "jquery-api-jquery-com"
+    ],
+    [
+      0,
+      "ted-talks"
+    ],
+    [
+      0,
+      "wikipedia-wiki-alan-turing"
+    ],
+    [
+      0,
+      "wikipedia-wiki-photosynthesis"
+    ]
+  ],
+  "worsened_pairs": [
+    [
+      0,
+      "stanford-admission-stanford-edu"
+    ]
+  ],
+  "exact_sign_test_p": 0.0390625
+}

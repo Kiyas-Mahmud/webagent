@@ -1,0 +1,84 @@
+{
+  "chosen": 4,
+  "context": "Task: Search Wikipedia for \"Alan Turing\" and open his article.\nFINISH CHECK: the task is not finished. The open page 'Wikipedia, the free encyclopedia' (https://en.wikipedia.org/wiki/Main_Page) is not the page the task asks for.\nChoose the next action that leads to the asked page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Alan+Turing"
+        }
+      },
+      "label": "Open the link 'Search for pages containing Alan Turing' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Alan+Turing)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing+%28sculpture%29&wprov=acrw1_8"
+        }
+      },
+      "label": "Open the link 'Alan Turing (sculpture) 1988 sculpture of Alan Turing' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing+%28sculpture%29&wprov=acrw1_8)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing+Institute&wprov=acrw1_1"
+        }
+      },
+      "label": "Open the link 'Alan Turing Institute Research institute in Britain' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing+Institute&wprov=acrw1_1)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 4382,
+          "text": "Alan Turing"
+        }
+      },
+      "label": "Search this site for 'Alan Turing' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit 'Alan Turing'"
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 4382,
+        "text": "Alan Turing"
+      }
+    },
+    "label": "Search this site for 'Alan Turing' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

@@ -1,0 +1,47 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "keywords",
+      "submit": "Search GOV.UK",
+      "value": "renew passport"
+    },
+    "goal_links": [
+      {
+        "href": "https://www.gov.uk/apply-renew-passport",
+        "score": 0.401,
+        "text": "Apply for a passport",
+        "visible": true
+      },
+      {
+        "href": "https://www.gov.uk/browse/abroad",
+        "score": 0.172,
+        "text": "Passports, travel and living abroad",
+        "visible": false
+      }
+    ],
+    "page_score": 0.0,
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 5130,
+      "scroll_y": 2,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "keywords",
+        "visible": true
+      }
+    ],
+    "title": "Welcome to GOV.UK",
+    "url": "https://www.gov.uk/"
+  },
+  "logged_signals": {
+    "outcome_label": "FAILURE"
+  },
+  "memory": [],
+  "p_failure": null,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (type 'renew passport' into <input> 'Search') did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Apply for a passport' -> https://www.gov.uk/apply-renew-passport\n  * 'Passports, travel and living abroad' -> https://www.gov.uk/browse/abroad (hidden)\n- This page has a search box ('keywords').\nChoose your next action yourself from the current page."
+}

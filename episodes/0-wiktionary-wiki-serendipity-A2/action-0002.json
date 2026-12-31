@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search results",
+      "id": "v-0",
+      "role": "listbox"
+    },
+    "tag": "ul",
+    "text": "Search results"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4069
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Successfully clicked the search button after entering 'serendipity' into the search bar.",
+    "memory": "Visited the Wiktionary homepage and searched for 'serendipity'. The search results are visible, indicating the search was successful.",
+    "next_goal": "No further actions are needed as the search for 'serendipity' is complete.",
+    "plan_update": []
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked ul role=listbox \"serendipity\nserendipity berry\n...\" id=v-0 aria-label=Search results",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 485.1484375,
+        "click_y": 316.953125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "4069",
+  "value": null
+}

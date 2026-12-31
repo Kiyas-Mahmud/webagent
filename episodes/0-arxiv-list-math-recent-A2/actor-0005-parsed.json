@@ -1,0 +1,25 @@
+{
+  "native_proposal": {
+    "action": [
+      {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Scroll back to the top of the page",
+    "next_goal": "Scroll back to the top of the page"
+  },
+  "recovery_option": {
+    "action": {
+      "scroll": {
+        "down": false,
+        "pages": 10.0
+      }
+    },
+    "label": "Scroll back to the top of the page"
+  },
+  "status": "valid"
+}

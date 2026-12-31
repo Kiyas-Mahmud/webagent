@@ -1,0 +1,55 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "Search Wikipedia",
+      "submit": "Search",
+      "value": "Alan Turing"
+    },
+    "goal_links": [
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Alan+Turing",
+        "score": 0.75,
+        "text": "Search for pages containing Alan Turing",
+        "visible": true
+      },
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing+%28sculpture%29&wprov=acrw1_8",
+        "score": 0.7,
+        "text": "Alan Turing (sculpture) 1988 sculpture of Alan Turing",
+        "visible": true
+      },
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing+Institute&wprov=acrw1_1",
+        "score": 0.667,
+        "text": "Alan Turing Institute Research institute in Britain",
+        "visible": true
+      }
+    ],
+    "page_score": 0.0,
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3951,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wikipedia",
+        "visible": true
+      }
+    ],
+    "title": "Wikipedia, the free encyclopedia",
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9984275102615356,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (type 'Alan Turing' into <input> 'Search Wikipedia') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search for pages containing Alan Turing' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Alan+Turing\n  * 'Alan Turing (sculpture) 1988 sculpture of Alan Turing' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing+%28sculpture%29&wprov=acrw1_8\n  * 'Alan Turing Institute Research institute in Britain' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Alan+Turing+Institute&wprov=acrw1_1\n- This page has a search box ('Search Wikipedia').\nChoose your next action yourself from the current page."
+}

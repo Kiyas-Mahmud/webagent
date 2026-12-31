@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).\nFAILURE MONITOR: your last action (scroll down) did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'all' -> https://arxiv.org/list/cs/recent?skip=0&show=2000\n  * 'fewer' -> https://arxiv.org/list/cs/recent?skip=0&show=25\n  * 'more' -> https://arxiv.org/list/cs/recent?skip=0&show=100\n- Already done successfully, do not redo: click <a> 'Computing Research Repository'; click <a> 'main CS archive page'; click <a> 'recent'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/list/cs/recent?skip=0&show=2000"
+        }
+      },
+      "label": "Open the link 'all' (https://arxiv.org/list/cs/recent?skip=0&show=2000)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/list/cs/recent?skip=0&show=25"
+        }
+      },
+      "label": "Open the link 'fewer' (https://arxiv.org/list/cs/recent?skip=0&show=25)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://arxiv.org/list/cs/recent?skip=0&show=100"
+        }
+      },
+      "label": "Open the link 'more' (https://arxiv.org/list/cs/recent?skip=0&show=100)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://arxiv.org/list/cs/recent?skip=0&show=2000"
+      }
+    },
+    "label": "Open the link 'all' (https://arxiv.org/list/cs/recent?skip=0&show=2000)"
+  },
+  "raw_response": "1"
+}

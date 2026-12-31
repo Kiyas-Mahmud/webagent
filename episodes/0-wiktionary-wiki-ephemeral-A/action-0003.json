@@ -1,0 +1,60 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "v-1-1",
+      "role": "option",
+      "title": "ephemeral"
+    },
+    "tag": "li",
+    "text": "ephemeral"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 5287
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The search for 'ephemeral' has been initiated, and the next step is to review the search results.",
+    "memory": "The search term 'ephemeral' has been entered into the search bar on Wiktionary, and the search button has been clicked. The search results page is now visible.",
+    "next_goal": "Review the search results for the word 'ephemeral' on Wiktionary.",
+    "plan_update": [
+      "Search for 'ephemeral' on Wiktionary",
+      "Review search results"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked li role=option \"ephemeral\" id=v-1-1",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 485.1484375,
+        "click_y": 76.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 3,
+  "target": "5287",
+  "value": null
+}

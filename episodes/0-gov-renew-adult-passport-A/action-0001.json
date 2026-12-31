@@ -1,0 +1,58 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "search-main-8f2a9035__option--0",
+      "role": "option"
+    },
+    "tag": "li",
+    "text": "renew passport"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 1860
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Typed 'renew passport' into the search bar.",
+    "memory": "Typed 'renew passport' into the search bar on the GOV.UK homepage.",
+    "next_goal": "Click on the search suggestion 'renew passport' to proceed.",
+    "plan_update": [
+      "Click on the search suggestion 'renew passport'"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked li role=option \"renew passport\" id=search-main-8f2a9035",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 475.0,
+        "click_y": 360.03125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "1860",
+  "value": null
+}

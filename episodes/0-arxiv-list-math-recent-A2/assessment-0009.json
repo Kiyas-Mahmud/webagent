@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a9",
+    "episode_id": "arxiv-list-math-recent-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": "page_unchanged",
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    },
+    "times_on_page": 2
+  },
+  "transition": {
+    "action_id": "a9",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "arxiv-list-math-recent-r0-A2",
+      "image": "images/0010.png",
+      "observation_id": "o10",
+      "sequence": 10,
+      "sha256": "b16f451635d2996e8b816656f7efc1618ec7eaadd2b721a10227ddc4ca659624"
+    },
+    "before": {
+      "episode_id": "arxiv-list-math-recent-r0-A2",
+      "image": "images/0009.png",
+      "observation_id": "o9",
+      "sequence": 9,
+      "sha256": "b16f451635d2996e8b816656f7efc1618ec7eaadd2b721a10227ddc4ca659624"
+    },
+    "episode_id": "arxiv-list-math-recent-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "1870",
+    "task_description": "Open the arXiv list of recent papers in Mathematics (math).",
+    "task_id": "web.arxiv-list-math-recent",
+    "terminated": false,
+    "truncated": false,
+    "value": "recent papers math",
+    "website_domain": "arxiv.org"
+  }
+}

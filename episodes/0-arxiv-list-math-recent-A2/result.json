@@ -1,0 +1,43 @@
+{
+  "agent_steps": 13,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+    "repeat_id": 0,
+    "task": "arxiv-list-math-recent"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 12,
+    "blocked_actions": 2,
+    "executed": 12,
+    "executed_recoveries": 3,
+    "format_retries": 0,
+    "guard_blocks": 4,
+    "guard_overrides": 1,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "option_choices": 5,
+    "output_repairs": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 104.18792057099927,
+  "episode_id": "arxiv-list-math-recent-r0-A2",
+  "executor_requests": 13,
+  "model_calls": {
+    "actor": 13,
+    "actor_choice": 5,
+    "actor_guard": 4
+  },
+  "recovery_attempts": 3,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "A2",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://arxiv.org/search/physics?query=papers+Mathematics&searchtype=report_num&abstracts=show&order=-announced_date_first&size=50"
+  }
+}
