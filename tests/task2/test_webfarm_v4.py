@@ -505,3 +505,24 @@ def test_score_wait_ends_when_the_navigation_fails_or_never_comes():
     handlers['request'](request); pending.wait(lambda: page, limit=1.0)
     first = page.waits; pending.wait(lambda: page, limit=1.0)
     assert first >= 19 and page.waits == first     # a download is waited for once
+
+
+@pytest.mark.parametrize('goal,site,title,kept', [
+    ('Open the WHO fact sheet about diabetes.', 'https://www.who.int/', 'Fact sheets', True),
+    ('Open the WHO fact sheet about diabetes.', 'https://www.who.int/', 'Malaria', False),
+    ("Find the Let's Encrypt documentation page about rate limits.", 'https://letsencrypt.org/', "Documentation - Let's Encrypt", True),
+    ('Open the arXiv list of recent papers in Mathematics (math).', 'https://arxiv.org/', 'Computer Science', False),
+    ('Find the MDN reference page of the HTTP status code 404 Not Found.', 'https://developer.mozilla.org/', 'CSS properties - CSS | MDN', False),
+    ('Open the Hugging Face page about tasks.', 'https://huggingface.co/', 'Hugging Face', False),  # only the name of the site
+])
+def test_memory_offers_only_pages_about_the_task(goal, site, title, kept):
+    known = [{'text': title, 'href': site+'x', 'visible': True, 'known': True}]
+    assert bool(page_match.fitting_memory(goal, known, site)) is kept
+
+
+def test_a_page_from_memory_is_offered_once_and_takes_no_place_of_a_link():
+    links = [{'text': f'Rate limits {n}', 'href': f'https://a.org/{n}', 'visible': True} for n in ('one', 'two', 'three', 'four')]
+    known = [{'text': 'Documentation', 'href': 'https://a.org/docs'+tail, 'visible': True, 'known': True} for tail in ('?show=2000', '', '?page=2')]
+    found, _ = page_match.rank_with_page('Find the documentation page about rate limits.', links+known, 'https://a.org/', 'Home')
+    assert len([l for l in found if not l.get('known')]) == 3
+    assert [l['href'] for l in found if l.get('known')] == ['https://a.org/docs']

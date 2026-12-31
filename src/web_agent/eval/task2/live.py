@@ -230,7 +230,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
     def link_options(facts):
         return [{'label':(f"Open '{link['text']}', a page known from an earlier task ({link['href']})" if link.get('known') else
                           f"Open the link '{link['text'] or link['href']}' ({link['href']})"),
-                 'action':{'navigate':{'url':link['href'],'new_tab':False}}} for link in (facts.get('goal_links') or [])[:3]]
+                 'action':{'navigate':{'url':link['href'],'new_tab':False}}} for link in facts.get('goal_links') or []]
 
     def search_option(box,query):
         # v3.3: searching is a three-step recovery plan: type, submit, open a matching result.
@@ -283,7 +283,7 @@ async def episode(*, system, block, root, browser_worker, model_worker, settings
             if proposed and not any(same_action(item,proposed,xpath) for item in blocked):
                 allowed.append(option)
         if not allowed:return None
-        return (task+advice['text'],allowed[:5])
+        return (task+advice['text'],allowed[:6 if known_shown(facts) else 5])
     if v3 and settings.get('recovery_options'):
         llm.options_provider=recovery_options
 

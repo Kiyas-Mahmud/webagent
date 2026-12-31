@@ -236,7 +236,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
     def link_options(facts):
         return [{'label': (f"Open '{link['text']}', a page known from an earlier task ({link['href']})" if link.get('known') else
                            f"Open the link '{link['text'] or link['href']}' ({link['href']})"),
-                 'seeact': {'action': 'GOTO', 'value': link['href']}} for link in (facts.get('goal_links') or [])[:3]]
+                 'seeact': {'action': 'GOTO', 'value': link['href']}} for link in facts.get('goal_links') or []]
 
     def search_option(box, query):
         return {'label': f"Search this site for '{query}' (type it into the search box, then press Enter)",
@@ -292,7 +292,7 @@ async def seeact_framework_episode(*, block, root, browser_worker, model_worker,
                 allowed.append(option)
         if not allowed:
             return None
-        return (task+advice['text'], allowed[:5])
+        return (task+advice['text'], allowed[:6 if known_shown(facts) else 5])
 
     async def pick(prefix, prep, offer, own=True):
         """Ask the actor for one of the offered options and carry it out; (option, None) when it chose none."""

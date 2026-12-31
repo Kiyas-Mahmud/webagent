@@ -185,16 +185,44 @@ def title_parts(title):
     return list(dict.fromkeys(p.strip() for p in [title or '', *re.split(r'\s[-|\u2013\u2014\u00b7:]\s', title or '')] if p.strip()))
 
 
+def subject(title, url):
+    """(first part of a page title that is not the site's own name, its content words)."""
+    for part in title_parts(title)[1:] or title_parts(title):
+        found = {w for w, _ in _content_words(part, url)}
+        if found:
+            return part, found
+    return '', set()
+
+
+def fitting_memory(goal, known, url):
+    """Remembered pages that are about what the task asks and nothing else, one per subject.
+
+    A score cannot separate them: in the v4 development runs 'Malaria' scored 0.20 for a task about
+    diabetes and the useful 'Documentation' 0.17 for one about rate limits. So every word of the page's
+    subject has to be a word of the task: 'Fact sheets' fits "the WHO fact sheet about diabetes",
+    'Malaria' does not. Of the same page under several addresses the shortest is kept.
+    """
+    wanted, fitting = {w for w, _ in goal_words(goal, url)}, {}
+    for page in sorted(known, key=lambda k: len(k['href'])):
+        name, about = subject(page['text'], url)
+        if about and about <= wanted:
+            fitting.setdefault(frozenset(about), dict(page, text=name))
+    return list(fitting.values())
+
+
 def rank_with_page(goal, links, url, title, limit=3):
-    """(best links, score of the open page itself, by the best part of its title)."""
+    """(best links, score of the open page itself, by the best part of its title).
+
+    The best fitting page from memory comes on top of `limit`: it never takes the place of a link of the page."""
     current = [{'text': part, 'href': url, 'visible': True, 'current': True} for part in title_parts(title) or ['']]
-    # Pages from memory are known by their title, links by their text.
-    links = [l for l in links if not l.get('known')]+[dict(l, text=part) for l in links if l.get('known') for part in title_parts(l['text'])]
-    ranked, best = rank(goal, links+current, url), {}
+    known = fitting_memory(goal, [l for l in links if l.get('known')], url)
+    ranked, best = rank(goal, [l for l in links if not l.get('known')]+known+current, url), {}
     for r in ranked:
         if not r.get('current'):
             best.setdefault(r['href'], r)
-    return (list(best.values())[:limit],
+    rows = list(best.values())
+    kept = [r for r in rows if not r.get('known')][:limit]+[r for r in rows if r.get('known')][:1]
+    return (sorted(kept, key=lambda r: -r['score']),
             max((r['score'] for r in ranked if r.get('current')), default=0.0))
 
 
