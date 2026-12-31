@@ -1,5 +1,15 @@
 # Project Progress Tracker
 
+## 2026-12-31 (15:30) — First v4 run with the real model: `v4-dev` complete, 148/148 (other PC)
+
+- Report: branch `results/live-v4-dev` (af6d9186), counts only; the episode logs are still on the other PC. Browser Use, 37 development tasks, 1 repeat.
+- Completed: A 13, A2 (simple rules) 27, A5 (no memory) 34, C (full) 33 of 37. Exact McNemar, unadjusted: C vs A2 +7 -1, p = 0.070; A5 vs A2 +7 -0, p = 0.016;
+  C vs A5 +1 -2, p = 1.0. 20 development tasks: 12/17/19/17; 17 multi-page tasks: 1/10/15/16.
+- The 27 tasks that v3.4 has also finished: A 16 -> 13, A2 23 -> 22, A5 21 -> 25, C 21 -> 24 (different PC and scoring moment, 1 repeat; direction only).
+- **Not evidence for the paper:** v4 was designed from failures on these tasks. New held-out tasks are needed.
+- Open: C lost both Wiktionary tasks (6 steps, 2 recoveries; A5 solved each in 2 steps), cause unknown without the logs; memory shows no gain;
+  `arxiv-list-math-recent` and `postgresql-licence` failed in all four. Finish-check error rate not reported yet. Not run: A3, A4, `off PART`.
+
 ## 2026-12-31 — WebFARM v4 written (branch `table2/webfarm-v4`, folder `webagent-webfarm-v4`); not yet run with the model
 - **Why:** in the v3.4 run simple rules (A2) solve as much as WebFARM (interim). Of 36 failed WebFARM episodes 16 ran out of steps, 12 stopped on a
   wrong page, 6 broke on malformed answers, 2 gave up. Memory was shown in 0 of 57 queries, the guard blocked 3 times in about 150 episodes.
