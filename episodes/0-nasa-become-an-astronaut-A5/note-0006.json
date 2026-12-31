@@ -1,0 +1,50 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.nasa.gov/humans-in-space/astronauts/become-an-astronaut/",
+        "score": 0.833,
+        "text": "Become an Astronaut",
+        "visible": false
+      },
+      {
+        "href": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+        "score": 0.35,
+        "text": "3 min readNASA\u2019s Curiosity Mars Rover Becomes Longest-Operating Surface Missiona",
+        "visible": false
+      },
+      {
+        "href": "https://www.nasa.gov/humans-in-space/astronauts/active-astronauts/",
+        "score": 0.263,
+        "text": "Active Astronauts",
+        "visible": true
+      }
+    ],
+    "page_score": 0.234,
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 6205,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search",
+        "visible": true
+      }
+    ],
+    "title": "Astronauts - NASA",
+    "url": "https://www.nasa.gov/humans-in-space/astronauts/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9947803020477295,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (navigate https://www.nasa.gov/humans-in-space/astronauts/) did not make progress (learned confidence 0.99).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Become an Astronaut' -> https://www.nasa.gov/humans-in-space/astronauts/become-an-astronaut/ (hidden)\n  * '3 min readNASA\u2019s Curiosity Mars Rover Becomes Longest-Operating Surface Missiona' -> https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/ (hidden)\n  * 'Active Astronauts' -> https://www.nasa.gov/humans-in-space/astronauts/active-astronauts/\n- This page has a search box ('Search').\n- Already done successfully, do not redo: navigate https://www.nasa.gov/humans-in-space/astronauts/; navigate https://www.nasa.gov/humans-in-space/astronauts/.\nChoose your next action yourself from the current page."
+}

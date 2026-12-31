@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "episode_id": "redhat-what-is-linux-r0-A2",
+    "incident_id": "incident-2",
+    "model_calls": 0,
+    "phase": "recovery_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "redhat-what-is-linux-r0-A2",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "03570b4e637cd96574c4b5bf29638f3db5f94cf1c89e8a4ceda1de1e6b5d049a"
+    },
+    "before": {
+      "episode_id": "redhat-what-is-linux-r0-A2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "a1b7d3eb0223e20afc57a5afb847e81461816af6a45572cdddad1f2e4d26ed0b"
+    },
+    "episode_id": "redhat-what-is-linux-r0-A2",
+    "execution_status": "executed",
+    "incident_id": "incident-2",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Find the Red Hat article titled \"What is Linux?\" and open it.",
+    "task_id": "web.redhat-what-is-linux",
+    "terminated": true,
+    "truncated": false,
+    "value": "https://www.redhat.com/en/topics/linux/what-is-linux",
+    "website_domain": "redhat.com"
+  }
+}

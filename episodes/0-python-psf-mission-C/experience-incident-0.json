@@ -1,0 +1,39 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "395bea9243bc",
+  "record": {
+    "episode_id": "python-psf-mission-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "href": "/",
+          "title": "The Python Programming Language"
+        },
+        "tag": "a",
+        "text": "Python"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://www.python.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://www.python.org/psf-landing/",
+        "value": "https://www.python.org/psf-landing/"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://www.python.org/",
+    "strategy": "REPLAN",
+    "task_goal": "Open the page that states the mission of the Python Software Foundation."
+  },
+  "resolved": true,
+  "store_probability": 0.789955735206604,
+  "store_size": 16,
+  "stored": true
+}

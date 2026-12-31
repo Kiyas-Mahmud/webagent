@@ -1,0 +1,40 @@
+{
+  "incident_id": "incident-3",
+  "memory_id": "90d94bc75298",
+  "record": {
+    "episode_id": "arxiv-list-math-recent-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 0.75}"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-3",
+    "page_url": "https://arxiv.org/search/physics",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {
+            "id": "query",
+            "name": "query",
+            "placeholder": "Search term...",
+            "type": "text"
+          },
+          "tag": "input",
+          "text": "Search term or terms"
+        },
+        "value": "recent papers Mathematics"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://arxiv.org/",
+    "strategy": "REPLAN",
+    "task_goal": "Open the arXiv list of recent papers in Mathematics (math)."
+  },
+  "resolved": true,
+  "store_probability": 0.623988926410675,
+  "store_size": 9,
+  "stored": true
+}

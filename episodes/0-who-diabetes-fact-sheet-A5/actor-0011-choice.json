@@ -1,0 +1,70 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the WHO fact sheet about diabetes.\nFAILURE MONITOR: your last action (navigate https://www.who.int/news-room/fact-sheets/diabetes) did not make progress (learned confidence 0.92).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Fact sheets' -> https://www.who.int/news-room/fact-sheets (hidden)\n  * 'Fact sheets' -> https://www.who.int/mega-menu/health-topics/resources/fact-sheets (hidden)\n  * 'Facts in pictures' -> https://www.who.int/mega-menu/health-topics/resources/facts-in-pictures (hidden)\n- This page has a search box ('Search').\n- Already done successfully, do not redo: click <a> 'data'; type 'fact sheet diabetes' into <input> 'Search Input'; press Enter.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.who.int/news-room/fact-sheets"
+        }
+      },
+      "label": "Open the link 'Fact sheets' (https://www.who.int/news-room/fact-sheets)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.who.int/mega-menu/health-topics/resources/fact-sheets"
+        }
+      },
+      "label": "Open the link 'Fact sheets' (https://www.who.int/mega-menu/health-topics/resources/fact-sheets)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.who.int/mega-menu/health-topics/resources/facts-in-pictures"
+        }
+      },
+      "label": "Open the link 'Facts in pictures' (https://www.who.int/mega-menu/health-topics/resources/facts-in-pictures)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 36410,
+          "text": "sheet diabetes"
+        }
+      },
+      "label": "Search this site for 'sheet diabetes' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.who.int/news-room/fact-sheets"
+      }
+    },
+    "label": "Open the link 'Fact sheets' (https://www.who.int/news-room/fact-sheets)"
+  },
+  "raw_response": "1"
+}

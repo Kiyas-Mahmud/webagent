@@ -1,0 +1,39 @@
+{
+  "incident_id": "incident-6",
+  "memory_id": "6189b10edd3d",
+  "record": {
+    "episode_id": "ietf-process-rfcs-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "id": "megamenu-toggle-2",
+          "role": "button"
+        },
+        "tag": "button",
+        "text": "TECHNOLOGIES"
+      },
+      "value": null
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-6",
+    "page_url": "https://www.ietf.org/technologies/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://www.ietf.org/process/rfcs/",
+        "value": "https://www.ietf.org/process/rfcs/"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://www.ietf.org/",
+    "strategy": "BACKTRACK",
+    "task_goal": "Open the IETF page about RFCs."
+  },
+  "resolved": true,
+  "store_probability": 0.9028656482696533,
+  "store_size": 7,
+  "stored": true
+}

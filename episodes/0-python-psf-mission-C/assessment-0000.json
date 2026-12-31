@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "python-psf-mission-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "174",
+      "task_description": "Open the page that states the mission of the Python Software Foundation.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "python-psf-mission-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9995456337928772,
+      "SUCCESS": 0.000454373104730621
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.204855442047119,
+          2.661189317703247,
+          -2.343566417694092,
+          1.3338533639907837
+        ]
+      ],
+      "outcome": [
+        [
+          -3.6304447650909424,
+          4.06569242477417
+        ]
+      ],
+      "recovery": [
+        [
+          -8.726005554199219,
+          -2.2775356769561768,
+          2.917909860610962,
+          -1.0951558351516724,
+          -0.02435600385069847,
+          -2.1379570960998535
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "python-psf-mission-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "ef9e4623037e6e47079b212dfd0d00b09ca7047e19d5e1921db1333dded5e0dc"
+    },
+    "before": {
+      "episode_id": "python-psf-mission-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "ef9e4623037e6e47079b212dfd0d00b09ca7047e19d5e1921db1333dded5e0dc"
+    },
+    "episode_id": "python-psf-mission-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "174",
+    "task_description": "Open the page that states the mission of the Python Software Foundation.",
+    "task_id": "web.python-psf-mission",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "python.org"
+  }
+}

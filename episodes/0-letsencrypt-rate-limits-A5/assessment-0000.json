@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "letsencrypt-rate-limits-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "333",
+      "task_description": "Find the Let's Encrypt documentation page about rate limits.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "letsencrypt-rate-limits-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.21864990890026093,
+      "SUCCESS": 0.7813500761985779
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.7298476099967957,
+          -1.5391532182693481,
+          0.31161773204803467,
+          0.15599487721920013
+        ]
+      ],
+      "outcome": [
+        [
+          0.6612749695777893,
+          -0.6122764348983765
+        ]
+      ],
+      "recovery": [
+        [
+          -3.4633398056030273,
+          -1.2311739921569824,
+          -1.1104997396469116,
+          1.2909979820251465,
+          1.264640212059021,
+          -1.5574750900268555
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "BACKTRACK"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "letsencrypt-rate-limits-r0-A5",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "b5f06adb89be8795ee3cd451b2456acc2fe7fa86f3e4dcd5cc55a1e4ceb51840"
+    },
+    "before": {
+      "episode_id": "letsencrypt-rate-limits-r0-A5",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "7d04b8d3db0fcbb6ce2ca40368d382474dd2b84c76853a79ff641a757c745c6b"
+    },
+    "episode_id": "letsencrypt-rate-limits-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "333",
+    "task_description": "Find the Let's Encrypt documentation page about rate limits.",
+    "task_id": "web.letsencrypt-rate-limits",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "letsencrypt.org"
+  }
+}

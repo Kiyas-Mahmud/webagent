@@ -1,0 +1,22 @@
+{
+  "actor_calls": 1,
+  "incident_id": "incident-12",
+  "native_output": null,
+  "native_results": [
+    {
+      "attachments": null,
+      "error": "Invalid model output format. Please follow the correct schema.\nDetails: 2 validation errors for AgentOutput\naction.0.done\n  Field required [type=missing, input_value={'navigate': {'url': 'htt...//www.postgresql.org/'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\naction.0.navigate\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'url': 'https://www.postgresql.org/'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+      "extracted_content": null,
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "recovery_proposal": true,
+  "step": 14
+}

@@ -1,0 +1,38 @@
+{
+  "incident_id": "incident-3",
+  "memory_id": "b3b1cc748709",
+  "record": {
+    "episode_id": "who-malaria-fact-sheet-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "href": "#"
+        },
+        "tag": "a",
+        "text": "R"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-3",
+    "page_url": "https://www.who.int/news-room/fact-sheets",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+        "value": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://www.who.int/",
+    "strategy": "REPLAN",
+    "task_goal": "Open the WHO fact sheet about malaria."
+  },
+  "resolved": true,
+  "store_probability": 0.7040339112281799,
+  "store_size": 18,
+  "stored": true
+}

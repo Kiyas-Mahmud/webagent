@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "episode_id": "letsencrypt-challenge-types-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "letsencrypt-challenge-types-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "b5f06adb89be8795ee3cd451b2456acc2fe7fa86f3e4dcd5cc55a1e4ceb51840"
+    },
+    "before": {
+      "episode_id": "letsencrypt-challenge-types-r0-A2",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "7d04b8d3db0fcbb6ce2ca40368d382474dd2b84c76853a79ff641a757c745c6b"
+    },
+    "episode_id": "letsencrypt-challenge-types-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "332",
+    "task_description": "Find the Let's Encrypt documentation page about challenge types.",
+    "task_id": "web.letsencrypt-challenge-types",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "letsencrypt.org"
+  }
+}

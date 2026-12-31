@@ -1,0 +1,42 @@
+{
+  "agent_steps": 14,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the WHO fact sheet about malaria.",
+    "repeat_id": 0,
+    "task": "who-malaria-fact-sheet"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 13,
+    "blocked_actions": 1,
+    "executed": 13,
+    "executed_recoveries": 1,
+    "format_retries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "option_choices": 3,
+    "output_repairs": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 97.92861827600063,
+  "episode_id": "who-malaria-fact-sheet-r0-A2",
+  "executor_requests": 14,
+  "model_calls": {
+    "actor": 14,
+    "actor_choice": 3
+  },
+  "recovery_attempts": 1,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "A2",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.who.int/data/global-health-estimates"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "episode_id": "mdn-justify-content-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "mdn-justify-content-r0-A2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "5af4cc5510f30d43c4e39418205cade24b7111afb2d94268d2ce702b461cd6de"
+    },
+    "before": {
+      "episode_id": "mdn-justify-content-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "9572d5c43fd2b7ea560b9d5aa4f1b52d11d72acd6efe96411742dce20e87f4e3"
+    },
+    "episode_id": "mdn-justify-content-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "359",
+    "task_description": "Find the MDN reference page of the CSS property justify-content.",
+    "task_id": "web.mdn-justify-content",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "mozilla.org"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "agent_steps": 6,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the page that states the mission of the Python Software Foundation.",
+    "repeat_id": 0,
+    "task": "python-psf-mission"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 6,
+    "blocked_actions": 2,
+    "executed": 6,
+    "executed_recoveries": 2,
+    "finish_overrides": 0,
+    "format_retries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "memory_exposures": 0,
+    "memory_queries": 2,
+    "memory_writes": 2,
+    "option_choices": 4,
+    "output_repairs": 0,
+    "pages_kept": 3,
+    "rejected": 0
+  },
+  "elapsed_seconds": 28.797283017000154,
+  "episode_id": "python-psf-mission-r0-C",
+  "executor_requests": 6,
+  "model_calls": {
+    "actor": 6,
+    "actor_choice": 4,
+    "assessment": 6,
+    "memory_query": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "C",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://www.python.org/psf/mission/"
+  }
+}

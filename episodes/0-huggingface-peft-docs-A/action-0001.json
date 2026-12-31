@@ -1,0 +1,55 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {},
+    "tag": "div",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 3893
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked on the 'PEFT' link in the Documentation section.",
+    "memory": "Visited the Hugging Face documentation page and clicked on the 'PEFT' link.",
+    "next_goal": "Click on the 'PEFT' link to view the documentation.",
+    "plan_update": [
+      "Click on the 'PEFT' link"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked div",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 427.65625,
+        "click_y": 569.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "3893",
+  "value": null
+}

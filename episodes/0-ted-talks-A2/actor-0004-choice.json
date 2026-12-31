@@ -1,0 +1,49 @@
+{
+  "chosen": 2,
+  "context": "Task: Open the TED page that lists talks.\nFAILURE MONITOR: your last action (scroll down) did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'TED Talks Usage Policy' -> https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy\n  * 'TED TalksBrowse the library of TED talks and speakers' -> https://www.ted.com/talks (hidden)\n  * 'See all' -> https://www.ted.com/talks?sort=newest (hidden)\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy"
+        }
+      },
+      "label": "Open the link 'TED Talks Usage Policy' (https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ted.com/talks"
+        }
+      },
+      "label": "Open the link 'TED TalksBrowse the library of TED talks and speakers' (https://www.ted.com/talks)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ted.com/talks?sort=newest"
+        }
+      },
+      "label": "Open the link 'See all' (https://www.ted.com/talks?sort=newest)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.ted.com/talks"
+      }
+    },
+    "label": "Open the link 'TED TalksBrowse the library of TED talks and speakers' (https://www.ted.com/talks)"
+  },
+  "raw_response": "2"
+}

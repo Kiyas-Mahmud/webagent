@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "episode_id": "wiktionary-wiki-serendipity-r0-A2",
+    "incident_id": "incident-2",
+    "model_calls": 0,
+    "phase": "recovery_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "PRESS_KEY",
+    "after": {
+      "episode_id": "wiktionary-wiki-serendipity-r0-A2",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "f9b3453c67ba609628addab9790fa90e7c36bc206f7b28c420d4f76f5932fd40"
+    },
+    "before": {
+      "episode_id": "wiktionary-wiki-serendipity-r0-A2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "cd8d70689c79f2937a9a8f92b71aa837550a9fd22ebb74e9747037ee6da33972"
+    },
+    "episode_id": "wiktionary-wiki-serendipity-r0-A2",
+    "execution_status": "executed",
+    "incident_id": "incident-2",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Look up the word \"serendipity\" on Wiktionary.",
+    "task_id": "web.wiktionary-wiki-serendipity",
+    "terminated": false,
+    "truncated": false,
+    "value": "Enter",
+    "website_domain": "wiktionary.org"
+  }
+}

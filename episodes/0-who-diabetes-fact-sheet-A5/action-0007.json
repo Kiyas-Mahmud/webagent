@@ -1,0 +1,58 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search Input",
+      "id": "5be00fb2-249f-488d-befc-744cb56f305e",
+      "placeholder": "Search",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search Input"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-6",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 18652,
+          "text": "fact sheet diabetes"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Search this site for 'fact sheet diabetes' (type it into the search box, then press Enter)",
+    "next_goal": "Search this site for 'fact sheet diabetes' (type it into the search box, then press Enter)"
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'fact sheet diabetes'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'fact sheet diabetes'",
+      "metadata": {
+        "input_x": 972.5,
+        "input_y": 87.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0008",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 7,
+  "target": "18652",
+  "value": "fact sheet diabetes"
+}

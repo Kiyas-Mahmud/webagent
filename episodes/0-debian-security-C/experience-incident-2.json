@@ -1,0 +1,32 @@
+{
+  "incident_id": "incident-2",
+  "memory_id": "3e788b3ca21f",
+  "record": {
+    "episode_id": "debian-security-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-2",
+    "page_url": "https://www.debian.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://www.debian.org/security/",
+        "value": "https://www.debian.org/security/"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://www.debian.org/",
+    "strategy": "REPLAN",
+    "task_goal": "Open the Debian security information page."
+  },
+  "resolved": true,
+  "store_probability": 0.7378328442573547,
+  "store_size": 4,
+  "stored": true
+}

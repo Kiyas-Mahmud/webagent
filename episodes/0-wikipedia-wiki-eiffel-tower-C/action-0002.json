@@ -1,0 +1,59 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "v-1-1",
+      "role": "option",
+      "title": "Eiffel Tower"
+    },
+    "tag": "li",
+    "text": "Eiffel Tower Tower in Paris, France"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4484
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Searched for 'Eiffel Tower' and suggestions appeared.",
+    "memory": "Visited the Wikipedia homepage and searched for 'Eiffel Tower'. Suggestions for the Eiffel Tower article appeared.",
+    "next_goal": "Click on the correct suggestion for the Eiffel Tower article.",
+    "plan_update": [
+      "Click on the correct suggestion for the Eiffel Tower article."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked li role=option \"Eiffel Tower\nTower in Paris, F...\" id=v-1-1",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 455.1484375,
+        "click_y": 78.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "4484",
+  "value": null
+}

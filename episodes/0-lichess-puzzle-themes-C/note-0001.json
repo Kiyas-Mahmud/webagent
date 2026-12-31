@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://lichess.org/training/themes",
+        "score": 0.833,
+        "text": "Puzzle Themes",
+        "visible": false
+      },
+      {
+        "href": "https://lichess.org/training",
+        "score": 0.29,
+        "text": "Puzzles",
+        "visible": false
+      },
+      {
+        "href": "https://lichess.org/streak",
+        "score": 0.29,
+        "text": "Puzzle Streak",
+        "visible": false
+      }
+    ],
+    "page_score": 0.0,
+    "scroll": {
+      "at_bottom": true,
+      "at_top": false,
+      "page_h": 1201,
+      "scroll_y": 481,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "title": "lichess.org \u2022 Free Online Chess",
+    "url": "https://lichess.org/"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "ALTERNATIVE_TARGET"
+  },
+  "memory": [],
+  "p_failure": 0.9990918636322021,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Puzzle Themes' -> https://lichess.org/training/themes (hidden)\n  * 'Puzzles' -> https://lichess.org/training (hidden)\n  * 'Puzzle Streak' -> https://lichess.org/streak (hidden)\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,39 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://arxiv.org/list/cs.AI/recent",
+        "known": true,
+        "score": 0.075,
+        "text": "Artificial Intelligence",
+        "visible": true
+      }
+    ],
+    "page_score": 0.0,
+    "scroll": {
+      "at_bottom": true,
+      "at_top": false,
+      "page_h": 1560,
+      "scroll_y": 840,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search term...",
+        "visible": true
+      }
+    ],
+    "title": "Search | arXiv e-print repository",
+    "url": "https://arxiv.org/search/physics"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9998756647109985,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (scroll down) did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- You are at the bottom of the page: there is nothing further down.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Artificial Intelligence' -> https://arxiv.org/list/cs.AI/recent (opened in an earlier task on this site)\n- This page has a search box ('Search term...').\n- Already done successfully, do not redo: click <form> 'home-adv-search'.\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,876 @@
+{
+  "configurations": {
+    "browser_use": {
+      "configurations": [
+        {
+          "number": 1,
+          "system": "A",
+          "title": "Browser Use alone",
+          "scopes": {
+            "all": {
+              "episodes": 37,
+              "planned": 37,
+              "completed": 13,
+              "rate": 0.35135135135135137,
+              "wilson_95": [
+                0.2182560713392713,
+                0.5124097687744917
+              ]
+            },
+            "development": {
+              "episodes": 37,
+              "planned": 37,
+              "completed": 13,
+              "rate": 0.35135135135135137,
+              "wilson_95": [
+                0.2182560713392713,
+                0.5124097687744917
+              ]
+            }
+          },
+          "mean_seconds": 70.16323731375672,
+          "counters": {
+            "assessments": {
+              "total": 0,
+              "episodes": 0
+            },
+            "executed_recoveries": {
+              "total": 0,
+              "episodes": 0
+            },
+            "option_choices": {
+              "total": 0,
+              "episodes": 0
+            },
+            "guard_blocks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "guard_overrides": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_writes": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_exposures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "uncertain_failures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "focus_clicks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "finish_checks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "finish_refused": {
+              "total": 0,
+              "episodes": 0
+            },
+            "known_pages_shown": {
+              "total": 0,
+              "episodes": 0
+            },
+            "pages_kept": {
+              "total": 0,
+              "episodes": 0
+            },
+            "output_repairs": {
+              "total": 4,
+              "episodes": 4
+            },
+            "format_retries": {
+              "total": 7,
+              "episodes": 7
+            }
+          }
+        },
+        {
+          "number": 2,
+          "system": "A2",
+          "title": "Browser Use + simple rules",
+          "scopes": {
+            "all": {
+              "episodes": 37,
+              "planned": 37,
+              "completed": 27,
+              "rate": 0.7297297297297297,
+              "wilson_95": [
+                0.5702183167528573,
+                0.8460253848895091
+              ]
+            },
+            "development": {
+              "episodes": 37,
+              "planned": 37,
+              "completed": 27,
+              "rate": 0.7297297297297297,
+              "wilson_95": [
+                0.5702183167528573,
+                0.8460253848895091
+              ]
+            }
+          },
+          "mean_seconds": 39.77597465832435,
+          "counters": {
+            "assessments": {
+              "total": 178,
+              "episodes": 37
+            },
+            "executed_recoveries": {
+              "total": 35,
+              "episodes": 21
+            },
+            "option_choices": {
+              "total": 30,
+              "episodes": 19
+            },
+            "guard_blocks": {
+              "total": 14,
+              "episodes": 2
+            },
+            "guard_overrides": {
+              "total": 7,
+              "episodes": 2
+            },
+            "memory_writes": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_exposures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "uncertain_failures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "focus_clicks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "finish_checks": {
+              "total": 0,
+              "episodes": 0
+            },
+            "finish_refused": {
+              "total": 0,
+              "episodes": 0
+            },
+            "known_pages_shown": {
+              "total": 0,
+              "episodes": 0
+            },
+            "pages_kept": {
+              "total": 0,
+              "episodes": 0
+            },
+            "output_repairs": {
+              "total": 3,
+              "episodes": 3
+            },
+            "format_retries": {
+              "total": 3,
+              "episodes": 3
+            }
+          }
+        },
+        {
+          "number": 5,
+          "system": "A5",
+          "title": "Browser Use + WebFARM without memory",
+          "scopes": {
+            "all": {
+              "episodes": 37,
+              "planned": 37,
+              "completed": 34,
+              "rate": 0.918918918918919,
+              "wilson_95": [
+                0.7869932065071162,
+                0.9720394258995521
+              ]
+            },
+            "development": {
+              "episodes": 37,
+              "planned": 37,
+              "completed": 34,
+              "rate": 0.918918918918919,
+              "wilson_95": [
+                0.7869932065071162,
+                0.9720394258995521
+              ]
+            }
+          },
+          "mean_seconds": 42.02919782881071,
+          "counters": {
+            "assessments": {
+              "total": 182,
+              "episodes": 37
+            },
+            "executed_recoveries": {
+              "total": 46,
+              "episodes": 24
+            },
+            "option_choices": {
+              "total": 56,
+              "episodes": 26
+            },
+            "guard_blocks": {
+              "total": 10,
+              "episodes": 3
+            },
+            "guard_overrides": {
+              "total": 2,
+              "episodes": 1
+            },
+            "memory_writes": {
+              "total": 0,
+              "episodes": 0
+            },
+            "memory_exposures": {
+              "total": 0,
+              "episodes": 0
+            },
+            "uncertain_failures": {
+              "total": 13,
+              "episodes": 11
+            },
+            "focus_clicks": {
+              "total": 2,
+              "episodes": 2
+            },
+            "finish_checks": {
+              "total": 9,
+              "episodes": 8
+            },
+            "finish_refused": {
+              "total": 9,
+              "episodes": 8
+            },
+            "known_pages_shown": {
+              "total": 0,
+              "episodes": 0
+            },
+            "pages_kept": {
+              "total": 0,
+              "episodes": 0
+            },
+            "output_repairs": {
+              "total": 5,
+              "episodes": 5
+            },
+            "format_retries": {
+              "total": 2,
+              "episodes": 2
+            }
+          }
+        },
+        {
+          "number": 6,
+          "system": "C",
+          "title": "Browser Use + WebFARM",
+          "scopes": {
+            "all": {
+              "episodes": 37,
+              "planned": 37,
+              "completed": 33,
+              "rate": 0.8918918918918919,
+              "wilson_95": [
+                0.7529146845587398,
+                0.9571481005958853
+              ]
+            },
+            "development": {
+              "episodes": 37,
+              "planned": 37,
+              "completed": 33,
+              "rate": 0.8918918918918919,
+              "wilson_95": [
+                0.7529146845587398,
+                0.9571481005958853
+              ]
+            }
+          },
+          "mean_seconds": 39.40668937194587,
+          "counters": {
+            "assessments": {
+              "total": 172,
+              "episodes": 37
+            },
+            "executed_recoveries": {
+              "total": 37,
+              "episodes": 23
+            },
+            "option_choices": {
+              "total": 51,
+              "episodes": 25
+            },
+            "guard_blocks": {
+              "total": 18,
+              "episodes": 2
+            },
+            "guard_overrides": {
+              "total": 6,
+              "episodes": 1
+            },
+            "memory_writes": {
+              "total": 20,
+              "episodes": 15
+            },
+            "memory_exposures": {
+              "total": 1,
+              "episodes": 1
+            },
+            "uncertain_failures": {
+              "total": 19,
+              "episodes": 15
+            },
+            "focus_clicks": {
+              "total": 1,
+              "episodes": 1
+            },
+            "finish_checks": {
+              "total": 7,
+              "episodes": 7
+            },
+            "finish_refused": {
+              "total": 5,
+              "episodes": 5
+            },
+            "known_pages_shown": {
+              "total": 7,
+              "episodes": 2
+            },
+            "pages_kept": {
+              "total": 55,
+              "episodes": 33
+            },
+            "output_repairs": {
+              "total": 4,
+              "episodes": 4
+            },
+            "format_retries": {
+              "total": 3,
+              "episodes": 2
+            }
+          }
+        }
+      ],
+      "comparisons": {
+        "all": {
+          "primary": {
+            "baseline": "A",
+            "system": "C",
+            "tasks": 37,
+            "better": 22,
+            "worse": 2,
+            "same": 13,
+            "sign_test_p": 3.5881996154785156e-05,
+            "better_tasks": [
+              "wikipedia-wiki-alan-turing",
+              "creativecommons-cc-licenses",
+              "ted-talks",
+              "jquery-api-jquery-com",
+              "epa-climate-change",
+              "ietf-process-rfcs",
+              "debian-news",
+              "mdn-justify-content",
+              "mdn-http-404",
+              "huggingface-summarization",
+              "huggingface-peft-docs",
+              "letsencrypt-challenge-types",
+              "lichess-puzzle-themes",
+              "nasa-become-an-astronaut",
+              "nist-cyberframework",
+              "php-supported-versions",
+              "python-json-module",
+              "python-psf-mission",
+              "redhat-what-is-linux",
+              "redhat-what-is-kubernetes",
+              "who-malaria-fact-sheet",
+              "who-diabetes-fact-sheet"
+            ],
+            "worse_tasks": [
+              "wiktionary-wiki-serendipity",
+              "wiktionary-wiki-ephemeral"
+            ]
+          },
+          "secondary": [
+            {
+              "baseline": "A2",
+              "system": "C",
+              "tasks": 37,
+              "better": 7,
+              "worse": 1,
+              "same": 29,
+              "sign_test_p": 0.0703125,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "huggingface-summarization",
+                "huggingface-peft-docs",
+                "php-supported-versions",
+                "python-json-module",
+                "python-psf-mission",
+                "who-malaria-fact-sheet"
+              ],
+              "worse_tasks": [
+                "wiktionary-wiki-serendipity"
+              ],
+              "holm_p": 0.140625
+            },
+            {
+              "baseline": "A5",
+              "system": "C",
+              "tasks": 37,
+              "better": 1,
+              "worse": 2,
+              "same": 34,
+              "sign_test_p": 1.0,
+              "better_tasks": [
+                "huggingface-summarization"
+              ],
+              "worse_tasks": [
+                "wiktionary-wiki-serendipity",
+                "wiktionary-wiki-ephemeral"
+              ],
+              "holm_p": 1.0
+            },
+            {
+              "baseline": "A2",
+              "system": "A5",
+              "tasks": 37,
+              "better": 7,
+              "worse": 0,
+              "same": 30,
+              "sign_test_p": 0.015625,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "wiktionary-wiki-ephemeral",
+                "huggingface-peft-docs",
+                "php-supported-versions",
+                "python-json-module",
+                "python-psf-mission",
+                "who-malaria-fact-sheet"
+              ],
+              "worse_tasks": [],
+              "holm_p": 0.046875
+            }
+          ],
+          "descriptive": [
+            {
+              "baseline": "A",
+              "system": "A2",
+              "tasks": 37,
+              "better": 15,
+              "worse": 1,
+              "same": 21,
+              "sign_test_p": 0.000518798828125,
+              "better_tasks": [
+                "creativecommons-cc-licenses",
+                "ted-talks",
+                "jquery-api-jquery-com",
+                "epa-climate-change",
+                "ietf-process-rfcs",
+                "debian-news",
+                "mdn-justify-content",
+                "mdn-http-404",
+                "letsencrypt-challenge-types",
+                "lichess-puzzle-themes",
+                "nasa-become-an-astronaut",
+                "nist-cyberframework",
+                "redhat-what-is-linux",
+                "redhat-what-is-kubernetes",
+                "who-diabetes-fact-sheet"
+              ],
+              "worse_tasks": [
+                "wiktionary-wiki-ephemeral"
+              ]
+            },
+            {
+              "baseline": "A",
+              "system": "A5",
+              "tasks": 37,
+              "better": 21,
+              "worse": 0,
+              "same": 16,
+              "sign_test_p": 9.5367431640625e-07,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "creativecommons-cc-licenses",
+                "ted-talks",
+                "jquery-api-jquery-com",
+                "epa-climate-change",
+                "ietf-process-rfcs",
+                "debian-news",
+                "mdn-justify-content",
+                "mdn-http-404",
+                "huggingface-peft-docs",
+                "letsencrypt-challenge-types",
+                "lichess-puzzle-themes",
+                "nasa-become-an-astronaut",
+                "nist-cyberframework",
+                "php-supported-versions",
+                "python-json-module",
+                "python-psf-mission",
+                "redhat-what-is-linux",
+                "redhat-what-is-kubernetes",
+                "who-malaria-fact-sheet",
+                "who-diabetes-fact-sheet"
+              ],
+              "worse_tasks": []
+            }
+          ]
+        },
+        "development": {
+          "primary": {
+            "baseline": "A",
+            "system": "C",
+            "tasks": 37,
+            "better": 22,
+            "worse": 2,
+            "same": 13,
+            "sign_test_p": 3.5881996154785156e-05,
+            "better_tasks": [
+              "wikipedia-wiki-alan-turing",
+              "creativecommons-cc-licenses",
+              "ted-talks",
+              "jquery-api-jquery-com",
+              "epa-climate-change",
+              "ietf-process-rfcs",
+              "debian-news",
+              "mdn-justify-content",
+              "mdn-http-404",
+              "huggingface-summarization",
+              "huggingface-peft-docs",
+              "letsencrypt-challenge-types",
+              "lichess-puzzle-themes",
+              "nasa-become-an-astronaut",
+              "nist-cyberframework",
+              "php-supported-versions",
+              "python-json-module",
+              "python-psf-mission",
+              "redhat-what-is-linux",
+              "redhat-what-is-kubernetes",
+              "who-malaria-fact-sheet",
+              "who-diabetes-fact-sheet"
+            ],
+            "worse_tasks": [
+              "wiktionary-wiki-serendipity",
+              "wiktionary-wiki-ephemeral"
+            ]
+          },
+          "secondary": [
+            {
+              "baseline": "A2",
+              "system": "C",
+              "tasks": 37,
+              "better": 7,
+              "worse": 1,
+              "same": 29,
+              "sign_test_p": 0.0703125,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "huggingface-summarization",
+                "huggingface-peft-docs",
+                "php-supported-versions",
+                "python-json-module",
+                "python-psf-mission",
+                "who-malaria-fact-sheet"
+              ],
+              "worse_tasks": [
+                "wiktionary-wiki-serendipity"
+              ],
+              "holm_p": 0.140625
+            },
+            {
+              "baseline": "A5",
+              "system": "C",
+              "tasks": 37,
+              "better": 1,
+              "worse": 2,
+              "same": 34,
+              "sign_test_p": 1.0,
+              "better_tasks": [
+                "huggingface-summarization"
+              ],
+              "worse_tasks": [
+                "wiktionary-wiki-serendipity",
+                "wiktionary-wiki-ephemeral"
+              ],
+              "holm_p": 1.0
+            },
+            {
+              "baseline": "A2",
+              "system": "A5",
+              "tasks": 37,
+              "better": 7,
+              "worse": 0,
+              "same": 30,
+              "sign_test_p": 0.015625,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "wiktionary-wiki-ephemeral",
+                "huggingface-peft-docs",
+                "php-supported-versions",
+                "python-json-module",
+                "python-psf-mission",
+                "who-malaria-fact-sheet"
+              ],
+              "worse_tasks": [],
+              "holm_p": 0.046875
+            }
+          ],
+          "descriptive": [
+            {
+              "baseline": "A",
+              "system": "A2",
+              "tasks": 37,
+              "better": 15,
+              "worse": 1,
+              "same": 21,
+              "sign_test_p": 0.000518798828125,
+              "better_tasks": [
+                "creativecommons-cc-licenses",
+                "ted-talks",
+                "jquery-api-jquery-com",
+                "epa-climate-change",
+                "ietf-process-rfcs",
+                "debian-news",
+                "mdn-justify-content",
+                "mdn-http-404",
+                "letsencrypt-challenge-types",
+                "lichess-puzzle-themes",
+                "nasa-become-an-astronaut",
+                "nist-cyberframework",
+                "redhat-what-is-linux",
+                "redhat-what-is-kubernetes",
+                "who-diabetes-fact-sheet"
+              ],
+              "worse_tasks": [
+                "wiktionary-wiki-ephemeral"
+              ]
+            },
+            {
+              "baseline": "A",
+              "system": "A5",
+              "tasks": 37,
+              "better": 21,
+              "worse": 0,
+              "same": 16,
+              "sign_test_p": 9.5367431640625e-07,
+              "better_tasks": [
+                "wikipedia-wiki-alan-turing",
+                "creativecommons-cc-licenses",
+                "ted-talks",
+                "jquery-api-jquery-com",
+                "epa-climate-change",
+                "ietf-process-rfcs",
+                "debian-news",
+                "mdn-justify-content",
+                "mdn-http-404",
+                "huggingface-peft-docs",
+                "letsencrypt-challenge-types",
+                "lichess-puzzle-themes",
+                "nasa-become-an-astronaut",
+                "nist-cyberframework",
+                "php-supported-versions",
+                "python-json-module",
+                "python-psf-mission",
+                "redhat-what-is-linux",
+                "redhat-what-is-kubernetes",
+                "who-malaria-fact-sheet",
+                "who-diabetes-fact-sheet"
+              ],
+              "worse_tasks": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "planned_episodes": 148,
+  "finished_episodes": 148,
+  "pairs": 37,
+  "by_split": {
+    "development": {
+      "pairs": 37,
+      "baseline_completed": 13,
+      "ours_completed": 33,
+      "helped": 22,
+      "hurt": 2,
+      "exact_sign_test_p": 3.5881996154785156e-05,
+      "rescue_rate_on_baseline_failures": 0.9166666666666666,
+      "harm_rate_on_baseline_successes": 0.15384615384615385
+    }
+  },
+  "versus_baseline": {
+    "rules": {
+      "pairs": 37,
+      "baseline_completed": 13,
+      "completed": 27,
+      "better": 15,
+      "worse": 1,
+      "exact_sign_test_p": 0.000518798828125
+    },
+    "no_memory": {
+      "pairs": 37,
+      "baseline_completed": 13,
+      "completed": 34,
+      "better": 21,
+      "worse": 0,
+      "exact_sign_test_p": 9.5367431640625e-07
+    },
+    "ours": {
+      "pairs": 37,
+      "baseline_completed": 13,
+      "completed": 33,
+      "better": 22,
+      "worse": 2,
+      "exact_sign_test_p": 3.5881996154785156e-05
+    }
+  },
+  "seeact_pairs": null,
+  "summary": {
+    "baseline": {
+      "episodes": 37,
+      "completed": 13,
+      "recoveries": 0,
+      "memory_shown": 0,
+      "memory_written": 0,
+      "mean_seconds": 70
+    },
+    "rules": {
+      "episodes": 37,
+      "completed": 27,
+      "recoveries": 35,
+      "memory_shown": 0,
+      "memory_written": 0,
+      "mean_seconds": 40
+    },
+    "no_memory": {
+      "episodes": 37,
+      "completed": 34,
+      "recoveries": 46,
+      "memory_shown": 0,
+      "memory_written": 0,
+      "mean_seconds": 42
+    },
+    "ours": {
+      "episodes": 37,
+      "completed": 33,
+      "recoveries": 37,
+      "memory_shown": 1,
+      "memory_written": 20,
+      "mean_seconds": 39
+    }
+  },
+  "ours_minus_baseline": 0.5405405405405406,
+  "improved_pairs": [
+    [
+      0,
+      "creativecommons-cc-licenses"
+    ],
+    [
+      0,
+      "debian-news"
+    ],
+    [
+      0,
+      "epa-climate-change"
+    ],
+    [
+      0,
+      "huggingface-peft-docs"
+    ],
+    [
+      0,
+      "huggingface-summarization"
+    ],
+    [
+      0,
+      "ietf-process-rfcs"
+    ],
+    [
+      0,
+      "jquery-api-jquery-com"
+    ],
+    [
+      0,
+      "letsencrypt-challenge-types"
+    ],
+    [
+      0,
+      "lichess-puzzle-themes"
+    ],
+    [
+      0,
+      "mdn-http-404"
+    ],
+    [
+      0,
+      "mdn-justify-content"
+    ],
+    [
+      0,
+      "nasa-become-an-astronaut"
+    ],
+    [
+      0,
+      "nist-cyberframework"
+    ],
+    [
+      0,
+      "php-supported-versions"
+    ],
+    [
+      0,
+      "python-json-module"
+    ],
+    [
+      0,
+      "python-psf-mission"
+    ],
+    [
+      0,
+      "redhat-what-is-kubernetes"
+    ],
+    [
+      0,
+      "redhat-what-is-linux"
+    ],
+    [
+      0,
+      "ted-talks"
+    ],
+    [
+      0,
+      "who-diabetes-fact-sheet"
+    ],
+    [
+      0,
+      "who-malaria-fact-sheet"
+    ],
+    [
+      0,
+      "wikipedia-wiki-alan-turing"
+    ]
+  ],
+  "worsened_pairs": [
+    [
+      0,
+      "wiktionary-wiki-ephemeral"
+    ],
+    [
+      0,
+      "wiktionary-wiki-serendipity"
+    ]
+  ],
+  "exact_sign_test_p": 3.5881996154785156e-05
+}

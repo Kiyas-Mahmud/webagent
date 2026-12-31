@@ -1,0 +1,59 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://www.python.org/psf/",
+      "title": "The Python Software Foundation"
+    },
+    "tag": "a",
+    "text": "PSF"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 5132
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Successfully located the PSF link on the Python.org homepage.",
+    "memory": "Visited the Python.org homepage and clicked the PSF link to find the mission statement.",
+    "next_goal": "Read the mission statement of the Python Software Foundation.",
+    "plan_update": [
+      "Locate the PSF link",
+      "Read the mission statement"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"PSF\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 340.0,
+        "click_y": 24.1953125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "5132",
+  "value": null
+}

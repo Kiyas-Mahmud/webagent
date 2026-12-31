@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "episode_id": "debian-news-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 2
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "debian-news-r0-A2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "6cd9147f21dbf404fd739b5562c52d62ce3fe20df37e9535bd0022e371e86438"
+    },
+    "before": {
+      "episode_id": "debian-news-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "c4730d65b185b06342f86eb5171f78a97817de4f0134fea49413b55265f67dd8"
+    },
+    "episode_id": "debian-news-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the Debian news page.",
+    "task_id": "web.debian-news",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "debian.org"
+  }
+}

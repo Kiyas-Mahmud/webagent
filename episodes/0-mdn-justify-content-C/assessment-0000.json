@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "mdn-justify-content-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "20",
+      "task_description": "Find the MDN reference page of the CSS property justify-content.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "mdn-justify-content-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.5032842755317688,
+      "SUCCESS": 0.4967157542705536
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.058568380773067474,
+          -0.6369746327400208,
+          0.24024173617362976,
+          -0.07809615135192871
+        ]
+      ],
+      "outcome": [
+        [
+          0.08594689518213272,
+          0.09908413887023926
+        ]
+      ],
+      "recovery": [
+        [
+          -2.5436010360717773,
+          -0.6208646893501282,
+          -0.6527584791183472,
+          0.4161546230316162,
+          0.3644058406352997,
+          -1.0104501247406006
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "BACKTRACK"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "mdn-justify-content-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "9572d5c43fd2b7ea560b9d5aa4f1b52d11d72acd6efe96411742dce20e87f4e3"
+    },
+    "before": {
+      "episode_id": "mdn-justify-content-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "26b5d8e8975c5a430aafcafb79f6135ef56e4e0068307ca1bcd3b247054f425f"
+    },
+    "episode_id": "mdn-justify-content-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "20",
+    "task_description": "Find the MDN reference page of the CSS property justify-content.",
+    "task_id": "web.mdn-justify-content",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "mozilla.org"
+  }
+}

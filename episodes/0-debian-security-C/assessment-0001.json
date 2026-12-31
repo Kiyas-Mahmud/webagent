@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "SCROLL",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "debian-security-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the Debian security information page.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "debian-security-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.006021828856319189,
+      "SUCCESS": 0.9939781427383423
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.6485546827316284,
+          -1.473568320274353,
+          -1.3799190521240234,
+          0.795728862285614
+        ]
+      ],
+      "outcome": [
+        [
+          2.4543635845184326,
+          -2.651960611343384
+        ]
+      ],
+      "recovery": [
+        [
+          -7.273164749145508,
+          -0.4709976315498352,
+          -1.9633667469024658,
+          -0.41066429018974304,
+          0.6507030129432678,
+          -0.7035587430000305
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "debian-security-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "6cd9147f21dbf404fd739b5562c52d62ce3fe20df37e9535bd0022e371e86438"
+    },
+    "before": {
+      "episode_id": "debian-security-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "c4730d65b185b06342f86eb5171f78a97817de4f0134fea49413b55265f67dd8"
+    },
+    "episode_id": "debian-security-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the Debian security information page.",
+    "task_id": "web.debian-security",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "debian.org"
+  }
+}

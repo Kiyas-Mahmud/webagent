@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "actor_context": {
+      "action_id": "a3",
+      "action_type": "TYPE",
+      "after_observation_id": "o4",
+      "before_observation_id": "o3",
+      "episode_id": "python-psf-mission-r0-C",
+      "execution_status": "executed",
+      "incident_id": "incident-2",
+      "target": "6448",
+      "task_description": "Open the page that states the mission of the Python Software Foundation.",
+      "value": "mission Software Foundation"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "python-psf-mission-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-2",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          3.954392433166504
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "python-psf-mission-r0-C",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "b6418c4acea57fdfccbfdc139eb7600e9a3a8339184d4eb345831f1c8be7a3bb"
+    },
+    "before": {
+      "episode_id": "python-psf-mission-r0-C",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "00814382c344e82ee3c22b1ebbd09403d5d1f2eeffae6b329bdd7cc89378e577"
+    },
+    "episode_id": "python-psf-mission-r0-C",
+    "execution_status": "executed",
+    "incident_id": "incident-2",
+    "phase": "recovery_assessment",
+    "target": "6448",
+    "task_description": "Open the page that states the mission of the Python Software Foundation.",
+    "task_id": "web.python-psf-mission",
+    "terminated": false,
+    "truncated": false,
+    "value": "mission Software Foundation",
+    "website_domain": "python.org"
+  }
+}

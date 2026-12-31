@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "who-diabetes-fact-sheet-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "38",
+      "task_description": "Open the WHO fact sheet about diabetes.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "who-diabetes-fact-sheet-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.28087031841278076,
+      "SUCCESS": 0.719129741191864
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.3735753893852234,
+          -1.1564816236495972,
+          0.12038791179656982,
+          0.002180602168664336
+        ]
+      ],
+      "outcome": [
+        [
+          0.455025851726532,
+          -0.4851228892803192
+        ]
+      ],
+      "recovery": [
+        [
+          -2.899646043777466,
+          -0.7186391949653625,
+          -0.9953274726867676,
+          0.9339159727096558,
+          0.6730996370315552,
+          -1.084503173828125
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "BACKTRACK"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "who-diabetes-fact-sheet-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "82e7b5202c3a0323dfea7e7ae3a5538e528b6662f075604baed9443c22627646"
+    },
+    "before": {
+      "episode_id": "who-diabetes-fact-sheet-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "cfa3f84a954ea513d276aaa6c34905f6602e1ed4d55972f784fe64584b7eec52"
+    },
+    "episode_id": "who-diabetes-fact-sheet-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "38",
+    "task_description": "Open the WHO fact sheet about diabetes.",
+    "task_id": "web.who-diabetes-fact-sheet",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "who.int"
+  }
+}

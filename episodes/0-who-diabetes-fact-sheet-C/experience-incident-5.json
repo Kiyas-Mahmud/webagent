@@ -1,0 +1,46 @@
+{
+  "incident_id": "incident-5",
+  "memory_id": "0d17fbbb057c",
+  "record": {
+    "episode_id": "who-diabetes-fact-sheet-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "id": "data"
+        },
+        "tag": "a",
+        "text": ""
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-5",
+    "page_url": "https://www.who.int/data",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {
+            "aria-label": "Search Input",
+            "id": "5be00fb2-249f-488d-befc-744cb56f305e",
+            "placeholder": "Search",
+            "type": "search"
+          },
+          "tag": "input",
+          "text": "Search Input"
+        },
+        "value": "fact sheet diabetes"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://www.who.int/",
+    "strategy": "REPLAN",
+    "task_goal": "Open the WHO fact sheet about diabetes."
+  },
+  "resolved": true,
+  "store_probability": 0.8101232051849365,
+  "store_size": 19,
+  "stored": true
+}

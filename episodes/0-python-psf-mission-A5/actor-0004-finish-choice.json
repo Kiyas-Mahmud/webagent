@@ -1,0 +1,61 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the page that states the mission of the Python Software Foundation.\nFINISH CHECK: the task is not finished. The open page 'Python Software Foundation' (https://www.python.org/psf-landing/) is not the page the task asks for.\nChoose the next action that leads to the asked page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.python.org/psf/mission/"
+        }
+      },
+      "label": "Open the link 'Mission Statement' (https://www.python.org/psf/mission/)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.python.org/success-stories/category/software-development/"
+        }
+      },
+      "label": "Open the link 'Software Development' (https://www.python.org/success-stories/category/software-development/)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 2569,
+          "text": "mission Software Foundation"
+        }
+      },
+      "label": "Search this site for 'mission Software Foundation' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.python.org/psf/mission/"
+      }
+    },
+    "label": "Open the link 'Mission Statement' (https://www.python.org/psf/mission/)"
+  },
+  "raw_response": "1"
+}

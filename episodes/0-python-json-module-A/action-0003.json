@@ -1,0 +1,55 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {},
+    "tag": "a",
+    "text": "The Python standard library"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 6061
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Successfully navigated to the Python documentation page and located the section for the json module.",
+    "memory": "Visited the Python documentation page and located the section for the json module.",
+    "next_goal": "Locate the documentation page specifically for the json module.",
+    "plan_update": [
+      "Locate the documentation page specifically for the json module"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"The Python standard library\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 721.640625,
+        "click_y": 29.375
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 3,
+  "target": "6061",
+  "value": null
+}

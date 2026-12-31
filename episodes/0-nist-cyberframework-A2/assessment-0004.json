@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a4",
+    "episode_id": "nist-cyberframework-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a4",
+    "action_type": "PRESS_KEY",
+    "after": {
+      "episode_id": "nist-cyberframework-r0-A2",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "5129b7769479e8ddb4d21ea95826c727248bc4fd2a1294d1300f3ce60348b531"
+    },
+    "before": {
+      "episode_id": "nist-cyberframework-r0-A2",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "e91cdb2c693e8b6ba0c14b42637323543e92c5d3fe98a9e73e0afb7c54f4e98c"
+    },
+    "episode_id": "nist-cyberframework-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the main page of the NIST Cybersecurity Framework.",
+    "task_id": "web.nist-cyberframework",
+    "terminated": false,
+    "truncated": false,
+    "value": "Enter",
+    "website_domain": "nist.gov"
+  }
+}

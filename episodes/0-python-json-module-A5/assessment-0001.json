@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "python-json-module-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Find the documentation page of the json module in the Python standard library.",
+      "value": "https://www.python.org/doc/"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "python-json-module-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9306690692901611,
+      "SUCCESS": 0.06933088600635529
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -1.5939050912857056,
+          0.3312671482563019,
+          0.43538352847099304,
+          0.3449888229370117
+        ]
+      ],
+      "outcome": [
+        [
+          -1.5407741069793701,
+          1.056239128112793
+        ]
+      ],
+      "recovery": [
+        [
+          -4.011168956756592,
+          -0.888521134853363,
+          1.0135291814804077,
+          -1.0439070463180542,
+          0.39492151141166687,
+          -1.1838887929916382
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "python-json-module-r0-A5",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "5ce81b82a1faef48aae6232ba8c01431c16b1bff0a6696d122e5e7906125031b"
+    },
+    "before": {
+      "episode_id": "python-json-module-r0-A5",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "9bab8a0ef9feb5123f30121d611bfb5c4231524c11178c70384009443de679ef"
+    },
+    "episode_id": "python-json-module-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the documentation page of the json module in the Python standard library.",
+    "task_id": "web.python-json-module",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://www.python.org/doc/",
+    "website_domain": "python.org"
+  }
+}

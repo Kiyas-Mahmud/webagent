@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "letsencrypt-challenge-types-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "333",
+      "task_description": "Find the Let's Encrypt documentation page about challenge types.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "letsencrypt-challenge-types-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.2161635011434555,
+      "SUCCESS": 0.7838364839553833
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.6734468936920166,
+          -1.3785706758499146,
+          0.1611858606338501,
+          0.14473895728588104
+        ]
+      ],
+      "outcome": [
+        [
+          0.6836405992507935,
+          -0.6045246720314026
+        ]
+      ],
+      "recovery": [
+        [
+          -3.350959062576294,
+          -1.1101617813110352,
+          -1.003113031387329,
+          1.093643069267273,
+          1.1537586450576782,
+          -1.4845941066741943
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "letsencrypt-challenge-types-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "b5f06adb89be8795ee3cd451b2456acc2fe7fa86f3e4dcd5cc55a1e4ceb51840"
+    },
+    "before": {
+      "episode_id": "letsencrypt-challenge-types-r0-C",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "7d04b8d3db0fcbb6ce2ca40368d382474dd2b84c76853a79ff641a757c745c6b"
+    },
+    "episode_id": "letsencrypt-challenge-types-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "333",
+    "task_description": "Find the Let's Encrypt documentation page about challenge types.",
+    "task_id": "web.letsencrypt-challenge-types",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "letsencrypt.org"
+  }
+}

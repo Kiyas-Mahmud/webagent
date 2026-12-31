@@ -1,0 +1,42 @@
+{
+  "agent_steps": 9,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the WHO fact sheet about diabetes.",
+    "repeat_id": 0,
+    "task": "who-diabetes-fact-sheet"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 9,
+    "blocked_actions": 2,
+    "executed": 9,
+    "executed_recoveries": 2,
+    "format_retries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "option_choices": 2,
+    "output_repairs": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 60.38388517000021,
+  "episode_id": "who-diabetes-fact-sheet-r0-A2",
+  "executor_requests": 9,
+  "model_calls": {
+    "actor": 9,
+    "actor_choice": 2
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A2",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+  }
+}

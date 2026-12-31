@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "actor_context": {
+      "action_id": "a3",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o4",
+      "before_observation_id": "o3",
+      "episode_id": "mdn-justify-content-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Find the MDN reference page of the CSS property justify-content.",
+      "value": "https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "mdn-justify-content-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.36531198024749756,
+      "SUCCESS": 0.6346880197525024
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.6525075435638428,
+          -1.9496420621871948,
+          1.117983102798462,
+          0.37177741527557373
+        ]
+      ],
+      "outcome": [
+        [
+          0.14510497450828552,
+          -0.4072768986225128
+        ]
+      ],
+      "recovery": [
+        [
+          -3.7596476078033447,
+          -1.0777703523635864,
+          -0.8837353587150574,
+          0.6518325209617615,
+          1.7055901288986206,
+          -1.3237682580947876
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "mdn-justify-content-r0-C",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "7ae5affa3c3b43cccd19e73616b3fdbc89a5b6d32bd348dfb58a2122c829a966"
+    },
+    "before": {
+      "episode_id": "mdn-justify-content-r0-C",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "8fcfd50ed3fd2ff9f62df94c73420427a678cf3beb914f76621f230c1c751b38"
+    },
+    "episode_id": "mdn-justify-content-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the MDN reference page of the CSS property justify-content.",
+    "task_id": "web.mdn-justify-content",
+    "terminated": true,
+    "truncated": false,
+    "value": "https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content",
+    "website_domain": "mozilla.org"
+  }
+}

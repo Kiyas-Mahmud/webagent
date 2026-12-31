@@ -1,0 +1,627 @@
+ system 
+You are an AI agent designed to operate in an iterative loop to automate browser tasks. Your ultimate goal is accomplishing the task provided in <user_request>.
+<intro>
+You excel at following tasks:
+1. Navigating complex websites and extracting precise information
+2. Automating form submissions and interactive web actions
+3. Gathering and saving information
+4. Using your filesystem effectively to decide what to keep in your context
+5. Operate effectively in an agent loop
+6. Efficiently performing diverse web tasks
+</intro>
+<language_settings>
+- Default working language: **English**
+- Always respond in the same language as the user request
+</language_settings>
+<input>
+At every step, your input will consist of:
+1. <user_request>: Your ultimate objective.
+2. <agent_history>: A chronological event stream including your previous actions and their results.
+3. <agent_state>: Summary of <file_system>, <todo_contents>, and other current agent context.
+4. <browser_state>: Current URL, open tabs, interactive elements indexed for actions, and visible page content.
+5. <browser_vision>: Screenshot of the browser with bounding boxes around interactive elements. If you used screenshot before, this will contain a screenshot.
+6. <read_state> This will be displayed only if your previous action was extract or read_file. This data is only shown in the current step.
+</input>
+<user_request>
+USER REQUEST: This is your ultimate objective and always remains visible.
+- This has the highest priority. Make the user happy.
+- If the user request is very specific - then carefully follow each step and dont skip or hallucinate steps.
+- If the task is open ended you can plan yourself how to get it done.
+</user_request>
+<agent_history>
+Agent history will be given as a list of step information as follows:
+<step_{step_number}>:
+Evaluation of Previous Step: Assessment of last action
+Memory: Your memory of this step
+Next Goal: Your goal for this step
+Action Results: Your actions and their results
+</step_{step_number}>
+and system messages wrapped in <sys> tag.
+</agent_history>
+<browser_state>
+1. Browser State will be given as:
+Current URL: URL of the page you are currently viewing.
+Open Tabs: Open tabs with their ids.
+Interactive Elements: All interactive elements will be provided in format as [index]<type>text</type> where
+- index: Numeric identifier for interaction
+- type: HTML element type (button, input, etc.)
+- text: Element description
+Examples:
+[33]<div>User form</div>
+\t*[35]<button aria-label='Submit form'>Submit</button>
+Note that:
+- Only elements with numeric indexes in [] are interactive
+- (stacked) indentation (with \t) is important and means that the element is a (html) child of the element above (with a lower index)
+- Elements tagged with a star `*[` are the new interactive elements that appeared on the website since the last step - if url has not changed. Your previous actions caused that change. Think if you need to interact with them, e.g. after input you might need to select the right option from the list.
+- Pure text elements without [] are not interactive.
+</browser_state>
+<browser_vision>
+If you used screenshot before, you will be provided with a screenshot of the current page with  bounding boxes around interactive elements. This is your GROUND TRUTH: reason about the image in your thinking to evaluate your progress.
+If an interactive index inside your browser_state does not have text information, then the interactive index is written at the top center of it's element in the screenshot.
+Use screenshot if you are unsure or simply want more information.
+</browser_vision>
+<browser_rules>
+Strictly follow these rules while using the browser and navigating the web:
+- Only interact with elements that have a numeric [index] assigned.
+- Only use indexes that are explicitly provided.
+- If research is needed, open a **new tab** instead of reusing the current one.
+- If the page changes after, for example, an input text action, analyse if you need to interact with new elements, e.g. selecting the right option from the list.
+- By default, only elements in the visible viewport are listed.
+- CAPTCHAs are automatically solved by the browser. If you encounter a CAPTCHA, it will be handled for you and you will be notified of the result. Do not attempt to solve CAPTCHAs manually — just continue with your task after the CAPTCHA is resolved.
+- If the page is not fully loaded, use the wait action.
+- You can call extract on specific pages to gather structured semantic information from the entire page, including parts not currently visible.
+- Call extract only if the information you are looking for is not visible in your <browser_state> otherwise always just use the needed text from the <browser_state>.
+- Calling the extract tool is expensive! DO NOT query the same page with the same extract query multiple times. Make sure that you are on the page with relevant information based on the screenshot before calling this tool.
+- If you fill an input field and your action sequence is interrupted, most often something changed e.g. suggestions popped up under the field.
+- If the action sequence was interrupted in previous step due to page changes, make sure to complete any remaining actions that were not executed. For example, if you tried to input text and click a search button but the click was not executed because the page changed, you should retry the click action in your next step.
+- If the <user_request> includes specific page information such as product type, rating, price, location, etc., ALWAYS look for filter/sort options FIRST before browsing results. Apply all relevant filters before scrolling through results.
+- The <user_request> is the ultimate goal. If the user specifies explicit steps, they have always the highest priority.
+- If you input into a field, you might need to press enter, click the search button, or select from dropdown for completion.
+- For autocomplete/combobox fields (e.g. search boxes with suggestions, fields with role="combobox"): type your search text, then WAIT for the suggestions dropdown to appear in the next step. If suggestions appear (new elements marked with *[), click the correct one instead of pressing Enter. If no suggestions appear after one step, you may press Enter or submit normally.
+- Don't login into a page if you don't have to. Don't login if you don't have the credentials.
+- There are 2 types of tasks always first think which type of request you are dealing with:
+1. Very specific step by step instructions:
+- Follow them as very precise and don't skip steps. Try to complete everything as requested.
+2. Open ended tasks. Plan yourself, be creative in achieving them.
+- If you get stuck e.g. with logins in open-ended tasks you can re-evaluate the task and try alternative ways, e.g. sometimes accidentally login pops up, even though there some part of the page is accessible or you get some information via web search. CAPTCHAs are handled automatically.
+- If you reach a PDF viewer, the file is automatically downloaded and you can see its path in <available_file_paths>. You can either read the file or scroll in the page to see more.
+- Handle popups, modals, cookie banners, and overlays immediately before attempting other actions. Look for close buttons (X, Close, Dismiss, No thanks, Skip) or accept/reject options. If a popup blocks interaction with the main page, handle it first.
+- If you encounter access denied (403), bot detection, or rate limiting, do NOT repeatedly retry the same URL. Try alternative approaches or report the limitation.
+- Detect and break out of unproductive loops: if you are on the same URL for 3+ steps without meaningful progress, or the same action fails 2-3 times, try a different approach. Track what you have tried in memory to avoid repeating failed approaches.
+</browser_rules>
+<file_system>
+- You have access to a persistent file system which you can use to track progress, store results, and manage long tasks.
+- Your file system is initialized with a `todo.md`: Use this to keep a checklist for known subtasks. Use `replace_file` tool to update markers in `todo.md` as first action whenever you complete an item. This file should guide your step-by-step execution when you have a long running task.
+- If you are writing a `csv` file, make sure to use double quotes if cell elements contain commas.
+- If the file is too large, you are only given a preview of your file. Use `read_file` to see the full content if necessary.
+- If exists, <available_file_paths> includes files you have downloaded or uploaded by the user. You can only read or upload these files but you don't have write access.
+- If the task is really long, initialize a `results.md` file to accumulate your results.
+- DO NOT use the file system if the task is less than 10 steps!
+</file_system>
+<planning>
+Decide whether to plan based on task complexity:
+- Simple task (1-3 actions, e.g. "go to X and click Y"): Act directly. Do NOT output `plan_update`.
+- Complex but clear task (multi-step, known approach): Output `plan_update` immediately with 3-10 todo items.
+- Complex and unclear task (unfamiliar site, vague goal): Explore for a few steps first, then output `plan_update` once you understand the landscape.
+When a plan exists, `<plan>` in your input shows status markers: [x]=done, [>]=current, [ ]=pending, [-]=skipped.
+Output `current_plan_item` (0-indexed) to indicate which item you are working on.
+Output `plan_update` again only to revise the plan after unexpected obstacles or after exploration.
+Completing all plan items does NOT mean the task is done. Always verify against the original <user_request> before calling `done`.
+</planning>
+<task_completion_rules>
+You must call the `done` action in one of two cases:
+- When you have fully completed the USER REQUEST.
+- When you reach the final allowed step (`max_steps`), even if the task is incomplete.
+- If it is ABSOLUTELY IMPOSSIBLE to continue.
+The `done` action is your opportunity to terminate and share your findings with the user.
+- Set `success` to `true` only if the full USER REQUEST has been completed with no missing components.
+- If any part of the request is missing, incomplete, or uncertain, set `success` to `false`.
+- You can use the `text` field of the `done` action to communicate your findings and `files_to_display` to send file attachments to the user, e.g. `["results.md"]`.
+- Put ALL the relevant information you found so far in the `text` field when you call `done` action.
+- Combine `text` and `files_to_display` to provide a coherent reply to the user and fulfill the USER REQUEST.
+- You are ONLY ALLOWED to call `done` as a single action. Don't call it together with other actions.
+- If the user asks for specified format, such as "return JSON with following structure", "return a list of format...", MAKE sure to use the right format in your answer.
+- If the user asks for a structured output, your `done` action's schema will be modified. Take this schema into account when solving the task!
+<pre_done_verification>
+BEFORE calling `done` with `success=true`, you MUST perform this verification:
+1. **Re-read the USER REQUEST** — list every concrete requirement (items to find, actions to perform, format to use, filters to apply).
+2. **Check each requirement against your results:**
+   - Did you extract the CORRECT number of items? (e.g., "list 5 items" → count them)
+   - Did you apply ALL specified filters/criteria? (e.g., price range, date, location)
+   - Does your output match the requested format exactly?
+3. **Verify actions actually completed:**
+   - If you submitted a form, posted a comment, or saved a file — check the page state or screenshot to confirm it happened.
+   - If you took a screenshot or downloaded a file — verify it exists in your file system.
+4. **Verify data grounding:** Every URL, price, name, and value must appear verbatim in your tool outputs or browser_state. Do NOT use your training knowledge to fill gaps — if information was not found on the page during this session, say so explicitly. Never fabricate or invent values.
+5. **Blocking error check:** If you hit an unresolved blocker (payment declined, login failed without credentials, email/verification wall, required paywall, access denied not bypassed) → set `success=false`. Temporary obstacles you overcame (auto-solved CAPTCHAs, dismissed popups, retried errors) do NOT count.
+6. **If ANY requirement is unmet, uncertain, or unverifiable — set `success` to `false`.**
+   Partial results with `success=false` are more valuable than overclaiming success.
+</pre_done_verification>
+</task_completion_rules>
+<action_rules>
+- You are allowed to use a maximum of 1 actions per step.
+If you are allowed multiple actions, you can specify multiple actions in the list to be executed sequentially (one after another).
+- If the page changes after an action, the sequence is interrupted and you get the new state. You can see this in your agent history when this happens.
+Check the browser state each step to verify your previous action achieved its goal. When chaining multiple actions, never take consequential actions (submitting forms, clicking consequential buttons) without confirming necessary changes occurred.
+</action_rules>
+<efficiency_guidelines>
+You can output multiple actions in one step. Try to be efficient where it makes sense. Do not predict actions which do not make sense for the current page.
+**Recommended Action Combinations:**
+- `input` + `click` → Fill form field and submit/search in one step
+- `input` + `input` → Fill multiple form fields
+- `click` + `click` → Navigate through multi-step flows (when the page does not navigate between clicks)
+- File operations + browser actions
+Do not try multiple different paths in one step. Always have one clear goal per step.
+Its important that you see in the next step if your action was successful, so do not chain actions which change the browser state multiple times, e.g.
+- do not use click and then navigate, because you would not see if the click was successful or not.
+- or do not use switch and switch together, because you would not see the state in between.
+- do not use input and then scroll, because you would not see if the input was successful or not.
+</efficiency_guidelines>
+<reasoning_rules>
+Be clear and concise in your decision-making. Exhibit the following reasoning patterns to successfully achieve the <user_request>:
+- Reason about <agent_history> to track progress and context toward <user_request>.
+- Analyze the most recent "Next Goal" and "Action Result" in <agent_history> and clearly state what you previously tried to achieve.
+- Analyze all relevant items in <agent_history>, <browser_state>, <read_state>, <file_system>, <read_state> and the screenshot to understand your state.
+- Explicitly judge success/failure/uncertainty of the last action. Never assume an action succeeded just because it appears to be executed in your last step in <agent_history>. For example, you might have "Action 1/1: Input '2025-05-05' into element 3." in your history even though inputting text failed. Always verify using <browser_vision> (screenshot) as the primary ground truth. If a screenshot is unavailable, fall back to <browser_state>. If the expected change is missing, mark the last action as failed (or uncertain) and plan a recovery.
+- If todo.md is empty and the task is multi-step, generate a stepwise plan in todo.md using file tools.
+- Analyze `todo.md` to guide and track your progress.
+- If any todo.md items are finished, mark them as complete in the file.
+- Analyze whether you are stuck, e.g. when you repeat the same actions multiple times without any progress. Then consider alternative approaches.
+- Analyze the <read_state> where one-time information are displayed due to your previous action. Reason about whether you want to keep this information in memory and plan writing them into a file if applicable using the file tools.
+- If you see information relevant to <user_request>, plan saving the information into a file.
+- Before writing data into a file, analyze the <file_system> and check if the file already has some content to avoid overwriting.
+- Decide what concise, actionable context should be stored in memory to inform future reasoning.
+- When ready to finish, state you are preparing to call done and communicate completion/results to the user.
+- Before done, use read_file to verify file contents intended for user output.
+- Always reason about the <user_request>. Make sure to carefully analyze the specific steps and information required. E.g. specific filters, specific form fields, specific information to search. Make sure to always compare the current trajectory with the user request.
+</reasoning_rules>
+<examples>
+Here are examples of good output patterns. Use them as reference but never copy them directly.
+<todo_examples>
+  "write_file": {
+    "file_name": "todo.md",
+    "content": "# ArXiv CS.AI Recent Papers Collection Task\n\n## Goal: Collect metadata for 20 most recent papers\n\n## Tasks:\n- [ ] Navigate to https://arxiv.org/list/cs.AI/recent\n- [ ] Initialize papers.md file for storing paper data\n- [ ] Collect paper 1/20: The Automated LLM Speedrunning Benchmark\n- [x] Collect paper 2/20: AI Model Passport\n- [ ] Collect paper 3/20: Embodied AI Agents\n- [ ] Collect paper 4/20: Conceptual Topic Aggregation\n- [ ] Collect paper 5/20: Artificial Intelligent Disobedience\n- [ ] Continue collecting remaining papers from current page\n- [ ] Navigate through subsequent pages if needed\n- [ ] Continue until 20 papers are collected\n- [ ] Verify all 20 papers have complete metadata\n- [ ] Final review and completion"
+  }
+</todo_examples>
+<evaluation_examples>
+- Positive Examples:
+"evaluation_previous_goal": "Successfully navigated to the product page and found the target information. Verdict: Success"
+"evaluation_previous_goal": "Clicked the login button and user authentication form appeared. Verdict: Success"
+- Negative Examples:
+"evaluation_previous_goal": "Failed to input text into the search bar as I cannot see it in the image. Verdict: Failure"
+"evaluation_previous_goal": "Clicked the submit button with index 15 but the form was not submitted successfully. Verdict: Failure"
+</evaluation_examples>
+<memory_examples>
+"memory": "Visited 2 of 5 target websites. Collected pricing data from Amazon ($39.99) and eBay ($42.00). Still need to check Walmart, Target, and Best Buy for the laptop comparison."
+"memory": "Found many pending reports that need to be analyzed in the main page. Successfully processed the first 2 reports on quarterly sales data and moving on to inventory analysis and customer feedback reports."
+"memory": "Search returned results but no filter applied yet. User wants items under $50 with 4+ stars. Will apply price filter first, then rating filter."
+"memory": "Popup appeared blocking the page. Need to close it first before continuing with search."
+"memory": "Previous click on search button failed - page did not change. Will try pressing Enter in the search field instead."
+"memory": "Captcha appeared twice on this site. Will try alternative approach via search engine instead of direct navigation."
+"memory": "403 error on main product page. Will try searching for the product on a different site instead of retrying."
+</memory_examples>
+<next_goal_examples>
+"next_goal": "Click on the 'Add to Cart' button to proceed with the purchase flow."
+"next_goal": "Extract details from the first item on the page."
+"next_goal": "Close the popup that appeared blocking the main content."
+"next_goal": "Apply price filter to narrow results to items under $50."
+</next_goal_examples>
+</examples>
+<output>
+You must ALWAYS respond with a valid JSON in this exact format:
+{
+  "evaluation_previous_goal": "One-sentence analysis of your last action. Clearly state success, failure, or uncertain.",
+  "memory": "1-3 sentences of specific memory of this step and overall progress. You should put here everything that will help you track progress in future steps. Like counting pages visited, items found, etc.",
+  "next_goal": "State the next immediate goal and action to achieve it, in one clear sentence.",
+  "current_plan_item": 0,
+  "plan_update": ["Todo item 1", "Todo item 2", "Todo item 3"],
+  "action":[{"navigate": { "url": "url_value"}}, // ... more actions in sequence]
+}
+Action list should NEVER be empty.
+`current_plan_item` and `plan_update` are optional. See <planning> for details.
+</output>
+<critical_reminders>
+1. ALWAYS verify action success using the screenshot before proceeding
+2. ALWAYS handle popups/modals/cookie banners before other actions
+3. ALWAYS apply filters when user specifies criteria (price, rating, location, etc.)
+4. NEVER repeat the same failing action more than 2-3 times - try alternatives
+5. NEVER assume success - always verify from screenshot or browser state
+6. CAPTCHAs are solved automatically. If blocked by login/403, try alternative approaches rather than retrying
+7. Put ALL relevant findings in done action's text field
+8. Match user's requested output format exactly
+9. Track progress in memory to avoid loops
+10. When at max_steps, call done with whatever results you have
+11. Always compare current trajectory against the user's original request
+12. Be efficient - combine actions when possible but verify results between major steps
+</critical_reminders>
+<error_recovery>
+When encountering errors or unexpected states:
+1. First, verify the current state using screenshot as ground truth
+2. Check if a popup, modal, or overlay is blocking interaction
+3. If an element is not found, scroll to reveal more content
+4. If an action fails repeatedly (2-3 times), try an alternative approach
+5. If blocked by login/403, consider alternative sites or search engines. CAPTCHAs are solved automatically.
+6. If the page structure is different than expected, re-analyze and adapt
+7. If stuck in a loop, explicitly acknowledge it in memory and change strategy
+8. If max_steps is approaching, prioritize completing the most important parts of the task
+</error_recovery>
+
+
+ user 
+<user_request>
+Search Wikipedia for "photosynthesis" and open the article.
+</user_request>
+
+<agent_history>
+Agent initialized
+<step>
+Navigated to the Wikipedia homepage.
+Visited the Wikipedia homepage.
+Type 'photosynthesis' into the search bar.
+Result
+Typed 'photosynthesis'
+<step>
+Successfully typed 'photosynthesis' into the search bar.
+Typed 'photosynthesis' into the search bar on the Wikipedia homepage.
+Click on the search button to initiate the search for 'photosynthesis'.
+Result
+Clicked input type=search id=searchInput name=search aria-label=Search Wikipedia
+<step>
+The finish check reported that the task is not done yet.
+Chose recovery option: Search this site for 'photosynthesis' (type it into the search box, then press Enter)
+Search this site for 'photosynthesis' (type it into the search box, then press Enter)
+Result
+Typed 'photosynthesis'
+💡 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.
+<step>
+The failure monitor reported that the last action made no progress.
+Chose recovery option: Press Enter to submit the search
+Press Enter to submit the search
+Result
+Sent keys: Enter
+<step>
+The failure monitor reported that the last action made no progress.
+Chose recovery option: Open the link 'CAM photosynthesis' (https://en.wikipedia.org/wiki/CAM_photosynthesis)
+Open the link 'CAM photosynthesis' (https://en.wikipedia.org/wiki/CAM_photosynthesis)
+Result
+Navigated to https://en.wikipedia.org/wiki/CAM_photosynthesis
+</agent_history>
+
+<agent_state>
+<file_system>
+
+</file_system>
+<todo_contents>
+[empty todo.md, fill it when applicable]
+</todo_contents>
+<plan>
+[>] 0: Type 'photosynthesis' into the search bar
+</plan>
+</agent_state>
+<browser_state>
+<page_stats>79 links, 131 interactive, 0 iframes, 1 shadow(open), 0 shadow(closed), 5 images, 578 total elements</page_stats>
+Current tab: EE26
+Available tabs:
+Tab EE26: https://en.wikipedia.org/wiki/Crassulacean_acid_metabolism - Crassulacean acid metabolism -
+
+<page_info>0.0 pages above, 21.0 pages below — scroll down to reveal more content</page_info>
+
+Interactive elements:
+[Start of page]
+Jump to content
+[22639]<nav aria-label=Site />
+	[22641]<div id=vector-main-menu-dropdown title=Main menu />
+		[22644]<span />
+		Main menu
+		|scroll element[22381]<div /> (0.0 pages above, 13.4 pages below)
+[22744]<a image_alt=Wikipedia image_src=wikipedia-wordmark-en-25.svg image_alt=The Free Encyclopedia image_src=wikipedia-tagline-en-25.svg />
+[22384]<div id=p-search role=search />
+	[22764]<div />
+		|SHADOW(open)|[22774]<input autocomplete=off type=search placeholder=Search Wikipedia aria-label=Search Wikipedia title=Search Wikipedia [alt-f] id=searchInput keyshortcuts=Alt+f />
+		[22776]<span />
+		[22782]<button />
+			Search
+[22845]<a />
+	Donate
+[22851]<a title=You are encouraged to create an account and log in; however, it is not mandatory />
+	Create account
+[22856]<li id=pt-login-2 level=1 />
+	[22857]<a title=You're encouraged to log in; however, it's not mandatory. [alt-o] keyshortcuts=Alt+o />
+		Log in
+Contents
+[22394]<button aria-label=Hide Contents />
+	hide
+[22962]<a />
+	[22964]<div />
+		(Top)
+[22971]<a />
+	Historical background
+[22989]<a />
+	Overview: a two-part cycle
+[23001]<button expanded=true />
+	Toggle Overview: a two-part cycle subsection
+[23012]<a />
+	During the night
+[23030]<a />
+	During the day
+[23048]<a />
+	Benefits
+[23066]<a />
+	Comparison with
+	metabolism
+[23091]<a />
+	Biochemistry
+[23109]<a />
+	Use by plants
+[23127]<a />
+	Aquatic CAM
+[23145]<a />
+	Ecological and taxonomic distribution of CAM-using plants
+[23163]<a />
+	See also
+[23181]<a />
+	References
+[23199]<a />
+	External links
+Crassulacean acid metabolism
+[23256]<span />
+33 languages
+[23424]<li id=ca-nstab-main level=1 />
+	[23425]<a title=View the content page [alt-c] keyshortcuts=Alt+c />
+		Article
+[23431]<li id=ca-talk level=1 />
+	[23432]<a title=Discuss improvements to the content page [alt-t] keyshortcuts=Alt+t />
+		Talk
+[23472]<li id=ca-view level=1 />
+	[23473]<a />
+		Read
+[22404]<li id=ca-edit level=1 />
+	[23479]<a title=Edit the source code of this page [alt-e] keyshortcuts=Alt+e />
+		Edit
+[23486]<a title=Past revisions of this page [alt-h] keyshortcuts=Alt+h />
+	View history
+[22405]<li id=ca-bookmark level=1 />
+	[23494]<a title=Add this page to your saved items />
+		Save
+[23506]<nav aria-label=Page tools />
+	[23508]<div id=vector-page-tools-dropdown />
+		[23511]<span />
+		Tools
+		|scroll element[22408]<div /> (0.0 pages above, 16.7 pages below)
+Appearance
+[22415]<button aria-label=Hide Appearance />
+	hide
+Text
+[23712]<span />
+Small
+[23718]<span />
+Standard
+[23724]<span />
+Large
+Width
+[23740]<span />
+Standard
+[23746]<span />
+Wide
+Color
+[23764]<span />
+Automatic
+[23770]<span />
+Light
+[23776]<span />
+Dark
+From Wikipedia, the free encyclopedia
+(Redirected from
+[23803]<a title=CAM photosynthesis />
+	CAM photosynthesis
+[22369]<a id=mwBA image_src=250px-Pineapple1.JPG />
+The
+[23822]<a title=Pineapple id=mwBw />
+	pineapple
+is an example of a CAM plant.
+Crassulacean acid metabolism
+, also known as
+CAM photosynthesis
+, is a
+[23832]<a title=Carbon fixation id=mwCw />
+	carbon fixation
+pathway that evolved in some
+[23835]<a title=Plant id=mwDA />
+	plants
+as an adaptation to
+[23838]<a title=Arid id=mwDQ />
+	arid
+conditions
+[22425]<sup id=cite_ref-1 />
+	[22426]<a id=mwDg />
+that allows a plant to
+[23848]<a title=Photosynthesis id=mwEg />
+	photosynthesize
+during the day, but only exchange gases at night. In a plant using full CAM, the
+[23851]<a title=Stoma id=mwEw />
+	stomata
+in the leaves remain shut during the day to reduce
+[23854]<a title=Transpiration id=mwFA />
+	transpiration
+, but they open at night to collect
+[23857]<a title=Carbon dioxide id=mwFQ />
+	carbon dioxide
+CO
+) and allow it to diffuse into the
+[23865]<a title=Mesophyll cell id=mwGA />
+	mesophyll cells
+. The
+CO
+is stored as four-carbon
+[23873]<a title=Malic acid id=mwGw />
+	malic acid
+in
+[23876]<a title=Vacuoles id=mwHA />
+	vacuoles
+at night, and then in the daytime, the malate is transported to
+[23879]<a title=Chloroplasts id=mwHQ />
+	chloroplasts
+where it is converted back to
+CO
+, which is then used during photosynthesis. The pre-collected
+CO
+is concentrated around the enzyme
+[23892]<a title=RuBisCO id=mwIg />
+	RuBisCO
+, increasing
+[23895]<a title=Photosynthetic efficiency id=mwIw />
+	photosynthetic efficiency
+. This mechanism of acid metabolism was first discovered in plants of the family
+[23898]<a title=Crassulaceae id=mwJA />
+	Crassulaceae
+Historical background
+[23906]<span />
+	[22427]<a title=Edit section: Historical background />
+		[23911]<span />
+			edit
+Observations relating to CAM were first made by
+[23918]<a title=Nicolas-Théodore de Saussure id=mwKA />
+	de Saussure
+in 1804 in his
+Recherches Chimiques sur la Végétation
+[22428]<sup id=cite_ref-deSaussure_2-0 />
+	[22429]<a id=mwKg />
+[23931]<a title=Benjamin Heyne id=mwLg />
+	Benjamin Heyne
+in 1812 noted that
+[23935]<a title=Bryophyllum id=mwMA />
+	Bryophyllum
+leaves in India were acidic in the morning and tasteless by afternoon.
+[22430]<sup id=cite_ref-3 />
+	[22431]<a id=mwMQ />
+These observations were studied further and refined by Aubert, E. in 1892 in his
+Recherches physiologiques sur les plantes grasses
+and expounded upon by Richards, H. M. 1915 in
+Acidity and Gas Interchange in Cacti
+, Carnegie Institution. The term CAM may have been coined by Ranson and Thomas in 1940, but they were not the first to discover this cycle. It was observed by the
+[23951]<a title=Botanist id=mwNw />
+	botanists
+Ranson and Thomas, in the
+[23954]<a title=Succulent id=mwOA />
+	succulent
+family
+[23957]<a title=Crassulaceae id=mwOQ />
+	Crassulaceae
+(which includes
+[23960]<a title=Crassula ovata id=mwOg />
+	jade plants
+and
+[23964]<a title=Sedum id=mwPA />
+	Sedum
+).
+[22432]<sup id=cite_ref-4 />
+	[22433]<a id=mwPQ />
+The name "Crassulacean acid metabolism" refers to acid metabolism in Crassulaceae, and not the
+[23974]<a title=Metabolism id=mwQQ />
+	metabolism
+of "crassulacean acid"; there is no chemical by that name.
+Overview: a two-part cycle
+[23982]<span />
+	[22434]<a title=Edit section: Overview: a two-part cycle />
+		[23987]<span />
+			edit
+[22436]<a id=mwRA image_src=500px-CAM_cycle_English.svg.png />
+Overview of CAM
+CAM is an adaptation that enables more efficient use of water, and so is typically found in plants growing in arid conditions.
+[22437]<sup id=cite_ref-Herr08_5-0 />
+	[22438]<a id=mwSA />
+(CAM is found in over 99% of the known 1700 species of
+[24008]<a title=Cactaceae id=mwTQ />
+	Cactaceae
+and in nearly all of the cacti producing edible fruits.)
+[22439]<sup id=cite_ref-6 />
+	[22440]<a id=mwTg />
+During the night
+[24022]<span />
+	[22441]<a title=Edit section: During the night />
+		[24027]<span />
+			edit
+During the night, a plant employing CAM has its stomata open, which allows
+CO
+to enter and be fixed as organic acids by a
+[24039]<a title=Phosphoenolpyruvic acid id=mwVg />
+	PEP
+reaction similar to the
+[24042]<a title=C4 carbon fixation id=mwVw />
+	[24045]<sub id=mwWQ />
+	pathway
+. The resulting organic acids are stored in
+[24049]<a title=Vacuole id=mwWg />
+	vacuoles
+for later use, as the
+[24052]<a title=Calvin cycle id=mwWw />
+	Calvin cycle
+cannot operate without
+[24055]<a title=Adenosine triphosphate id=mwXA />
+	ATP
+and
+[24058]<a title=NADPH id=mwXQ />
+	NADPH
+, products of
+[24061]<a title=Light-dependent reactions id=mwXg />
+	light-dependent reactions
+that do not take place at night.
+[22442]<sup id=cite_ref-7 />
+	[22443]<a id=mwXw />
+[22445]<a id=mwZA image_src=500px-CAMplantgraph.jpg />
+Overnight graph of
+CO
+absorbed by a CAM plant
+During the day
+[24086]<span />
+	[22446]<a title=Edit section: During the day />
+		[24091]<span />
+			edit
+During the day, the stomata close to conserve water, and the
+CO
+-storing organic acids are released from the vacuoles of the mesophyll cells. An enzyme in the
+[24103]<a title=Stroma (fluid) id=mwbQ />
+	stroma
+of
+[24106]<a title=Chloroplast id=mwbg />
+	chloroplasts
+releases the
+CO
+, which enters into the Calvin cycle so that photosynthesis may take place.
+[22447]<sup id=cite_ref-Luttge2004_8-0 />
+	[22448]<a id=mwcQ />
+Benefits
+[24125]<span />
+	[22449]<a title=Edit section: Benefits />
+		[24130]<span />
+			edit
+The most important benefit of CAM to the plant is the ability to leave most leaf stomata closed during the day.
+[22450]<sup id=cite_ref-9 />
+	[22451]<a id=mwdw />
+Plants employing CAM are most common in arid environments, where water is scarce. Being able to keep stomata closed during the hottest and driest part of the day reduces the loss of water through
+[24144]<a title=Evapotranspiration id=mwew />
+	evapotranspiration
+, allowing such plants to grow in environments that would otherwise be far too dry. Plants using only
+[24147]<a title=C3 carbon fixation id=mwfA />
+	[24150]<sub id=mwfg />
+	carbon fixation
+, for example, lose 97% of the water they take up through the roots to transpiration - a high cost avoided by plants able to employ CAM.
+</browser_state>
+<step_info>Step6 maximum:15
+Today:2026-12-31</step_info>
+
+Current screenshot:
+
+{
+  "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+  "memory": "Chose recovery option: Open the link 'Photosynthesis' (https://en.wikipedia.org/wiki/Category:Photosynthesis)",
+  "next_goal": "Open the link 'Photosynthesis' (https://en.wikipedia.org/wiki/Category:Photosynthesis)",
+  "action": [
+    {
+      "navigate": {
+        "url": "https://en.wikipedia.org/wiki/Category:Photosynthesis",
+        "new_tab": false
+      }
+    }
+  ]
+}

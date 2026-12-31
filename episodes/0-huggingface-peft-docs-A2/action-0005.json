@@ -1,0 +1,58 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "https://huggingface.co/docs/accelerate/basic_tutorials/install",
+      "id": "basic_tutorials/install"
+    },
+    "tag": "a",
+    "text": "Installation"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 9276
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Successfully navigated to the PEFT documentation page.",
+    "memory": "Visited the PEFT documentation page on the Hugging Face website.",
+    "next_goal": "Continue interacting with the PEFT documentation page.",
+    "plan_update": [
+      "Continue interacting with the PEFT documentation page"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Installation\" id=basic_tutorials/inst",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 138.5,
+        "click_y": 290.6953125
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0006",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 5,
+  "target": "9276",
+  "value": null
+}

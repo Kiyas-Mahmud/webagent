@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a8",
+    "episode_id": "who-malaria-fact-sheet-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a8",
+    "action_type": "PRESS_KEY",
+    "after": {
+      "episode_id": "who-malaria-fact-sheet-r0-A2",
+      "image": "images/0009.png",
+      "observation_id": "o9",
+      "sequence": 9,
+      "sha256": "ecc173d12d64d68880d4bcf763f322afc92001454fd4ef02179c067211dc7561"
+    },
+    "before": {
+      "episode_id": "who-malaria-fact-sheet-r0-A2",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "45b276b3ead5f5c89bc0b51af64d3c799b1624d630c73ed4cca60207d3184fd0"
+    },
+    "episode_id": "who-malaria-fact-sheet-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the WHO fact sheet about malaria.",
+    "task_id": "web.who-malaria-fact-sheet",
+    "terminated": false,
+    "truncated": false,
+    "value": "Enter",
+    "website_domain": "who.int"
+  }
+}

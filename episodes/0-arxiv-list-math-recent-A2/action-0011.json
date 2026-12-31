@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "name": "item16"
+    },
+    "tag": "a",
+    "text": ""
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-10",
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 32115
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Scrolling down did not make progress.",
+    "memory": "Visited the recent papers in the Algebraic Geometry section of arXiv. Continued scrolling down to explore more papers.",
+    "next_goal": "Click on the 'fewer' link to view fewer papers.",
+    "plan_update": [
+      "Click on the 'fewer' link to view fewer papers"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"[16]\" name=item16",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 30.6640625,
+        "click_y": 360.1875
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0012",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 11,
+  "target": "32115",
+  "value": null
+}

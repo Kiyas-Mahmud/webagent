@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "episode_id": "nasa-become-an-astronaut-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": "repeated_action",
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    },
+    "times_on_page": 3
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "nasa-become-an-astronaut-r0-A2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "20c8760f1d3e1d8a48566f4cc1e952bf00ee49944baa5d45550e660b06a5be87"
+    },
+    "before": {
+      "episode_id": "nasa-become-an-astronaut-r0-A2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "db400924386bdad7c58524d13925a42b1b06916e10ec0046e372a43b8ee77011"
+    },
+    "episode_id": "nasa-become-an-astronaut-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the NASA page that explains how to become an astronaut.",
+    "task_id": "web.nasa-become-an-astronaut",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 0.75}",
+    "website_domain": "nasa.gov"
+  }
+}

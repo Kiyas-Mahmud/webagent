@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the IETF page about RFCs.\nFAILURE MONITOR: your last action (click <button> 'TECHNOLOGIES') did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'About RFCs' -> https://www.ietf.org/process/rfcs/ (hidden)\n  * 'RFC Editor' -> https://www.ietf.org/about/groups/rfc-editor/ (hidden)\n  * 'Reporting protocol vulnerabilities to the IETF' -> https://www.ietf.org/process/rfcs/vulnerabilities/ (hidden)\n- Already done successfully, do not redo: click <a> 'Technologies \uf285'; click <a> 'Technologies \uf285'; click <a> 'Technologies \uf285'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ietf.org/process/rfcs/"
+        }
+      },
+      "label": "Open the link 'About RFCs' (https://www.ietf.org/process/rfcs/)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ietf.org/about/groups/rfc-editor/"
+        }
+      },
+      "label": "Open the link 'RFC Editor' (https://www.ietf.org/about/groups/rfc-editor/)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.ietf.org/process/rfcs/vulnerabilities/"
+        }
+      },
+      "label": "Open the link 'Reporting protocol vulnerabilities to the IETF' (https://www.ietf.org/process/rfcs/vulnerabilities/)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.ietf.org/process/rfcs/"
+      }
+    },
+    "label": "Open the link 'About RFCs' (https://www.ietf.org/process/rfcs/)"
+  },
+  "raw_response": "1"
+}

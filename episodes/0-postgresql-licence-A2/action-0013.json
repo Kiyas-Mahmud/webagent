@@ -1,0 +1,48 @@
+{
+  "action_type": "SCROLL",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": "incident-11",
+  "native_output": {
+    "action": [
+      {
+        "scroll": {
+          "down": false,
+          "pages": 0.0
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Scrolling up did not reveal the PostgreSQL license.",
+    "memory": "Scrolled up 0.0 pages multiple times without finding the PostgreSQL license.",
+    "next_goal": "Check other sections of the page for the PostgreSQL license information.",
+    "plan_update": [
+      "Check other sections for the PostgreSQL license information"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "\ud83d\udd0d Scrolled up 0.0 pages",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Scrolled up 0.0 pages",
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0014",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 13,
+  "target": null,
+  "value": "{\"down\": false, \"pages\": 0.0}"
+}

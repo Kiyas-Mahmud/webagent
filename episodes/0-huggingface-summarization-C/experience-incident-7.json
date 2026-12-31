@@ -1,0 +1,30 @@
+{
+  "incident_id": "incident-7",
+  "record": {
+    "episode_id": "huggingface-summarization-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 0.75}"
+    },
+    "failure_type": "ACTION_MISMATCH",
+    "incident_id": "incident-7",
+    "page_url": "https://huggingface.co/tasks/table-question-answering",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://huggingface.co/tasks",
+        "value": "https://huggingface.co/tasks"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://huggingface.co/",
+    "strategy": "RETRY",
+    "task_goal": "Open the Hugging Face page that explains the summarization task."
+  },
+  "resolved": true,
+  "store_probability": 0.03782818838953972,
+  "stored": false
+}

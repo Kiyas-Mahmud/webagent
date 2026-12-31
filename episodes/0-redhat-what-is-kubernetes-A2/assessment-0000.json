@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "episode_id": "redhat-what-is-kubernetes-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "redhat-what-is-kubernetes-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "a70aef26eaea2e8b8692c0a1c5191487f9641965f5669517e001e726c91a6f71"
+    },
+    "before": {
+      "episode_id": "redhat-what-is-kubernetes-r0-A2",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "b23ff82cc8f3540bb4a271e7b76962fa00067b4d25b6a3ae737c55359e7c8b1a"
+    },
+    "episode_id": "redhat-what-is-kubernetes-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the Red Hat article titled \"What is Kubernetes?\" and open it.",
+    "task_id": "web.redhat-what-is-kubernetes",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "redhat.com"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "id-search-field",
+      "name": "q",
+      "placeholder": "Search",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search This Site"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-1",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 4428,
+          "text": "json module standard library"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Search this site for 'json module standard library' (type it into the search box, then press Enter)",
+    "next_goal": "Search this site for 'json module standard library' (type it into the search box, then press Enter)"
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'json module standard library'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'json module standard library'",
+      "metadata": {
+        "input_x": 953.625,
+        "input_y": 108.484375
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 2,
+  "target": "4428",
+  "value": "json module standard library"
+}

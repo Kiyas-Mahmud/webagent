@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the Creative Commons page that explains the CC licenses.\nFAILURE MONITOR: your last action (scroll down) did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'CC Licenses' -> https://creativecommons.org/cc-licenses (hidden)\n  * 'CC BY 4.0' -> https://creativecommons.org/licenses/by/4.0/deed.en\n  * 'CC BY-SA 4.0' -> https://creativecommons.org/licenses/by-sa/4.0/\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://creativecommons.org/cc-licenses"
+        }
+      },
+      "label": "Open the link 'CC Licenses' (https://creativecommons.org/cc-licenses)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://creativecommons.org/licenses/by/4.0/deed.en"
+        }
+      },
+      "label": "Open the link 'CC BY 4.0' (https://creativecommons.org/licenses/by/4.0/deed.en)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      "label": "Open the link 'CC BY-SA 4.0' (https://creativecommons.org/licenses/by-sa/4.0/)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://creativecommons.org/cc-licenses"
+      }
+    },
+    "label": "Open the link 'CC Licenses' (https://creativecommons.org/cc-licenses)"
+  },
+  "raw_response": "1"
+}

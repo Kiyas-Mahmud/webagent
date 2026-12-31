@@ -1,0 +1,60 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search",
+      "name": "q",
+      "placeholder": "Search",
+      "role": "combobox",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 3657,
+          "text": "HTTP status code 404 Not Found"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "The search bar was clicked, but the actual value 'CSS' differs from the typed text 'HTTP status code 404 Not Found'. The page may have reformatted or autocompleted the input.",
+    "memory": "The search bar was clicked multiple times, but the actual value 'CSS' differs from the typed text 'HTTP status code 404 Not Found'. The page may have reformatted or autocompleted the input.",
+    "next_goal": "Type 'HTTP status code 404 Not Found' into the search bar and initiate the search.",
+    "plan_update": [
+      "Type 'HTTP status code 404 Not Found' into the search bar and initiate the search"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'HTTP status code 404 Not Found'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'HTTP status code 404 Not Found'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "metadata": {},
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0010",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 9,
+  "target": "3657",
+  "value": "HTTP status code 404 Not Found"
+}

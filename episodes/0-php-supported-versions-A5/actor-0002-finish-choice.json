@@ -1,0 +1,43 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the PHP page that shows which versions are currently supported.\nFINISH CHECK: the task is not finished. The open page 'PHP: Releases' (https://www.php.net/releases/) is not the page the task asks for.\nChoose the next action that leads to the asked page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.php.net/supported-versions.php"
+        }
+      },
+      "label": "Open the link 'Supported Versions' (https://www.php.net/supported-versions.php)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.php.net/releases/index.php?serialize&version=5"
+        }
+      },
+      "label": "Open the link '&version=5' (https://www.php.net/releases/index.php?serialize&version=5)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.php.net/releases/index.php?json&version=5"
+        }
+      },
+      "label": "Open the link '&version=5' (https://www.php.net/releases/index.php?json&version=5)"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.php.net/supported-versions.php"
+      }
+    },
+    "label": "Open the link 'Supported Versions' (https://www.php.net/supported-versions.php)"
+  },
+  "raw_response": "1"
+}

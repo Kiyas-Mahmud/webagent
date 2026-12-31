@@ -1,0 +1,1264 @@
+{
+  "schema": "web-comparison-v2",
+  "frozen_at": "2026-12-31T13:19:51+0600",
+  "repeats": 1,
+  "systems": {
+    "A": "baseline",
+    "A2": "rules",
+    "A5": "no_memory",
+    "C": "ours"
+  },
+  "model_backend": "qwen25_shared",
+  "settings": {
+    "budget": {
+      "max_model_calls": 102,
+      "max_executor_requests": 15,
+      "seconds": 2700
+    },
+    "max_agent_steps": 15,
+    "excluded_memory_tasks": [],
+    "recovery_attempts_per_incident": 2,
+    "recovery_attempts_per_episode": 15,
+    "recovery_mode": "v3",
+    "guard_regenerations": 2,
+    "recovery_options": true,
+    "recovery_trigger_probability": 0.9,
+    "seed": 42,
+    "actor_max_new_tokens": 512,
+    "actor_do_sample": false,
+    "memory_encoder_authorized": true,
+    "native_history_items": 6,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "memory_mode": "experience",
+    "repeat_rule": 3,
+    "v4": {
+      "output_repair": true,
+      "link_ranking": true,
+      "search_steps": true,
+      "focus_clicks": true,
+      "detector_rules": true,
+      "page_returns": 3,
+      "finish_check": true,
+      "finish_limit": 3,
+      "site_memory": true
+    },
+    "experience_memory": {
+      "directory": "/home/student/kiyas/webagent-webfarm-v4/.task2-assets/comparison/v4-dev/memory",
+      "threshold": 0.8390758037567139,
+      "write": true
+    }
+  },
+  "suite": "web-tasks-v3",
+  "episodes": [
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-alan-turing",
+      "goal": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-eiffel-tower",
+      "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wikipedia-wiki-photosynthesis",
+      "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-serendipity",
+      "goal": "Look up the word \"serendipity\" on Wiktionary.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "wiktionary-wiki-ephemeral",
+      "goal": "Look up the word \"ephemeral\" on Wiktionary.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-cs-ai",
+      "goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-security",
+      "goal": "Open the Debian security information page.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "creativecommons-cc-licenses",
+      "goal": "Open the Creative Commons page that explains the CC licenses.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-renew-adult-passport",
+      "goal": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "gov-bank-holidays",
+      "goal": "Use GOV.UK to find the page for checking the UK bank holidays.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ted-talks",
+      "goal": "Open the TED page that lists talks.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-download",
+      "goal": "Open the jQuery download page.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "jquery-api-jquery-com",
+      "goal": "Open the jQuery API documentation site.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "epa-climate-change",
+      "goal": "Open the EPA page about climate change.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "ietf-process-rfcs",
+      "goal": "Open the IETF page about RFCs.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "stanford-admission-stanford-edu",
+      "goal": "Open Stanford University's admission page.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "yale-admissions",
+      "goal": "Open Yale's admissions page.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "europa-principles-countries-history-eu-countrie",
+      "goal": "Open the page listing the EU countries.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-math-recent",
+      "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-math-recent",
+      "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-math-recent",
+      "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "arxiv-list-math-recent",
+      "goal": "Open the arXiv list of recent papers in Mathematics (math).",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-news",
+      "goal": "Open the Debian news page.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-news",
+      "goal": "Open the Debian news page.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-news",
+      "goal": "Open the Debian news page.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "debian-news",
+      "goal": "Open the Debian news page.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "development"
+    },
+    {
+      "repeat": 0,
+      "task": "mdn-justify-content",
+      "goal": "Find the MDN reference page of the CSS property justify-content.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "mdn-justify-content",
+      "goal": "Find the MDN reference page of the CSS property justify-content.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "mdn-justify-content",
+      "goal": "Find the MDN reference page of the CSS property justify-content.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "mdn-justify-content",
+      "goal": "Find the MDN reference page of the CSS property justify-content.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "mdn-http-404",
+      "goal": "Find the MDN reference page of the HTTP status code 404 Not Found.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "mdn-http-404",
+      "goal": "Find the MDN reference page of the HTTP status code 404 Not Found.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "mdn-http-404",
+      "goal": "Find the MDN reference page of the HTTP status code 404 Not Found.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "mdn-http-404",
+      "goal": "Find the MDN reference page of the HTTP status code 404 Not Found.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "huggingface-summarization",
+      "goal": "Open the Hugging Face page that explains the summarization task.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "huggingface-summarization",
+      "goal": "Open the Hugging Face page that explains the summarization task.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "huggingface-summarization",
+      "goal": "Open the Hugging Face page that explains the summarization task.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "huggingface-summarization",
+      "goal": "Open the Hugging Face page that explains the summarization task.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "huggingface-peft-docs",
+      "goal": "Open the documentation of the PEFT library on Hugging Face.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "huggingface-peft-docs",
+      "goal": "Open the documentation of the PEFT library on Hugging Face.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "huggingface-peft-docs",
+      "goal": "Open the documentation of the PEFT library on Hugging Face.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "huggingface-peft-docs",
+      "goal": "Open the documentation of the PEFT library on Hugging Face.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "letsencrypt-challenge-types",
+      "goal": "Find the Let's Encrypt documentation page about challenge types.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "letsencrypt-challenge-types",
+      "goal": "Find the Let's Encrypt documentation page about challenge types.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "letsencrypt-challenge-types",
+      "goal": "Find the Let's Encrypt documentation page about challenge types.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "letsencrypt-challenge-types",
+      "goal": "Find the Let's Encrypt documentation page about challenge types.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "letsencrypt-rate-limits",
+      "goal": "Find the Let's Encrypt documentation page about rate limits.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "letsencrypt-rate-limits",
+      "goal": "Find the Let's Encrypt documentation page about rate limits.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "letsencrypt-rate-limits",
+      "goal": "Find the Let's Encrypt documentation page about rate limits.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "letsencrypt-rate-limits",
+      "goal": "Find the Let's Encrypt documentation page about rate limits.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "lichess-puzzle-themes",
+      "goal": "Open the Lichess page that lists puzzle themes.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "lichess-puzzle-themes",
+      "goal": "Open the Lichess page that lists puzzle themes.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "lichess-puzzle-themes",
+      "goal": "Open the Lichess page that lists puzzle themes.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "lichess-puzzle-themes",
+      "goal": "Open the Lichess page that lists puzzle themes.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nasa-become-an-astronaut",
+      "goal": "Find the NASA page that explains how to become an astronaut.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nasa-become-an-astronaut",
+      "goal": "Find the NASA page that explains how to become an astronaut.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nasa-become-an-astronaut",
+      "goal": "Find the NASA page that explains how to become an astronaut.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nasa-become-an-astronaut",
+      "goal": "Find the NASA page that explains how to become an astronaut.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nist-cyberframework",
+      "goal": "Find the main page of the NIST Cybersecurity Framework.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nist-cyberframework",
+      "goal": "Find the main page of the NIST Cybersecurity Framework.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nist-cyberframework",
+      "goal": "Find the main page of the NIST Cybersecurity Framework.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "nist-cyberframework",
+      "goal": "Find the main page of the NIST Cybersecurity Framework.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "php-supported-versions",
+      "goal": "Open the PHP page that shows which versions are currently supported.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "php-supported-versions",
+      "goal": "Open the PHP page that shows which versions are currently supported.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "php-supported-versions",
+      "goal": "Open the PHP page that shows which versions are currently supported.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "php-supported-versions",
+      "goal": "Open the PHP page that shows which versions are currently supported.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "postgresql-licence",
+      "goal": "Open the page that shows the PostgreSQL license.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "postgresql-licence",
+      "goal": "Open the page that shows the PostgreSQL license.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "postgresql-licence",
+      "goal": "Open the page that shows the PostgreSQL license.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "postgresql-licence",
+      "goal": "Open the page that shows the PostgreSQL license.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "python-json-module",
+      "goal": "Find the documentation page of the json module in the Python standard library.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "python-json-module",
+      "goal": "Find the documentation page of the json module in the Python standard library.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "python-json-module",
+      "goal": "Find the documentation page of the json module in the Python standard library.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "python-json-module",
+      "goal": "Find the documentation page of the json module in the Python standard library.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "python-psf-mission",
+      "goal": "Open the page that states the mission of the Python Software Foundation.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "python-psf-mission",
+      "goal": "Open the page that states the mission of the Python Software Foundation.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "python-psf-mission",
+      "goal": "Open the page that states the mission of the Python Software Foundation.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "python-psf-mission",
+      "goal": "Open the page that states the mission of the Python Software Foundation.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "redhat-what-is-linux",
+      "goal": "Find the Red Hat article titled \"What is Linux?\" and open it.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "redhat-what-is-linux",
+      "goal": "Find the Red Hat article titled \"What is Linux?\" and open it.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "redhat-what-is-linux",
+      "goal": "Find the Red Hat article titled \"What is Linux?\" and open it.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "redhat-what-is-linux",
+      "goal": "Find the Red Hat article titled \"What is Linux?\" and open it.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "redhat-what-is-kubernetes",
+      "goal": "Find the Red Hat article titled \"What is Kubernetes?\" and open it.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "redhat-what-is-kubernetes",
+      "goal": "Find the Red Hat article titled \"What is Kubernetes?\" and open it.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "redhat-what-is-kubernetes",
+      "goal": "Find the Red Hat article titled \"What is Kubernetes?\" and open it.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "redhat-what-is-kubernetes",
+      "goal": "Find the Red Hat article titled \"What is Kubernetes?\" and open it.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "who-malaria-fact-sheet",
+      "goal": "Open the WHO fact sheet about malaria.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "who-malaria-fact-sheet",
+      "goal": "Open the WHO fact sheet about malaria.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "who-malaria-fact-sheet",
+      "goal": "Open the WHO fact sheet about malaria.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "who-malaria-fact-sheet",
+      "goal": "Open the WHO fact sheet about malaria.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "who-diabetes-fact-sheet",
+      "goal": "Open the WHO fact sheet about diabetes.",
+      "system": "A",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "who-diabetes-fact-sheet",
+      "goal": "Open the WHO fact sheet about diabetes.",
+      "system": "A2",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "who-diabetes-fact-sheet",
+      "goal": "Open the WHO fact sheet about diabetes.",
+      "system": "A5",
+      "split": "development",
+      "v3_split": "held_out"
+    },
+    {
+      "repeat": 0,
+      "task": "who-diabetes-fact-sheet",
+      "goal": "Open the WHO fact sheet about diabetes.",
+      "system": "C",
+      "split": "development",
+      "v3_split": "held_out"
+    }
+  ],
+  "sources": {
+    "src/web_agent/eval/task2/live.py": "957aa461973f8d344dbb8cb058539a51ff2c1d19de37d688a5445ca6a85f0953",
+    "src/web_agent/eval/task2/web_worker.py": "f36fc6d5568b0d9b5c798aed40bb02db08d026506e87cbdb2842bbca8a02c90a",
+    "src/web_agent/eval/task2/native_model.py": "786fd83b268c98868c1715a3bfa2a063284c587b1533ac6d8093447e0a2e2199",
+    "src/web_agent/eval/task2/model_worker.py": "1e683e520206b167be7660f3815126bee3b19461e231d3d6814c590fe1c6ec39",
+    "src/web_agent/eval/task2/assessment.py": "3a9ac19c04e3f8bb8a6762c4d0ef48045621e7f6197493a63982941f99dbadc0",
+    "src/web_agent/eval/task2/elements.py": "90ade5d4dd363c37fbbeef911125a1ca5207250e107056d76b251dc1b37b0e1e",
+    "src/web_agent/memory/experience.py": "275e60de1abfef7bef9c298a9f6fd1fc1c7ace3f7149d29853383138095fd252",
+    "scripts/compare_agents.py": "d451e838de1ee80d8b21c084f0370e37124d800ecf4787ca796c87c124942947",
+    "src/web_agent/eval/task2/seeact_live.py": "8d0010afc9cf1ff67d4bb644457cf710395b0ec2cdebf3da72bac903ee7cce64",
+    "src/web_agent/eval/task2/seeact_worker.py": "1a22450bb2f7d9eee0e46ec33b7e9c82b018e0236cf8f397860870e1b0565cde",
+    "src/web_agent/eval/task2/seeact_common.py": "3e25d0d6529041e17e140c4d47b2b139e1b5ce8d42ae815462b3d4046ae363d3",
+    "src/web_agent/eval/task2/seeact_framework.py": "3fe8ee16ecda7ef837246ef8990211634ed8bbef6e2c8c5f3c192db1b3917b94",
+    "src/web_agent/eval/task2/ablation.py": "1a8d899a4eb080aeee8833b6c65ba6b952776ad41b21ef1563e487708025a752",
+    "src/web_agent/eval/task2/shared_model.py": "f9b0e09dff8da819b73cbca0b1b3b04c153a6b89e6e3d2d8493d0557f2e9621a",
+    "src/web_agent/eval/task1/qwen25_backends.py": "3af5113a87e051c6b8ce2965641e23ddd20ad4fffc7c2c79a13ee2cf645e6e33",
+    "src/web_agent/eval/task2/webfarm_v4.py": "e7d39aca12131249cc60a000f25de7cff3c5a8bf4a66e865dd2a10b9fe75de4d",
+    "src/web_agent/eval/task2/finish_check.py": "29beab18673c669ab244001143468639540aebe5eb5bd715b3a48168d72f41b8",
+    "src/web_agent/eval/task2/page_match.py": "cad4bffd506658ea8d305e93a2d72dc536be2be2bc1e8d96e0cbe2f07c7e688a",
+    "src/web_agent/eval/task2/output_repair.py": "5b87b3fd0c65ebfa5ba1442ae6a1d87198b092d030af3a6d5601b58146c6f07d",
+    "src/web_agent/eval/task2/site_pages.py": "eded855132fef753d434bc25c9abb715f99ac62039acc1b02bceccc5a0f6118c",
+    "configs/eval/task2/web_tasks_v3.json": "b7847a086c89289e1f9f2579ba060609f6d968f4ea4913b121bdb6edc22b1641",
+    "configs/eval/task2/qwen25_v1.json": "7979f80c288f3e02ff03d4e299cf76891d30175aa4104b43c60b4a3590b60312"
+  },
+  "analysis": "completion = URL rule. One unit per task (its repeats added up), exact two-sided sign test. Primary: full WebFARM vs the agent alone. Secondary: full WebFARM vs configurations 2-5, and 5 vs 2 (WebFARM without memory vs simple rules; v4 also adds the page-return rule and the finish check there), Holm-adjusted together. Development and held-out tasks are also reported separately. Episode-level pairs are kept for comparison with the October runs."
+}

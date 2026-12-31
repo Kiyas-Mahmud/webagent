@@ -1,0 +1,58 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "5e8019fbe024",
+      "similarity": 0.9953877329826355
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "div",
+          "text": ""
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Look up the word \"serendipity\" on Wiktionary.",
+      "recovery_attempts": [
+        {
+          "action_type": "TYPE",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {
+              "aria-label": "Search Wiktionary",
+              "name": "search",
+              "placeholder": "Search Wiktionary",
+              "role": "combobox",
+              "title": "Search Wiktionary [alt-f]",
+              "type": "search"
+            },
+            "tag": "input",
+            "text": "Search Wiktionary"
+          },
+          "value": "serendipity"
+        },
+        {
+          "action_type": "PRESS_KEY",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "led_to": "https://en.wiktionary.org/wiki/serendipity",
+          "value": "Enter"
+        }
+      ],
+      "similarity": 0.995,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.790553867816925,
+  "store_size": 2,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

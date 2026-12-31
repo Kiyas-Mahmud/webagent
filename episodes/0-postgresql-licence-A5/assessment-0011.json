@@ -1,0 +1,77 @@
+{
+  "assessment": {
+    "action_id": "a11",
+    "actor_context": {
+      "action_id": "a11",
+      "action_type": "SCROLL",
+      "after_observation_id": "o12",
+      "before_observation_id": "o11",
+      "episode_id": "postgresql-licence-r0-A5",
+      "execution_status": "executed",
+      "incident_id": "incident-9",
+      "target": null,
+      "task_description": "Open the page that shows the PostgreSQL license.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "postgresql-licence-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-9",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          6.120201587677002
+        ]
+      ]
+    },
+    "rule": "repeated_action",
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    },
+    "times_on_page": 9,
+    "trained": {
+      "outcome_probabilities": null,
+      "signals": {
+        "outcome_label": "SUCCESS"
+      }
+    }
+  },
+  "transition": {
+    "action_id": "a11",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "postgresql-licence-r0-A5",
+      "image": "images/0012.png",
+      "observation_id": "o12",
+      "sequence": 12,
+      "sha256": "0b01bf845fd5a425966a988c56af3d3eb778f98e2f421b9503f8da004c04008d"
+    },
+    "before": {
+      "episode_id": "postgresql-licence-r0-A5",
+      "image": "images/0011.png",
+      "observation_id": "o11",
+      "sequence": 11,
+      "sha256": "d47f52ed2019cc22042c875cc7e854190b114ed5eddbe49fc3c52962cbe28af2"
+    },
+    "episode_id": "postgresql-licence-r0-A5",
+    "execution_status": "executed",
+    "incident_id": "incident-9",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the page that shows the PostgreSQL license.",
+    "task_id": "web.postgresql-licence",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "postgresql.org"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "id-search-field",
+      "name": "q",
+      "placeholder": "Search",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search This Site"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-2",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 6448,
+          "text": "mission Software Foundation"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Search this site for 'mission Software Foundation' (type it into the search box, then press Enter)",
+    "next_goal": "Search this site for 'mission Software Foundation' (type it into the search box, then press Enter)"
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'mission Software Foundation'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'mission Software Foundation'",
+      "metadata": {
+        "input_x": 872.625,
+        "input_y": 108.484375
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 3,
+  "target": "6448",
+  "value": "mission Software Foundation"
+}

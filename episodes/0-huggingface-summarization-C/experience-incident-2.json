@@ -1,0 +1,30 @@
+{
+  "incident_id": "incident-2",
+  "record": {
+    "episode_id": "huggingface-summarization-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 0.75}"
+    },
+    "failure_type": "NONE",
+    "incident_id": "incident-2",
+    "page_url": "https://huggingface.co/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://huggingface.co/tasks",
+        "value": "https://huggingface.co/tasks"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://huggingface.co/",
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Open the Hugging Face page that explains the summarization task."
+  },
+  "resolved": true,
+  "store_probability": 0.0014272911939769983,
+  "stored": false
+}

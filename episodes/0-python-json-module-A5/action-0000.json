@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "/doc/"
+    },
+    "tag": "a",
+    "text": "Documentation"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 17
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Navigated to the Python.org homepage and identified the 'Documentation' link.",
+    "memory": "Visited the Python.org homepage and noted the presence of a 'Documentation' link.",
+    "next_goal": "Click on the 'Documentation' link to proceed towards finding the documentation page for the json module.",
+    "plan_update": [
+      "Click on the 'Documentation' link"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Documentation\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 511.1875,
+        "click_y": 188.1796875
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0001",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 0,
+  "target": "17",
+  "value": null
+}

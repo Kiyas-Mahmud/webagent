@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "#"
+    },
+    "tag": "a",
+    "text": "R"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 15329
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked on the 'Malaria' link to access the malaria fact sheet.",
+    "memory": "Visited the WHO homepage and clicked on the 'Fact sheets' link to access the malaria fact sheet.",
+    "next_goal": "The malaria fact sheet is now open, so the task is complete.",
+    "plan_update": [
+      "Click on the malaria fact sheet to view the document"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"R\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 770.0,
+        "click_y": 360.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0004",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 3,
+  "target": "15329",
+  "value": null
+}

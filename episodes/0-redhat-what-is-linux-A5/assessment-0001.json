@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "SCROLL",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "redhat-what-is-linux-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Find the Red Hat article titled \"What is Linux?\" and open it.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "redhat-what-is-linux-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.007745686452835798,
+      "SUCCESS": 0.9922542572021484
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.4274979829788208,
+          -1.292153239250183,
+          -1.4942100048065186,
+          0.6862919330596924
+        ]
+      ],
+      "outcome": [
+        [
+          2.320302963256836,
+          -2.5325405597686768
+        ]
+      ],
+      "recovery": [
+        [
+          -6.910252571105957,
+          0.1762065440416336,
+          -2.1243107318878174,
+          -0.9930618405342102,
+          -0.07957367599010468,
+          -0.2913763225078583
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "RETRY"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "redhat-what-is-linux-r0-A5",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "c83615e972ce3f30f4f7dbe3eb9d185152c9935d656132d3de97a0d0e8ad2240"
+    },
+    "before": {
+      "episode_id": "redhat-what-is-linux-r0-A5",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "a70aef26eaea2e8b8692c0a1c5191487f9641965f5669517e001e726c91a6f71"
+    },
+    "episode_id": "redhat-what-is-linux-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the Red Hat article titled \"What is Linux?\" and open it.",
+    "task_id": "web.redhat-what-is-linux",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "redhat.com"
+  }
+}

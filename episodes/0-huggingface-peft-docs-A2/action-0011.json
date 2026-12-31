@@ -1,0 +1,58 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "/docs/accelerate/quicktour",
+      "id": "quicktour"
+    },
+    "tag": "a",
+    "text": "Quicktour"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 11960
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked the 'Installation' link, but the page did not change.",
+    "memory": "Visited the PEFT installation section on the Hugging Face website.",
+    "next_goal": "Continue interacting with the PEFT documentation page.",
+    "plan_update": [
+      "Click on the 'Installation' link to proceed further in the documentation"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"Quicktour\" id=quicktour",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 138.5,
+        "click_y": 256.4921875
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0012",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 11,
+  "target": "11960",
+  "value": null
+}

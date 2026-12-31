@@ -1,0 +1,57 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "href": "/list/math.AG/recent?skip=0&show=250"
+    },
+    "tag": "a",
+    "text": "more"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 4464
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Successfully viewed the recent papers in the Algebraic Geometry section of arXiv.",
+    "memory": "Visited the Algebraic Geometry section of arXiv and viewed the recent papers.",
+    "next_goal": "Continue exploring the next page of papers.",
+    "plan_update": [
+      "Click on the 'more' button to view additional papers."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"more\"",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 287.8671875,
+        "click_y": 322.25
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0003",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 2,
+  "target": "4464",
+  "value": null
+}

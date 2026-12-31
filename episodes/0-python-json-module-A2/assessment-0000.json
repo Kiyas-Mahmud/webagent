@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "episode_id": "python-json-module-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "python-json-module-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "9bab8a0ef9feb5123f30121d611bfb5c4231524c11178c70384009443de679ef"
+    },
+    "before": {
+      "episode_id": "python-json-module-r0-A2",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "ef9e4623037e6e47079b212dfd0d00b09ca7047e19d5e1921db1333dded5e0dc"
+    },
+    "episode_id": "python-json-module-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "17",
+    "task_description": "Find the documentation page of the json module in the Python standard library.",
+    "task_id": "web.python-json-module",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "python.org"
+  }
+}

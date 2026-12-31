@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "episode_id": "mdn-http-404-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "mdn-http-404-r0-A2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "ae94479c34691d96890f3fb760848326a32d6eb59bde6b5a586a68952abf17ea"
+    },
+    "before": {
+      "episode_id": "mdn-http-404-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "1df239eac0d69997def14ecba6a4fce81c0bbb22d6117534f48b9c80948c8e8b"
+    },
+    "episode_id": "mdn-http-404-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4722",
+    "task_description": "Find the MDN reference page of the HTTP status code 404 Not Found.",
+    "task_id": "web.mdn-http-404",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "mozilla.org"
+  }
+}

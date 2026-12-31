@@ -1,0 +1,31 @@
+{
+  "chosen": 1,
+  "context": "Task: Find the Red Hat article titled \"What is Kubernetes?\" and open it.\nFAILURE MONITOR: your last action (scroll down) did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'What is Kubernetes?' -> https://www.redhat.com/en/topics/containers/what-is-kubernetes (hidden)\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.redhat.com/en/topics/containers/what-is-kubernetes"
+        }
+      },
+      "label": "Open the link 'What is Kubernetes?' (https://www.redhat.com/en/topics/containers/what-is-kubernetes)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.redhat.com/en/topics/containers/what-is-kubernetes"
+      }
+    },
+    "label": "Open the link 'What is Kubernetes?' (https://www.redhat.com/en/topics/containers/what-is-kubernetes)"
+  },
+  "raw_response": "1"
+}

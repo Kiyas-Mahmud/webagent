@@ -1,0 +1,50 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://docs.python.org/3/library/index.html",
+        "score": 0.148,
+        "text": "Library Reference",
+        "visible": true
+      },
+      {
+        "href": "https://docs.python.org/3/py-modindex.html",
+        "score": 0.123,
+        "text": "(Module Index)",
+        "visible": true
+      },
+      {
+        "href": "https://docs.python.org/3/download.html",
+        "score": 0.096,
+        "text": "Download Current Documentation",
+        "visible": true
+      }
+    ],
+    "page_score": 0.096,
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 2409,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search",
+        "visible": true
+      }
+    ],
+    "title": "Our Documentation | Python.org",
+    "url": "https://www.python.org/doc/"
+  },
+  "logged_signals": {
+    "failure_type": "ACTION_MISMATCH",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9306690692901611,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (navigate https://www.python.org/doc/) did not make progress (learned confidence 0.93).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Library Reference' -> https://docs.python.org/3/library/index.html\n  * '(Module Index)' -> https://docs.python.org/3/py-modindex.html\n  * 'Download Current Documentation' -> https://docs.python.org/3/download.html\n- This page has a search box ('Search').\nChoose your next action yourself from the current page."
+}

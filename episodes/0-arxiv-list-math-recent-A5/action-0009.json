@@ -1,0 +1,63 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "query",
+      "name": "query",
+      "placeholder": "Search term...",
+      "type": "text"
+    },
+    "tag": "input",
+    "text": "Search term or terms"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-8",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 8804,
+          "text": "papers Mathematics"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Typed 'papers Mathematics' into the search box and pressed Enter.",
+    "memory": "Typed 'papers Mathematics' into the search box and pressed Enter.",
+    "next_goal": "Press Enter to submit the search.",
+    "plan_update": [
+      "Type 'papers Mathematics' into the search box",
+      "Press Enter to submit the search"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'papers Mathematics'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'papers Mathematics'",
+      "metadata": {
+        "input_x": 494.03125,
+        "input_y": 217.640625
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0010",
+    "deferred_actions": 1,
+    "proposed_actions": 2,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 9,
+  "target": "8804",
+  "value": "papers Mathematics"
+}

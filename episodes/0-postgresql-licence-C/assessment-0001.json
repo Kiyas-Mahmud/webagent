@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "SCROLL",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "postgresql-licence-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the page that shows the PostgreSQL license.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "postgresql-licence-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.013040930032730103,
+      "SUCCESS": 0.9869590401649475
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.4936071634292603,
+          -1.535897135734558,
+          -1.0794261693954468,
+          0.7136555910110474
+        ]
+      ],
+      "outcome": [
+        [
+          2.059738874435425,
+          -2.266796827316284
+        ]
+      ],
+      "recovery": [
+        [
+          -6.887520790100098,
+          -0.29127204418182373,
+          -2.068556070327759,
+          -0.32653090357780457,
+          0.43298155069351196,
+          -0.6840387582778931
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "postgresql-licence-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "0b01bf845fd5a425966a988c56af3d3eb778f98e2f421b9503f8da004c04008d"
+    },
+    "before": {
+      "episode_id": "postgresql-licence-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "d47f52ed2019cc22042c875cc7e854190b114ed5eddbe49fc3c52962cbe28af2"
+    },
+    "episode_id": "postgresql-licence-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the page that shows the PostgreSQL license.",
+    "task_id": "web.postgresql-licence",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "postgresql.org"
+  }
+}

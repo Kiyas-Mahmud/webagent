@@ -1,0 +1,103 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "actor_context": {
+      "action_id": "a2",
+      "action_type": "SCROLL",
+      "after_observation_id": "o3",
+      "before_observation_id": "o2",
+      "episode_id": "redhat-what-is-kubernetes-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Find the Red Hat article titled \"What is Kubernetes?\" and open it.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "redhat-what-is-kubernetes-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.4355295896530151,
+          -1.369531273841858,
+          -1.1874704360961914,
+          0.6771683692932129
+        ]
+      ],
+      "outcome": [
+        [
+          2.0596580505371094,
+          -2.1904196739196777
+        ]
+      ],
+      "recovery": [
+        [
+          -6.469539165496826,
+          -0.3633066415786743,
+          -1.6559909582138062,
+          -0.47154858708381653,
+          0.5826298594474792,
+          -0.7110496163368225
+        ]
+      ]
+    },
+    "rule": "repeated_action",
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    },
+    "times_on_page": 3,
+    "trained": {
+      "outcome_probabilities": {
+        "FAILURE": 0.014062548987567425,
+        "SUCCESS": 0.9859374165534973
+      },
+      "signals": {
+        "failure_type": "NONE",
+        "outcome_label": "SUCCESS",
+        "recovery_strategy": "ALTERNATIVE_TARGET"
+      }
+    }
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "redhat-what-is-kubernetes-r0-A5",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "a1b7d3eb0223e20afc57a5afb847e81461816af6a45572cdddad1f2e4d26ed0b"
+    },
+    "before": {
+      "episode_id": "redhat-what-is-kubernetes-r0-A5",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "c83615e972ce3f30f4f7dbe3eb9d185152c9935d656132d3de97a0d0e8ad2240"
+    },
+    "episode_id": "redhat-what-is-kubernetes-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the Red Hat article titled \"What is Kubernetes?\" and open it.",
+    "task_id": "web.redhat-what-is-kubernetes",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "redhat.com"
+  }
+}

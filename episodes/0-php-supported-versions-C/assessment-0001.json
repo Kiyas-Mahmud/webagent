@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "php-supported-versions-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the PHP page that shows which versions are currently supported.",
+      "value": "https://www.php.net/supported-versions.php"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "php-supported-versions-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.32617199420928955,
+      "SUCCESS": 0.6738280653953552
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.8061498999595642,
+          -1.9728972911834717,
+          1.0029876232147217,
+          0.40048280358314514
+        ]
+      ],
+      "outcome": [
+        [
+          0.21455727517604828,
+          -0.5109928250312805
+        ]
+      ],
+      "recovery": [
+        [
+          -3.84639310836792,
+          -1.1199657917022705,
+          -1.0923397541046143,
+          0.8964762091636658,
+          1.719694972038269,
+          -1.389936923980713
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "php-supported-versions-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "eb060767138eb104d91fd69689c2687aa1b70cd946aec0b636005a9911caf4fe"
+    },
+    "before": {
+      "episode_id": "php-supported-versions-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "c73222188989c7d0c47f30cc5cc36666425990d82ff95a9305af70b81070ea34"
+    },
+    "episode_id": "php-supported-versions-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the PHP page that shows which versions are currently supported.",
+    "task_id": "web.php-supported-versions",
+    "terminated": true,
+    "truncated": false,
+    "value": "https://www.php.net/supported-versions.php",
+    "website_domain": "php.net"
+  }
+}

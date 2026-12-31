@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a5",
+    "actor_context": {
+      "action_id": "a5",
+      "action_type": "TYPE",
+      "after_observation_id": "o6",
+      "before_observation_id": "o5",
+      "episode_id": "stanford-admission-stanford-edu-r0-A5",
+      "execution_status": "executed",
+      "incident_id": "incident-4",
+      "target": "9240",
+      "task_description": "Open Stanford University's admission page.",
+      "value": "University admission"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "stanford-admission-stanford-edu-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-4",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          2.922873020172119
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a5",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "stanford-admission-stanford-edu-r0-A5",
+      "image": "images/0006.png",
+      "observation_id": "o6",
+      "sequence": 6,
+      "sha256": "4bbe6aa16354abde62b3c09550ff728c19110243876aa764646f244dc8da4e9e"
+    },
+    "before": {
+      "episode_id": "stanford-admission-stanford-edu-r0-A5",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "073f8d3d48ef303b4af82b33a8f6ac1e774d0289b8541afc344a510bc81530ce"
+    },
+    "episode_id": "stanford-admission-stanford-edu-r0-A5",
+    "execution_status": "executed",
+    "incident_id": "incident-4",
+    "phase": "recovery_assessment",
+    "target": "9240",
+    "task_description": "Open Stanford University's admission page.",
+    "task_id": "web.stanford-admission-stanford-edu",
+    "terminated": false,
+    "truncated": false,
+    "value": "University admission",
+    "website_domain": "stanford.edu"
+  }
+}

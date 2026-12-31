@@ -1,0 +1,50 @@
+{
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Creative Commons page that explains the CC licenses.",
+    "repeat_id": 0,
+    "task": "creativecommons-cc-licenses"
+  },
+  "episode_id": "creativecommons-cc-licenses-r0-C",
+  "settings": {
+    "actor_do_sample": false,
+    "actor_label": "Qwen2.5-VL-7B-Instruct-local-base",
+    "actor_max_new_tokens": 512,
+    "budget": {
+      "max_executor_requests": 15,
+      "max_model_calls": 102,
+      "seconds": 2700
+    },
+    "excluded_memory_tasks": [],
+    "experience_memory": {
+      "directory": "/home/student/kiyas/webagent-webfarm-v4/.task2-assets/comparison/v4-dev/memory/C",
+      "threshold": 0.8390758037567139,
+      "write": true
+    },
+    "guard_regenerations": 2,
+    "max_agent_steps": 15,
+    "memory_encoder_authorized": true,
+    "memory_mode": "experience",
+    "native_history_items": 6,
+    "recovery_attempts_per_episode": 15,
+    "recovery_attempts_per_incident": 2,
+    "recovery_mode": "v3",
+    "recovery_options": true,
+    "recovery_trigger_probability": 0.9,
+    "repeat_rule": 3,
+    "score": "terminated, not invalid/truncated, raw reward exactly 1.0",
+    "seed": 42,
+    "v4": {
+      "detector_rules": true,
+      "finish_check": true,
+      "finish_limit": 3,
+      "focus_clicks": true,
+      "link_ranking": true,
+      "output_repair": true,
+      "page_returns": 3,
+      "search_steps": true,
+      "site_memory": true
+    }
+  },
+  "system": "C"
+}

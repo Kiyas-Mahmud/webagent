@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "episode_id": "jquery-api-jquery-com-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": "page_unchanged",
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "jquery-api-jquery-com-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "4ab029bb6714e30393b4d4ea94332d9c781d2dec4cf964150de702d9d0e761fb"
+    },
+    "before": {
+      "episode_id": "jquery-api-jquery-com-r0-A2",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "4ab029bb6714e30393b4d4ea94332d9c781d2dec4cf964150de702d9d0e761fb"
+    },
+    "episode_id": "jquery-api-jquery-com-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the jQuery API documentation site.",
+    "task_id": "web.jquery-api-jquery-com",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://jquery.com/",
+    "website_domain": "jquery.com"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "chosen": 4,
+  "context": "Task: Find the NASA page that explains how to become an astronaut.\nFAILURE MONITOR: your last action (scroll down) did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Astronauts' -> https://www.nasa.gov/humans-in-space/astronauts/ (hidden)\n  * '3 min readNASA\u2019s Curiosity Mars Rover Becomes Longest-Operating Surface Missiona' -> https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/ (hidden)\n  * 'BLOG 1 MIN READ Astronauts Complete Spacewalk, Restore Station Cooling Functiona' -> https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/\n- This page has a search box ('Search').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.nasa.gov/humans-in-space/astronauts/"
+        }
+      },
+      "label": "Open the link 'Astronauts' (https://www.nasa.gov/humans-in-space/astronauts/)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/"
+        }
+      },
+      "label": "Open the link '3 min readNASA\u2019s Curiosity Mars Rover Becomes Longest-Operating Surface Missiona' (https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/"
+        }
+      },
+      "label": "Open the link 'BLOG 1 MIN READ Astronauts Complete Spacewalk, Restore Station Cooling Functiona' (https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/)"
+    },
+    {
+      "action": {
+        "scroll": {
+          "down": false,
+          "pages": 10.0
+        }
+      },
+      "label": "Scroll to the top and search this site for 'become astronaut'",
+      "then": {
+        "resolve": "search"
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "scroll": {
+        "down": false,
+        "pages": 10.0
+      }
+    },
+    "label": "Scroll to the top and search this site for 'become astronaut'",
+    "then": {
+      "resolve": "search"
+    }
+  },
+  "raw_response": "4"
+}

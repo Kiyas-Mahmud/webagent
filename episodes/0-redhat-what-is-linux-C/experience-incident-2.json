@@ -1,0 +1,30 @@
+{
+  "incident_id": "incident-2",
+  "record": {
+    "episode_id": "redhat-what-is-linux-r0-C",
+    "failed_action": {
+      "action_type": "SCROLL",
+      "element": null,
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "failure_type": "NONE",
+    "incident_id": "incident-2",
+    "page_url": "https://www.redhat.com/en",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://www.redhat.com/en/topics/linux/what-is-linux",
+        "value": "https://www.redhat.com/en/topics/linux/what-is-linux"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://www.redhat.com/en",
+    "strategy": "ALTERNATIVE_TARGET",
+    "task_goal": "Find the Red Hat article titled \"What is Linux?\" and open it."
+  },
+  "resolved": true,
+  "store_probability": 0.0014091219054535031,
+  "stored": false
+}

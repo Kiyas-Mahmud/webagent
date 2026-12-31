@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "nist-cyberframework-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Find the main page of the NIST Cybersecurity Framework.",
+      "value": "https://www.nist.gov/"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "nist-cyberframework-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9754423499107361,
+      "SUCCESS": 0.024557646363973618
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -2.3829281330108643,
+          0.8252882957458496,
+          -0.49009600281715393,
+          0.7143056392669678
+        ]
+      ],
+      "outcome": [
+        [
+          -2.050926923751831,
+          1.6309409141540527
+        ]
+      ],
+      "recovery": [
+        [
+          -5.194638252258301,
+          -0.7799959182739258,
+          1.6335837841033936,
+          -1.0141311883926392,
+          -0.2832849323749542,
+          -1.1466436386108398
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "nist-cyberframework-r0-A5",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "4d67b4ab3043479d59e4eb9deb51311cbdba5eb5ad74d245b6cf7d6b60c7d291"
+    },
+    "before": {
+      "episode_id": "nist-cyberframework-r0-A5",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "19b2321c03edd3aaafe413bc6a4f28d3c789ce7ab88f14501a4c0f0c563edfc3"
+    },
+    "episode_id": "nist-cyberframework-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the main page of the NIST Cybersecurity Framework.",
+    "task_id": "web.nist-cyberframework",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://www.nist.gov/",
+    "website_domain": "nist.gov"
+  }
+}

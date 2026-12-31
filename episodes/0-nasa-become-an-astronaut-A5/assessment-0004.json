@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a4",
+    "actor_context": {
+      "action_id": "a4",
+      "action_type": "SCROLL",
+      "after_observation_id": "o5",
+      "before_observation_id": "o4",
+      "episode_id": "nasa-become-an-astronaut-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Find the NASA page that explains how to become an astronaut.",
+      "value": "{\"down\": true, \"pages\": 1.0}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "nasa-become-an-astronaut-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.028273930773139,
+      "SUCCESS": 0.9717260599136353
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.357770562171936,
+          -1.4163516759872437,
+          -0.7955663800239563,
+          0.6124019622802734
+        ]
+      ],
+      "outcome": [
+        [
+          1.7374927997589111,
+          -1.7996410131454468
+        ]
+      ],
+      "recovery": [
+        [
+          -5.981510639190674,
+          -0.5078532099723816,
+          -1.5014045238494873,
+          -0.3121267259120941,
+          0.6743770837783813,
+          -0.8179919123649597
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a4",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "nasa-become-an-astronaut-r0-A5",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "91ef7b3dada08adc43748b7c6adb50c1d99cffe697a1e9a47410d69aa3157a9d"
+    },
+    "before": {
+      "episode_id": "nasa-become-an-astronaut-r0-A5",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "2ff66497b865810863cabe803cdbdc78bc444efa12a40356f16506bff78f4aa0"
+    },
+    "episode_id": "nasa-become-an-astronaut-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Find the NASA page that explains how to become an astronaut.",
+    "task_id": "web.nasa-become-an-astronaut",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 1.0}",
+    "website_domain": "nasa.gov"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the WHO fact sheet about malaria.\nFAILURE MONITOR: your last action (click <a> 'Fact sheets') did not make progress (learned confidence 0.99).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Malaria' -> https://www.who.int/news-room/fact-sheets/detail/malaria\n  * 'Fact sheets' -> https://www.who.int/mega-menu/health-topics/resources/fact-sheets (hidden)\n  * 'Abortion' -> https://www.who.int/news-room/fact-sheets/detail/abortion\n- This page has a search box ('Search').\n- Already done successfully, do not redo: click <a> 'Fact sheets'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+        }
+      },
+      "label": "Open the link 'Malaria' (https://www.who.int/news-room/fact-sheets/detail/malaria)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.who.int/mega-menu/health-topics/resources/fact-sheets"
+        }
+      },
+      "label": "Open the link 'Fact sheets' (https://www.who.int/mega-menu/health-topics/resources/fact-sheets)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
+        }
+      },
+      "label": "Open the link 'Abortion' (https://www.who.int/news-room/fact-sheets/detail/abortion)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 18559,
+          "text": "fact sheet malaria"
+        }
+      },
+      "label": "Search this site for 'fact sheet malaria' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+      }
+    },
+    "label": "Open the link 'Malaria' (https://www.who.int/news-room/fact-sheets/detail/malaria)"
+  },
+  "raw_response": "1"
+}

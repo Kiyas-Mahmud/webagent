@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "episode_id": "lichess-puzzle-themes-r0-A2",
+    "incident_id": "incident-2",
+    "model_calls": 0,
+    "phase": "recovery_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "lichess-puzzle-themes-r0-A2",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "796126ac0774f7d8f1fc2330d0061af7bd576dd7325290f5c5ac77f963c241f9"
+    },
+    "before": {
+      "episode_id": "lichess-puzzle-themes-r0-A2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "416e6732e4d7a0876bc0395da61a94a1e0c60cde82e962a77aa91700812d94ff"
+    },
+    "episode_id": "lichess-puzzle-themes-r0-A2",
+    "execution_status": "executed",
+    "incident_id": "incident-2",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the Lichess page that lists puzzle themes.",
+    "task_id": "web.lichess-puzzle-themes",
+    "terminated": true,
+    "truncated": false,
+    "value": "https://lichess.org/training/themes",
+    "website_domain": "lichess.org"
+  }
+}

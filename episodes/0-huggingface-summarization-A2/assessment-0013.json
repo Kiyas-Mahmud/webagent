@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a13",
+    "episode_id": "huggingface-summarization-r0-A2",
+    "incident_id": "incident-12",
+    "model_calls": 0,
+    "phase": "recovery_assessment",
+    "rule": "repeated_action",
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    },
+    "times_on_page": 4
+  },
+  "transition": {
+    "action_id": "a13",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "huggingface-summarization-r0-A2",
+      "image": "images/0014.png",
+      "observation_id": "o14",
+      "sequence": 14,
+      "sha256": "ddfa90228b915cece68bc3bcb2c3767189cff39a339a3c864f4ffec6d695c1a2"
+    },
+    "before": {
+      "episode_id": "huggingface-summarization-r0-A2",
+      "image": "images/0013.png",
+      "observation_id": "o13",
+      "sequence": 13,
+      "sha256": "38dd516dd2e8a88c5517a6638cd51548e080d5af99924770463e78c4ed58be54"
+    },
+    "episode_id": "huggingface-summarization-r0-A2",
+    "execution_status": "executed",
+    "incident_id": "incident-12",
+    "phase": "recovery_assessment",
+    "target": "16418",
+    "task_description": "Open the Hugging Face page that explains the summarization task.",
+    "task_id": "web.huggingface-summarization",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "huggingface.co"
+  }
+}

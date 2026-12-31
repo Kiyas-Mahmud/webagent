@@ -1,0 +1,64 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Search Wikipedia",
+      "name": "search",
+      "placeholder": "Search Wikipedia",
+      "role": "combobox",
+      "title": "Search Wikipedia [alt-f]",
+      "type": "search"
+    },
+    "tag": "input",
+    "text": "Search Wikipedia"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 4381,
+          "text": "Eiffel Tower"
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Clicked on the search box to prepare for entering the search term.",
+    "memory": "Visited the Wikipedia homepage and clicked on the search box.",
+    "next_goal": "Enter the search term 'Eiffel Tower' into the search box.",
+    "plan_update": [
+      "Enter search term 'Eiffel Tower'"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'Eiffel Tower'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'Eiffel Tower'\n\ud83d\udca1 This is an autocomplete field. Wait for suggestions to appear, then click the correct suggestion instead of pressing Enter.",
+      "metadata": {
+        "input_x": 468.1484375,
+        "input_y": 33.0
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0002",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 1,
+  "target": "4381",
+  "value": "Eiffel Tower"
+}

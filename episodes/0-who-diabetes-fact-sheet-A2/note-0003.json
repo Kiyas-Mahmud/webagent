@@ -1,0 +1,48 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://www.who.int/news-room/fact-sheets",
+        "score": 0.495,
+        "text": "Fact sheets",
+        "visible": true
+      },
+      {
+        "href": "https://www.who.int/mega-menu/health-topics/resources/fact-sheets",
+        "score": 0.495,
+        "text": "Fact sheets",
+        "visible": false
+      },
+      {
+        "href": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "score": 0.382,
+        "text": "Read our fact sheet",
+        "visible": true
+      }
+    ],
+    "page_score": 0.0,
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4161,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search",
+        "visible": true
+      }
+    ],
+    "title": "World Health Organization (WHO)",
+    "url": "https://www.who.int/"
+  },
+  "logged_signals": {
+    "outcome_label": "FAILURE"
+  },
+  "memory": [],
+  "p_failure": null,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <button> 'Health topics') did not make progress.\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Fact sheets' -> https://www.who.int/news-room/fact-sheets\n  * 'Fact sheets' -> https://www.who.int/mega-menu/health-topics/resources/fact-sheets (hidden)\n  * 'Read our fact sheet' -> https://www.who.int/news-room/fact-sheets/detail/healthy-diet\n- This page has a search box ('Search').\n- Already done successfully, do not redo: click; click <button> 'Health topics'; click <button> 'Health topics'.\nChoose your next action yourself from the current page."
+}

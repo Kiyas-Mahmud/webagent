@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "actor_context": {
+      "action_id": "a2",
+      "action_type": "CLICK",
+      "after_observation_id": "o3",
+      "before_observation_id": "o2",
+      "episode_id": "huggingface-peft-docs-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4956",
+      "task_description": "Open the documentation of the PEFT library on Hugging Face.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "huggingface-peft-docs-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.17714974284172058,
+      "SUCCESS": 0.8228502869606018
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.7282552719116211,
+          -1.4442285299301147,
+          0.1028689444065094,
+          0.17129868268966675
+        ]
+      ],
+      "outcome": [
+        [
+          0.7396808862686157,
+          -0.796097993850708
+        ]
+      ],
+      "recovery": [
+        [
+          -3.576528787612915,
+          -0.7369062900543213,
+          -1.36463463306427,
+          0.9078458547592163,
+          0.8136623501777649,
+          -1.169094443321228
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "BACKTRACK"
+    }
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "huggingface-peft-docs-r0-A5",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "eb2269ea04c6fe31db536943977e16c86940f9972057ed71e3b74a2e4acbda9d"
+    },
+    "before": {
+      "episode_id": "huggingface-peft-docs-r0-A5",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "3ac847188055dc029f207c59f9762dad96279d519a2f875a67335b647b8eb2ef"
+    },
+    "episode_id": "huggingface-peft-docs-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4956",
+    "task_description": "Open the documentation of the PEFT library on Hugging Face.",
+    "task_id": "web.huggingface-peft-docs",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "huggingface.co"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "action_type": "SCROLL",
+  "actor_calls": 1,
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "scroll": {
+          "down": true,
+          "pages": 0.75
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Scrolling down further on the NASA homepage to find the page explaining how to become an astronaut.",
+    "memory": "Scrolled down 720px and 0.75 pages on the NASA homepage to locate the page explaining how to become an astronaut.",
+    "next_goal": "Continue scrolling down to find the page explaining how to become an astronaut.",
+    "plan_update": [
+      "Scroll down 720px"
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "\ud83d\udd0d Scrolled down 0.75 pages",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Scrolled down 0.75 pages",
+      "metadata": null,
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0005",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 4,
+  "target": null,
+  "value": "{\"down\": true, \"pages\": 0.75}"
+}

@@ -1,0 +1,37 @@
+{
+  "agent_steps": 3,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+    "repeat_id": 0,
+    "task": "wikipedia-wiki-eiffel-tower"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 0,
+    "executed": 3,
+    "executed_recoveries": 0,
+    "format_retries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "output_repairs": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 29.321518910999657,
+  "episode_id": "wikipedia-wiki-eiffel-tower-r0-A",
+  "executor_requests": 3,
+  "model_calls": {
+    "actor": 3
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  }
+}

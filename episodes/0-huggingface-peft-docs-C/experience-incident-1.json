@@ -1,0 +1,38 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "5580194b71c4",
+  "record": {
+    "episode_id": "huggingface-peft-docs-r0-C",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {
+          "href": "/docs"
+        },
+        "tag": "a",
+        "text": "Docs"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-1",
+    "page_url": "https://huggingface.co/docs",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://huggingface.co/docs/peft/index",
+        "value": "https://huggingface.co/docs/peft"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://huggingface.co/",
+    "strategy": "REPLAN",
+    "task_goal": "Open the documentation of the PEFT library on Hugging Face."
+  },
+  "resolved": true,
+  "store_probability": 0.7402686476707458,
+  "store_size": 12,
+  "stored": true
+}

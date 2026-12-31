@@ -1,0 +1,52 @@
+{
+  "chosen": 1,
+  "context": "Task: Open Stanford University's admission page.\nFAILURE MONITOR: your last action (click) did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Admissions & Aid' -> https://www.stanford.edu/admissions-aid\n- This page has a search box ('How can we help?').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://www.stanford.edu/admissions-aid"
+        }
+      },
+      "label": "Open the link 'Admissions & Aid' (https://www.stanford.edu/admissions-aid)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 30,
+          "text": "University admission"
+        }
+      },
+      "label": "Search this site for 'University admission' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://www.stanford.edu/admissions-aid"
+      }
+    },
+    "label": "Open the link 'Admissions & Aid' (https://www.stanford.edu/admissions-aid)"
+  },
+  "raw_response": "1"
+}

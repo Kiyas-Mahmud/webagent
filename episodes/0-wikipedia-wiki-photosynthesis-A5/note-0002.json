@@ -1,0 +1,55 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "Search Wikipedia",
+      "submit": "Search",
+      "value": "photosynthesis"
+    },
+    "goal_links": [
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=photosynthesis",
+        "score": 0.667,
+        "text": "Search for pages containing photosynthesis",
+        "visible": true
+      },
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis+system&wprov=acrw1_2",
+        "score": 0.571,
+        "text": "Photosynthesis system Instruments measuring photosynthetic rates",
+        "visible": true
+      },
+      {
+        "href": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis+%28board+game%29&wprov=acrw1_3",
+        "score": 0.571,
+        "text": "Photosynthesis (board game) Nature-themed strategy board game",
+        "visible": true
+      }
+    ],
+    "page_score": 0.0,
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3951,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wikipedia",
+        "visible": true
+      }
+    ],
+    "title": "Wikipedia, the free encyclopedia",
+    "url": "https://en.wikipedia.org/wiki/Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9983242154121399,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (type 'photosynthesis' into <input> 'Search Wikipedia') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search for pages containing photosynthesis' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=photosynthesis\n  * 'Photosynthesis system Instruments measuring photosynthetic rates' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis+system&wprov=acrw1_2\n  * 'Photosynthesis (board game) Nature-themed strategy board game' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis+%28board+game%29&wprov=acrw1_3\n- This page has a search box ('Search Wikipedia').\n- Already done successfully, do not redo: type 'photosynthesis' into <input> 'Search Wikipedia'.\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,32 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "35f617e5a303",
+  "record": {
+    "episode_id": "jquery-api-jquery-com-r0-C",
+    "failed_action": {
+      "action_type": "NAVIGATE",
+      "element": null,
+      "value": "https://jquery.com/"
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://jquery.com/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "led_to": "https://api.jquery.com/",
+        "value": "https://api.jquery.com/"
+      }
+    ],
+    "resolved": true,
+    "start_url": "https://jquery.com/",
+    "strategy": "REPLAN",
+    "task_goal": "Open the jQuery API documentation site."
+  },
+  "resolved": true,
+  "store_probability": 0.7956801652908325,
+  "store_size": 6,
+  "stored": true
+}

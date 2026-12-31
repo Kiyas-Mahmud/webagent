@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "mdn-http-404-r0-A5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "4415",
+      "task_description": "Find the MDN reference page of the HTTP status code 404 Not Found.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "mdn-http-404-r0-A5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.44845515489578247,
+      "SUCCESS": 0.5515448451042175
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          0.07442247867584229,
+          -0.7657650113105774,
+          0.31639620661735535,
+          0.03970087692141533
+        ]
+      ],
+      "outcome": [
+        [
+          0.10928308218717575,
+          -0.09763139486312866
+        ]
+      ],
+      "recovery": [
+        [
+          -2.489629030227661,
+          -0.7445451617240906,
+          -0.5804682374000549,
+          0.4397379159927368,
+          0.7410995960235596,
+          -1.0598759651184082
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "mdn-http-404-r0-A5",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "ae94479c34691d96890f3fb760848326a32d6eb59bde6b5a586a68952abf17ea"
+    },
+    "before": {
+      "episode_id": "mdn-http-404-r0-A5",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "1df239eac0d69997def14ecba6a4fce81c0bbb22d6117534f48b9c80948c8e8b"
+    },
+    "episode_id": "mdn-http-404-r0-A5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4415",
+    "task_description": "Find the MDN reference page of the HTTP status code 404 Not Found.",
+    "task_id": "web.mdn-http-404",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "mozilla.org"
+  }
+}

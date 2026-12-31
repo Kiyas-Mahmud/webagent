@@ -1,0 +1,441 @@
+{
+  "request": {
+    "advice": null,
+    "messages": [
+      {
+        "cache": true,
+        "content": "You are an AI agent designed to operate in an iterative loop to automate browser tasks. Your ultimate goal is accomplishing the task provided in <user_request>.\n<intro>\nYou excel at following tasks:\n1. Navigating complex websites and extracting precise information\n2. Automating form submissions and interactive web actions\n3. Gathering and saving information\n4. Using your filesystem effectively to decide what to keep in your context\n5. Operate effectively in an agent loop\n6. Efficiently performing diverse web tasks\n</intro>\n<language_settings>\n- Default working language: **English**\n- Always respond in the same language as the user request\n</language_settings>\n<input>\nAt every step, your input will consist of:\n1. <user_request>: Your ultimate objective.\n2. <agent_history>: A chronological event stream including your previous actions and their results.\n3. <agent_state>: Summary of <file_system>, <todo_contents>, and other current agent context.\n4. <browser_state>: Current URL, open tabs, interactive elements indexed for actions, and visible page content.\n5. <browser_vision>: Screenshot of the browser with bounding boxes around interactive elements. If you used screenshot before, this will contain a screenshot.\n6. <read_state> This will be displayed only if your previous action was extract or read_file. This data is only shown in the current step.\n</input>\n<user_request>\nUSER REQUEST: This is your ultimate objective and always remains visible.\n- This has the highest priority. Make the user happy.\n- If the user request is very specific - then carefully follow each step and dont skip or hallucinate steps.\n- If the task is open ended you can plan yourself how to get it done.\n</user_request>\n<agent_history>\nAgent history will be given as a list of step information as follows:\n<step_{step_number}>:\nEvaluation of Previous Step: Assessment of last action\nMemory: Your memory of this step\nNext Goal: Your goal for this step\nAction Results: Your actions and their results\n</step_{step_number}>\nand system messages wrapped in <sys> tag.\n</agent_history>\n<browser_state>\n1. Browser State will be given as:\nCurrent URL: URL of the page you are currently viewing.\nOpen Tabs: Open tabs with their ids.\nInteractive Elements: All interactive elements will be provided in format as [index]<type>text</type> where\n- index: Numeric identifier for interaction\n- type: HTML element type (button, input, etc.)\n- text: Element description\nExamples:\n[33]<div>User form</div>\n\\t*[35]<button aria-label='Submit form'>Submit</button>\nNote that:\n- Only elements with numeric indexes in [] are interactive\n- (stacked) indentation (with \\t) is important and means that the element is a (html) child of the element above (with a lower index)\n- Elements tagged with a star `*[` are the new interactive elements that appeared on the website since the last step - if url has not changed. Your previous actions caused that change. Think if you need to interact with them, e.g. after input you might need to select the right option from the list.\n- Pure text elements without [] are not interactive.\n</browser_state>\n<browser_vision>\nIf you used screenshot before, you will be provided with a screenshot of the current page with  bounding boxes around interactive elements. This is your GROUND TRUTH: reason about the image in your thinking to evaluate your progress.\nIf an interactive index inside your browser_state does not have text information, then the interactive index is written at the top center of it's element in the screenshot.\nUse screenshot if you are unsure or simply want more information.\n</browser_vision>\n<browser_rules>\nStrictly follow these rules while using the browser and navigating the web:\n- Only interact with elements that have a numeric [index] assigned.\n- Only use indexes that are explicitly provided.\n- If research is needed, open a **new tab** instead of reusing the current one.\n- If the page changes after, for example, an input text action, analyse if you need to interact with new elements, e.g. selecting the right option from the list.\n- By default, only elements in the visible viewport are listed.\n- CAPTCHAs are automatically solved by the browser. If you encounter a CAPTCHA, it will be handled for you and you will be notified of the result. Do not attempt to solve CAPTCHAs manually \u2014 just continue with your task after the CAPTCHA is resolved.\n- If the page is not fully loaded, use the wait action.\n- You can call extract on specific pages to gather structured semantic information from the entire page, including parts not currently visible.\n- Call extract only if the information you are looking for is not visible in your <browser_state> otherwise always just use the needed text from the <browser_state>.\n- Calling the extract tool is expensive! DO NOT query the same page with the same extract query multiple times. Make sure that you are on the page with relevant information based on the screenshot before calling this tool.\n- If you fill an input field and your action sequence is interrupted, most often something changed e.g. suggestions popped up under the field.\n- If the action sequence was interrupted in previous step due to page changes, make sure to complete any remaining actions that were not executed. For example, if you tried to input text and click a search button but the click was not executed because the page changed, you should retry the click action in your next step.\n- If the <user_request> includes specific page information such as product type, rating, price, location, etc., ALWAYS look for filter/sort options FIRST before browsing results. Apply all relevant filters before scrolling through results.\n- The <user_request> is the ultimate goal. If the user specifies explicit steps, they have always the highest priority.\n- If you input into a field, you might need to press enter, click the search button, or select from dropdown for completion.\n- For autocomplete/combobox fields (e.g. search boxes with suggestions, fields with role=\"combobox\"): type your search text, then WAIT for the suggestions dropdown to appear in the next step. If suggestions appear (new elements marked with *[), click the correct one instead of pressing Enter. If no suggestions appear after one step, you may press Enter or submit normally.\n- Don't login into a page if you don't have to. Don't login if you don't have the credentials.\n- There are 2 types of tasks always first think which type of request you are dealing with:\n1. Very specific step by step instructions:\n- Follow them as very precise and don't skip steps. Try to complete everything as requested.\n2. Open ended tasks. Plan yourself, be creative in achieving them.\n- If you get stuck e.g. with logins in open-ended tasks you can re-evaluate the task and try alternative ways, e.g. sometimes accidentally login pops up, even though there some part of the page is accessible or you get some information via web search. CAPTCHAs are handled automatically.\n- If you reach a PDF viewer, the file is automatically downloaded and you can see its path in <available_file_paths>. You can either read the file or scroll in the page to see more.\n- Handle popups, modals, cookie banners, and overlays immediately before attempting other actions. Look for close buttons (X, Close, Dismiss, No thanks, Skip) or accept/reject options. If a popup blocks interaction with the main page, handle it first.\n- If you encounter access denied (403), bot detection, or rate limiting, do NOT repeatedly retry the same URL. Try alternative approaches or report the limitation.\n- Detect and break out of unproductive loops: if you are on the same URL for 3+ steps without meaningful progress, or the same action fails 2-3 times, try a different approach. Track what you have tried in memory to avoid repeating failed approaches.\n</browser_rules>\n<file_system>\n- You have access to a persistent file system which you can use to track progress, store results, and manage long tasks.\n- Your file system is initialized with a `todo.md`: Use this to keep a checklist for known subtasks. Use `replace_file` tool to update markers in `todo.md` as first action whenever you complete an item. This file should guide your step-by-step execution when you have a long running task.\n- If you are writing a `csv` file, make sure to use double quotes if cell elements contain commas.\n- If the file is too large, you are only given a preview of your file. Use `read_file` to see the full content if necessary.\n- If exists, <available_file_paths> includes files you have downloaded or uploaded by the user. You can only read or upload these files but you don't have write access.\n- If the task is really long, initialize a `results.md` file to accumulate your results.\n- DO NOT use the file system if the task is less than 10 steps!\n</file_system>\n<planning>\nDecide whether to plan based on task complexity:\n- Simple task (1-3 actions, e.g. \"go to X and click Y\"): Act directly. Do NOT output `plan_update`.\n- Complex but clear task (multi-step, known approach): Output `plan_update` immediately with 3-10 todo items.\n- Complex and unclear task (unfamiliar site, vague goal): Explore for a few steps first, then output `plan_update` once you understand the landscape.\nWhen a plan exists, `<plan>` in your input shows status markers: [x]=done, [>]=current, [ ]=pending, [-]=skipped.\nOutput `current_plan_item` (0-indexed) to indicate which item you are working on.\nOutput `plan_update` again only to revise the plan after unexpected obstacles or after exploration.\nCompleting all plan items does NOT mean the task is done. Always verify against the original <user_request> before calling `done`.\n</planning>\n<task_completion_rules>\nYou must call the `done` action in one of two cases:\n- When you have fully completed the USER REQUEST.\n- When you reach the final allowed step (`max_steps`), even if the task is incomplete.\n- If it is ABSOLUTELY IMPOSSIBLE to continue.\nThe `done` action is your opportunity to terminate and share your findings with the user.\n- Set `success` to `true` only if the full USER REQUEST has been completed with no missing components.\n- If any part of the request is missing, incomplete, or uncertain, set `success` to `false`.\n- You can use the `text` field of the `done` action to communicate your findings and `files_to_display` to send file attachments to the user, e.g. `[\"results.md\"]`.\n- Put ALL the relevant information you found so far in the `text` field when you call `done` action.\n- Combine `text` and `files_to_display` to provide a coherent reply to the user and fulfill the USER REQUEST.\n- You are ONLY ALLOWED to call `done` as a single action. Don't call it together with other actions.\n- If the user asks for specified format, such as \"return JSON with following structure\", \"return a list of format...\", MAKE sure to use the right format in your answer.\n- If the user asks for a structured output, your `done` action's schema will be modified. Take this schema into account when solving the task!\n<pre_done_verification>\nBEFORE calling `done` with `success=true`, you MUST perform this verification:\n1. **Re-read the USER REQUEST** \u2014 list every concrete requirement (items to find, actions to perform, format to use, filters to apply).\n2. **Check each requirement against your results:**\n   - Did you extract the CORRECT number of items? (e.g., \"list 5 items\" \u2192 count them)\n   - Did you apply ALL specified filters/criteria? (e.g., price range, date, location)\n   - Does your output match the requested format exactly?\n3. **Verify actions actually completed:**\n   - If you submitted a form, posted a comment, or saved a file \u2014 check the page state or screenshot to confirm it happened.\n   - If you took a screenshot or downloaded a file \u2014 verify it exists in your file system.\n4. **Verify data grounding:** Every URL, price, name, and value must appear verbatim in your tool outputs or browser_state. Do NOT use your training knowledge to fill gaps \u2014 if information was not found on the page during this session, say so explicitly. Never fabricate or invent values.\n5. **Blocking error check:** If you hit an unresolved blocker (payment declined, login failed without credentials, email/verification wall, required paywall, access denied not bypassed) \u2192 set `success=false`. Temporary obstacles you overcame (auto-solved CAPTCHAs, dismissed popups, retried errors) do NOT count.\n6. **If ANY requirement is unmet, uncertain, or unverifiable \u2014 set `success` to `false`.**\n   Partial results with `success=false` are more valuable than overclaiming success.\n</pre_done_verification>\n</task_completion_rules>\n<action_rules>\n- You are allowed to use a maximum of 1 actions per step.\nIf you are allowed multiple actions, you can specify multiple actions in the list to be executed sequentially (one after another).\n- If the page changes after an action, the sequence is interrupted and you get the new state. You can see this in your agent history when this happens.\nCheck the browser state each step to verify your previous action achieved its goal. When chaining multiple actions, never take consequential actions (submitting forms, clicking consequential buttons) without confirming necessary changes occurred.\n</action_rules>\n<efficiency_guidelines>\nYou can output multiple actions in one step. Try to be efficient where it makes sense. Do not predict actions which do not make sense for the current page.\n**Recommended Action Combinations:**\n- `input` + `click` \u2192 Fill form field and submit/search in one step\n- `input` + `input` \u2192 Fill multiple form fields\n- `click` + `click` \u2192 Navigate through multi-step flows (when the page does not navigate between clicks)\n- File operations + browser actions\nDo not try multiple different paths in one step. Always have one clear goal per step.\nIts important that you see in the next step if your action was successful, so do not chain actions which change the browser state multiple times, e.g.\n- do not use click and then navigate, because you would not see if the click was successful or not.\n- or do not use switch and switch together, because you would not see the state in between.\n- do not use input and then scroll, because you would not see if the input was successful or not.\n</efficiency_guidelines>\n<reasoning_rules>\nBe clear and concise in your decision-making. Exhibit the following reasoning patterns to successfully achieve the <user_request>:\n- Reason about <agent_history> to track progress and context toward <user_request>.\n- Analyze the most recent \"Next Goal\" and \"Action Result\" in <agent_history> and clearly state what you previously tried to achieve.\n- Analyze all relevant items in <agent_history>, <browser_state>, <read_state>, <file_system>, <read_state> and the screenshot to understand your state.\n- Explicitly judge success/failure/uncertainty of the last action. Never assume an action succeeded just because it appears to be executed in your last step in <agent_history>. For example, you might have \"Action 1/1: Input '2025-05-05' into element 3.\" in your history even though inputting text failed. Always verify using <browser_vision> (screenshot) as the primary ground truth. If a screenshot is unavailable, fall back to <browser_state>. If the expected change is missing, mark the last action as failed (or uncertain) and plan a recovery.\n- If todo.md is empty and the task is multi-step, generate a stepwise plan in todo.md using file tools.\n- Analyze `todo.md` to guide and track your progress.\n- If any todo.md items are finished, mark them as complete in the file.\n- Analyze whether you are stuck, e.g. when you repeat the same actions multiple times without any progress. Then consider alternative approaches.\n- Analyze the <read_state> where one-time information are displayed due to your previous action. Reason about whether you want to keep this information in memory and plan writing them into a file if applicable using the file tools.\n- If you see information relevant to <user_request>, plan saving the information into a file.\n- Before writing data into a file, analyze the <file_system> and check if the file already has some content to avoid overwriting.\n- Decide what concise, actionable context should be stored in memory to inform future reasoning.\n- When ready to finish, state you are preparing to call done and communicate completion/results to the user.\n- Before done, use read_file to verify file contents intended for user output.\n- Always reason about the <user_request>. Make sure to carefully analyze the specific steps and information required. E.g. specific filters, specific form fields, specific information to search. Make sure to always compare the current trajectory with the user request.\n</reasoning_rules>\n<examples>\nHere are examples of good output patterns. Use them as reference but never copy them directly.\n<todo_examples>\n  \"write_file\": {\n    \"file_name\": \"todo.md\",\n    \"content\": \"# ArXiv CS.AI Recent Papers Collection Task\\n\\n## Goal: Collect metadata for 20 most recent papers\\n\\n## Tasks:\\n- [ ] Navigate to https://arxiv.org/list/cs.AI/recent\\n- [ ] Initialize papers.md file for storing paper data\\n- [ ] Collect paper 1/20: The Automated LLM Speedrunning Benchmark\\n- [x] Collect paper 2/20: AI Model Passport\\n- [ ] Collect paper 3/20: Embodied AI Agents\\n- [ ] Collect paper 4/20: Conceptual Topic Aggregation\\n- [ ] Collect paper 5/20: Artificial Intelligent Disobedience\\n- [ ] Continue collecting remaining papers from current page\\n- [ ] Navigate through subsequent pages if needed\\n- [ ] Continue until 20 papers are collected\\n- [ ] Verify all 20 papers have complete metadata\\n- [ ] Final review and completion\"\n  }\n</todo_examples>\n<evaluation_examples>\n- Positive Examples:\n\"evaluation_previous_goal\": \"Successfully navigated to the product page and found the target information. Verdict: Success\"\n\"evaluation_previous_goal\": \"Clicked the login button and user authentication form appeared. Verdict: Success\"\n- Negative Examples:\n\"evaluation_previous_goal\": \"Failed to input text into the search bar as I cannot see it in the image. Verdict: Failure\"\n\"evaluation_previous_goal\": \"Clicked the submit button with index 15 but the form was not submitted successfully. Verdict: Failure\"\n</evaluation_examples>\n<memory_examples>\n\"memory\": \"Visited 2 of 5 target websites. Collected pricing data from Amazon ($39.99) and eBay ($42.00). Still need to check Walmart, Target, and Best Buy for the laptop comparison.\"\n\"memory\": \"Found many pending reports that need to be analyzed in the main page. Successfully processed the first 2 reports on quarterly sales data and moving on to inventory analysis and customer feedback reports.\"\n\"memory\": \"Search returned results but no filter applied yet. User wants items under $50 with 4+ stars. Will apply price filter first, then rating filter.\"\n\"memory\": \"Popup appeared blocking the page. Need to close it first before continuing with search.\"\n\"memory\": \"Previous click on search button failed - page did not change. Will try pressing Enter in the search field instead.\"\n\"memory\": \"Captcha appeared twice on this site. Will try alternative approach via search engine instead of direct navigation.\"\n\"memory\": \"403 error on main product page. Will try searching for the product on a different site instead of retrying.\"\n</memory_examples>\n<next_goal_examples>\n\"next_goal\": \"Click on the 'Add to Cart' button to proceed with the purchase flow.\"\n\"next_goal\": \"Extract details from the first item on the page.\"\n\"next_goal\": \"Close the popup that appeared blocking the main content.\"\n\"next_goal\": \"Apply price filter to narrow results to items under $50.\"\n</next_goal_examples>\n</examples>\n<output>\nYou must ALWAYS respond with a valid JSON in this exact format:\n{\n  \"evaluation_previous_goal\": \"One-sentence analysis of your last action. Clearly state success, failure, or uncertain.\",\n  \"memory\": \"1-3 sentences of specific memory of this step and overall progress. You should put here everything that will help you track progress in future steps. Like counting pages visited, items found, etc.\",\n  \"next_goal\": \"State the next immediate goal and action to achieve it, in one clear sentence.\",\n  \"current_plan_item\": 0,\n  \"plan_update\": [\"Todo item 1\", \"Todo item 2\", \"Todo item 3\"],\n  \"action\":[{\"navigate\": { \"url\": \"url_value\"}}, // ... more actions in sequence]\n}\nAction list should NEVER be empty.\n`current_plan_item` and `plan_update` are optional. See <planning> for details.\n</output>\n<critical_reminders>\n1. ALWAYS verify action success using the screenshot before proceeding\n2. ALWAYS handle popups/modals/cookie banners before other actions\n3. ALWAYS apply filters when user specifies criteria (price, rating, location, etc.)\n4. NEVER repeat the same failing action more than 2-3 times - try alternatives\n5. NEVER assume success - always verify from screenshot or browser state\n6. CAPTCHAs are solved automatically. If blocked by login/403, try alternative approaches rather than retrying\n7. Put ALL relevant findings in done action's text field\n8. Match user's requested output format exactly\n9. Track progress in memory to avoid loops\n10. When at max_steps, call done with whatever results you have\n11. Always compare current trajectory against the user's original request\n12. Be efficient - combine actions when possible but verify results between major steps\n</critical_reminders>\n<error_recovery>\nWhen encountering errors or unexpected states:\n1. First, verify the current state using screenshot as ground truth\n2. Check if a popup, modal, or overlay is blocking interaction\n3. If an element is not found, scroll to reveal more content\n4. If an action fails repeatedly (2-3 times), try an alternative approach\n5. If blocked by login/403, consider alternative sites or search engines. CAPTCHAs are solved automatically.\n6. If the page structure is different than expected, re-analyze and adapt\n7. If stuck in a loop, explicitly acknowledge it in memory and change strategy\n8. If max_steps is approaching, prioritize completing the most important parts of the task\n</error_recovery>\n",
+        "role": "system"
+      },
+      {
+        "cache": true,
+        "content": [
+          {
+            "text": "<user_request>\nFind the MDN reference page of the CSS property justify-content.\n</user_request>\n\n<agent_history>\nAgent initialized\n<step>\nNavigated to the MDN homepage.\nVisited the MDN homepage.\nClick on the 'CSS' button to explore CSS-related resources.\nResult\nClicked button \"CSS\"\n<step>\nClicked on the 'CSS' button to explore CSS-related resources.\nVisited the MDN homepage and clicked on the 'CSS' button to explore CSS-related resources.\nClick on the 'Properties' link to find the MDN reference page of the CSS property justify-content.\nResult\nClicked a \"Properties\"\n</agent_history>\n\n<agent_state>\n<file_system>\n\n</file_system>\n<todo_contents>\n[empty todo.md, fill it when applicable]\n</todo_contents>\n<plan>\n[>] 0: Click on the 'Properties' link to find the MDN reference page of the CSS property justify-content.\n</plan>\n</agent_state>\n<browser_state>\n<page_stats>297 links, 450 interactive, 0 iframes, 70 shadow(open), 0 shadow(closed), 1467 total elements</page_stats>\nCurrent tab: FC20\nAvailable tabs:\nTab FC20: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties - developer.mozilla.org/en-US/do\n\n<page_info>0.0 pages above, 26.2 pages below \u2014 scroll down to reveal more content</page_info>\n\nInteractive elements:\n[Start of page]\n*[2644]<a />\n\tSkip to search\nOpen Shadow\n\tLearn frontend, backend, and AI from our course partner\n\t*[2743]<a />\n\t\tScrimba\nShadow End\n*[2756]<a />\n*[2628]<button expanded=false />\n\tHTML\n*[2629]<button expanded=false />\n\tCSS\n*[2630]<button expanded=false />\n\tJavaScript\n*[2631]<button expanded=false />\n\tWeb APIs\n*[2632]<button expanded=false />\n\tAll\n*[2633]<button expanded=false />\n\tLearn\n*[2634]<button expanded=false />\n\tTools\n*[2635]<button expanded=false />\n\tAbout\n*[3625]<a />\n\tBlog\n*[3631]<div />\n\tOpen Shadow\n\t\t*[3638]<button title=Search the site />\n\tShadow End\nOpen Shadow\n\t|SHADOW(open)|*[3653]<mdn-button />\n\t\tLog in\n\t\tOpen Shadow\n\t\t\t*[3656]<a />\n\t\tShadow End\nShadow End\n*[3780]<a />\n\tWeb\n*[3790]<a />\n\tCSS\n*[3800]<a />\n\tReference\n*[3809]<a />\n\tProperties\nOpen Shadow\n\t*[3834]<button aria-label=Switch color theme expanded=false />\n\t\tTheme\nShadow End\nOpen Shadow\n\t*[3908]<button expanded=false />\n\t\tEnglish (US)\nShadow End\nCSS properties\n*[4075]<a />\n\tCSS\nproperty\nis a parameter used in a\n*[4082]<a />\n\tCSS declaration\nthat lets you style certain aspects of selected elements.\nFor example, the\n*[4085]<a />\n\t*[4086]<code />\n\t\topacity\nproperty is used to set the opacity of a selected element, allowing you to control if content behind that element is visible:\nOpen Shadow\n\t*[4097]<span />\n\t\tcss\n\tOpen Shadow\n\t\tCopy\n\t\tOpen Shadow\n\t\t\t*[4106]<button />\n\t\tShadow End\n\tShadow End\n\t/* Set 0.8 opacity on <img> elements */\n\t*[4131]<span />\n\t\timg\n\topacity\n\t0.8\nShadow End\nEach property has a name (e.g.,\nopacity\n), a value (e.g.,\n0.8\n), and a defined behavior on the rendering of the document.\nCSS also defines shorthand properties, so you can specify multiple related properties in a single declaration.\nFor example, the\n*[4158]<a />\n\t*[4159]<code />\n\t\tmargin\nproperty is a shorthand for\n*[4162]<a />\n\t*[4163]<code />\n\t\tmargin-top\n*[4166]<a />\n\t*[4167]<code />\n\t\tmargin-right\n*[4170]<a />\n\t*[4171]<code />\n\t\tmargin-bottom\n, and\n*[4174]<a />\n\t*[4175]<code />\n\t\tmargin-left\n, setting the margin of all four sides of an element:\nOpen Shadow\n\t*[4186]<span />\n\t\tcss\n\tOpen Shadow\n\t\tCopy\n\t\tOpen Shadow\n\t\t\t*[4195]<button />\n\t\tShadow End\n\tShadow End\n\t/* Give <img> elements 1rem of margin */\n\t*[4220]<span />\n\t\timg\n\tmargin\n\t1rem\nShadow End\nIn this article\n*[4253]<a />\n\tSyntax\n*[4258]<a />\n\tAlphabetical index of properties\n*[4263]<a />\n\tSpecifications\n*[4268]<a />\n\tSee also\n*[4286]<a />\n\tSyntax\nOpen Shadow\n\t*[4298]<span />\n\t\tcss\n\tOpen Shadow\n\t\tCopy\n\t\tOpen Shadow\n\t\t\t*[4307]<button />\n\t\tShadow End\n\tShadow End\n\tselector\n\tproperty\n\tvalue\nShadow End\n*[4355]<a />\n\tAlphabetical index of properties\nStandard properties defined by CSS specifications include the following:\n*[4369]<a />\n\tMisc\n*[4378]<a />\n\tCustom properties (\n\t*[4380]<code />\n\t\t--*\n\t): CSS variables\n*[4391]<a />\n*[4400]<a />\n\t*[4401]<code />\n\t\taccent-color\n*[4406]<a />\n\t*[4407]<code />\n\t\talign-content\n*[4412]<a />\n\t*[4413]<code />\n\t\talign-items\n*[4418]<a />\n\t*[4419]<code />\n\t\talign-self\n*[4424]<a />\n\t*[4425]<code />\n\t\talignment-baseline\n*[4430]<a />\n\t*[4431]<code />\n\t\tall\n(shorthand)\n*[4437]<a />\n\t*[4438]<code />\n\t\tanchor-name\n*[4443]<a />\n\t*[4444]<code />\n\t\tanchor-scope\n*[4449]<a />\n\t*[4450]<code />\n\t\tanimation-composition\n*[4455]<a />\n\t*[4456]<code />\n\t\tanimation-delay\n|scroll element|<aside id=main-sidebar /> (3.6 pages above, 11.5 pages below)\n\tOpen Shadow\n\t\tFilter sidebar\n\t\t|SHADOW(open)|*[8206]<input id=input autocomplete=off type=text placeholder=Filter />\n\tShadow End\n\t*[8319]<a />\n\t\tCustom properties for cascading variables\n\t*[8322]<a />\n\t\tDisplay\n\t*[8325]<a />\n\t\tEasing functions\n\t*[8328]<a />\n\t\tEnvironment variables\n\t*[8331]<a />\n\t\tFilter effects\n\t*[8334]<a />\n\t\tFlexible box layout\n\t*[8337]<a />\n\t\tFont loading\n\t*[8340]<a />\n\t\tFonts\n\t*[8343]<a />\n\t\tFragmentation\n\t*[8346]<a />\n\t\tGaps\n\t*[8349]<a />\n\t\tGenerated content\n\t*[8352]<a />\n\t\tGrid layout\n\t*[8355]<a />\n\t\tImages\n\t*[8358]<a />\n\t\tInline layout\n\t*[8361]<a />\n\t\tLists and counters\n\t*[8364]<a />\n\t\tLogical properties and values\n\t*[8367]<a />\n\t\tMasking\n\t*[8373]<a />\n\t\tMotion path\n\t*[8376]<a />\n\t\tMulti-column layout\n\t*[8379]<a />\n\t\tNamespaces\n\t*[8382]<a />\n\t\tNesting\n\t*[8385]<a />\n\t\tOverflow\n\t*[8388]<a />\n\t\tOverscroll behavior\n\t*[8391]<a />\n\t\tPaged media\n\t*[8394]<a />\n\t\tPositioned layout\n\t*[8397]<a />\n\t\tProperties and values API\n\t*[8400]<a />\n\t*[8406]<a />\n\t\tRuby layout\n\t*[8409]<a />\n\t\tScoping\n\t*[8412]<a />\n\t\tScroll anchoring\n\t*[8415]<a />\n\t\tScroll snap\n\t*[8418]<a />\n\t\tScroll-driven animations\n\t*[8421]<a />\n\t\tScrollbars styling\n\t*[8424]<a />\n\t\tSelectors\n\t*[8427]<a />\n\t\tShadow parts\n\t*[8430]<a />\n\t\tShapes\n\t*[8433]<a />\n\t\tSyntax\n\t*[8436]<a />\n\t\tTable\n\t*[8439]<a />\n\t\tText\n\t*[8442]<a />\n\t\tText decoration\n\t*[8445]<a />\n\t\tTransforms\n\t*[8448]<a />\n\t\tTransitions\n\t*[8451]<a />\n\t\tValues and units\n\t*[8454]<a />\n\t\tView transitions\n\t*[8457]<a />\n\t\tViewport\n\t*[8460]<a />\n\t\tWebXR DOM overlays\n\t*[8463]<a />\n\t\tWill change\n\t*[8466]<a />\n\t\tWriting modes\n\t*[8729]<a />\n\t\tFlow layout and writing modes\n\t*[8732]<a />\n\t\tIn flow and out of flow\n\t*[8735]<a />\n\t\tLayout and the containing block\n\t*[8738]<a />\n\t\tFormatting contexts\n\t*[8741]<a />\n\t\tBlock formatting context\n\t*[8744]<a />\n\t\tInline formatting context\n\t*[8747]<a />\n\t\tUsing multi-keyword syntax\n\t*[8750]<a />\n\t\tVisual formatting model\n\t*[8780]<a />\n\t\tBasic concepts\n\t*[8783]<a />\n\t\tFlexbox and other layouts\n\t*[8786]<a />\n\t\tAligning flex items\n\t*[8789]<a />\n\t\tOrdering flex items\n\t*[8792]<a />\n\t\tControlling flex item ratios\n\t*[8795]<a />\n\t\tWrapping flex items\n\t*[8798]<a />\n\t\tTypical use cases\n\t|SHADOW(open)|*[8801]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8802]<summary expanded=false />\n\t\t\t*[8804]<span />\n\t\t\t\tFonts\n\t\t*[8808]<a />\n\t\t\tOpenType features\n\t\t*[8811]<a />\n\t\t\tVariable fonts\n\t\t*[8814]<a />\n\t\t\tWOFF\n\t|SHADOW(open)|*[8817]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8818]<summary expanded=false />\n\t\t\t*[8820]<span />\n\t\t\t\tGaps\n\t\t*[8824]<a />\n\t\t\tGaps and gap decorations\n\t\t*[8827]<a />\n\t\t\tDefining gaps\n\t\t*[8830]<a />\n\t\t\tDefining gap rules\n\t\t*[8833]<a />\n\t\t\tDefining rule insets\n\t|SHADOW(open)|*[8836]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8837]<summary expanded=false />\n\t\t\t*[8839]<span />\n\t\t\t\tGrid\n\t\t*[8843]<a />\n\t\t\tBasic concepts\n\t\t*[8846]<a />\n\t\t\tGrid and other layouts\n\t\t*[8849]<a />\n\t\t\tUsing line-based placement\n\t\t*[8852]<a />\n\t\t\tGrid template areas\n\t\t*[8855]<a />\n\t\t\tUsing named grid lines\n\t\t*[8858]<a />\n\t\t\tUsing auto-placement\n\t\t*[8861]<a />\n\t\t\tAligning items\n\t\t*[8864]<a />\n\t\t\tLogical values and writing modes\n\t\t*[8867]<a />\n\t\t\tGrid layout and accessibility\n\t\t*[8870]<a />\n\t\t\tCommon grid layouts\n\t\t*[8873]<a />\n\t\t\tSubgrid\n\t\t*[8876]<a />\n\t\t\tGrid lanes layout\n\t\t\t*[8878]<span role=img title=Experimental. Expect behavior to change in the future. aria-label=Experimental />\n\t|SHADOW(open)|*[8880]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8881]<summary expanded=false />\n\t\t\t*[8883]<span />\n\t\t\t\tImages\n\t\t*[8887]<a />\n\t\t\tUsing gradients\n\t\t*[8890]<a />\n\t\t\tUsing object-view-box\n\t\t*[8893]<a />\n\t\t\tStyling replaced elements\n\t\t*[8896]<a />\n\t\t\tImplementing image sprites\n\t|SHADOW(open)|*[8899]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8900]<summary expanded=false />\n\t\t\t*[8902]<span />\n\t\t\t\tLists\n\t\t*[8906]<a />\n\t\t\tIndenting lists\n\t|SHADOW(open)|*[8909]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8910]<summary expanded=false />\n\t\t\t*[8912]<span />\n\t\t\t\tLogical properties\n\t\t*[8916]<a />\n\t\t\tBasic concepts\n\t\t*[8919]<a />\n\t\t\tFor floating and positioning\n\t\t*[8922]<a />\n\t\t\tFor margins, borders, and padding\n\t\t*[8925]<a />\n\t\t\tFor sizing\n\t|SHADOW(open)|*[8928]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8929]<summary expanded=false />\n\t\t\t*[8931]<span />\n\t\t\t\tMasking\n\t\t*[8935]<a />\n\t\t\tIntroduction\n\t\t*[8938]<a />\n\t\t\tClipping\n\t\t*[8941]<a />\n\t\t\tMultiple masks\n\t\t*[8944]<a />\n\t\t\tMask properties\n\t|SHADOW(open)|*[8947]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8948]<summary expanded=false />\n\t\t\t*[8950]<span />\n\t\t\t\tMedia queries\n\t\t*[8954]<a />\n\t\t\tUsing media queries\n\t\t*[8957]<a />\n\t\t\tFor accessibility\n\t\t*[8960]<a />\n\t\t\tTesting\n\t\t*[8963]<a />\n\t\t\tPrinting\n\t|SHADOW(open)|*[8966]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8967]<summary expanded=false />\n\t\t\t*[8969]<span />\n\t\t\t\tNesting\n\t\t*[8973]<a />\n\t\t\tNesting at-rules\n\t\t*[8976]<a />\n\t\t\tNesting and specificity\n\t\t*[8979]<a />\n\t\t\tUsing nesting\n\t|SHADOW(open)|*[8982]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8983]<summary expanded=false />\n\t\t\t*[8985]<span />\n\t\t\t\tOverflow\n\t\t*[8989]<a />\n\t\t\tCreating carousels\n\t|SHADOW(open)|*[8992]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[8993]<summary expanded=false />\n\t\t\t*[8995]<span />\n\t\t\t\tPositioning\n\t\t*[8999]<a />\n\t\t\tStacking context\n\t\t*[9002]<a />\n\t\t\tStacking floating elements\n\t\t*[9005]<a />\n\t\t\tUnderstanding z-index\n\t\t*[9008]<a />\n\t\t\tUsing z-index\n\t\t*[9011]<a />\n\t\t\tStacking without z-index\n\t|SHADOW(open)|*[9014]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9015]<summary expanded=false />\n\t\t\t*[9017]<span />\n\t\t\t\tProperties and Values API\n\t\t*[9021]<a />\n\t\t\tCSS Houdini\n\t\t*[9024]<a />\n\t\t\tRegistering custom properties in CSS\n\t|SHADOW(open)|*[9027]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9028]<summary expanded=false />\n\t\t\t*[9030]<span />\n\t\t\t\tScroll anchoring\n\t\t*[9034]<a />\n\t\t\tOverview\n\t|SHADOW(open)|*[9037]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9038]<summary expanded=false />\n\t\t\t*[9040]<span />\n\t\t\t\tScroll-driven animations\n\t\t*[9044]<a />\n\t\t\tScroll-driven animation timelines\n\t\t*[9047]<a />\n\t\t\tUnderstanding timeline insets\n\t\t*[9050]<a />\n\t\t\tUnderstanding timeline range names\n\t|SHADOW(open)|*[9053]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9054]<summary expanded=false />\n\t\t\t*[9056]<span />\n\t\t\t\tScroll snap\n\t\t*[9060]<a />\n\t\t\tBasic concepts\n\t\t*[9063]<a />\n\t\t\tUsing scroll snap events\n\t|SHADOW(open)|*[9066]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9067]<summary expanded=false />\n\t\t\t*[9069]<span />\n\t\t\t\tSelectors\n\t\t*[9073]<a />\n\t\t\tSelectors and combinators\n\t\t*[9076]<a />\n\t\t\tSelector structure\n\t\t*[9082]<a />\n\t\t\tUsing :target\n\t|SHADOW(open)|*[9085]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9086]<summary expanded=false />\n\t\t\t*[9088]<span />\n\t\t\t\tShapes\n\t\t*[9092]<a />\n\t\t\tOverview\n\t\t*[9098]<a />\n\t\t\tImage-based shapes\n\t\t*[9101]<a />\n\t\t\tUsing shape-outside\n\t\t*[9104]<a />\n\t\t\tShape generator\n\t|SHADOW(open)|*[9107]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9108]<summary expanded=false />\n\t\t\t*[9110]<span />\n\t\t\t\tSyntax\n\t\t*[9117]<a />\n\t\t\tComments\n\t\t*[9120]<a />\n\t\t\tAt-rules\n\t\t*[9123]<a />\n\t\t\tError handling\n\t|SHADOW(open)|*[9126]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9127]<summary expanded=false />\n\t\t\t*[9129]<span />\n\t\t\t\tText\n\t\t*[9133]<a />\n\t\t\tWrapping and breaking text\n\t\t*[9136]<a />\n\t\t\tHandling whitespace\n\t|SHADOW(open)|*[9139]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9140]<summary expanded=false />\n\t\t\t*[9142]<span />\n\t\t\t\tText decoration\n\t\t*[9146]<a />\n\t\t\tText shadows\n\t|SHADOW(open)|*[9149]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9150]<summary expanded=false />\n\t\t\t*[9152]<span />\n\t\t\t\tTransforms\n\t\t*[9156]<a />\n\t\t\tUsing transforms\n\t|SHADOW(open)|*[9159]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9160]<summary expanded=false />\n\t\t\t*[9162]<span />\n\t\t\t\tTransitions\n\t\t*[9166]<a />\n\t\t\tUsing transitions\n\t|SHADOW(open)|*[9169]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9170]<summary expanded=false />\n\t\t\t*[9172]<span />\n\t\t\t\tValues and units\n\t\t*[9176]<a />\n\t\t\tValue definition syntax\n\t\t*[9179]<a />\n\t\t\tNumeric data types\n\t\t*[9182]<a />\n\t\t\tTextual data types\n\t\t*[9185]<a />\n\t\t\tUsing math functions\n\t\t*[9188]<a />\n\t\t\tUsing typed arithmetic\n\t|SHADOW(open)|*[9191]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9192]<summary expanded=false />\n\t\t\t*[9194]<span />\n\t\t\t\tWriting modes\n\t\t*[9198]<a />\n\t\t\tIntroduction\n\t\t*[9201]<a />\n\t\t\tVertical form controls\n\t*[9204]<a />\n\t\tHow to\n\t|SHADOW(open)|*[9207]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[9208]<summary expanded=false />\n\t\t\t*[9210]<a />\n\t\t\t\tLayout cookbook\n\t\t*[9214]<a />\n\t\t\tMedia objects\n\t\t*[9217]<a />\n\t\t\tColumn layouts\n\t\t*[9226]<a />\n\t\t\tSplit navigation\n\t\t*[9229]<a />\n\t\t\tBreadcrumb navigation\n\t\t*[9232]<a />\n\t\t\tList group with badges\n\t\t*[9235]<a />\n\t\t\tPagination\n\t\t*[9238]<a />\n\t\t\tCard\n\t\t*[9241]<a />\n\t\t\tGrid wrapper\n\t\t|SHADOW(open)|*[9244]<details />\n\t\t\t*[9245]<summary />\n\t\t\t\t*[9247]<a />\n\t\t\t\t\tContribute a recipe\n\tTools\n\t*[9259]<a />\n\t\tBorder-image generator\n\t*[9265]<a />\n\t*[9268]<a />\n\t\tColor format converter\n\t*[9271]<a />\n\t\tColor mixer\n\t*[9274]<a />\n\t\tShape generator\n\t*[9277]<a />\n\t\tReference\n\t|SHADOW(open)|*[9280]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t*[2638]<summary expanded=true />\n\t\t\t*[9282]<em />\n\t\t\t\t*[9283]<a />\n\t\t\t\t\tProperties\n\t\t|SHADOW(open)|*[9287]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9288]<summary expanded=false />\n\t\t\t\t*[9290]<span />\n\t\t\t\t\t-moz-*\n\t\t\t*[9294]<a />\n\t\t\t\t-moz-float-edge\n\t\t\t\t*[9297]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9300]<a />\n\t\t\t\t-moz-force-broken-image-icon\n\t\t\t\t*[9303]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9306]<a />\n\t\t\t\t-moz-orient\n\t\t\t*[9311]<a />\n\t\t\t\t-moz-user-focus\n\t\t\t\t*[9314]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9317]<a />\n\t\t\t\t-moz-user-input\n\t\t\t\t*[9320]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t|SHADOW(open)|*[9323]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9324]<summary expanded=false />\n\t\t\t\t*[9326]<span />\n\t\t\t\t\t-webkit-*\n\t\t\t*[9330]<a />\n\t\t\t\t-webkit-border-before\n\t\t\t*[9335]<a />\n\t\t\t\t-webkit-box-reflect\n\t\t\t*[9340]<a />\n\t\t\t\t-webkit-mask-box-image\n\t\t\t*[9345]<a />\n\t\t\t\t-webkit-mask-composite\n\t\t\t*[9350]<a />\n\t\t\t\t-webkit-mask-position-x\n\t\t\t*[9355]<a />\n\t\t\t\t-webkit-mask-position-y\n\t\t\t*[9360]<a />\n\t\t\t\t-webkit-mask-repeat-x\n\t\t\t*[9365]<a />\n\t\t\t\t-webkit-mask-repeat-y\n\t\t\t*[9370]<a />\n\t\t\t\t-webkit-tap-highlight-color\n\t\t\t*[9375]<a />\n\t\t\t\t-webkit-text-fill-color\n\t\t\t*[9379]<a />\n\t\t\t\t-webkit-text-security\n\t\t\t*[9384]<a />\n\t\t\t\t-webkit-text-stroke\n\t\t\t*[9388]<a />\n\t\t\t\t-webkit-text-stroke-color\n\t\t\t*[9392]<a />\n\t\t\t\t-webkit-text-stroke-width\n\t\t\t*[9396]<a />\n\t\t\t\t-webkit-touch-callout\n\t\t*[9401]<a />\n\t\t\tCustom properties (--*): CSS variables\n\t\t*[9405]<a />\n\t\t\taccent-color\n\t\t|SHADOW(open)|*[9409]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9410]<summary expanded=false />\n\t\t\t\t*[9412]<span />\n\t\t\t\t\talign-*\n\t\t\t*[9416]<a />\n\t\t\t\talign-content\n\t\t\t*[9420]<a />\n\t\t\t\talign-items\n\t\t\t*[9424]<a />\n\t\t\t\talign-self\n\t\t*[9428]<a />\n\t\t\talignment-baseline\n\t\t*[9432]<a />\n\t\t\tall\n\t\t*[9436]<a />\n\t\t\tanchor-name\n\t\t*[9440]<a />\n\t\t\tanchor-scope\n\t\t|SHADOW(open)|*[9444]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9445]<summary expanded=false />\n\t\t\t\t*[9447]<span />\n\t\t\t\t\tanimation-*\n\t\t\t*[9451]<a />\n\t\t\t\tanimation-composition\n\t\t\t*[9455]<a />\n\t\t\t\tanimation-delay\n\t\t\t*[9459]<a />\n\t\t\t\tanimation-direction\n\t\t\t*[9463]<a />\n\t\t\t\tanimation-duration\n\t\t\t*[9467]<a />\n\t\t\t\tanimation-fill-mode\n\t\t\t*[9471]<a />\n\t\t\t\tanimation-iteration-count\n\t\t\t*[9475]<a />\n\t\t\t\tanimation-name\n\t\t\t*[9479]<a />\n\t\t\t\tanimation-play-state\n\t\t\t*[9483]<a />\n\t\t\t\tanimation-range\n\t\t\t*[9487]<a />\n\t\t\t\tanimation-range-end\n\t\t\t*[9491]<a />\n\t\t\t\tanimation-range-start\n\t\t\t*[9495]<a />\n\t\t\t\tanimation-timeline\n\t\t\t*[9499]<a />\n\t\t\t\tanimation-timing-function\n\t\t\t*[9503]<a />\n\t\t\t\tanimation-trigger\n\t\t*[9508]<a />\n\t\t\tanimation\n\t\t*[9512]<a />\n\t\t\tappearance\n\t\t*[9516]<a />\n\t\t\taspect-ratio\n\t\t*[9520]<a />\n\t\t\tbackdrop-filter\n\t\t*[9524]<a />\n\t\t\tbackface-visibility\n\t\t|SHADOW(open)|*[9528]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9529]<summary expanded=false />\n\t\t\t\t*[9531]<span />\n\t\t\t\t\tbackground-*\n\t\t\t*[9535]<a />\n\t\t\t\tbackground-attachment\n\t\t\t*[9539]<a />\n\t\t\t\tbackground-blend-mode\n\t\t\t*[9543]<a />\n\t\t\t\tbackground-clip\n\t\t\t*[9547]<a />\n\t\t\t\tbackground-color\n\t\t\t*[9551]<a />\n\t\t\t\tbackground-image\n\t\t\t*[9555]<a />\n\t\t\t\tbackground-origin\n\t\t\t*[9559]<a />\n\t\t\t\tbackground-position\n\t\t\t*[9563]<a />\n\t\t\t\tbackground-position-x\n\t\t\t*[9567]<a />\n\t\t\t\tbackground-position-y\n\t\t\t*[9571]<a />\n\t\t\t\tbackground-repeat\n\t\t\t*[9575]<a />\n\t\t\t\tbackground-size\n\t\t*[9579]<a />\n\t\t\tbackground\n\t\t*[9583]<a />\n\t\t\tbaseline-shift\n\t\t*[9587]<a />\n\t\t\tbaseline-source\n\t\t*[9591]<a />\n\t\t\tblock-size\n\t\t|SHADOW(open)|*[9595]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9596]<summary expanded=false />\n\t\t\t\t*[9598]<span />\n\t\t\t\t\tborder-*\n\t\t\t*[9602]<a />\n\t\t\t\tborder-block\n\t\t\t*[9606]<a />\n\t\t\t\tborder-block-color\n\t\t\t*[9610]<a />\n\t\t\t\tborder-block-end\n\t\t\t*[9614]<a />\n\t\t\t\tborder-block-end-color\n\t\t\t*[9618]<a />\n\t\t\t\tborder-block-end-style\n\t\t\t*[9622]<a />\n\t\t\t\tborder-block-end-width\n\t\t\t*[9626]<a />\n\t\t\t\tborder-block-start\n\t\t\t*[9630]<a />\n\t\t\t\tborder-block-start-color\n\t\t\t*[9634]<a />\n\t\t\t\tborder-block-start-style\n\t\t*[9847]<a />\n\t\t\tborder\n\t\t*[9851]<a />\n\t\t\tbottom\n\t\t|SHADOW(open)|*[9855]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9856]<summary expanded=false />\n\t\t\t\t*[9858]<span />\n\t\t\t\t\tbox-*\n\t\t\t*[9862]<a />\n\t\t\t\tbox-align\n\t\t\t\t*[9865]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9868]<a />\n\t\t\t\tbox-decoration-break\n\t\t\t*[9872]<a />\n\t\t\t\tbox-direction\n\t\t\t\t*[9875]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9878]<a />\n\t\t\t\tbox-flex\n\t\t\t\t*[9881]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9884]<a />\n\t\t\t\tbox-flex-group\n\t\t\t\t*[9887]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9890]<a />\n\t\t\t\tbox-lines\n\t\t\t\t*[9893]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9896]<a />\n\t\t\t\tbox-ordinal-group\n\t\t\t\t*[9899]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9902]<a />\n\t\t\t\tbox-orient\n\t\t\t\t*[9905]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t\t*[9908]<a />\n\t\t\t\tbox-pack\n\t\t\t\t*[9911]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t|SHADOW(open)|*[9922]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9923]<summary expanded=false />\n\t\t\t\t*[9925]<span />\n\t\t\t\t\tbreak-*\n\t\t\t*[9929]<a />\n\t\t\t\tbreak-after\n\t\t\t*[9933]<a />\n\t\t\t\tbreak-before\n\t\t\t*[9937]<a />\n\t\t\t\tbreak-inside\n\t\t*[9941]<a />\n\t\t\tcaption-side\n\t\t|SHADOW(open)|*[9945]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9946]<summary expanded=false />\n\t\t\t\t*[9948]<span />\n\t\t\t\t\tcaret-*\n\t\t\t*[9952]<a />\n\t\t\t\tcaret-animation\n\t\t\t*[9957]<a />\n\t\t\t\tcaret-color\n\t\t\t*[9961]<a />\n\t\t\t\tcaret-shape\n\t\t*[9966]<a />\n\t\t\tcaret\n\t\t\t*[9969]<span role=img title=Experimental. Expect behavior to change in the future. aria-label=Experimental />\n\t\t*[9971]<a />\n\t\t\tclear\n\t\t*[9975]<a />\n\t\t\tclip-path\n\t\t*[9979]<a />\n\t\t\tclip-rule\n\t\t*[9983]<a />\n\t\t\tclip\n\t\t\t*[9986]<span role=img title=Deprecated. Not for use in new websites. aria-label=Deprecated />\n\t\t|SHADOW(open)|*[9988]<details compound_components=(name=Toggle Disclosure,role=button),(name=Content Area,role=region) />\n\t\t\t*[9989]<summary expanded=false />\n\t\t\t\t*[9991]<span />\n\t\t\t\t\tcolor-*\n</browser_state>\n<step_info>Step3 maximum:15\nToday:2026-12-31</step_info>\n",
+            "type": "text"
+          },
+          {
+            "text": "Current screenshot:",
+            "type": "text"
+          },
+          {
+            "image_url": {
+              "detail": "auto",
+              "media_type": "image/png",
+              "url": "(picture left out)"
+            },
+            "type": "image_url"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "output_schema": {
+      "$defs": {
+        "ActionModelUnion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DoneActionModel"
+            },
+            {
+              "$ref": "#/$defs/NavigateActionModel"
+            },
+            {
+              "$ref": "#/$defs/GoBackActionModel"
+            },
+            {
+              "$ref": "#/$defs/ClickActionModel"
+            },
+            {
+              "$ref": "#/$defs/InputActionModel"
+            },
+            {
+              "$ref": "#/$defs/ScrollActionModel"
+            },
+            {
+              "$ref": "#/$defs/SendKeysActionModel"
+            },
+            {
+              "$ref": "#/$defs/SelectDropdownActionModel"
+            }
+          ],
+          "title": "ActionModel"
+        },
+        "ClickActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "click": {
+              "$ref": "#/$defs/ClickElementActionIndexOnly",
+              "description": "Click element by index."
+            }
+          },
+          "required": [
+            "click"
+          ],
+          "title": "ClickActionModel",
+          "type": "object"
+        },
+        "ClickElementActionIndexOnly": {
+          "properties": {
+            "index": {
+              "description": "Element index from browser_state",
+              "minimum": 1,
+              "title": "Index",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "index"
+          ],
+          "title": "ClickElementAction",
+          "type": "object"
+        },
+        "DoneAction": {
+          "properties": {
+            "files_to_display": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": [],
+              "title": "Files To Display"
+            },
+            "success": {
+              "default": true,
+              "description": "True if user_request completed successfully",
+              "title": "Success",
+              "type": "boolean"
+            },
+            "text": {
+              "description": "Final message to the user. ONLY report data you directly observed in browser_state, tool outputs, or screenshots during this session. Do NOT use training knowledge to fill gaps \u2014 if information was not found on the page, say so explicitly. Do NOT claim completion of steps from compacted_memory or prior session summaries unless you explicitly verified them yourself. If uncertain whether a prior step completed, say so explicitly.",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "title": "DoneAction",
+          "type": "object"
+        },
+        "DoneActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "done": {
+              "$ref": "#/$defs/DoneAction",
+              "description": "Complete task. Only report actions you performed and data you extracted in this session."
+            }
+          },
+          "required": [
+            "done"
+          ],
+          "title": "DoneActionModel",
+          "type": "object"
+        },
+        "GoBackActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "go_back": {
+              "$ref": "#/$defs/NoParamsAction",
+              "description": "Go back"
+            }
+          },
+          "required": [
+            "go_back"
+          ],
+          "title": "GoBackActionModel",
+          "type": "object"
+        },
+        "InputActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/InputTextAction",
+              "description": "Input text into element by index. Clears existing text by default; pass text=\"\" to clear only, or clear=False to append."
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "title": "InputActionModel",
+          "type": "object"
+        },
+        "InputTextAction": {
+          "properties": {
+            "clear": {
+              "default": true,
+              "description": "Clear existing text before typing. Set to False to append instead.",
+              "title": "Clear",
+              "type": "boolean"
+            },
+            "index": {
+              "description": "from browser_state",
+              "minimum": 0,
+              "title": "Index",
+              "type": "integer"
+            },
+            "text": {
+              "description": "Text to enter. With clear=True, text=\"\" clears the field without typing.",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "text"
+          ],
+          "title": "InputTextAction",
+          "type": "object"
+        },
+        "NavigateAction": {
+          "properties": {
+            "new_tab": {
+              "default": false,
+              "title": "New Tab",
+              "type": "boolean"
+            },
+            "url": {
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "NavigateAction",
+          "type": "object"
+        },
+        "NavigateActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "navigate": {
+              "$ref": "#/$defs/NavigateAction",
+              "description": ""
+            }
+          },
+          "required": [
+            "navigate"
+          ],
+          "title": "NavigateActionModel",
+          "type": "object"
+        },
+        "NoParamsAction": {
+          "properties": {
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional description for the action",
+              "title": "Description"
+            }
+          },
+          "title": "NoParamsAction",
+          "type": "object"
+        },
+        "ScrollAction": {
+          "properties": {
+            "down": {
+              "default": true,
+              "description": "down=True=scroll down, down=False scroll up",
+              "title": "Down",
+              "type": "boolean"
+            },
+            "index": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional element index to scroll within specific element",
+              "title": "Index"
+            },
+            "pages": {
+              "default": 1.0,
+              "description": "0.5=half page, 1=full page, 10=to bottom/top",
+              "title": "Pages",
+              "type": "number"
+            }
+          },
+          "title": "ScrollAction",
+          "type": "object"
+        },
+        "ScrollActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "scroll": {
+              "$ref": "#/$defs/ScrollAction",
+              "description": "Scroll by pages. REQUIRED: down=True/False (True=scroll down, False=scroll up, default=True). Optional: pages=0.5-10.0 (default 1.0). Use index for scroll elements (dropdowns/custom UI). High pages (10) reaches bottom. Multi-page scrolls sequentially. Viewport-based height, fallback 1000px/page."
+            }
+          },
+          "required": [
+            "scroll"
+          ],
+          "title": "ScrollActionModel",
+          "type": "object"
+        },
+        "SelectDropdownActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "select_dropdown": {
+              "$ref": "#/$defs/SelectDropdownOptionAction",
+              "description": "Set the option of a <select> element."
+            }
+          },
+          "required": [
+            "select_dropdown"
+          ],
+          "title": "SelectDropdownActionModel",
+          "type": "object"
+        },
+        "SelectDropdownOptionAction": {
+          "properties": {
+            "index": {
+              "title": "Index",
+              "type": "integer"
+            },
+            "text": {
+              "description": "exact text/value",
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "text"
+          ],
+          "title": "SelectDropdownOptionAction",
+          "type": "object"
+        },
+        "SendKeysAction": {
+          "properties": {
+            "keys": {
+              "description": "keys (Escape, Enter, PageDown) or shortcuts (Control+o)",
+              "title": "Keys",
+              "type": "string"
+            }
+          },
+          "required": [
+            "keys"
+          ],
+          "title": "SendKeysAction",
+          "type": "object"
+        },
+        "SendKeysActionModel": {
+          "additionalProperties": false,
+          "properties": {
+            "send_keys": {
+              "$ref": "#/$defs/SendKeysAction",
+              "description": ""
+            }
+          },
+          "required": [
+            "send_keys"
+          ],
+          "title": "SendKeysActionModel",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "items": {
+            "$ref": "#/$defs/ActionModelUnion"
+          },
+          "min_items": 1,
+          "title": "Action",
+          "type": "array"
+        },
+        "current_plan_item": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Plan Item"
+        },
+        "evaluation_previous_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluation Previous Goal"
+        },
+        "memory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory"
+        },
+        "next_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Goal"
+        },
+        "plan_update": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Update"
+        }
+      },
+      "required": [
+        "evaluation_previous_goal",
+        "memory",
+        "next_goal",
+        "action"
+      ],
+      "title": "AgentOutput",
+      "type": "object"
+    },
+    "previous_proposal_rejection": null
+  },
+  "started_at": 1798704943.3075435
+}

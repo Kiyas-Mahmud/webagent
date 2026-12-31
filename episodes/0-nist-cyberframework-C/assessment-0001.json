@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "TYPE",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "nist-cyberframework-r0-C",
+      "execution_status": "executed",
+      "incident_id": "incident-0",
+      "target": "2479",
+      "task_description": "Find the main page of the NIST Cybersecurity Framework.",
+      "value": "Cybersecurity Framework"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "nist-cyberframework-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-0",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          0.6816895008087158
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "nist-cyberframework-r0-C",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "1ad61a70a1c6449f08157233e339735533bb1e098e09cab813f95163468ddddb"
+    },
+    "before": {
+      "episode_id": "nist-cyberframework-r0-C",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "5e8753d18088c0ff99a0562d695a26aaff2525edb226962677a4ece9243acd81"
+    },
+    "episode_id": "nist-cyberframework-r0-C",
+    "execution_status": "executed",
+    "incident_id": "incident-0",
+    "phase": "recovery_assessment",
+    "target": "2479",
+    "task_description": "Find the main page of the NIST Cybersecurity Framework.",
+    "task_id": "web.nist-cyberframework",
+    "terminated": false,
+    "truncated": false,
+    "value": "Cybersecurity Framework",
+    "website_domain": "nist.gov"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "action_type": "CLICK",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "aria-label": "Page 3",
+      "href": "/search/?query=papers+Mathematics&searchtype=all&abstracts=show&order=-announced_date_first&size=50&start=100"
+    },
+    "tag": "a",
+    "text": "Page 3"
+  },
+  "execution_status": "executed",
+  "incident_id": null,
+  "native_output": {
+    "action": [
+      {
+        "click": {
+          "index": 23399
+        }
+      }
+    ],
+    "current_plan_item": 0,
+    "evaluation_previous_goal": "Scrolling down did not make progress.",
+    "memory": "Scrolled down the page to view more results.",
+    "next_goal": "Click on the 'Next' button to navigate to the next page of results.",
+    "plan_update": [
+      "Click on the 'Next' button to navigate to the next page of results."
+    ]
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Clicked a \"3\" aria-label=Page 3",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": null,
+      "metadata": {
+        "click_x": 634.5234375,
+        "click_y": 417.8359375
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0014",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": false,
+  "step": 13,
+  "target": "23399",
+  "value": null
+}

@@ -1,0 +1,42 @@
+{
+  "agent_steps": 5,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Find the documentation page of the json module in the Python standard library.",
+    "repeat_id": 0,
+    "task": "python-json-module"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 4,
+    "blocked_actions": 1,
+    "executed": 4,
+    "executed_recoveries": 1,
+    "format_retries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "option_choices": 1,
+    "output_repairs": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 36.163809777001006,
+  "episode_id": "python-json-module-r0-A2",
+  "executor_requests": 5,
+  "model_calls": {
+    "actor": 5,
+    "actor_choice": 1
+  },
+  "recovery_attempts": 1,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "A2",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://docs.python.org/3/library/colorsys.html#module-colorsys"
+  }
+}

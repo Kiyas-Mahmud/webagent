@@ -1,0 +1,58 @@
+{
+  "action_type": "TYPE",
+  "actor_calls": 1,
+  "element": {
+    "attributes": {
+      "id": "query",
+      "name": "query",
+      "placeholder": "Search term...",
+      "type": "text"
+    },
+    "tag": "input",
+    "text": "Search term or terms"
+  },
+  "execution_status": "executed",
+  "incident_id": "incident-3",
+  "native_output": {
+    "action": [
+      {
+        "input": {
+          "clear": true,
+          "index": 1238,
+          "text": "recent papers Mathematics"
+        }
+      }
+    ],
+    "evaluation_previous_goal": "The failure monitor reported that the last action made no progress.",
+    "memory": "Chose recovery option: Search this site for 'recent papers Mathematics' (type it into the search box, then press Enter)",
+    "next_goal": "Search this site for 'recent papers Mathematics' (type it into the search box, then press Enter)"
+  },
+  "native_results": [
+    {
+      "attachments": null,
+      "error": null,
+      "extracted_content": "Typed 'recent papers Mathematics'",
+      "images": null,
+      "include_extracted_content_only_once": false,
+      "include_in_memory": false,
+      "is_done": false,
+      "judgement": null,
+      "long_term_memory": "Typed 'recent papers Mathematics'",
+      "metadata": {
+        "input_x": 494.03125,
+        "input_y": 273.640625
+      },
+      "success": null
+    }
+  ],
+  "native_selection": {
+    "actor_request_id": "actor-0005",
+    "deferred_actions": 0,
+    "proposed_actions": 1,
+    "selected_index": 0
+  },
+  "recovery_proposal": true,
+  "step": 4,
+  "target": "1238",
+  "value": "recent papers Mathematics"
+}

@@ -1,0 +1,84 @@
+{
+  "chosen": 4,
+  "context": "Task: Search Wikipedia for \"photosynthesis\" and open the article.\nFINISH CHECK: the task is not finished. The open page 'Wikipedia, the free encyclopedia' (https://en.wikipedia.org/wiki/Main_Page) is not the page the task asks for.\nChoose the next action that leads to the asked page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=photosynthesis"
+        }
+      },
+      "label": "Open the link 'Search for pages containing photosynthesis' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=photosynthesis)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis+system&wprov=acrw1_2"
+        }
+      },
+      "label": "Open the link 'Photosynthesis system Instruments measuring photosynthetic rates' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis+system&wprov=acrw1_2)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis+%28board+game%29&wprov=acrw1_3"
+        }
+      },
+      "label": "Open the link 'Photosynthesis (board game) Nature-themed strategy board game' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis+%28board+game%29&wprov=acrw1_3)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 4395,
+          "text": "photosynthesis"
+        }
+      },
+      "label": "Search this site for 'photosynthesis' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit 'photosynthesis'"
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 4395,
+        "text": "photosynthesis"
+      }
+    },
+    "label": "Search this site for 'photosynthesis' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

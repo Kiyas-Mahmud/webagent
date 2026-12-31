@@ -1,0 +1,71 @@
+{
+  "chosen": 5,
+  "context": "Task: Use the search box to open the Wikipedia article about the Eiffel Tower.\nFINISH CHECK: the task is not finished. The open page 'Wikipedia, the free encyclopedia' (https://en.wikipedia.org/wiki/Main_Page) is not the page the task asks for.\nChoose the next action that leads to the asked page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Eiffel+Tower"
+        }
+      },
+      "label": "Open the link 'Search for pages containing Eiffel Tower' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=Eiffel+Tower)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Eiffel+Tower&wprov=acrw1_0"
+        }
+      },
+      "label": "Open the link 'Eiffel Tower Tower in Paris, France' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Eiffel+Tower&wprov=acrw1_0)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Eiffel+Tower+replicas+and+derivatives&wprov=acrw1_1"
+        }
+      },
+      "label": "Open the link 'Eiffel Tower replicas and derivatives' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Eiffel+Tower+replicas+and+derivatives&wprov=acrw1_1)"
+    },
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 4385,
+          "text": "Eiffel Tower"
+        }
+      },
+      "label": "Search this site for 'Eiffel Tower' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit 'Eiffel Tower'"
+    }
+  ],
+  "picked": {
+    "action": {
+      "send_keys": {
+        "keys": "Enter"
+      }
+    },
+    "label": "Press Enter to submit 'Eiffel Tower'"
+  },
+  "raw_response": "5"
+}

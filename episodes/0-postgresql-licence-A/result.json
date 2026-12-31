@@ -1,0 +1,37 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the page that shows the PostgreSQL license.",
+    "repeat_id": 0,
+    "task": "postgresql-licence"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 0,
+    "executed": 14,
+    "executed_recoveries": 0,
+    "format_retries": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "output_repairs": 0,
+    "rejected": 0
+  },
+  "elapsed_seconds": 105.73562127200057,
+  "episode_id": "postgresql-licence-r0-A",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor": 15
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "A",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.postgresql.org/"
+  }
+}

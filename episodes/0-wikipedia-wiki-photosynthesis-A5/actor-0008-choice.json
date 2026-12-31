@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Search Wikipedia for \"photosynthesis\" and open the article.\nFAILURE MONITOR: your last action (click <a> 'Read') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Photosynthesis' -> https://en.wikipedia.org/wiki/Photosynthesis\n  * 'Alarm photosynthesis' -> https://en.wikipedia.org/wiki/Alarm_photosynthesis\n  * 'Anoxygenic photosynthesis' -> https://en.wikipedia.org/wiki/Anoxygenic_photosynthesis\n- This page has a search box ('Search Wikipedia').\n- Already done successfully, do not redo: type 'photosynthesis' into <input> 'Search Wikipedia'; press Enter; navigate https://en.wikipedia.org/wiki/Category:Photosynthesis.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/wiki/Photosynthesis"
+        }
+      },
+      "label": "Open the link 'Photosynthesis' (https://en.wikipedia.org/wiki/Photosynthesis)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/wiki/Alarm_photosynthesis"
+        }
+      },
+      "label": "Open the link 'Alarm photosynthesis' (https://en.wikipedia.org/wiki/Alarm_photosynthesis)"
+    },
+    {
+      "action": {
+        "navigate": {
+          "new_tab": false,
+          "url": "https://en.wikipedia.org/wiki/Anoxygenic_photosynthesis"
+        }
+      },
+      "label": "Open the link 'Anoxygenic photosynthesis' (https://en.wikipedia.org/wiki/Anoxygenic_photosynthesis)"
+    },
+    {
+      "action": {
+        "go_back": {}
+      },
+      "label": "Go back to the previous page"
+    }
+  ],
+  "picked": {
+    "action": {
+      "navigate": {
+        "new_tab": false,
+        "url": "https://en.wikipedia.org/wiki/Photosynthesis"
+      }
+    },
+    "label": "Open the link 'Photosynthesis' (https://en.wikipedia.org/wiki/Photosynthesis)"
+  },
+  "raw_response": "1"
+}

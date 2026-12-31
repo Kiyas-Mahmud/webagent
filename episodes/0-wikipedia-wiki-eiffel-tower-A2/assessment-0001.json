@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "episode_id": "wikipedia-wiki-eiffel-tower-r0-A2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "wikipedia-wiki-eiffel-tower-r0-A2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "d11400b73132497dbf2fd924cc074e728ca0b6827c9c0d4310ca748a5b142051"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-eiffel-tower-r0-A2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "e42eabfa65e3cf2578379bab4ff151700c40b4b6313f59a9c3345d37f8f472e2"
+    },
+    "episode_id": "wikipedia-wiki-eiffel-tower-r0-A2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "4381",
+    "task_description": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+    "task_id": "web.wikipedia-wiki-eiffel-tower",
+    "terminated": false,
+    "truncated": false,
+    "value": "Eiffel Tower",
+    "website_domain": "wikipedia.org"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a7",
+    "episode_id": "postgresql-licence-r0-A2",
+    "incident_id": "incident-5",
+    "model_calls": 0,
+    "phase": "recovery_assessment",
+    "rule": "page_unchanged",
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    },
+    "times_on_page": 2
+  },
+  "transition": {
+    "action_id": "a7",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "postgresql-licence-r0-A2",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "d8296097216ccb68d50fafff7c6ff3a518e0cfeb4eb01e218021c729a9c861dd"
+    },
+    "before": {
+      "episode_id": "postgresql-licence-r0-A2",
+      "image": "images/0007.png",
+      "observation_id": "o7",
+      "sequence": 7,
+      "sha256": "d8296097216ccb68d50fafff7c6ff3a518e0cfeb4eb01e218021c729a9c861dd"
+    },
+    "episode_id": "postgresql-licence-r0-A2",
+    "execution_status": "executed",
+    "incident_id": "incident-5",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the page that shows the PostgreSQL license.",
+    "task_id": "web.postgresql-licence",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": false, \"pages\": 0.0}",
+    "website_domain": "postgresql.org"
+  }
+}

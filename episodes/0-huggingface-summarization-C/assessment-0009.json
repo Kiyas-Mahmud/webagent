@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a9",
+    "actor_context": {
+      "action_id": "a9",
+      "action_type": "SCROLL",
+      "after_observation_id": "o10",
+      "before_observation_id": "o9",
+      "episode_id": "huggingface-summarization-r0-C",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": null,
+      "task_description": "Open the Hugging Face page that explains the summarization task.",
+      "value": "{\"down\": true, \"pages\": 0.75}"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "huggingface-summarization-r0-C",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.004117823671549559,
+      "SUCCESS": 0.9958821535110474
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          1.7281907796859741,
+          -1.4834136962890625,
+          -1.4971699714660645,
+          0.810514509677887
+        ]
+      ],
+      "outcome": [
+        [
+          2.6446802616119385,
+          -2.8436241149902344
+        ]
+      ],
+      "recovery": [
+        [
+          -7.552628517150879,
+          -0.38002291321754456,
+          -2.129932403564453,
+          -0.45244333148002625,
+          0.5503503084182739,
+          -0.7569262981414795
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "NONE",
+      "outcome_label": "SUCCESS",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a9",
+    "action_type": "SCROLL",
+    "after": {
+      "episode_id": "huggingface-summarization-r0-C",
+      "image": "images/0010.png",
+      "observation_id": "o10",
+      "sequence": 10,
+      "sha256": "3bcbe73c488cf54c0e66a0322b8d3b7ebe9367a8ce148e0ddbed280d2393f9fb"
+    },
+    "before": {
+      "episode_id": "huggingface-summarization-r0-C",
+      "image": "images/0009.png",
+      "observation_id": "o9",
+      "sequence": 9,
+      "sha256": "0590eb07e0ccb8f99f6755c0e948f882928a43a6f2efb837ef4700ee529b4788"
+    },
+    "episode_id": "huggingface-summarization-r0-C",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": null,
+    "task_description": "Open the Hugging Face page that explains the summarization task.",
+    "task_id": "web.huggingface-summarization",
+    "terminated": false,
+    "truncated": false,
+    "value": "{\"down\": true, \"pages\": 0.75}",
+    "website_domain": "huggingface.co"
+  }
+}

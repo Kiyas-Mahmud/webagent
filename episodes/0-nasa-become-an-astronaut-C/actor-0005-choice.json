@@ -1,0 +1,49 @@
+{
+  "chosen": 1,
+  "context": "Task: Find the NASA page that explains how to become an astronaut.\nYou scrolled to the top to use the search box.",
+  "options": [
+    {
+      "action": {
+        "input": {
+          "clear": true,
+          "index": 19,
+          "text": "become astronaut"
+        }
+      },
+      "label": "Search this site for 'become astronaut' (type it into the search box, then press Enter)",
+      "then": {
+        "action": {
+          "send_keys": {
+            "keys": "Enter"
+          }
+        },
+        "label": "Press Enter to submit the search",
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "action": {
+      "input": {
+        "clear": true,
+        "index": 19,
+        "text": "become astronaut"
+      }
+    },
+    "label": "Search this site for 'become astronaut' (type it into the search box, then press Enter)",
+    "then": {
+      "action": {
+        "send_keys": {
+          "keys": "Enter"
+        }
+      },
+      "label": "Press Enter to submit the search",
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "1"
+}
