@@ -7,8 +7,8 @@
   on and off with old and new code alike (2 of 3 each, side by side).
 - **Not done, needs a decision by the user:** memory from the first step. The runtime plan (hard rule 7 and section 8.4) allows memory only after an assessed failure.
 - `table2/webfarm-v4-score-fix` is merged here; work goes on in `table2/webfarm-v4` only.
-- **SeeAct PC:** the user works from home, a teammate only says pull / run / push. `scripts/seeact_pc.sh`, `scripts/pack_logs.py`, `docs/SEEACT_PC_GUIDE.md`. Logs go to `logs/<run>`
-  (text only; the repository is public). The next run is ordered in `configs/eval/task2/seeact_pc_run.json`: now `v4-six-dev`, all six configurations, 37 tasks, 1 repeat.
+- **SeeAct PC:** the user works from home, a teammate only says pull / run / push. `scripts/seeact_pc.sh`, `docs/SEEACT_PC_GUIDE.md`. `push` follows
+  `docs/PUSH_RULE.md` for every run of this PC, in all its checkouts. The branches `logs/six-seeact`, `logs/v4-dev`, `logs/v4-fix-dev20` came from a first version and are not updated. The next run is ordered in `configs/eval/task2/seeact_pc_run.json`: now `v4-six-dev`, all six configurations, 37 tasks, 1 repeat.
 
 ## 2026-12-31 (16:40) — Fixed code with the real model: `v4-fix-dev20`, 80/80; what memory does
 - **Details in Banglish: `docs/V4_RESULT_AND_MEMORY.md`.** Report: branch `results/live-v4-fix-dev20`. Code `3990cc94`; the 20 development tasks (the user had one hour), 1 repeat.

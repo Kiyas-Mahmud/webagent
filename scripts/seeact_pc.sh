@@ -2,7 +2,7 @@
 # The SeeAct PC in three words. Guide: docs/SEEACT_PC_GUIDE.md
 #   scripts/seeact_pc.sh pull              get new code and instructions
 #   scripts/seeact_pc.sh run               start, or continue, the run ordered in configs/eval/task2/seeact_pc_run.json
-#   scripts/seeact_pc.sh push [--pictures] send reports, logs and commits to GitHub (pictures: failed episodes only)
+#   scripts/seeact_pc.sh push [--note F]   send reports, logs, a note and commits to GitHub (docs/PUSH_RULE.md)
 #   scripts/seeact_pc.sh status | stop
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 1
@@ -23,7 +23,7 @@ pull)
   old=$(git rev-parse HEAD); new=$(git rev-parse '@{u}')
   [ "$old" != "$new" ] || { echo "Nothing new."; exit 0; }
   # A frozen run refuses other code. Do not strand one that is not finished.
-  $PY scripts/pack_logs.py stranded "$old" "$new" || exit 1
+  python3 scripts/seeact_pc.py stranded "$old" "$new" || exit 1
   git merge -q --ff-only "$new" || { echo "NOT PULLED: this PC has commits that GitHub does not have. Push first, then tell Kiyas."; exit 1; }
   echo "Pulled:"; git log --oneline "$old..$new"
   .venv/bin/python -m pytest -q tests/task2 2>&1 | tail -1
@@ -47,7 +47,7 @@ P
   fi
   RUN=$name scripts/lab.sh start ;;
 push)
-  exec $PY scripts/pack_logs.py push "${@:2}" ;;
+  exec python3 scripts/seeact_pc.py push "${@:2}" ;;
 status)
   now=$(active); control "${now:-$(order name)}" status ;;
 stop)
