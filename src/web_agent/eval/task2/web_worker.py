@@ -213,7 +213,43 @@ def wait_for_results(page, quiet=1.5, limit=7.0, step=0.5):
         count = now
 
 
-def settled_url(newest_page):
+class PendingNavigations:
+    """Main-frame navigations that were requested but have not replaced the page yet.
+
+    After Enter in a search box the old page stays open until the server answers. A score read in
+    that time saw the old address (2026-12-31, v4 development run: 7 episodes had already reached
+    the target; 2 of them were then led away from it and counted as failed).
+    """
+
+    def __init__(self, context):
+        self.open = {}
+        context.on('request', self._requested)
+        context.on('requestfailed', self._failed)
+        context.on('page', self._watch)
+
+    def _watch(self, page):
+        page.on('framenavigated', lambda frame: self.open.pop(page, None) if frame == page.main_frame else None)
+        page.on('close', lambda _: self.open.pop(page, None))
+
+    def _requested(self, request):
+        try:
+            if request.is_navigation_request() and request.frame.parent_frame is None:
+                self.open[request.frame.page] = request
+        except Exception:
+            pass  # requests of service workers have no frame
+
+    def _failed(self, request):
+        self.open = {page: r for page, r in self.open.items() if r != request}
+
+    def wait(self, newest_page, limit=10.0, step=0.05):
+        """Until the newest page has no navigation under way, at most `limit` seconds."""
+        waited = 0.0
+        while newest_page() in self.open and waited < limit:
+            newest_page().wait_for_timeout(int(step*1000)); waited += step
+        self.open.pop(newest_page(), None)  # a download never replaces the page: wait for it once only
+
+
+def settled_url(newest_page, pending=None):
     """Address of the page the agent is on now.
 
     Playwright learns about navigations made over the agent's own connection only while one of
@@ -224,6 +260,8 @@ def settled_url(newest_page):
     """
     from playwright.sync_api import Error as PlaywrightError
     newest_page().wait_for_timeout(100)
+    if pending is not None:
+        pending.wait(newest_page)
     page = newest_page()  # a new tab may just have become known
     try:
         page.wait_for_load_state('domcontentloaded', timeout=5000)
@@ -253,7 +291,7 @@ def main():
     tasks = {t['id']: t for t in suite['tasks']}
     viewport = suite['viewport']
     playwright = sync_playwright().start()
-    browser = context = task = episode_root = None
+    browser = context = task = episode_root = pending = None
     sequence = 0
 
     def page():
@@ -276,6 +314,7 @@ def main():
                 browser = playwright.chromium.launch(executable_path=CHROME, headless=True,
                     args=[f'--remote-debugging-port={port}', '--remote-debugging-address=127.0.0.1'])
                 context = browser.new_context(viewport=viewport, user_agent=USER_AGENT, locale='en-US')
+                pending = PendingNavigations(context)
                 start = context.new_page()
                 open_start(start, task['start_url'])
                 start.wait_for_timeout(1500)
@@ -309,7 +348,7 @@ def main():
                 sequence += 1
             elif op == 'score':
                 # Independent scorer only: never exposed to actor or model inputs.
-                url = settled_url(page)
+                url = settled_url(page, pending)
                 done = task_complete(task['success'], url)
                 value = {'terminated': done, 'raw_reward': 1.0 if done else 0.0, 'binary_reward': 1.0 if done else 0.0,
                          'invalid_url': False, 'url': url}

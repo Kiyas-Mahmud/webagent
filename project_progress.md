@@ -1,5 +1,35 @@
 # Project Progress Tracker
 
+## 2026-12-31 (evening) — Memory filter, and the SeeAct PC works by "pull", "run", "push"
+- **Memory filter (`page_match.fitting_memory`), new code, not yet run with the real model:** a remembered page is offered only when every word of its subject is a word of the
+  task, once per subject, and on top of the three page links instead of in their place. Replayed on both v4 runs: `Fact sheets` (WHO) and `Documentation` (Let's Encrypt) stay;
+  `Malaria`, `Computer Science`, `Artificial Intelligence` go. Rule found on these development logs. `tests/task2` 247 passed; browser check 24/25, the EPA scenario fails
+  on and off with old and new code alike (2 of 3 each, side by side).
+- **Not done, needs a decision by the user:** memory from the first step. The runtime plan (hard rule 7 and section 8.4) allows memory only after an assessed failure.
+- `table2/webfarm-v4-score-fix` is merged here; work goes on in `table2/webfarm-v4` only.
+- **SeeAct PC:** the user works from home, a teammate only says pull / run / push. `scripts/seeact_pc.sh`, `scripts/pack_logs.py`, `docs/SEEACT_PC_GUIDE.md`. Logs go to `logs/<run>`
+  (text only; the repository is public). The next run is ordered in `configs/eval/task2/seeact_pc_run.json`: now `v4-six-dev`, all six configurations, 37 tasks, 1 repeat.
+
+## 2026-12-31 (16:40) — Fixed code with the real model: `v4-fix-dev20`, 80/80; what memory does
+- **Details in Banglish: `docs/V4_RESULT_AND_MEMORY.md`.** Report: branch `results/live-v4-fix-dev20`. Code `3990cc94`; the 20 development tasks (the user had one hour), 1 repeat.
+- Completed: alone 10, simple rules 15, no memory 20, full 17 of 20. The same tasks with the old code: 12 / 17 / 19 / 17. C vs A5 +0 -3, p = 0.25.
+- The timing fix works (both Wiktionary tasks solved), but the total of C did not rise: it lost `arxiv-list-cs-ai` and `stanford-admission` by early clicks, with no memory shown.
+- **Memory cannot show a gain on this suite:** in `v4-dev` A5 lost 3 tasks and only one of them had an earlier task on its website; 29 of 38 queries found no record of the website.
+  It is asked only after a failure, and it offered the same irrelevant page twice (`arxiv-list-math-recent`). Its pages were never picked in either run.
+- **Open:** memory from the first step, no duplicate or poorly matching pages, tasks with several per website (ask the user first), at least 3 repeats, configurations A3 and A4.
+
+## 2026-12-31 — First v4 development run (Browser Use, 148/148) and a fix of the score timing (branch `table2/webfarm-v4-score-fix`)
+- **Checks before the run:** finish check refuses 4 of 84 correct pages (4.8%, limit 10%) and 5 of 10 wrong ones (3 by the exact-link rule, 2 by the YES/NO question).
+  Browser check 23/24 twice, then 24/24: `slow_results` depends on how fast the EPA search answers.
+- **Run `v4-dev`, old code `2f17685d`, 37 development tasks x 1:** alone 13, simple rules 27, no memory 34, full 33. No infrastructure errors. Report on `results/live-v4-dev`.
+- **Bug: the score did not wait for a page change under way.** After Enter in a search box the old page stays open until the server answers; the score read the
+  old address about 0.3 s before the observation saw the new one. Full WebFARM had reached the target in `wiktionary-serendipity` and `-ephemeral`, was then offered
+  other links as "search results", left the page and was counted as failed. Counting pages reached, from the logs: 13 / 27 / 34 / 35. The other configurations lose steps, not tasks.
+- **Fix:** `web_worker.PendingNavigations`; `settled_url` waits (at most 10 s) while a main-frame navigation is under way. Type + Enter with a scripted model: late 10 of 10
+  before, on time 10 of 10 after. `tests/task2` 240 passed, browser check 25/25 (new scenario `enter_opens_target`). **Not yet run with the real model.**
+- **Memory:** no measurable effect (6 vs 5: better 1, worse 2). Pages known from earlier tasks were offered in 2 tasks and never picked; a failure record was shown once.
+- **Open:** a new run with the fixed code. After a search that opens an article directly the actor is still offered only other links, not "stay here".
+
 ## 2026-12-31 (15:30) — First v4 run with the real model: `v4-dev` complete, 148/148 (other PC)
 
 - Report: branch `results/live-v4-dev` (af6d9186), counts only; the episode logs are still on the other PC. Browser Use, 37 development tasks, 1 repeat.
