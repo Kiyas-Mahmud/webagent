@@ -14,4 +14,6 @@ history and architecture context.
 
 All design docs live in `docs/`: `AGENT.md`, `PROJECT_SPECIFICATION.md`, `ARCHITECTURE_DESIGN.md`, `MODEL_TRAINING_PLAN.md`, `IMPLEMENTATION_PLAN.md`.
 
-A live comparison is running on the lab PC. When someone asks to start, continue, stop or check the run, or to push the daily report, follow `docs/DAILY_RUN_GUIDE.md` (`scripts/lab.sh start|stop|status|report`) and nothing else; do not edit the frozen source files.
+The v3.4 run in this folder was stopped for good on 2026-12-31 at 380/1104: do not start it again; the next run is v4 (`webagent-webfarm-v4`). When someone asks to start, continue, stop or check the run, or to push the daily report, follow `docs/DAILY_RUN_GUIDE.md` (`scripts/lab.sh start|stop|status|report`) and nothing else; do not edit the frozen source files.
+
+**IMPORTANT, "push koro" rule:** when Kiyas or a teammate asks to push (the report, the logs or just "push koro"), follow `docs/PUSH_RULE.md` completely: report, note, full logs, code. Kiyas solves problems from another place and sees only what is on GitHub.

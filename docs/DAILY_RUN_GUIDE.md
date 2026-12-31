@@ -1,5 +1,8 @@
 # Protidiner run: team mate-er guide
 
+> **2026-12-31: v3.4 run (`six-browser-use`) 380/1104-e thamano hoyeche, ar chalano hobe na.** Keu "run shuru koro" bolle ei folder-e
+> `start` deben na: porer run v4, folder `webagent-webfarm-v4`. Push-er niyom: `docs/PUSH_RULE.md`.
+
 Ei PC-te Browser Use-er live test cholche: 92 task × 6 configuration × 2 bar = **1,104 episode**.
 Kaj jekhane thame, porer bar thik oikhan theke shuru hoy. Shesh howa episode abar chole na.
 
