@@ -1,0 +1,53 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "Type to search",
+      "submit": null,
+      "value": ""
+    },
+    "goal_links": [
+      {
+        "href": "https://www.ted.com/talks",
+        "score": 0.608,
+        "text": "TED TalksBrowse the library of TED talks and speakers",
+        "visible": false
+      },
+      {
+        "href": "https://www.ted.com/playlists",
+        "score": 0.608,
+        "text": "TED Playlists100+ collections of TED Talks, for curious minds",
+        "visible": false
+      },
+      {
+        "href": "https://www.ted.com/watch/tedx-talks",
+        "score": 0.608,
+        "text": "TEDx TalksTalks from independently organized local events",
+        "visible": false
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 10218,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Type to search",
+        "visible": true
+      }
+    ],
+    "url": "https://www.ted.com/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9977526068687439,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <button> 'aria-label=\"Type to search\"') did not make progress (learned confidence 1.00).\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'TED TalksBrowse the library of TED talks and speakers' -> https://www.ted.com/talks (hidden)\n  * 'TED Playlists100+ collections of TED Talks, for curious minds' -> https://www.ted.com/playlists (hidden)\n  * 'TEDx TalksTalks from independently organized local events' -> https://www.ted.com/watch/tedx-talks (hidden)\n- This page has a search box ('Type to search').\nChoose your next action yourself from the current page."
+}

@@ -1,0 +1,25 @@
+{
+  "task": [
+    "Open the Debian security information page."
+  ],
+  "website": "https://www.debian.org/",
+  "num_step": 15,
+  "action_history": [
+    "[input type=\"submit\"] value=\"Search\" -> CLICK",
+    "[input] parent_node: Search for: name=\"q\" -> TYPE: security",
+    "[input type=\"submit\"] parent_node: Search for: value=\"Search\" -> CLICK",
+    "GOTO: https://www.debian.org/security/index.en.html",
+    "[a] Keeping your Debian System secure -> NONE",
+    "[a] Keeping your Debian System secure -> NONE",
+    "[a] Keeping your Debian System secure -> NONE",
+    "[a] Keeping your Debian System secure -> CLICK",
+    "[a] Keeping your Debian System secure -> CLICK",
+    "GOTO: https://lists.debian.org/debian-security-announce/",
+    "NONE",
+    "NONE",
+    "NONE",
+    "NONE",
+    "GOTO: https://www.debian.org/security/index.en.html"
+  ],
+  "blocked_navigations": 0
+}

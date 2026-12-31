@@ -1,0 +1,62 @@
+{
+  "chosen": 4,
+  "context": "Task: Search Wikipedia for \"Alan Turing\" and open his article.\nFAILURE MONITOR: your last action (click <input> 'aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Sea') did not make progress (learned confidence 1.00).\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search' -> https://en.wikipedia.org/wiki/Special:Search (hidden)\n  * 'Random article' -> https://en.wikipedia.org/wiki/Special:Random (hidden)\n  * 'Archive' -> https://en.wikipedia.org/wiki/Wikipedia:Today's_featured_article/December_2026\n- This page has a search box ('Search Wikipedia').\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Search' (https://en.wikipedia.org/wiki/Special:Search)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wikipedia.org/wiki/Special:Search"
+      }
+    },
+    {
+      "label": "Open the link 'Random article' (https://en.wikipedia.org/wiki/Special:Random)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wikipedia.org/wiki/Special:Random"
+      }
+    },
+    {
+      "label": "Open the link 'Archive' (https://en.wikipedia.org/wiki/Wikipedia:Today's_featured_article/December_2026)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wikipedia.org/wiki/Wikipedia:Today's_featured_article/December_2026"
+      }
+    },
+    {
+      "label": "Search this site for 'Alan Turing' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "D",
+        "value": "Alan Turing"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'Alan Turing' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "D",
+      "value": "Alan Turing"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

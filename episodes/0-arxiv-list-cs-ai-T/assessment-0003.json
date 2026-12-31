@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "actor_context": {
+      "action_id": "a3",
+      "action_type": "SELECT",
+      "after_observation_id": "o4",
+      "before_observation_id": "o3",
+      "episode_id": "arxiv-list-cs-ai-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "select|parent_node: subject search and browse: selected options: computer science - options: physics | mathematics | quantitative biology | computer science | quantitative finance | statistics | electrical e",
+      "task_description": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+      "value": "Computer Science"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "arxiv-list-cs-ai-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.6649040579795837,
+      "SUCCESS": 0.33509594202041626
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.518566906452179,
+          0.25005215406417847,
+          0.0027514323592185974,
+          0.16743424534797668
+        ]
+      ],
+      "outcome": [
+        [
+          -0.30440258979797363,
+          0.3808232247829437
+        ]
+      ],
+      "recovery": [
+        [
+          -2.7395131587982178,
+          -0.855678141117096,
+          1.0943248271942139,
+          -1.1268868446350098,
+          0.8779618144035339,
+          -0.9242652654647827
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "SELECT",
+    "after": {
+      "episode_id": "arxiv-list-cs-ai-r0-T",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "271cb6a8fc6939fe98a0bd1981938cc8fd9ac61893f9a2dd44e86616825036be"
+    },
+    "before": {
+      "episode_id": "arxiv-list-cs-ai-r0-T",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "271cb6a8fc6939fe98a0bd1981938cc8fd9ac61893f9a2dd44e86616825036be"
+    },
+    "episode_id": "arxiv-list-cs-ai-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "select|parent_node: subject search and browse: selected options: computer science - options: physics | mathematics | quantitative biology | computer science | quantitative finance | statistics | electrical e",
+    "task_description": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+    "task_id": "web.arxiv-list-cs-ai",
+    "terminated": false,
+    "truncated": false,
+    "value": "Computer Science",
+    "website_domain": "arxiv.org"
+  }
+}

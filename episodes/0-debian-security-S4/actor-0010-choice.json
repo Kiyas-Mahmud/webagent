@@ -1,0 +1,41 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the Debian security information page.\nFAILURE MONITOR: your last action (click <a> 'Keeping your Debian System secure') did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'debian-security-announce' -> https://lists.debian.org/debian-security-announce/\n  * 'CVE-Compatible' -> https://www.debian.org/security/cve-compatibility\n  * 'publishes' -> https://www.debian.org/security/oval/\n- Already done successfully, do not redo: type 'security' into <input> 'parent_node: Search for: name=\"q\"'; navigate https://www.debian.org/security/index.en.html; click <a> 'Keeping your Debian System secure'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'debian-security-announce' (https://lists.debian.org/debian-security-announce/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://lists.debian.org/debian-security-announce/"
+      }
+    },
+    {
+      "label": "Open the link 'CVE-Compatible' (https://www.debian.org/security/cve-compatibility)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.debian.org/security/cve-compatibility"
+      }
+    },
+    {
+      "label": "Open the link 'publishes' (https://www.debian.org/security/oval/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.debian.org/security/oval/"
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'debian-security-announce' (https://lists.debian.org/debian-security-announce/)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://lists.debian.org/debian-security-announce/"
+    }
+  },
+  "raw_response": "1"
+}

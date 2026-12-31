@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "actor_context": {
+      "action_id": "a3",
+      "action_type": "CLICK",
+      "after_observation_id": "o4",
+      "before_observation_id": "o3",
+      "episode_id": "wikipedia-wiki-alan-turing-r0-S5",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "a|article",
+      "task_description": "Search Wikipedia for \"Alan Turing\" and open his article.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-wiki-alan-turing-r0-S5",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9997573494911194,
+      "SUCCESS": 0.00024261466751340777
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.386806488037109,
+          2.8743386268615723,
+          -2.5383870601654053,
+          1.4331088066101074
+        ]
+      ],
+      "outcome": [
+        [
+          -3.861499309539795,
+          4.462294578552246
+        ]
+      ],
+      "recovery": [
+        [
+          -9.114631652832031,
+          -2.50099778175354,
+          3.1529862880706787,
+          -1.2238872051239014,
+          0.34518951177597046,
+          -2.335556745529175
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wikipedia-wiki-alan-turing-r0-S5",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "c81846896e0764598b8b64e7babc3799acd67496eb5a9015b6069f4db69be47d"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-alan-turing-r0-S5",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "c81846896e0764598b8b64e7babc3799acd67496eb5a9015b6069f4db69be47d"
+    },
+    "episode_id": "wikipedia-wiki-alan-turing-r0-S5",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "a|article",
+    "task_description": "Search Wikipedia for \"Alan Turing\" and open his article.",
+    "task_id": "web.wikipedia-wiki-alan-turing",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wikipedia.org"
+  }
+}

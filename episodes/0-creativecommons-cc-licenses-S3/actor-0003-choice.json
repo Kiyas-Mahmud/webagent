@@ -1,0 +1,41 @@
+{
+  "chosen": 2,
+  "context": "Task: Open the Creative Commons page that explains the CC licenses.\nFAILURE MONITOR: your last action (click <a> 'What We Do') did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Creative Commons Attribution 4.0 International license' -> https://creativecommons.org/licenses/by/4.0/\n  * 'Creative Commons' -> https://creativecommons.org/\n  * 'LinkedIn' -> https://www.linkedin.com/company/creative-commons/\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Creative Commons Attribution 4.0 International license' (https://creativecommons.org/licenses/by/4.0/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "label": "Open the link 'Creative Commons' (https://creativecommons.org/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://creativecommons.org/"
+      }
+    },
+    {
+      "label": "Open the link 'LinkedIn' (https://www.linkedin.com/company/creative-commons/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.linkedin.com/company/creative-commons/"
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'Creative Commons' (https://creativecommons.org/)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://creativecommons.org/"
+    }
+  },
+  "raw_response": "2"
+}

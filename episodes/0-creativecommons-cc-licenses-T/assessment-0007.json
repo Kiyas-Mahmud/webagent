@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a7",
+    "actor_context": {
+      "action_id": "a7",
+      "action_type": "CLICK",
+      "after_observation_id": "o8",
+      "before_observation_id": "o7",
+      "episode_id": "creativecommons-cc-licenses-r0-T",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "a|what we do",
+      "task_description": "Open the Creative Commons page that explains the CC licenses.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "creativecommons-cc-licenses-r0-T",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.5650550127029419,
+      "SUCCESS": 0.4349450469017029
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -0.23544158041477203,
+          -0.4780000150203705,
+          0.2772098481655121,
+          -0.08364733308553696
+        ]
+      ],
+      "outcome": [
+        [
+          -0.1261851042509079,
+          0.13551834225654602
+        ]
+      ],
+      "recovery": [
+        [
+          -2.485400915145874,
+          -0.42355838418006897,
+          -0.5582028031349182,
+          0.29884645342826843,
+          0.4166945815086365,
+          -0.9258903861045837
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "ACTION_MISMATCH",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "ALTERNATIVE_TARGET"
+    }
+  },
+  "transition": {
+    "action_id": "a7",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "creativecommons-cc-licenses-r0-T",
+      "image": "images/0008.png",
+      "observation_id": "o8",
+      "sequence": 8,
+      "sha256": "3c0a43186611b3f5e0db4fe07dbb545c447ffa6693194b496dfe5eb9907f67ca"
+    },
+    "before": {
+      "episode_id": "creativecommons-cc-licenses-r0-T",
+      "image": "images/0007.png",
+      "observation_id": "o7",
+      "sequence": 7,
+      "sha256": "ea90079fe140e30c75b8f4a095002c8b34820e002273211ab27a9027ab84a2bc"
+    },
+    "episode_id": "creativecommons-cc-licenses-r0-T",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "a|what we do",
+    "task_description": "Open the Creative Commons page that explains the CC licenses.",
+    "task_id": "web.creativecommons-cc-licenses",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "creativecommons.org"
+  }
+}

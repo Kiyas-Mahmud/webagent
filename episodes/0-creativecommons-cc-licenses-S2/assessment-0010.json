@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a10",
+    "episode_id": "creativecommons-cc-licenses-r0-S2",
+    "incident_id": "incident-9",
+    "model_calls": 0,
+    "phase": "recovery_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a10",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "creativecommons-cc-licenses-r0-S2",
+      "image": "images/0011.png",
+      "observation_id": "o11",
+      "sequence": 11,
+      "sha256": "f5a83cffb6c5cbb1f741184cb00fdc312aafa02cc86ec722ba56abd16e66a4f5"
+    },
+    "before": {
+      "episode_id": "creativecommons-cc-licenses-r0-S2",
+      "image": "images/0010.png",
+      "observation_id": "o10",
+      "sequence": 10,
+      "sha256": "cf156f0afa46078ec6c2a56b3fb5123042b36cd0e235b0957f878c8a05ab9cce"
+    },
+    "episode_id": "creativecommons-cc-licenses-r0-S2",
+    "execution_status": "executed",
+    "incident_id": "incident-9",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the Creative Commons page that explains the CC licenses.",
+    "task_id": "web.creativecommons-cc-licenses",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://creativecommons.org/",
+    "website_domain": "creativecommons.org"
+  }
+}

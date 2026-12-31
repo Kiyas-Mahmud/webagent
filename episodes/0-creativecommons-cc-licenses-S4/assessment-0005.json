@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a5",
+    "actor_context": {
+      "action_id": "a5",
+      "action_type": "TYPE",
+      "after_observation_id": "o6",
+      "before_observation_id": "o5",
+      "episode_id": "creativecommons-cc-licenses-r0-S4",
+      "execution_status": "executed",
+      "incident_id": "incident-4",
+      "target": "input type=\"text\"|parent_node: submit name=\"s\" placeholder=\"search\"",
+      "task_description": "Open the Creative Commons page that explains the CC licenses.",
+      "value": "Creative Commons explains licenses"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "creativecommons-cc-licenses-r0-S4",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-4",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          1.3709983825683594
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a5",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "creativecommons-cc-licenses-r0-S4",
+      "image": "images/0006.png",
+      "observation_id": "o6",
+      "sequence": 6,
+      "sha256": "6982d7039d23bdea3462991f74917bfb3a24eb74e8142da37bb57e210225a881"
+    },
+    "before": {
+      "episode_id": "creativecommons-cc-licenses-r0-S4",
+      "image": "images/0005.png",
+      "observation_id": "o5",
+      "sequence": 5,
+      "sha256": "3980d63678189bbef4e0d08d8353aa4ff3019736e6e3425bf4f5b681af8ccc2f"
+    },
+    "episode_id": "creativecommons-cc-licenses-r0-S4",
+    "execution_status": "executed",
+    "incident_id": "incident-4",
+    "phase": "recovery_assessment",
+    "target": "input type=\"text\"|parent_node: submit name=\"s\" placeholder=\"search\"",
+    "task_description": "Open the Creative Commons page that explains the CC licenses.",
+    "task_id": "web.creativecommons-cc-licenses",
+    "terminated": false,
+    "truncated": false,
+    "value": "Creative Commons explains licenses",
+    "website_domain": "creativecommons.org"
+  }
+}

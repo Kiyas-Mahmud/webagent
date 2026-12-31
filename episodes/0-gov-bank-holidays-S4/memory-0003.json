@@ -1,0 +1,84 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "b219a15d73de",
+      "similarity": 0.9941505789756775
+    },
+    {
+      "exclusion_reason": "SAME_EPISODE",
+      "memory_id": "8f0bb9ba5df3",
+      "similarity": 0.9043080806732178
+    },
+    {
+      "exclusion_reason": null,
+      "memory_id": "0ab1de91865e",
+      "similarity": 0.8996191620826721
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "label",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "recovery_attempts": [
+        {
+          "action_type": "NAVIGATE",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "https://www.gov.uk/apply-renew-passport"
+        }
+      ],
+      "similarity": 0.994,
+      "suggested_strategy": "REPLAN"
+    },
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "label",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "recovery_attempts": [
+        {
+          "action_type": "SCROLL",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": "{\"down\": false}"
+        },
+        {
+          "action_type": "CLICK",
+          "assessed_outcome": "FAILURE",
+          "element": {
+            "attributes": {},
+            "tag": "label",
+            "text": "Search"
+          },
+          "value": null
+        }
+      ],
+      "similarity": 0.9,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.8313179016113281,
+  "store_size": 18,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

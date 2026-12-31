@@ -1,0 +1,25 @@
+{
+  "task": [
+    "Use GOV.UK to find the page for checking the UK bank holidays."
+  ],
+  "website": "https://www.gov.uk/",
+  "num_step": 15,
+  "action_history": [
+    "[label] Search -> CLICK",
+    "PRESS HOME",
+    "[button type=\"button\"] Menu -> CLICK",
+    "[button type=\"button\"] Menu -> CLICK",
+    "[button type=\"button\"] Menu -> CLICK",
+    "[a] Benefits -> CLICK",
+    "[button type=\"button\"] Menu -> CLICK",
+    "[a] Benefits -> CLICK",
+    "[button type=\"button\"] Menu -> CLICK",
+    "[button type=\"button\"] Search GOV.UK \u00d7 -> CLICK",
+    "[button type=\"submit\"] Accept additional cookies -> CLICK",
+    "[input role=\"combobox\" type=\"search\"] aria-describedby=\"search-main-a6f1113a__assistiveHint\" name=\"keywords\" -> TYPE: bank holidays",
+    "PRESS ENTER",
+    "GOTO: https://www.gov.uk/bank-holidays",
+    "TERMINATE"
+  ],
+  "blocked_navigations": 0
+}

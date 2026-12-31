@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a0",
+    "actor_context": {
+      "action_id": "a0",
+      "action_type": "CLICK",
+      "after_observation_id": "o1",
+      "before_observation_id": "o0",
+      "episode_id": "wiktionary-wiki-ephemeral-r0-S4",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "input type=\"search\"|aria-label=\"search wiktionary\" name=\"search\" placeholder=\"search wiktionary\" title=\"search wiktionary [alt-f]\"",
+      "task_description": "Look up the word \"ephemeral\" on Wiktionary.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wiktionary-wiki-ephemeral-r0-S4",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9996004700660706,
+      "SUCCESS": 0.0003995329316239804
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -3.984369993209839,
+          2.763737440109253,
+          -1.7009886503219604,
+          1.1100629568099976
+        ]
+      ],
+      "outcome": [
+        [
+          -3.7569453716278076,
+          4.067869186401367
+        ]
+      ],
+      "recovery": [
+        [
+          -8.459181785583496,
+          -2.432814836502075,
+          2.4347236156463623,
+          -1.2925556898117065,
+          0.6956095695495605,
+          -2.2952990531921387
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a0",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wiktionary-wiki-ephemeral-r0-S4",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "c3e98bc3072844069f60651e2eb5a4c1b64e920e15acbcf433aed7ca27d5dd3c"
+    },
+    "before": {
+      "episode_id": "wiktionary-wiki-ephemeral-r0-S4",
+      "image": "images/0000.png",
+      "observation_id": "o0",
+      "sequence": 0,
+      "sha256": "4e7f510da508143857a0049f5f51f00263a6b3084fafa5625dac88cab644ad7e"
+    },
+    "episode_id": "wiktionary-wiki-ephemeral-r0-S4",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input type=\"search\"|aria-label=\"search wiktionary\" name=\"search\" placeholder=\"search wiktionary\" title=\"search wiktionary [alt-f]\"",
+    "task_description": "Look up the word \"ephemeral\" on Wiktionary.",
+    "task_id": "web.wiktionary-wiki-ephemeral",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wiktionary.org"
+  }
+}

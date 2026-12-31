@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "episode_id": "wikipedia-wiki-alan-turing-r0-S2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "PRESS_KEY",
+    "after": {
+      "episode_id": "wikipedia-wiki-alan-turing-r0-S2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "c81846896e0764598b8b64e7babc3799acd67496eb5a9015b6069f4db69be47d"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-alan-turing-r0-S2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "cc3edf7e585489ecd4bf857abc08b5f122f5eb007f8e813380b9cf67281d20a6"
+    },
+    "episode_id": "wikipedia-wiki-alan-turing-r0-S2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input role=\"combobox\" type=\"search\"|input value=\"alan turing\" aria-label=\"search wikipedia\" name=\"search\" placeholder=\"search wikipedia\" title=\"search wikipedia [alt-f]\"",
+    "task_description": "Search Wikipedia for \"Alan Turing\" and open his article.",
+    "task_id": "web.wikipedia-wiki-alan-turing",
+    "terminated": false,
+    "truncated": false,
+    "value": "Enter",
+    "website_domain": "wikipedia.org"
+  }
+}

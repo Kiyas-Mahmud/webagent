@@ -1,0 +1,68 @@
+{
+  "chosen": 4,
+  "context": "Task: Search Wikipedia for \"photosynthesis\" and open the article.\nFAILURE MONITOR: your last action (click <input> 'input value=\"photosynthesis\" aria-label=\"Search Wikipedia\" n') did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- The field 'Search Wikipedia' contains 'photosynthesis' but nothing was submitted. A form is submitted with the Enter key or its 'Search' button.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Search for pages containing photosynthesis' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=photosynthesis\n  * 'Search' -> https://en.wikipedia.org/wiki/Special:Search (hidden)\n  * 'Photosynthesis Biological process to convert light into chemical energy' -> https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis&wprov=acrw1_0\n- This page has a search box ('Search Wikipedia').\n- Already done successfully, do not redo: type 'photosynthesis' into <input> 'aria-label=\"Search Wikipedia\" name=\"search\" placeholder=\"Sea'.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Search for pages containing photosynthesis' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=photosynthesis)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&fulltext=1&search=photosynthesis"
+      }
+    },
+    {
+      "label": "Open the link 'Search' (https://en.wikipedia.org/wiki/Special:Search)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wikipedia.org/wiki/Special:Search"
+      }
+    },
+    {
+      "label": "Open the link 'Photosynthesis Biological process to convert light into chemical energy' (https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis&wprov=acrw1_0)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://en.wikipedia.org/w/index.php?title=Special%3ASearch&search=Photosynthesis&wprov=acrw1_0"
+      }
+    },
+    {
+      "label": "Search this site for 'photosynthesis' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "D",
+        "value": "photosynthesis"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Press Enter to submit 'photosynthesis'",
+      "seeact": {
+        "action": "PRESS ENTER"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'photosynthesis' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "D",
+      "value": "photosynthesis"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

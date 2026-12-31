@@ -1,0 +1,34 @@
+{
+  "incident_id": "incident-8",
+  "memory_id": "fec4fdf30401",
+  "record": {
+    "episode_id": "debian-security-r0-S4",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "a",
+        "text": "Keeping your Debian System secure"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-8",
+    "page_url": "https://www.debian.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://lists.debian.org/debian-security-announce/"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the Debian security information page."
+  },
+  "resolved": true,
+  "store_probability": 0.7907747626304626,
+  "store_size": 8,
+  "stored": true
+}

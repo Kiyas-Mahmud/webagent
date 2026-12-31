@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a3",
+    "episode_id": "wikipedia-wiki-alan-turing-r0-S2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": "page_unchanged",
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "FAILURE"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a3",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wikipedia-wiki-alan-turing-r0-S2",
+      "image": "images/0004.png",
+      "observation_id": "o4",
+      "sequence": 4,
+      "sha256": "c81846896e0764598b8b64e7babc3799acd67496eb5a9015b6069f4db69be47d"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-alan-turing-r0-S2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "c81846896e0764598b8b64e7babc3799acd67496eb5a9015b6069f4db69be47d"
+    },
+    "episode_id": "wikipedia-wiki-alan-turing-r0-S2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "a|read",
+    "task_description": "Search Wikipedia for \"Alan Turing\" and open his article.",
+    "task_id": "web.wikipedia-wiki-alan-turing",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wikipedia.org"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "episode_id": "wiktionary-wiki-ephemeral-r0-S2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "TYPE",
+    "after": {
+      "episode_id": "wiktionary-wiki-ephemeral-r0-S2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "fe5827cf7fe49935c4546ff0b387bd9f5c0dfc3a8983672fbcd90de4af4745e0"
+    },
+    "before": {
+      "episode_id": "wiktionary-wiki-ephemeral-r0-S2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "c3e98bc3072844069f60651e2eb5a4c1b64e920e15acbcf433aed7ca27d5dd3c"
+    },
+    "episode_id": "wiktionary-wiki-ephemeral-r0-S2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input role=\"combobox\" type=\"search\"|aria-label=\"search wiktionary\" name=\"search\" placeholder=\"search wiktionary\" title=\"search wiktionary [alt-f]\"",
+    "task_description": "Look up the word \"ephemeral\" on Wiktionary.",
+    "task_id": "web.wiktionary-wiki-ephemeral",
+    "terminated": false,
+    "truncated": false,
+    "value": "ephemeral",
+    "website_domain": "wiktionary.org"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "incident_id": "incident-0",
+  "memory_id": "0dd5e086f342",
+  "record": {
+    "episode_id": "wiktionary-wiki-ephemeral-r0-S4",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "input",
+        "text": "aria-label=\"Search Wiktionary\" name=\"search\" placeholder=\"Search Wiktionary\" title=\"Search Wiktionary [alt-f]\""
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-0",
+    "page_url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page",
+    "recovery_attempts": [
+      {
+        "action_type": "TYPE",
+        "assessed_outcome": "SUCCESS",
+        "element": {
+          "attributes": {},
+          "tag": "input",
+          "text": "aria-label=\"Search Wiktionary\" name=\"search\" placeholder=\"Search Wiktionary\" title=\"Search Wiktionary [alt-f]\""
+        },
+        "value": "ephemeral"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Look up the word \"ephemeral\" on Wiktionary."
+  },
+  "resolved": true,
+  "store_probability": 0.7392221689224243,
+  "store_size": 5,
+  "stored": true
+}

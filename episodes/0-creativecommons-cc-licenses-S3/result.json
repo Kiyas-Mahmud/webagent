@@ -1,0 +1,48 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Creative Commons page that explains the CC licenses.",
+    "repeat_id": 0,
+    "task": "creativecommons-cc-licenses"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 15,
+    "blocked_actions": 6,
+    "blocked_navigations": 0,
+    "executed": 15,
+    "executed_recoveries": 5,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "memory_writes": 0,
+    "no_action": 0,
+    "option_choices": 5,
+    "rejected": 0,
+    "uncertain_failures": 4
+  },
+  "elapsed_seconds": 114.3343099929998,
+  "episode_id": "creativecommons-cc-licenses-r0-S3",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor_choice": 5,
+    "assessment": 15,
+    "seeact_turn0": 10,
+    "seeact_turn1": 10
+  },
+  "recovery_attempts": 5,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "S3",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://creativecommons.org/"
+  }
+}

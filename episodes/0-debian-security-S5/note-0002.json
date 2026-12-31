@@ -1,0 +1,48 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "q",
+      "submit": "Search",
+      "value": "Debian security"
+    },
+    "goal_links": [
+      {
+        "href": "https://www.debian.org/security/index.en.html",
+        "score": 3.226,
+        "text": "Debian -- Security Information",
+        "visible": true
+      },
+      {
+        "href": "https://www.debian.org/lts/security/index.en.html",
+        "score": 3.226,
+        "text": "Debian -- LTS Security Information",
+        "visible": true
+      },
+      {
+        "href": "https://www.debian.org/security/faq.en.html",
+        "score": 1.19,
+        "text": "Debian -- Debian security FAQ",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 1487,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "url": "https://search.debian.org/?q=Debian+security&HITSPERPAGE=10&DB=en"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9963889122009277,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <input> 'parent_node: Search for: value=\"Search\"') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Debian -- Security Information' -> https://www.debian.org/security/index.en.html\n  * 'Debian -- LTS Security Information' -> https://www.debian.org/lts/security/index.en.html\n  * 'Debian -- Debian security FAQ' -> https://www.debian.org/security/faq.en.html\n- Already done successfully, do not redo: click <input> 'value=\"Search\"'; type 'Debian security' into <input> 'parent_node: Search for: name=\"q\"'.\nChoose your next action yourself from the current page."
+}

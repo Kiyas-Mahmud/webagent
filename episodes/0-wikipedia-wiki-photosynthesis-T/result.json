@@ -1,0 +1,49 @@
+{
+  "agent_steps": 5,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Search Wikipedia for \"photosynthesis\" and open the article.",
+    "repeat_id": 0,
+    "task": "wikipedia-wiki-photosynthesis"
+  },
+  "completion": true,
+  "counters": {
+    "assessments": 5,
+    "blocked_actions": 3,
+    "blocked_navigations": 0,
+    "executed": 5,
+    "executed_recoveries": 2,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 2,
+    "memory_writes": 1,
+    "no_action": 0,
+    "option_choices": 2,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 260.7414200149999,
+  "episode_id": "wikipedia-wiki-photosynthesis-r0-T",
+  "executor_requests": 5,
+  "model_calls": {
+    "actor_choice": 3,
+    "assessment": 5,
+    "memory_query": 2,
+    "seeact_turn0": 3,
+    "seeact_turn1": 3
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "environment_terminal",
+  "system": "T",
+  "terminal_score": {
+    "binary_reward": 1.0,
+    "invalid_url": false,
+    "raw_reward": 1.0,
+    "terminated": true,
+    "url": "https://en.wikipedia.org/wiki/Photosynthesis"
+  }
+}

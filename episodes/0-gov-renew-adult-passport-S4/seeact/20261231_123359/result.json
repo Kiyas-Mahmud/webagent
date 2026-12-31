@@ -1,0 +1,22 @@
+{
+  "task": [
+    "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport."
+  ],
+  "website": "https://www.gov.uk/",
+  "num_step": 12,
+  "action_history": [
+    "[label] Search -> CLICK",
+    "PRESS HOME",
+    "[label] Search -> CLICK",
+    "Failed to perform TYPE on Search with value 'renew passport': Locator.fill: Error: Element is not an <input>, <textarea> or [contenteditable] element\nCall log:\nwaiting for locator(\"*\").nth(197)\n  -   locator resolved to <div data-module=\"gem-toggle-input-class-on-focus\" da\u2026>\u2026</div>\n  -   fill(\"renew passport\")\n  - attempting fill action\n  -   waiting for element to be visible, enabled and editable\n",
+    "[label] Search -> CLICK",
+    "GOTO: https://www.gov.uk/apply-renew-passport",
+    "[button type=\"submit\"] Accept additional cookies -> CLICK",
+    "GO BACK",
+    "[input role=\"combobox\" type=\"search\"] aria-describedby=\"search-main-09a8842c__assistiveHint\" name=\"keywords\" -> TYPE: renew passport",
+    "PRESS ENTER",
+    "GOTO: https://www.gov.uk/renew-adult-passport",
+    "[li] Overview -> CLICK"
+  ],
+  "blocked_navigations": 0
+}

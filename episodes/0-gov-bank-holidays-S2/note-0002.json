@@ -1,0 +1,32 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "keywords",
+      "submit": "Search GOV.UK",
+      "value": ""
+    },
+    "goal_links": [],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4874,
+      "scroll_y": 2,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "keywords",
+        "visible": true
+      }
+    ],
+    "url": "https://www.gov.uk/"
+  },
+  "logged_signals": {
+    "outcome_label": "FAILURE"
+  },
+  "memory": [],
+  "p_failure": null,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (scroll up) did not make progress.\n- The page did not change after it.\n- Repeating exactly that action will be blocked.\n- You are at the top of the page.\n- This page has a search box ('keywords').\n- Already done successfully, do not redo: click <label> 'Search'.\nChoose your next action yourself from the current page."
+}

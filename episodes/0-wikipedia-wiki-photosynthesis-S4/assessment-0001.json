@@ -1,0 +1,94 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "actor_context": {
+      "action_id": "a1",
+      "action_type": "CLICK",
+      "after_observation_id": "o2",
+      "before_observation_id": "o1",
+      "episode_id": "wikipedia-wiki-photosynthesis-r0-S4",
+      "execution_status": "executed",
+      "incident_id": null,
+      "target": "input role=\"combobox\" type=\"search\"|input value=\"photosynthesis\" aria-label=\"search wikipedia\" name=\"search\" placeholder=\"search wikipedia\" title=\"search wikipedia [alt-f]\"",
+      "task_description": "Search Wikipedia for \"photosynthesis\" and open the article.",
+      "value": null
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "wikipedia-wiki-photosynthesis-r0-S4",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": null,
+    "model_calls": 1,
+    "outcome_probabilities": {
+      "FAILURE": 0.9997238516807556,
+      "SUCCESS": 0.0002760928764473647
+    },
+    "phase": "interaction_assessment",
+    "raw_logits": {
+      "failure_type": [
+        [
+          -4.372635364532471,
+          2.737818479537964,
+          -2.2245709896087646,
+          1.412711262702942
+        ]
+      ],
+      "outcome": [
+        [
+          -3.8788905143737793,
+          4.315606594085693
+        ]
+      ],
+      "recovery": [
+        [
+          -9.087433815002441,
+          -2.4617247581481934,
+          3.1112191677093506,
+          -1.2731728553771973,
+          0.3424280881881714,
+          -2.2711639404296875
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "failure_type": "PERCEPTION_ERROR",
+      "outcome_label": "FAILURE",
+      "recovery_strategy": "REPLAN"
+    }
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wikipedia-wiki-photosynthesis-r0-S4",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "ddfdcb55654c1e9e973ee0e3aa1c995478571bff0012f66b04ddcbae8a5b6c9b"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-photosynthesis-r0-S4",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "8e5507249b0227f507152dc3a2259376ea7d844f4e8fce61a2d486161316328c"
+    },
+    "episode_id": "wikipedia-wiki-photosynthesis-r0-S4",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input role=\"combobox\" type=\"search\"|input value=\"photosynthesis\" aria-label=\"search wikipedia\" name=\"search\" placeholder=\"search wikipedia\" title=\"search wikipedia [alt-f]\"",
+    "task_description": "Search Wikipedia for \"photosynthesis\" and open the article.",
+    "task_id": "web.wikipedia-wiki-photosynthesis",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wikipedia.org"
+  }
+}

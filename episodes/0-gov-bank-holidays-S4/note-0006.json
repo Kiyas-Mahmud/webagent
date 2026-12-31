@@ -1,0 +1,59 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "keywords",
+      "submit": "Search GOV.UK",
+      "value": ""
+    },
+    "goal_links": [],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4874,
+      "scroll_y": 2,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "keywords",
+        "visible": true
+      }
+    ],
+    "url": "https://www.gov.uk/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "label",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "resolved",
+      "past_task": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "recovery_attempts": [
+        {
+          "action_type": "NAVIGATE",
+          "assessed_outcome": "SUCCESS",
+          "element": null,
+          "value": "https://www.gov.uk/apply-renew-passport"
+        }
+      ],
+      "similarity": 0.994,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "p_failure": 0.9991647005081177,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <label> 'Search') did not make progress (learned confidence 1.00).\n- The page did not change after it.\n- This page has a search box ('keywords').\n- Earlier on this page: click <label> 'Search' failed; then tried: navigate https://www.gov.uk/apply-renew-passport -> SUCCESS (resolved).\nChoose your next action yourself from the current page."
+}

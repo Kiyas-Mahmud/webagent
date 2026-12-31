@@ -1,0 +1,49 @@
+{
+  "agent_steps": 15,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Debian security information page.",
+    "repeat_id": 0,
+    "task": "debian-security"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 8,
+    "blocked_actions": 3,
+    "blocked_navigations": 0,
+    "executed": 8,
+    "executed_recoveries": 2,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 3,
+    "memory_writes": 3,
+    "no_action": 7,
+    "option_choices": 2,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 300.0261124460003,
+  "episode_id": "debian-security-r0-S4",
+  "executor_requests": 15,
+  "model_calls": {
+    "actor_choice": 2,
+    "assessment": 8,
+    "memory_query": 3,
+    "seeact_turn0": 13,
+    "seeact_turn1": 13
+  },
+  "recovery_attempts": 2,
+  "status": "complete",
+  "stop_reason": "budget",
+  "system": "S4",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://lists.debian.org/debian-security-announce/?pow_referer="
+  }
+}

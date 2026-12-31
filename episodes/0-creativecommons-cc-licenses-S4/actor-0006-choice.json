@@ -1,0 +1,68 @@
+{
+  "chosen": 4,
+  "context": "Task: Open the Creative Commons page that explains the CC licenses.\nFAILURE MONITOR: your last action (click <button> 'expand search') did not make progress (learned confidence 1.00).\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Creative Commons Attribution 4.0 International license' -> https://creativecommons.org/licenses/by/4.0/\n  * 'Postcard 9 for the Creative Commons Global Summit 2019' -> https://commons.wikimedia.org/wiki/File:Postcard_9_for_the_Creative_Commons_Global_Summit_2019_-_Jo%C3%A3o_Pombeiro.jpg\n  * 'Group photo of participants at CC @25 Nigeria' -> https://meta.wikimedia.org/wiki/Creative_Commons_25th_Anniversary_in_Nigeria\n- This page has a search box ('Search').\n- Already done successfully, do not redo: navigate https://creativecommons.org/.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Creative Commons Attribution 4.0 International license' (https://creativecommons.org/licenses/by/4.0/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "label": "Open the link 'Postcard 9 for the Creative Commons Global Summit 2019' (https://commons.wikimedia.org/wiki/File:Postcard_9_for_the_Creative_Commons_Global_Summit_2019_-_Jo%C3%A3o_Pombeiro.jpg)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://commons.wikimedia.org/wiki/File:Postcard_9_for_the_Creative_Commons_Global_Summit_2019_-_Jo%C3%A3o_Pombeiro.jpg"
+      }
+    },
+    {
+      "label": "Open the link 'Group photo of participants at CC @25 Nigeria' (https://meta.wikimedia.org/wiki/Creative_Commons_25th_Anniversary_in_Nigeria)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://meta.wikimedia.org/wiki/Creative_Commons_25th_Anniversary_in_Nigeria"
+      }
+    },
+    {
+      "label": "Search this site for 'Creative Commons explains licenses' (type it into the search box, then press Enter)",
+      "seeact": {
+        "action": "TYPE",
+        "element_option": "J",
+        "value": "Creative Commons explains licenses"
+      },
+      "then": {
+        "label": "Press Enter to submit the search",
+        "seeact": {
+          "action": "PRESS ENTER"
+        },
+        "then": {
+          "resolve": "results"
+        }
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Search this site for 'Creative Commons explains licenses' (type it into the search box, then press Enter)",
+    "seeact": {
+      "action": "TYPE",
+      "element_option": "J",
+      "value": "Creative Commons explains licenses"
+    },
+    "then": {
+      "label": "Press Enter to submit the search",
+      "seeact": {
+        "action": "PRESS ENTER"
+      },
+      "then": {
+        "resolve": "results"
+      }
+    }
+  },
+  "raw_response": "4"
+}

@@ -1,0 +1,35 @@
+{
+  "chosen": 1,
+  "context": "Task: Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.\nThe search was submitted. These links on the results page match the task words.",
+  "options": [
+    {
+      "label": "Open the link 'Renew or replace your adult passport' (https://www.gov.uk/renew-adult-passport)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/renew-adult-passport"
+      }
+    },
+    {
+      "label": "Open the link 'Overview' (https://www.gov.uk/renew-adult-passport/overview)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/renew-adult-passport/overview"
+      }
+    },
+    {
+      "label": "Open the link 'Renew' (https://www.gov.uk/renew-adult-passport/renew)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://www.gov.uk/renew-adult-passport/renew"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'Renew or replace your adult passport' (https://www.gov.uk/renew-adult-passport)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://www.gov.uk/renew-adult-passport"
+    }
+  },
+  "raw_response": "1"
+}

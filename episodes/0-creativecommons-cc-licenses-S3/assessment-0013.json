@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "action_id": "a13",
+    "actor_context": {
+      "action_id": "a13",
+      "action_type": "NAVIGATE",
+      "after_observation_id": "o14",
+      "before_observation_id": "o13",
+      "episode_id": "creativecommons-cc-licenses-r0-S3",
+      "execution_status": "executed",
+      "incident_id": "incident-12",
+      "target": null,
+      "task_description": "Open the Creative Commons page that explains the CC licenses.",
+      "value": "https://creativecommons.org/"
+    },
+    "checkpoint_sha256": "71f867cc357d0410337a9b23398b109cc95d6c25c2ffc971138b7b8e3aafef2c",
+    "episode_id": "creativecommons-cc-licenses-r0-S3",
+    "head_input_fields": [
+      "task_description",
+      "website_domain",
+      "before_image",
+      "after_image",
+      "action_type"
+    ],
+    "incident_id": "incident-12",
+    "model_calls": 1,
+    "phase": "recovery_assessment",
+    "raw_logits": {
+      "recovery_outcome": [
+        [
+          2.5721137523651123
+        ]
+      ]
+    },
+    "schema": "task2.assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    }
+  },
+  "transition": {
+    "action_id": "a13",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "creativecommons-cc-licenses-r0-S3",
+      "image": "images/0014.png",
+      "observation_id": "o14",
+      "sequence": 14,
+      "sha256": "f5a83cffb6c5cbb1f741184cb00fdc312aafa02cc86ec722ba56abd16e66a4f5"
+    },
+    "before": {
+      "episode_id": "creativecommons-cc-licenses-r0-S3",
+      "image": "images/0013.png",
+      "observation_id": "o13",
+      "sequence": 13,
+      "sha256": "fc8123d4a37ef7ceef677c9c5319f6131f17895ea21134651545090dd3f1ef42"
+    },
+    "episode_id": "creativecommons-cc-licenses-r0-S3",
+    "execution_status": "executed",
+    "incident_id": "incident-12",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Open the Creative Commons page that explains the CC licenses.",
+    "task_id": "web.creativecommons-cc-licenses",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://creativecommons.org/",
+    "website_domain": "creativecommons.org"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "chosen": 1,
+  "context": "Task: Open the Creative Commons page that explains the CC licenses.\nFAILURE MONITOR: your last action (navigate https://creativecommons.org/) did not make progress (learned confidence 0.99).\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Creative Commons Attribution 4.0 International license' -> https://creativecommons.org/licenses/by/4.0/\n  * 'Postcard 9 for the Creative Commons Global Summit 2019' -> https://commons.wikimedia.org/wiki/File:Postcard_9_for_the_Creative_Commons_Global_Summit_2019_-_Jo%C3%A3o_Pombeiro.jpg\n  * 'Group photo of participants at CC @25 Nigeria' -> https://meta.wikimedia.org/wiki/Creative_Commons_25th_Anniversary_in_Nigeria\n- Already done successfully, do not redo: navigate https://creativecommons.org/; type 'Creative Commons explains licenses' into <input> 'parent_node: Submit name=\"s\" placeholder=\"Search\"'; press Enter.\nChoose your next action yourself from the current page.",
+  "options": [
+    {
+      "label": "Open the link 'Creative Commons Attribution 4.0 International license' (https://creativecommons.org/licenses/by/4.0/)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "label": "Open the link 'Postcard 9 for the Creative Commons Global Summit 2019' (https://commons.wikimedia.org/wiki/File:Postcard_9_for_the_Creative_Commons_Global_Summit_2019_-_Jo%C3%A3o_Pombeiro.jpg)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://commons.wikimedia.org/wiki/File:Postcard_9_for_the_Creative_Commons_Global_Summit_2019_-_Jo%C3%A3o_Pombeiro.jpg"
+      }
+    },
+    {
+      "label": "Open the link 'Group photo of participants at CC @25 Nigeria' (https://meta.wikimedia.org/wiki/Creative_Commons_25th_Anniversary_in_Nigeria)",
+      "seeact": {
+        "action": "GOTO",
+        "value": "https://meta.wikimedia.org/wiki/Creative_Commons_25th_Anniversary_in_Nigeria"
+      }
+    },
+    {
+      "label": "Go back to the previous page",
+      "seeact": {
+        "action": "GO BACK"
+      }
+    }
+  ],
+  "picked": {
+    "label": "Open the link 'Creative Commons Attribution 4.0 International license' (https://creativecommons.org/licenses/by/4.0/)",
+    "seeact": {
+      "action": "GOTO",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "raw_response": "1"
+}

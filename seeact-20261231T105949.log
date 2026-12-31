@@ -1,0 +1,1767 @@
+Initializing model gpt-4oTyped 'photosynthesis' into element: aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Clicked on element: input value="photosynthesis" aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Typed 'photosynthesis' into element: input value="photosynthesis" aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Pressed Enter on element: None
+Clicked on element: Article
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Typed 'photosynthesis' into element: aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Pressed Enter on element: None
+Clicked on element: Read
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Typed 'photosynthesis' into element: aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Clicked on element: input value="photosynthesis" aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Typed 'photosynthesis' into element: input value="photosynthesis" aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Pressed Enter on element: None
+Clicked on element: Photosynthesis 160 languages
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Typed 'photosynthesis' into element: aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Pressed Enter on element: None
+Clicked on element: Article
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Typed 'photosynthesis' into element: aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Clicked on element: input value="photosynthesis" aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Typed 'photosynthesis' into element: input value="photosynthesis" aria-label="Search Wikipedia" name="search" placeholder="Search Wikipedia" title="Search Wikipedia [alt-f]"
+Pressed Enter on element: None
+Clicked on element: Article
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'serendipity' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Clicked on element: input value="serendipity" aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Clicked on element: serendipity
+No action necessary at this stage. Skipped
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'serendipity' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: input value="serendipity" aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Clicked on element: Read
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'serendipity' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: None
+Navigated to https://en.wiktionary.org/wiki/Category:Word_of_the_day_archive/2007
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'serendipity' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: None
+Navigated to https://en.wiktionary.org/wiki/Category:Word_of_the_day_archive/2007
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'serendipity' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: None
+Navigated to https://en.wiktionary.org/wiki/Category:Word_of_the_day_archive/2007
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'serendipity' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: None
+Navigated to https://en.wiktionary.org/wiki/Category:Word_of_the_day_archive/2007
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'ephemeral' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: input value="ephemeral" aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Task has been marked as complete. Terminating...
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'ephemeral' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Clicked on element: Search
+Clicked on element: Search
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'ephemeral' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: None
+Navigated to http://www.websters1913.com/words/Ephemeral
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'ephemeral' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: None
+Navigated to http://www.websters1913.com/words/Ephemeral
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'ephemeral' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: None
+Navigated to http://www.websters1913.com/words/Ephemeral
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Typed 'ephemeral' into element: aria-label="Search Wiktionary" name="search" placeholder="Search Wiktionary" title="Search Wiktionary [alt-f]"
+Pressed Enter on element: None
+Navigated to http://www.websters1913.com/words/Ephemeral
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Clicked on element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Navigated to https://arxiv.org/list/cs.AI/recent
+Clicked on element: Search
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Navigated to https://arxiv.org/list/cs.AI/recent
+Scrolled down
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Navigated to https://arxiv.org/list/cs.AI/recent
+Clicked on element: Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks Jhojan Asdrubal Orozco Mompotes, Andres Felipe Muñoz Prado, Daniela Andrea Diaz Medina, Carlos Hernan Tobar Arteaga Comments: 12 pages, 10 figures, 7 tables Subjects: Artificial Intelligence (cs.AI); Computer Vision and Pattern Recognition (cs.CV); Networking and Internet Architecture (cs.NI); Image and Video Processing (eess.IV)
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'cs.AI' from element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Clicked on element: Subject search and browse: Physics Mathematics Quantitative Biology Computer Science Quantitative Finance Statistics Electrical Engineering and Systems Science Economics
+Navigated to https://arxiv.org/list/cs.AI/recent
+Clicked on element: Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks Jhojan Asdrubal Orozco Mompotes, Andres Felipe Muñoz Prado, Daniela Andrea Diaz Medina, Carlos Hernan Tobar Arteaga Comments: 12 pages, 10 figures, 7 tables Subjects: Artificial Intelligence (cs.AI); Computer Vision and Pattern Recognition (cs.CV); Networking and Internet Architecture (cs.NI); Image and Video Processing (eess.IV)
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Selected option 'Computer Science' from element: parent_node: Subject search and browse: Selected Options: Computer Science - Options: Physics | Mathematics | Quantitative Biology | Computer Science | Quantitative Finance | Statistics | Electrical Engineering and Systems Science | Economics
+Navigated to https://arxiv.org/list/cs.AI/recent
+Clicked on element: Search
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Navigated to https://www.debian.org/security/
+Clicked on element: Sources of Security Information
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Micronews
+Clicked on element: »
+Clicked on element: «
+No action necessary at this stage. Skipped
+Clicked on element: Atom feed
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: value="Search"
+Typed 'security' into element: parent_node: Search for: name="q"
+Clicked on element: parent_node: Search for: value="Search"
+Navigated to https://www.debian.org/security/index.en.html
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Clicked on element: Keeping your Debian System secure
+Clicked on element: Keeping your Debian System secure
+Navigated to https://lists.debian.org/debian-security-announce/
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: value="Search"
+Typed 'security' into element: parent_node: Search for: name="q"
+Clicked on element: parent_node: Search for: value="Search"
+Navigated to https://www.debian.org/security/index.en.html
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Clicked on element: Keeping your Debian System secure
+Clicked on element: Keeping your Debian System secure
+Navigated to https://lists.debian.org/debian-security-announce/
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Navigated to https://www.debian.org/security/index.en.html
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: value="Search"
+Typed 'Debian security' into element: parent_node: Search for: name="q"
+Clicked on element: parent_node: Search for: value="Search"
+Navigated to https://www.debian.org/security/index.en.html
+Task has been marked as complete. Terminating...
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: name="P"
+Navigated to https://www.debian.org/security/
+Task has been marked as complete. Terminating...
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Hovered over element: expand search
+Clicked on element: expand search
+Typed 'CC licenses' into element: parent_node: Submit name="s" placeholder="Search"
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: expand search
+Typed 'CC licenses' into element: parent_node: Submit name="s" placeholder="Search"
+Typed 'CC licenses' into element: input value="CC licenses" parent_node: Submit name="s" placeholder="Search"
+Pressed Enter on element: input value="CC licenses" parent_node: Submit name="s" placeholder="Search"
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: Who We Are
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: Who We Are
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Hovered over element: expand search
+Clicked on element: expand search
+Typed 'Creative Commons explains licenses' into element: parent_node: Submit name="s" placeholder="Search"
+Pressed Enter on element: None
+Navigated to https://creativecommons.org/
+Navigated to https://creativecommons.org/licenses/by/4.0/
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Hovered over element: expand search
+Hovered over element: expand search
+Clicked on element: expand search
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: Who We Are
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: Who We Are
+Clicked on element: What We Do
+Clicked on element: What We Do
+Navigated to https://creativecommons.org/
+Clicked on element: What We Do
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Clicked on element: Search
+Navigated to https://www.gov.uk/apply-renew-passport
+Clicked on element: Accept additional cookies
+Clicked on element: Passports
+Clicked on element: Renew or replace your adult passport
+Clicked on element: Overview
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Pressed Home key
+Clicked on element: Search
+Clicked on element: Search
+Navigated to https://www.gov.uk/apply-renew-passport
+Clicked on element: Accept additional cookies
+Navigated back
+Typed 'renew passport' into element: aria-describedby="search-main-09a8842c__assistiveHint" name="keywords"
+Pressed Enter on element: None
+Navigated to https://www.gov.uk/renew-adult-passport
+Clicked on element: Overview
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Pressed Home key
+Clicked on element: Search
+Clicked on element: Search
+Navigated to https://www.gov.uk/apply-renew-passport
+Clicked on element: Accept additional cookies
+Navigated back
+Typed 'renew passport' into element: aria-describedby="search-main-09a8842c__assistiveHint" name="keywords"
+Pressed Enter on element: None
+Navigated to https://www.gov.uk/renew-adult-passport
+Clicked on element: Overview
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Pressed Home key
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Pressed Home key
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Clicked on element: Search
+Pressed Home key
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Menu
+Clicked on element: Menu
+Clicked on element: Accept additional cookies
+Typed 'bank holidays' into element: aria-describedby="search-main-c2384368__assistiveHint" name="keywords"
+Pressed Enter on element: None
+Navigated to https://www.gov.uk/bank-holidays
+Clicked on element: England and Wales
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Pressed Home key
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Clicked on element: Search
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Pressed Home key
+Clicked on element: Menu
+Clicked on element: Menu
+Clicked on element: Menu
+Clicked on element: Benefits
+Clicked on element: Menu
+Clicked on element: Benefits
+Clicked on element: Menu
+Clicked on element: Search GOV.UK ×
+Clicked on element: Accept additional cookies
+Typed 'bank holidays' into element: aria-describedby="search-main-a6f1113a__assistiveHint" name="keywords"
+Pressed Enter on element: None
+Navigated to https://www.gov.uk/bank-holidays
+Task has been marked as complete. Terminating...
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Search
+Pressed Home key
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+No action necessary at this stage. Skipped
+Initializing model gpt-4oThe active tab was closed. Will switch to the last page (or open a new default google page)
+Exception in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: WATCH
+Clicked on element: WATCH
+Clicked on element: WATCH
+Clicked on element: WATCH
+Clicked on element: WATCH
+Clicked on element: TED TalksBrowse the library of TED talks and speakers
+Typed 'talks' into element: parent_node: Search for a talk placeholder="Search for a talk"
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Type to search"
+Clicked on element: parent_node: Type to search placeholder="Type to search"
+Clicked on element: parent_node: Type to search placeholder="Type to search"
+Typed 'talks' into element: parent_node: Type to search placeholder="Type to search"
+Pressed Enter on element: None
+Navigated to https://www.ted.com/talks
+Clicked on element: parent_node: Search for a talk placeholder="Search for a talk"
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: Meet the chemists saving endangered animals
+Clicked on element: aria-label="Type to search"
+Typed 'talks' into element: parent_node: Type to search placeholder="Type to search"
+Pressed Enter on element: None
+Navigated to https://www.ted.com/talks
+Typed 'talks' into element: parent_node: Search for a talk placeholder="Search for a talk"
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: aria-label="Type to search"
+Typed 'talks' into element: parent_node: Type to search placeholder="Type to search"
+Pressed Enter on element: None
+Navigated to https://www.ted.com/talks
+Typed 'talks' into element: parent_node: Search for a talk placeholder="Search for a talk"
+The active tab was closed. Will switch to the last page (or open a new default google page)
+Initializing model gpt-4oException in callback AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69
+handle: <Handle AsyncIOEventEmitter._emit_run.<locals>.callback(<Task finishe...been closed')>) at /home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py:69>
+Traceback (most recent call last):
+  File "/home/student/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/asyncio.py", line 77, in callback
+    self.emit("error", exc)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 211, in emit
+    self._emit_handle_potential_error(event, args[0] if args else None)
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/pyee/base.py", line 169, in _emit_handle_potential_error
+    raise error
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/seeact/agent.py", line 347, in page_on_close_handler
+    self.page = await self.session_control['context'].new_page()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 12379, in new_page
+    return mapping.from_impl(await self._impl_obj.new_page())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 294, in new_page
+    return from_channel(await self._channel.send("newPage"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student/kiyas/webagent/.task2-assets/seeact-env/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+Clicked on element: WATCH
+Navigated to https://www.ted.com/talks
+Clicked on element: parent_node: Search for a talk placeholder="Search for a talk"
+The active tab was closed. Will switch to the last page (or open a new default google page)

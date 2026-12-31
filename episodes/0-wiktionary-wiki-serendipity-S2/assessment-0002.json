@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "episode_id": "wiktionary-wiki-serendipity-r0-S2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "PRESS_KEY",
+    "after": {
+      "episode_id": "wiktionary-wiki-serendipity-r0-S2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "7864b0422a8f3bfeb683d0ddce802d57d258051aa4bab8565c3430d2538b5489"
+    },
+    "before": {
+      "episode_id": "wiktionary-wiki-serendipity-r0-S2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "52825f11e43b3885e73cc8e77b997089e7fcc996be31c39f25a9bef677eb2c70"
+    },
+    "episode_id": "wiktionary-wiki-serendipity-r0-S2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input role=\"combobox\" type=\"search\"|input value=\"serendipity\" aria-label=\"search wiktionary\" name=\"search\" placeholder=\"search wiktionary\" title=\"search wiktionary [alt-f]\"",
+    "task_description": "Look up the word \"serendipity\" on Wiktionary.",
+    "task_id": "web.wiktionary-wiki-serendipity",
+    "terminated": false,
+    "truncated": false,
+    "value": "Enter",
+    "website_domain": "wiktionary.org"
+  }
+}

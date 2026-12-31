@@ -1,0 +1,34 @@
+{
+  "incident_id": "incident-1",
+  "memory_id": "54309543baf2",
+  "record": {
+    "episode_id": "arxiv-list-cs-ai-r0-S4",
+    "failed_action": {
+      "action_type": "CLICK",
+      "element": {
+        "attributes": {},
+        "tag": "select",
+        "text": "parent_node: Subject search and browse: Selected Options: Physics - Options: Physics | Mathematics | Quantitative Biolog"
+      },
+      "value": null
+    },
+    "failure_type": "PERCEPTION_ERROR",
+    "incident_id": "incident-1",
+    "page_url": "https://arxiv.org/",
+    "recovery_attempts": [
+      {
+        "action_type": "NAVIGATE",
+        "assessed_outcome": "SUCCESS",
+        "element": null,
+        "value": "https://arxiv.org/list/cs.AI/recent"
+      }
+    ],
+    "resolved": true,
+    "strategy": "REPLAN",
+    "task_goal": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI)."
+  },
+  "resolved": true,
+  "store_probability": 0.6789160370826721,
+  "store_size": 6,
+  "stored": true
+}

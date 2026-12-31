@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "episode_id": "wikipedia-wiki-eiffel-tower-r0-S2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "wikipedia-wiki-eiffel-tower-r0-S2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "5ee4d1de4eca96de7c294e06e183f669d9bfcb0e23c9391d05c7113f24db5825"
+    },
+    "before": {
+      "episode_id": "wikipedia-wiki-eiffel-tower-r0-S2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "e3464618c8dd91d90a3248f86daf3a10298a544863f3bbf0a86281a558aa1e02"
+    },
+    "episode_id": "wikipedia-wiki-eiffel-tower-r0-S2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "form|eiffel tower tower in paris, france eiffel tower replicas and derivatives eiffel tower (six flags) replica in amusement parks eiffel tower (delaunay series) painting series by robert delaunay eiffel t",
+    "task_description": "Use the search box to open the Wikipedia article about the Eiffel Tower.",
+    "task_id": "web.wikipedia-wiki-eiffel-tower",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "wikipedia.org"
+  }
+}

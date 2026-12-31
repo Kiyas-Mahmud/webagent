@@ -1,0 +1,21 @@
+{
+  "task": [
+    "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport."
+  ],
+  "website": "https://www.gov.uk/",
+  "num_step": 11,
+  "action_history": [
+    "[label] Search -> CLICK",
+    "PRESS HOME",
+    "[label] Search -> CLICK",
+    "[label] Search -> CLICK",
+    "GOTO: https://www.gov.uk/apply-renew-passport",
+    "[button type=\"submit\"] Accept additional cookies -> CLICK",
+    "GO BACK",
+    "[input role=\"combobox\" type=\"search\"] aria-describedby=\"search-main-09a8842c__assistiveHint\" name=\"keywords\" -> TYPE: renew passport",
+    "PRESS ENTER",
+    "GOTO: https://www.gov.uk/renew-adult-passport",
+    "[li] Overview -> CLICK"
+  ],
+  "blocked_navigations": 0
+}

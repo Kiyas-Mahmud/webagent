@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "exclusion_reason": null,
+      "memory_id": "c453eaa40a53",
+      "similarity": 0.9963234066963196
+    }
+  ],
+  "examples": [
+    {
+      "diagnosed_failure": "PERCEPTION_ERROR",
+      "failed_action": {
+        "action_type": "CLICK",
+        "element": {
+          "attributes": {},
+          "tag": "label",
+          "text": "Search"
+        },
+        "value": null
+      },
+      "incident_outcome": "not resolved",
+      "past_task": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+      "recovery_attempts": [
+        {
+          "action_type": "SCROLL",
+          "assessed_outcome": "FAILURE",
+          "element": null,
+          "value": "{\"down\": false}"
+        }
+      ],
+      "similarity": 0.996,
+      "suggested_strategy": "REPLAN"
+    }
+  ],
+  "model_calls": 1,
+  "store_probability": 0.7591415047645569,
+  "store_size": 13,
+  "threshold": 0.8390758037567139,
+  "write_enabled": true
+}

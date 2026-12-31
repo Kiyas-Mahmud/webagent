@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a1",
+    "episode_id": "arxiv-list-cs-ai-r0-S2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 2
+  },
+  "transition": {
+    "action_id": "a1",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "arxiv-list-cs-ai-r0-S2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "7c0080b8d666dafd5f411594ecf15da5d08bbddfb2a86c74b20b8ae6d7c80bbd"
+    },
+    "before": {
+      "episode_id": "arxiv-list-cs-ai-r0-S2",
+      "image": "images/0001.png",
+      "observation_id": "o1",
+      "sequence": 1,
+      "sha256": "178c21085dcb655d07e3de441468bc9c8409d2148d672208bab4795c5698d88e"
+    },
+    "episode_id": "arxiv-list-cs-ai-r0-S2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "select|parent_node: subject search and browse: selected options: physics - options: physics | mathematics | quantitative biology | computer science | quantitative finance | statistics | electrical engineerin",
+    "task_description": "Open the arXiv list of recent papers in Computer Science, Artificial Intelligence (cs.AI).",
+    "task_id": "web.arxiv-list-cs-ai",
+    "terminated": false,
+    "truncated": false,
+    "value": null,
+    "website_domain": "arxiv.org"
+  }
+}

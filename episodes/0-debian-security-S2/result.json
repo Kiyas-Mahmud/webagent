@@ -1,0 +1,46 @@
+{
+  "agent_steps": 10,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Debian security information page.",
+    "repeat_id": 0,
+    "task": "debian-security"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 4,
+    "blocked_actions": 0,
+    "blocked_navigations": 0,
+    "executed": 4,
+    "executed_recoveries": 0,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "memory_writes": 0,
+    "no_action": 6,
+    "option_choices": 0,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 141.101721087,
+  "episode_id": "debian-security-r0-S2",
+  "executor_requests": 10,
+  "model_calls": {
+    "seeact_turn0": 10,
+    "seeact_turn1": 10
+  },
+  "recovery_attempts": 0,
+  "status": "complete",
+  "stop_reason": "seeact_max_no_op",
+  "system": "S2",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://micronews.debian.org/feeds/atom.xml"
+  }
+}

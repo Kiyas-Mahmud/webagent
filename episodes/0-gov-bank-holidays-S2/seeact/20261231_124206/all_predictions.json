@@ -1,0 +1,104 @@
+[
+  {
+    "action_generation": "The goal is to find the page for checking UK bank holidays on GOV.UK. The first step is to interact with the search bar to enter a query related to bank holidays. The search bar is clearly visible and accessible.\n\nAction: CLICK on the search bar located at the bottom left of the screen.",
+    "action_grounding": "ELEMENT: K\n\nACTION: CLICK\n\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.371,
+        0.896
+      ],
+      "description": "Search",
+      "tag_with_role": "label",
+      "box_raw": [
+        160,
+        632.53125,
+        630,
+        25
+      ],
+      "box": [
+        160,
+        632.53125,
+        790,
+        657.53125
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=194'>",
+      "tag": "label",
+      "idx": 10,
+      "option": "K"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET ELEMENT: The 'Search' input field located near the bottom left of the screen.\nOPERATION: Click on the 'Search' input field to prepare for entering a query related to UK bank holidays.",
+    "action_grounding": "ELEMENT: K\nACTION: CLICK\nVALUE: None",
+    "element": {
+      "center_point": [
+        0.371,
+        0.893
+      ],
+      "description": "Search",
+      "tag_with_role": "label",
+      "box_raw": [
+        160,
+        630.53125,
+        630,
+        25
+      ],
+      "box": [
+        160,
+        630.53125,
+        790,
+        655.53125
+      ],
+      "selector": "<Locator frame=<Frame name= url='https://www.gov.uk/'> selector='* >> nth=195'>",
+      "tag": "label",
+      "idx": 10,
+      "option": "K"
+    },
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": null,
+    "action_grounding": "recovery option: Scroll to the top and search this site for 'bank holidays'",
+    "element": null,
+    "action": "PRESS HOME",
+    "value": "None"
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET ELEMENT: The search box located at the bottom left of the screen.\nOPERATION: Click on the search box to prepare for entering keywords related to UK bank holidays.",
+    "action_grounding": "ACTION: CLICK\nTARGET ELEMENT: The search box located at the bottom left of the screen.\nOPERATION: Click on the search box to prepare for entering keywords related to UK bank holidays.",
+    "element": null,
+    "action": "CLICK",
+    "value": ""
+  },
+  {
+    "action_generation": "ACTION: TYPE\nTARGET: Search bar\nVALUE: UK bank holidays\nOPERATION: Type 'UK bank holidays' into the search bar.",
+    "action_grounding": "ACTION: CLICK\nTARGET: Search bar\nVALUE: UK bank holidays",
+    "element": null,
+    "action": "CLICK",
+    "value": "UK bank holidays"
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET ELEMENT: The search bar located at the bottom left of the screen.\nOPERATION: Click on the search bar to begin entering the query for UK bank holidays.",
+    "action_grounding": "ACTION: CLICK\nTARGET ELEMENT: The search bar located at the bottom left of the screen.\nOPERATION: Click on the search bar to begin entering the query for UK bank holidays.",
+    "element": null,
+    "action": "CLICK",
+    "value": ""
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET ELEMENT: The 'Search' input field located near the bottom left of the screen.\nOPERATION: Click on the 'Search' input field to prepare for entering a query related to UK bank holidays.",
+    "action_grounding": "ACTION: CLICK\nTARGET ELEMENT: (0.371, 0.893) <label>Search</label>\nVALUE: None",
+    "element": null,
+    "action": "CLICK",
+    "value": "None"
+  },
+  {
+    "action_generation": "ACTION: CLICK\nTARGET ELEMENT: The search bar located at the bottom left of the screen.\nOPERATION: Click on the search bar to initiate a search for UK bank holidays.",
+    "action_grounding": "ACTION: CLICK\nTARGET ELEMENT: The search bar located at the bottom left of the screen.\nOPERATION: Click on the search bar to initiate a search for UK bank holidays.",
+    "element": null,
+    "action": "CLICK",
+    "value": ""
+  }
+]

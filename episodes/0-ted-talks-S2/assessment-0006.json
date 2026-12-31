@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a6",
+    "episode_id": "ted-talks-r0-S2",
+    "incident_id": null,
+    "model_calls": 0,
+    "phase": "interaction_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a6",
+    "action_type": "CLICK",
+    "after": {
+      "episode_id": "ted-talks-r0-S2",
+      "image": "images/0007.png",
+      "observation_id": "o7",
+      "sequence": 7,
+      "sha256": "8aac00fdae2a93d3a84db7ff73c2af1e64a07686396231d6118fab0e974eb1db"
+    },
+    "before": {
+      "episode_id": "ted-talks-r0-S2",
+      "image": "images/0006.png",
+      "observation_id": "o6",
+      "sequence": 6,
+      "sha256": "542a9c280cb80429983cd4eeb498a305988a0dae2aa6a5d4457decbbebbda797"
+    },
+    "episode_id": "ted-talks-r0-S2",
+    "execution_status": "executed",
+    "incident_id": null,
+    "phase": "interaction_assessment",
+    "target": "input type=\"search\"|parent_node: search for a talk placeholder=\"search for a talk\"",
+    "task_description": "Open the TED page that lists talks.",
+    "task_id": "web.ted-talks",
+    "terminated": true,
+    "truncated": false,
+    "value": null,
+    "website_domain": "ted.com"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "action_id": "a2",
+    "episode_id": "gov-renew-adult-passport-r0-S2",
+    "incident_id": "incident-1",
+    "model_calls": 0,
+    "phase": "recovery_assessment",
+    "rule": null,
+    "schema": "task2.rule_assessment.v1",
+    "signals": {
+      "outcome_label": "SUCCESS"
+    },
+    "times_on_page": 1
+  },
+  "transition": {
+    "action_id": "a2",
+    "action_type": "NAVIGATE",
+    "after": {
+      "episode_id": "gov-renew-adult-passport-r0-S2",
+      "image": "images/0003.png",
+      "observation_id": "o3",
+      "sequence": 3,
+      "sha256": "85199d72ed74c42f49562c09eda0b647dacb452c47a5660f4587e0c90d7fa3ec"
+    },
+    "before": {
+      "episode_id": "gov-renew-adult-passport-r0-S2",
+      "image": "images/0002.png",
+      "observation_id": "o2",
+      "sequence": 2,
+      "sha256": "d68746fa8317265ca8b795f026f21f9489896ff0b23032bae60b433de7daa6f7"
+    },
+    "episode_id": "gov-renew-adult-passport-r0-S2",
+    "execution_status": "executed",
+    "incident_id": "incident-1",
+    "phase": "recovery_assessment",
+    "target": null,
+    "task_description": "Search GOV.UK for \"renew passport\" and open the page about renewing an adult passport.",
+    "task_id": "web.gov-renew-adult-passport",
+    "terminated": false,
+    "truncated": false,
+    "value": "https://www.gov.uk/apply-renew-passport",
+    "website_domain": "www.gov.uk"
+  }
+}

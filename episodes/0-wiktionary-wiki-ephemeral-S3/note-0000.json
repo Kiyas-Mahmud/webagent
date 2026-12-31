@@ -1,0 +1,57 @@
+{
+  "facts": {
+    "field": {
+      "in_form": true,
+      "label": "Search Wiktionary",
+      "submit": "Search",
+      "value": ""
+    },
+    "goal_links": [
+      {
+        "href": "https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/December_31",
+        "score": 3.912,
+        "text": "view",
+        "visible": true
+      },
+      {
+        "href": "https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/December_30",
+        "score": 3.912,
+        "text": "\u2190 yesterday",
+        "visible": true
+      },
+      {
+        "href": "https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day",
+        "score": 3.912,
+        "text": "About Word of the Day",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 3718,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [
+      {
+        "label": "Search Wiktionary",
+        "visible": true
+      },
+      {
+        "label": "search",
+        "visible": true
+      }
+    ],
+    "url": "https://en.wiktionary.org/wiki/Wiktionary:Main_Page"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9996004700660706,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <input> 'aria-label=\"Search Wiktionary\" name=\"search\" placeholder=\"Se') did not make progress (learned confidence 1.00).\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'view' -> https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/December_31\n  * '\u2190 yesterday' -> https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/2026/December_30\n  * 'About Word of the Day' -> https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day\n- This page has a search box ('Search Wiktionary').\n- This page has a search box ('search').\nChoose your next action yourself from the current page."
+}

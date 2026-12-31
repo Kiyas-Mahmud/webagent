@@ -1,0 +1,43 @@
+{
+  "facts": {
+    "field": null,
+    "goal_links": [
+      {
+        "href": "https://creativecommons.org/licenses/by/4.0/",
+        "score": 7.963,
+        "text": "Creative Commons Attribution 4.0 International license",
+        "visible": true
+      },
+      {
+        "href": "https://creativecommons.org/",
+        "score": 5.348,
+        "text": "Creative Commons",
+        "visible": true
+      },
+      {
+        "href": "https://www.linkedin.com/company/creative-commons/",
+        "score": 5.348,
+        "text": "LinkedIn",
+        "visible": true
+      }
+    ],
+    "scroll": {
+      "at_bottom": false,
+      "at_top": true,
+      "page_h": 4820,
+      "scroll_y": 0,
+      "viewport_h": 720
+    },
+    "search_boxes": [],
+    "url": "https://creativecommons.org/what-we-do/"
+  },
+  "logged_signals": {
+    "failure_type": "PERCEPTION_ERROR",
+    "outcome_label": "FAILURE",
+    "recovery_strategy": "REPLAN"
+  },
+  "memory": [],
+  "p_failure": 0.9994152784347534,
+  "schema": "task2.recovery_note.v3",
+  "text": "FAILURE MONITOR: your last action (click <a> 'What We Do') did not make progress (learned confidence 1.00).\n- Repeating exactly that action will be blocked.\n- Links on this page whose words match the task (hidden = inside a closed menu; any of them can be opened with navigate):\n  * 'Creative Commons Attribution 4.0 International license' -> https://creativecommons.org/licenses/by/4.0/\n  * 'Creative Commons' -> https://creativecommons.org/\n  * 'LinkedIn' -> https://www.linkedin.com/company/creative-commons/\nChoose your next action yourself from the current page."
+}

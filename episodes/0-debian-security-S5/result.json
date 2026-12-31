@@ -1,0 +1,48 @@
+{
+  "agent_steps": 5,
+  "block": {
+    "browser_reset_seed": 0,
+    "goal": "Open the Debian security information page.",
+    "repeat_id": 0,
+    "task": "debian-security"
+  },
+  "completion": false,
+  "counters": {
+    "assessments": 4,
+    "blocked_actions": 1,
+    "blocked_navigations": 0,
+    "executed": 5,
+    "executed_recoveries": 1,
+    "guard_blocks": 0,
+    "guard_overrides": 0,
+    "invalid_outputs": 0,
+    "limit_hits": 0,
+    "memory_exposures": 0,
+    "memory_queries": 0,
+    "memory_writes": 0,
+    "no_action": 0,
+    "option_choices": 1,
+    "rejected": 0,
+    "uncertain_failures": 0
+  },
+  "elapsed_seconds": 67.29225577499983,
+  "episode_id": "debian-security-r0-S5",
+  "executor_requests": 5,
+  "model_calls": {
+    "actor_choice": 1,
+    "assessment": 4,
+    "seeact_turn0": 4,
+    "seeact_turn1": 4
+  },
+  "recovery_attempts": 1,
+  "status": "complete",
+  "stop_reason": "agent_done",
+  "system": "S5",
+  "terminal_score": {
+    "binary_reward": 0.0,
+    "invalid_url": false,
+    "raw_reward": 0.0,
+    "terminated": false,
+    "url": "https://www.debian.org/security/index.en.html"
+  }
+}
